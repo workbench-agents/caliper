@@ -4,10 +4,12 @@
                                                     {"name": "...", "goal": "...", "done_when": ["...", ...]}
     caliper phase move <phase> [--before <phase>]
 
-<phase> is the phase's issue number. A phase goes last, or before the one named. The open phases are then
-numbered in their order, by the <n> of their title, and each is blocked by the one before it and by no other
-phase; closed phases are left as they are. Both commands change only what differs, so a move that was cut short
-is finished by running it again, and a `new` that was cut short after it filed the phase by `move`.
+<phase> is the phase's issue number. A phase goes last, or before the one named. The open phases keep the
+numbers they have between them, the <n> of their titles, dealt out in the new order, so a phase that is in its
+place is not renamed; each is then blocked by the one before it and by no other open phase. Closed phases are
+left as they are. No two open phases share a number at any moment, so `caliper issue next` reads a valid plan
+even while a command runs. Both commands change only what differs: one that was cut short is finished by the
+`phase move` its refusal names.
 
 Only phases filed by people with write access count: another's issue labelled phase is never read as one.
 
@@ -30,6 +32,7 @@ from caliper.issues import issue, project
 USAGE = "caliper phase new [--before <phase>] | move <phase> [--before <phase>]"
 LABEL = project.PHASE_LABEL
 TITLE = re.compile(r"Phase ([0-9]+): (.+)")
+NAME_MAX = 200  # GitHub takes a title of 256 characters
 INPUT = '{"name": "<a line>", "goal": "<text>", "done_when": ["<outcome>", ...]}'
 
 
@@ -39,6 +42,7 @@ class ErrorCode(StrEnum):
     NOT_A_PHASE = "not_a_phase"
     PHASE_EXISTS = "phase_exists"
     BAD_PHASE_TITLE = "bad_phase_title"
+    TOO_MANY_BLOCKERS = "too_many_blockers"
     RATE_LIMITED = "rate_limited"
     COMMAND_FAILED = "command_failed"
     INTERRUPTED = "interrupted"
@@ -54,6 +58,15 @@ class RefusalError(Exception):
         self.field = field
 
 
+class CutShortError(Exception):
+    """A command stopped while it put a phase in its place: part of it is done, and `finish` does the rest."""
+
+    def __init__(self, cause: BaseException, finish: str) -> None:
+        super().__init__(str(cause))
+        self.cause = cause
+        self.finish = finish
+
+
 @dataclass(frozen=True)
 class Phase:
     number: int  # the issue's
@@ -61,7 +74,7 @@ class Phase:
     title: str
     is_open: bool
     association: str  # its author's association with the repo
-    blockers: tuple[int, ...]  # the issues it is blocked by
+    blockers: tuple[str, ...]  # the node ids of the issues it is blocked by, of whatever repo
 
     @property
     def ordinal(self) -> int:
@@ -82,7 +95,7 @@ PHASES = f"""
 query($owner: String!, $name: String!, $endCursor: String) {{
   repository(owner: $owner, name: $name) {{
     issues(labels: ["{LABEL}"], first: 100, after: $endCursor) {{
-      nodes {{ number id title state authorAssociation blockedBy(first: 100) {{ totalCount nodes {{ number }} }} }}
+      nodes {{ number id title state authorAssociation blockedBy(first: 100) {{ totalCount nodes {{ id }} }} }}
       pageInfo {{ hasNextPage endCursor }}
     }}
   }}
@@ -129,12 +142,16 @@ class GitHub:
             blockers = node["blockedBy"]
             # One page is read; a longer list would be cut short without saying so.
             if blockers["totalCount"] > len(blockers["nodes"]):
-                msg = f"issue #{node['number']} has {blockers['totalCount']} blockers, more than one page"
-                raise RuntimeError(msg)
+                raise RefusalError(
+                    ErrorCode.TOO_MANY_BLOCKERS,
+                    f"issue #{node['number']} is blocked by {blockers['totalCount']} issues, more than one page "
+                    f"({len(blockers['nodes'])})",
+                    hint="remove the links it no longer needs, then rerun",
+                )
             found.append(
                 Phase(
                     node["number"], node["id"], node["title"], node["state"] == "OPEN", node["authorAssociation"],
-                    tuple(b["number"] for b in blockers["nodes"]),
+                    tuple(b["id"] for b in blockers["nodes"]),
                 )
             )  # fmt: skip
         return found
@@ -159,21 +176,26 @@ class GitHub:
 
 def read(gh: GitHub) -> list[Phase]:
     """The phases, open and closed, in their order: those filed by people with write access, by the <n> of
-    their title. Two with one number, which a run cut short can leave, go by their issue numbers."""
+    their title. Two open ones with one number, which only a hand can leave, go by their issue numbers."""
     phases = [p for p in gh.phases() if p.association in issue.WRITERS]
     for p in phases:
-        if TITLE.fullmatch(p.title) is None:
+        if p.is_open and TITLE.fullmatch(p.title) is None:
             raise RefusalError(
                 ErrorCode.BAD_PHASE_TITLE,
                 f"phase #{p.number} is titled {p.title!r}, not 'Phase <n>: <name>'",
                 hint=f"rename it with gh issue edit {p.number} --title, or remove its {LABEL} label, then rerun",
             )
-    return sorted(phases, key=lambda p: (p.ordinal, p.number))
+    # A closed one of another title has no number to keep.
+    return sorted((p for p in phases if TITLE.fullmatch(p.title)), key=lambda p: (p.ordinal, p.number))
+
+
+def issue_number(arg: str, field: str) -> str:
+    if not re.fullmatch(r"[0-9]+", arg):
+        raise RefusalError(ErrorCode.USAGE, f"a phase is named by its issue number, digits: {arg}", field=field)
+    return arg
 
 
 def open_phase(phases: list[Phase], arg: str, field: str) -> Phase:
-    if not re.fullmatch(r"[0-9]+", arg):
-        raise RefusalError(ErrorCode.USAGE, f"a phase is named by its issue number, digits: {arg}", field=field)
     found = next((p for p in phases if p.number == int(arg) and p.is_open), None)
     if found is None:
         names = ", ".join(f"#{p.number} ({p.title})" for p in phases if p.is_open) or "none"
@@ -186,37 +208,77 @@ def open_phase(phases: list[Phase], arg: str, field: str) -> Phase:
     return found
 
 
-def arrange(gh: GitHub, phases: list[Phase], order: list[Phase]) -> dict[str, Any]:
-    """Number the open phases as `order` has them and chain them, changing only what differs.
+def renames(order: list[Phase], phase: Phase, top: int) -> list[tuple[Phase, int]]:
+    """The renames that number the open phases as `order` has them, each to a number no other open phase has then.
 
-    They are numbered from the first number free of the closed phases, or from the lowest an open one has
-    when that is later, so phases already in order keep their numbers.
+    The phases keep the numbers they have between them, so one in its place is not renamed. When each waits for
+    the number of another, `phase`, the one being placed, first steps aside to a number above `top`, the highest
+    any phase has, and the others then move one at a time, each into the number just left: their order among
+    themselves is never disturbed, and a run cut short leaves a plan that reads as the old one with `phase` last.
     """
-    closed = [p.ordinal for p in phases if not p.is_open]
-    start = max(max(closed, default=0) + 1, min(p.ordinal for p in order))
-    theirs = {p.number: p for p in order}  # a link to a closed phase blocks nothing, and is kept
+    slots: list[int] = []
+    for n in sorted(p.ordinal for p in order):
+        slots.append(max(n, slots[-1] + 1) if slots else n)  # two with one number are told apart
+    wanted = {p.number: n for p, n in zip(order, slots, strict=True)}
+    held = {p.number: p.ordinal for p in order}
+    pending = [p for p in order if p.title != f"Phase {wanted[p.number]}: {p.name}"]
+    steps: list[tuple[Phase, int]] = []
+    top = max(top, *slots)
+    stepped: set[int] = set()
+    while pending:
+        taken = set(held.values())
+        free = next((p for p in pending if wanted[p.number] == held[p.number] or wanted[p.number] not in taken), None)
+        if free is None:
+            # Each steps aside once at most, to a number above every place, so the loop ends.
+            aside = next(p for p in [phase, *pending] if p in pending and p.number not in stepped)
+            stepped.add(aside.number)
+            top += 1
+            steps.append((aside, top))
+            held[aside.number] = top
+            continue
+        steps.append((free, wanted[free.number]))
+        held[free.number] = wanted[free.number]
+        pending.remove(free)
+    return steps
+
+
+def arrange(gh: GitHub, phases: list[Phase], order: list[Phase], phase: Phase) -> dict[str, Any]:
+    """Number the open phases as `order` has them and chain them, changing only what differs."""
+    steps = renames(order, phase, max(p.ordinal for p in phases))
     renamed, linked, unlinked = [], [], []
-    numbered = list(enumerate(order, start))
-    # From the last, so phases that make room for one put before them never share a number meanwhile.
-    for n, p in reversed(numbered):
-        if p.ordinal != n:
-            gh.retitle(p.number, f"Phase {n}: {p.name}")
-            renamed.append({"number": p.number, "from": p.title, "to": f"Phase {n}: {p.name}"})
+    title = {p.number: p.title for p in order}
+    for p, n in steps:
+        gh.retitle(p.number, f"Phase {n}: {p.name}")
+        renamed.append({"number": p.number, "from": title[p.number], "to": f"Phase {n}: {p.name}"})
+        title[p.number] = f"Phase {n}: {p.name}"
+    theirs = {p.id: p for p in order}  # a link to a closed phase blocks nothing, and is kept
     for before, p in zip([None, *order], order, strict=False):
         for b in p.blockers:
             # Its links to issues that are not open phases are the user's own, and are kept.
-            if b in theirs and (before is None or b != before.number):
+            if b in theirs and (before is None or b != before.id):
                 gh.unblock(p, theirs[b])
-                unlinked.append({"phase": p.number, "blocked_by": b})
-        if before is not None and before.number not in p.blockers:
+                unlinked.append({"phase": p.number, "blocked_by": theirs[b].number})
+        if before is not None and before.id not in p.blockers:
             gh.block(p, before)
             linked.append({"phase": p.number, "blocked_by": before.number})
     return {
-        "phases": [{"number": p.number, "title": f"Phase {n}: {p.name}"} for n, p in numbered],
+        "phases": [{"number": p.number, "title": title[p.number]} for p in order],
         "renamed": renamed,
         "linked": linked,
         "unlinked": unlinked,
     }
+
+
+def finishing(gh: GitHub, phases: list[Phase], phase: Phase, before: Phase | None) -> dict[str, Any]:
+    """Put `phase` in its place; a failure on the way names the command that finishes it."""
+    try:
+        return {
+            "phase": phase.number,
+            **arrange(gh, phases, placed([p for p in phases if p.is_open], phase, before), phase),
+        }
+    except (issue.CommandFailedError, KeyboardInterrupt) as e:
+        where = f" --before {before.number}" if before is not None else ""
+        raise CutShortError(e, f"caliper phase move {phase.number}{where}") from e
 
 
 def placed(order: list[Phase], phase: Phase, before: Phase | None) -> list[Phase]:
@@ -254,17 +316,29 @@ def parse_input(text: str) -> tuple[str, str]:
             hint="caliper numbers the phase by its place; drop 'Phase <n>: '",
             field="name",
         )
-    if not isinstance(goal, str) or not goal.strip():
-        raise RefusalError(ErrorCode.BAD_INPUT, "goal is text, and not empty", field="goal")
-    if not isinstance(done, list) or not done or not all(isinstance(d, str) and d.strip() for d in done):
+    if len(name) > NAME_MAX:
+        raise RefusalError(ErrorCode.BAD_INPUT, f"name is at most {NAME_MAX} characters", field="name")
+    # A heading in the text would read as the form's next field.
+    if not isinstance(goal, str) or not goal.strip() or re.search(r"[\x00-\x09\x0b-\x1f\x7f]|^#", goal, re.MULTILINE):
         raise RefusalError(
-            ErrorCode.BAD_INPUT, "done_when is a list of outcomes, each a text, and not empty", field="done_when"
+            ErrorCode.BAD_INPUT, "goal is text, not empty, with no heading and no control character", field="goal"
         )
+    if (
+        not isinstance(done, list)
+        or not done
+        or not all(isinstance(d, str) and d.strip() and not re.search(r"[\x00-\x1f\x7f]", d) for d in done)
+    ):
+        raise RefusalError(
+            ErrorCode.BAD_INPUT, "done_when is a list of outcomes, each one line of text, and not empty",
+            field="done_when",
+        )  # fmt: skip
     outcomes = "\n".join(f"- {d.strip()}" for d in done)
     return name, f"### Goal\n\n{goal.strip()}\n\n### Done when\n\n{outcomes}\n"
 
 
-def new(gh: GitHub, text: str, before_arg: str | None) -> dict[str, Any]:
+def new(gh: GitHub, text: str | None, before_arg: str | None) -> dict[str, Any]:
+    if text is None:
+        raise RefusalError(ErrorCode.BAD_INPUT, "standard input is closed", hint=f"pass {INPUT} on standard input")
     name, body = parse_input(text)
     phases = read(gh)
     before = open_phase(phases, before_arg, "before") if before_arg is not None else None
@@ -281,11 +355,13 @@ def new(gh: GitHub, text: str, before_arg: str | None) -> dict[str, Any]:
     phases = read(gh)
     created = next((p for p in phases if p.number == number), None)
     if created is None:
-        msg = f"issue #{number} was filed, but GitHub does not list it as a phase yet"
+        where = f" --before {before.number}" if before is not None else ""
         raise RefusalError(
-            ErrorCode.COMMAND_FAILED, msg, hint=f"rerun as caliper phase move {number} [--before <phase>]"
+            ErrorCode.COMMAND_FAILED,
+            f"issue #{number} was filed, but GitHub does not list it yet as a phase filed by someone with write access",
+            hint=f"once gh issue view {number} shows it, finish with caliper phase move {number}{where}",
         )
-    return {"phase": number, **arrange(gh, phases, placed([p for p in phases if p.is_open], created, before))}
+    return finishing(gh, phases, created, before)
 
 
 def move(gh: GitHub, phase_arg: str, before_arg: str | None) -> dict[str, Any]:
@@ -294,7 +370,7 @@ def move(gh: GitHub, phase_arg: str, before_arg: str | None) -> dict[str, Any]:
     before = open_phase(phases, before_arg, "before") if before_arg is not None else None
     if before is not None and before.number == phase.number:
         raise RefusalError(ErrorCode.USAGE, f"phase #{phase.number} cannot go before itself", field="before")
-    return {"phase": phase.number, **arrange(gh, phases, placed([p for p in phases if p.is_open], phase, before))}
+    return finishing(gh, phases, phase, before)
 
 
 def before_of(rest: list[str]) -> str | None:
@@ -302,7 +378,7 @@ def before_of(rest: list[str]) -> str | None:
         case []:
             return None
         case ["--before", arg]:
-            return arg
+            return issue_number(arg, "before")
         case _:
             raise RefusalError(ErrorCode.USAGE, f"usage: {USAGE}")
 
@@ -317,19 +393,21 @@ def dispatch(argv: list[str], cwd: Path, gh: GitHub | None, stdin: str | None, s
     match argv:
         case ["new", *rest]:
             before = before_of(rest)
-            result = new(gh or connect(), sys.stdin.read() if stdin is None else stdin, before)
+            # Python starts with no sys.stdin when the caller closed it.
+            text = stdin if stdin is not None else sys.stdin.read() if sys.stdin is not None else None
+            result = new(gh or connect(), text, before)
         case ["move", phase, *rest]:
             before = before_of(rest)
-            result = move(gh or connect(), phase, before)
+            result = move(gh or connect(), issue_number(phase, "phase"), before)
         case _:
             raise RefusalError(ErrorCode.USAGE, f"usage: {USAGE}")
     # The board's order is the phases' (E3): it follows at once, and a failure there leaves the phases as set.
     board = (sync or (lambda: project.execute(["sync"], cwd)))()
-    result["board"] = (
-        {"ok": True, "moved": board["moved"]}
-        if board["ok"]
-        else {**{k: board[k] for k in ("ok", "error", "message")}, "hint": "rerun caliper project sync"}
-    )
+    if board["ok"]:
+        # What sync could not do by itself is passed on: the caller has no other reason to run it.
+        result["board"] = {"ok": True, **{k: board[k] for k in ("moved", "not_on_project", "manual") if board.get(k)}}
+    else:
+        result["board"] = {"hint": "rerun caliper project sync", **board}
     return result
 
 
@@ -347,6 +425,16 @@ def execute(
         return envelope
     except settings.SettingsError as e:
         return e.envelope()
+    except CutShortError as e:
+        # Some of it is done, and the same move does the rest.
+        if isinstance(e.cause, issue.CommandFailedError):
+            failed = {"ok": False, "error": ErrorCode.COMMAND_FAILED, "message": str(e.cause)}
+            envelope = issue.rate_limited(e.cause, cwd) or failed
+        else:
+            envelope = {"ok": False, "error": ErrorCode.INTERRUPTED, "message": "interrupted"}
+        rerun = envelope.get("hint")
+        envelope["hint"] = f"{rerun}; then finish with {e.finish}" if rerun else f"finish with {e.finish}"
+        return envelope
     except issue.CommandFailedError as e:
         return issue.rate_limited(e, cwd) or {"ok": False, "error": ErrorCode.COMMAND_FAILED, "message": str(e)}
     except KeyboardInterrupt:
