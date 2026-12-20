@@ -3,6 +3,7 @@
     caliper                               lists the commands
     caliper issue <verb> ...              caliper.issues.issue (E4, E5)
     caliper project sync                  caliper.issues.project (E3)
+    caliper phase new|move                caliper.issues.phase (I3)
     caliper commit check <file>           caliper.releases.commits: a commit message (E7), for .githooks/commit-msg
     caliper pr check <n>                  caliper.releases.commits: a PR's title and commits (E7, E8), for CI
     caliper release prepare|publish       caliper.releases.release (E8)
@@ -28,7 +29,7 @@ from typing import Any
 
 from caliper.core import settings, setup
 from caliper.gate import gate, uncovered
-from caliper.issues import issue, project
+from caliper.issues import issue, phase, project
 from caliper.releases import commits, release
 
 COMMANDS = {
@@ -43,6 +44,7 @@ COMMANDS = {
         "finish <n> [--not-planned]",
     ],
     "project": ["sync [--dry-run]"],
+    "phase": ["new [--before <phase>]", "move <phase> [--before <phase>]"],
     "commit": ["check <file>"],
     "pr": ["check <n>"],
     "release": ["prepare [--level patch|minor|major]", "publish <commit> --before <sha>"],
@@ -88,6 +90,7 @@ def gate_argv(verb: str, rest: list[str], cwd: Path) -> dict[str, Any]:
 ROUTES: dict[str, Callable[[str, list[str], Path], dict[str, Any]]] = {
     "issue": lambda verb, rest, cwd: issue.execute([verb, *rest], cwd),
     "project": lambda verb, rest, cwd: project.execute([verb, *rest], cwd),
+    "phase": lambda verb, rest, cwd: phase.execute([verb, *rest], cwd),
     "commit": lambda _verb, rest, cwd: commits.execute(["message", *rest], cwd=cwd),
     "pr": lambda _verb, rest, cwd: commits.execute(["pr", *rest], cwd=cwd),
     "release": lambda verb, rest, cwd: (

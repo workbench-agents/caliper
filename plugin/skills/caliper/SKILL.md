@@ -18,6 +18,7 @@ caliper is a repo's own tooling: every change starts from an issue on the repo's
 - After the PR merges, from the main checkout: `caliper issue finish <n>`.
 - `caliper issue status <n>` and `caliper issue list`: who holds what, and the branches, worktrees and PRs.
 - `caliper project sync` after you file or close an issue, or reorder sub-issues.
+- `caliper phase new [--before <phase>]`, the phase as JSON on standard input (`{"name", "goal", "done_when"}`): files a phase, last or before the one named by its issue number. `caliper phase move <phase> [--before <phase>]` reorders them. Both renumber the open phases, relink their "blocked by" chain and sync the board.
 
 Do not take over an issue another session holds (`caliper issue claim`) without the user's word.
 

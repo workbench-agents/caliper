@@ -1,0 +1,7 @@
+{
+  "id": "D028.01",
+  "title": "Phases are filed and reordered by caliper phase new and phase move",
+  "statement": "phase new files a phase from JSON on stdin, last or before a named phase; phase move moves one. Both number the open phases in order after the closed ones, chain each to the one before, change only what differs and sync the board.",
+  "why": "Putting a phase before others means renaming each later one and redoing its blocked-by link; done by hand a missed step makes next plan the wrong phase (E2, I3, issue 105).",
+  "topic": "interface"
+}

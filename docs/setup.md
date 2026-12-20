@@ -54,7 +54,7 @@ caliper's own repo runs on its last release too: a change to what caliper ships 
 | Piece | Commands | Rules |
 |---|---|---|
 | core | `caliper`, `caliper repo setup`, `.caliper.toml` | E2 |
-| issue flow | `caliper issue …`, `caliper project sync`, the workflows issue-link, issue-recheck and pr-labels, the forms Ask, Chore and Phase, the PR template | E1, E3 to E5, E9, I2, I3 |
+| issue flow | `caliper issue …`, `caliper project sync`, `caliper phase …`, the workflows issue-link, issue-recheck and pr-labels, the forms Ask, Chore and Phase, the PR template | E1, E3 to E5, E9, I2, I3 |
 | commits and release | `caliper commit check`, `caliper pr check`, `caliper release …`, the workflows commit-format and release | E7, E8 |
 | Python gate | `caliper gate …`, the hooks, the workflow tests | C4 |
 | hygiene | the workflows outsider-forms and lock-own-threads, the forms Proposal and Bug report | none yet |
