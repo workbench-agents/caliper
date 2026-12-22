@@ -3,7 +3,6 @@ import os
 import subprocess
 import sys
 from dataclasses import dataclass, field
-from operator import itemgetter
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +30,7 @@ class FakePhases(GitHub):
     fails_after: int | None = None  # gh fails once this many writes landed
     stops: bool = False  # ... or the user interrupts it then
     doubled: list[list[int]] = field(default_factory=list)  # the open numbers after a write that left two alike
+    reads_fail_after: int | None = None  # gh fails to list the phases once this many writes landed
     listed_late: bool = False  # GitHub does not list a new issue among the phases yet
 
     def add(self, number: int, title: str, *, closed: bool = False, association: str = "OWNER") -> None:
@@ -40,6 +40,8 @@ class FakePhases(GitHub):
             self.closed.add(number)
 
     def phases(self) -> list[Phase]:
+        if self.reads_fail_after is not None and len(self.calls) >= self.reads_fail_after:
+            raise CommandFailedError(["gh", "api"], "boom")
         return [
             Phase(
                 n,
@@ -88,7 +90,7 @@ class FakePhases(GitHub):
         """The open phases in the order of their titles, each with what blocks it."""
         return sorted(
             ((n, t, self.blocked_by.get(n, [])) for n, t in self.titles.items() if n not in self.closed),
-            key=itemgetter(1),
+            key=lambda found: int(found[1].split(":")[0].split()[1]),
         )
 
 
@@ -249,7 +251,7 @@ def test_a_phase_of_that_name_is_not_filed_twice() -> None:
     result = run(gh, "new", "--before", "1", stdin={"name": "Second", **GOAL})
 
     assert result["error"] == "phase_exists"
-    assert result["hint"] == "to put it in its place: caliper phase move 2 [--before <phase>]"
+    assert result["hint"] == "to put it in its place: caliper phase move 2 --before 1"
     assert gh.calls == []
 
 
@@ -270,11 +272,12 @@ def test_a_closed_phase_gives_up_its_name() -> None:
         ({"name": "", **GOAL}, "name"),
         ({"name": " A", **GOAL}, "name"),
         ({"name": "A\nB", **GOAL}, "name"),
+        ({"name": "A\x85B", **GOAL}, "name"),
+        ({"name": "A\u2028B", **GOAL}, "name"),
         ({"name": 7, **GOAL}, "name"),
         ({"name": "Phase 2: A", **GOAL}, "name"),
         ({"name": "A" * 201, **GOAL}, "name"),
         ({"name": "A", "goal": " ", "done_when": ["x"]}, "goal"),
-        ({"name": "A", "goal": "g\n### Done when\n", "done_when": ["x"]}, "goal"),
         ({"name": "A", "goal": "g", "done_when": ["x\n### Goal"]}, "done_when"),
         ({"name": "A", "goal": "g", "done_when": []}, "done_when"),
         ({"name": "A", "goal": "g", "done_when": "x"}, "done_when"),
@@ -291,6 +294,24 @@ def test_input_of_another_shape_is_refused_before_anything_is_filed(
     assert result["error"] == "bad_input"
     assert result.get("field") == named
     assert gh.calls == []
+
+
+def test_a_goal_is_taken_as_written() -> None:
+    gh = three()
+    goal = "Ship it.\n#104 is the parent.\n\n```\n# a comment\n\tindented\n```"
+
+    assert run(gh, "new", stdin={"name": "A", "goal": goal, "done_when": ["x"]})["ok"] is True
+    assert goal in gh.bodies[101]
+
+
+def test_a_new_phase_that_cannot_be_read_back_is_named_with_the_move_that_places_it() -> None:
+    gh = three()
+    gh.reads_fail_after = 1
+
+    result = run(gh, "new", "--before", "1", stdin={"name": "Zero", **GOAL})
+
+    assert result["error"] == "command_failed"
+    assert result["hint"] == "issue #101 was filed; finish with caliper phase move 101 --before 1"
 
 
 def test_a_phase_github_does_not_list_yet_is_finished_by_move() -> None:
@@ -365,14 +386,29 @@ def test_a_run_cut_short_anywhere_leaves_a_valid_plan_and_names_the_move_that_fi
         assert result["error"] == ("interrupted" if stops else "command_failed")
         assert len(set(gh.numbers())) == len(gh.numbers())  # next reads no two phases of one number
         gh.fails_after = None
-        if "hint" not in result:  # the phase was not filed: there is nothing to finish
-            assert (argv[0], cut) == ("new", 0)
+        if (argv[0], cut) == ("new", 0):  # gh may have filed the phase before it failed
+            assert "rerun the same command" in result["hint"]
             continue
+        # The plan reads as before or as asked for, or as before with the phase being placed last.
+        moved = int(argv[1]) if argv[0] == "move" else 101
+        rest = [n for n, _, _ in gh.chain() if n != moved]
+        assert rest == [n for n in order if n != moved]
         finish = result["hint"].removeprefix("finish with caliper phase ").split()
         assert finish[0] == "move"
         assert run(gh, *finish)["ok"] is True
         assert [n for n, _, _ in gh.chain()] == order
         assert [blockers for _, _, blockers in gh.chain()] == [[], *([n] for n in order[:-1])]
+
+
+def test_a_cut_may_leave_a_number_out_and_the_order_holds() -> None:
+    gh = three()
+    gh.fails_after = 1
+    run(gh, "move", "3", "--before", "1")
+    gh.fails_after = None
+
+    run(gh, "move", "3", "--before", "1")
+
+    assert [(n, t) for n, t, _ in gh.chain()] == [(3, "Phase 1: Third"), (1, "Phase 2: First"), (2, "Phase 4: Second")]
 
 
 def test_a_gap_in_the_numbers_is_kept() -> None:
@@ -387,13 +423,15 @@ def test_a_gap_in_the_numbers_is_kept() -> None:
     assert gh.blocked_by == {1: [2]}
 
 
-def test_two_open_phases_of_one_number_are_told_apart() -> None:
+def test_two_open_phases_of_one_number_are_refused_as_next_refuses_them() -> None:
     gh = three()
     gh.titles[3] = "Phase 2: Third"  # by hand
 
-    run(gh, "move", "1", "--before", "2")
+    result = run(gh, "move", "1")
 
-    assert gh.titles == {1: "Phase 1: First", 2: "Phase 2: Second", 3: "Phase 3: Third"}
+    assert result["error"] == "bad_phase_title"
+    assert result["message"] == "phases #2 and #3 are both numbered 2"
+    assert gh.calls == []
 
 
 def test_a_number_written_another_way_is_rewritten() -> None:
@@ -412,7 +450,7 @@ def test_a_rate_limit_on_the_way_says_when_to_rerun_and_what_finishes_it(monkeyp
 
     result = run(gh, "move", "1")
 
-    assert result["hint"] == "wait; then finish with caliper phase move 1"
+    assert result["hint"] == "wait; finish with caliper phase move 1"
 
 
 @pytest.mark.parametrize(
@@ -500,11 +538,24 @@ def test_what_the_sync_could_not_do_is_passed_on() -> None:
     assert result["board"] == {"ok": True, "not_on_project": [7], "manual": ["add each to the project"]}
 
 
-def test_a_boards_own_hint_and_field_are_kept() -> None:
+def test_a_boards_own_hint_is_kept() -> None:
     def refuse() -> dict[str, Any]:
         return {"ok": False, "error": "rate_limited", "message": "m", "hint": "rerun in a minute"}
 
     assert execute(["move", "3"], Path(), three(), sync=refuse)["board"]["hint"] == "rerun in a minute"
+
+
+def test_the_board_is_synced_by_project_sync(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: list[tuple[list[str], Path]] = []
+
+    def record(argv: list[str], cwd: Path) -> dict[str, Any]:
+        calls.append((argv, cwd))
+        return synced()
+
+    monkeypatch.setattr(phase.project, "execute", record)
+
+    assert execute(["move", "3"], Path("here"), three())["board"] == {"ok": True, "moved": 2}
+    assert calls == [(["sync"], Path("here"))]
 
 
 def test_a_refusal_does_not_sync_the_board() -> None:
@@ -645,12 +696,18 @@ def test_the_command_runs_against_gh(tmp_path: Path, monkeypatch: pytest.MonkeyP
         ["2", "--title", "Phase 3: Second"],
         ["9", "--title", "Phase 2: Wedge"],
     ]
-    mutations = [json.loads(stdin) for argv, stdin in calls if "BlockedBy(input" in stdin]
+    mutations = [json.loads(stdin) for _, stdin in calls if "BlockedBy(input" in stdin]
     assert [("removeBlockedBy" in m["query"], m["variables"]) for m in mutations] == [
         (False, {"issue": "I9", "blocker": "I1"}),
         (True, {"issue": "I2", "blocker": "I1"}),
         (False, {"issue": "I2", "blocker": "I9"}),
     ]
+    # GitHub's issueId is the issue that is blocked.
+    assert all("{issueId: $issue, blockingIssueId: $blocker}" in m["query"] for m in mutations)
+    read = next(argv for argv, _ in calls if "blockedBy(first" in " ".join(argv))
+    assert "--paginate" in read
+    assert {"owner={owner}", "name={repo}"} <= set(read)  # gh fills in the repo it runs in
+    assert "states:" not in " ".join(read)  # closed phases too
 
 
 def test_more_blockers_than_one_page_is_refused(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -661,6 +718,13 @@ def test_more_blockers_than_one_page_is_refused(tmp_path: Path, monkeypatch: pyt
 
     assert reply["error"] == "too_many_blockers"
     assert "101 issues" in reply["message"]
+
+
+def test_a_blocker_the_token_cannot_read_is_passed_over(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    hidden = node(1, "Phase 1: First", []) | {"blockedBy": {"totalCount": 1, "nodes": [None]}}
+    fake_gh(tmp_path, monkeypatch, {"blockedBy(first": json.dumps(hidden)})
+
+    assert json.loads(caliper(tmp_path, "phase", "move", "1").stdout)["ok"] is True
 
 
 def test_a_closed_standard_input_is_refused(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
