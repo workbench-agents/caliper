@@ -1,7 +1,7 @@
 {
   "id": "D001.01",
   "title": "The issue flow takes work from an issue to a merged PR",
-  "statement": "The issue flow is the commands caliper issue and caliper project, the checks issue-link and pr-labels, and the issue forms: every change starts from an issue, is worked on its own branch and worktree, and lands through a reviewed PR.",
+  "statement": "The issue flow is the commands caliper issue, caliper project and caliper phase, the checks issue-link and pr-labels, and the issue forms: every change starts from an issue, is worked on its own branch and worktree, and lands through a reviewed PR.",
   "why": "The PR review is where the user catches what agents write, and every branch traces back to the issue that asked for it (E1).",
   "topic": "purpose"
 }

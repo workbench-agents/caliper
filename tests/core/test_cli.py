@@ -56,6 +56,8 @@ def test_no_arguments_lists_every_command_and_the_version() -> None:
         (["issue", "finish", "7", "--not-planned"], "issue", ["finish", "7", "--not-planned"]),
         (["project", "sync"], "project", ["sync"]),
         (["project", "sync", "--dry-run"], "project", ["sync", "--dry-run"]),
+        (["phase", "new", "--before", "7"], "phase", ["new", "--before", "7"]),
+        (["phase", "move", "7"], "phase", ["move", "7"]),
         (["commit", "check", "MSG"], "commits", ["message", "MSG"]),
         (["pr", "check", "7"], "commits", ["pr", "7"]),
         (["release", "prepare"], "release", []),
