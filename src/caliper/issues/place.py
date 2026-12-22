@@ -2,9 +2,9 @@
 
     caliper issue place <n> --phase <phase> [--before <issue>]
 
-<phase> is the phase's issue number. The issue goes last in the phase, or before the sub-issue of it named, and
-leaves the phase it was in. Any open issue may go in any open phase, but for a phase itself and a piece of a split
-issue, which is in a phase through the issue it is a piece of.
+<phase> is the phase's issue number. The issue goes last in the phase, or before the sub-issue of it named, open or
+closed, and leaves the phase it was in. Any open issue may go in any open phase, but for a phase itself and a
+piece of a split issue, which is in a phase through the issue it is a piece of.
 
 It changes only what differs, so running it again is safe, and finishes a run that was cut short.
 
@@ -20,6 +20,7 @@ from typing import Any
 
 from caliper.core import settings
 from caliper.issues import phase
+from caliper.issues.issue import CommandFailedError
 from caliper.issues.phase import RefusalError
 
 USAGE = "caliper issue place <n> --phase <phase> [--before <issue>]"
@@ -27,6 +28,7 @@ USAGE = "caliper issue place <n> --phase <phase> [--before <issue>]"
 
 class ErrorCode(StrEnum):
     USAGE = "usage"
+    NO_SUCH_ISSUE = "no_such_issue"
     ISSUE_NOT_OPEN = "issue_not_open"
     IS_A_PHASE = "is_a_phase"
     PIECE_OF_AN_ISSUE = "piece_of_an_issue"
@@ -91,10 +93,20 @@ def is_phase(labels: dict[str, Any]) -> bool:
 
 class GitHub(phase.GitHub):
     def placing(self, number: int, phase_number: int) -> Placing:
-        out = self._gh(
-            "api", "graphql", "-F", "owner={owner}", "-F", "name={repo}", "-F", f"issue={number}",
-            "-F", f"phase={phase_number}", "-f", f"query={PLACING}",
-        )  # fmt: skip
+        try:
+            out = self._gh(
+                "api", "graphql", "-F", "owner={owner}", "-F", "name={repo}", "-F", f"issue={number}",
+                "-F", f"phase={phase_number}", "-f", f"query={PLACING}",
+            )  # fmt: skip
+        except CommandFailedError as e:
+            if f"Could not resolve to an Issue with the number of {number}." not in e.stderr:
+                raise
+            raise RefusalError(
+                ErrorCode.NO_SUCH_ISSUE,
+                f"the repo has no issue #{number}; it may be a pull request, which is not placed",
+                hint="gh issue list shows the open issues",
+                field="n",
+            ) from e
         repo = json.loads(out)["data"]["repository"]
         found, parent, subs = repo["issue"], repo["issue"]["parent"], repo["phase"]["subIssues"]
         listed = [s for s in subs["nodes"] if s]  # None: an issue the token cannot read
@@ -103,7 +115,7 @@ class GitHub(phase.GitHub):
             raise RefusalError(
                 ErrorCode.TOO_MANY_SUB_ISSUES,
                 f"phase #{phase_number} has {subs['totalCount']} sub-issues, of which GitHub lists {len(listed)}",
-                hint="take out the ones it no longer needs, or place the issue in another phase",
+                hint="one may be in a repo this gh login cannot read: take it out of the phase, or use one that can",
                 field="phase",
             )
 
@@ -123,24 +135,29 @@ class GitHub(phase.GitHub):
         nodes = self._mutate(ADD, phase=phase_id, issue=issue_id)["addSubIssue"]["issue"]["subIssues"]["nodes"]
         return [n["id"] for n in nodes if n]
 
-    def move(self, phase_id: str, issue_id: str, *, before: str | None, after: str | None) -> None:
-        """Put the sub-issue right before, or right after, another one of the phase."""
-        beside = {"before": before} if before is not None else {"after": after or ""}
+    def move(self, phase_id: str, issue_id: str, **beside: str) -> None:
+        """Put the sub-issue right before=, or right after=, another one of the phase."""
         self._mutate(MOVE, phase=phase_id, issue=issue_id, **beside)
 
 
 def place(gh: GitHub, n: int, phase_arg: str, before_arg: str | None) -> dict[str, Any]:
-    target = phase.open_phase(phase.read(gh), phase_arg, "phase")
+    phases = phase.read(gh)
+    target = phase.open_phase(phases, phase_arg, "phase")
     found = gh.placing(n, target.number)
+    if not found.is_open:
+        raise RefusalError(ErrorCode.ISSUE_NOT_OPEN, f"issue #{n} is closed", field="n")
     if found.is_phase:
+        # One filed by someone without write access is not a phase, and `phase move` would refuse it.
+        ours = any(p.number == n for p in phases)
         raise RefusalError(
             ErrorCode.IS_A_PHASE,
             f"issue #{n} is labelled {phase.LABEL}: {found.title!r}",
-            hint=f"a phase is put in its place with caliper phase move {n} [--before <phase>]",
+            hint=f"a phase is put in its place with caliper phase move {n} [--before <phase>]"
+            if ours
+            else f"its author has no write access, so it is not a phase: gh issue edit {n} --remove-label "
+            f"{phase.LABEL}, then rerun",
             field="n",
         )
-    if not found.is_open:
-        raise RefusalError(ErrorCode.ISSUE_NOT_OPEN, f"issue #{n} is closed", field="n")
     if found.parent is not None and not found.parent_is_phase:
         raise RefusalError(
             ErrorCode.PIECE_OF_AN_ISSUE,
@@ -170,8 +187,10 @@ def place(gh: GitHub, n: int, phase_arg: str, before_arg: str | None) -> dict[st
         if found.parent_id != target.id:
             order = gh.add(target.id, found.id)
         if order != wanted:
-            before_id = rest[at] if at < len(rest) else None
-            gh.move(target.id, found.id, before=before_id, after=None if before_id else rest[-1])
+            if at < len(rest):
+                gh.move(target.id, found.id, before=rest[at])
+            elif order[-1] != found.id:
+                gh.move(target.id, found.id, after=order[-1])
     return {
         "issue": n,
         "phase": {"number": target.number, "title": target.title},

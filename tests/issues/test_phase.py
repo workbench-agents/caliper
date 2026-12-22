@@ -541,7 +541,9 @@ def test_a_boards_own_hint_is_kept() -> None:
     def refuse() -> dict[str, Any]:
         return {"ok": False, "error": "rate_limited", "message": "m", "hint": "rerun in a minute"}
 
-    assert execute(["move", "3"], Path(), three(), sync=refuse)["board"]["hint"] == "rerun in a minute"
+    assert execute(["move", "3"], Path(), three(), sync=refuse)["board"]["hint"] == (
+        "rerun caliper project sync; rerun in a minute"
+    )
 
 
 def test_the_board_is_synced_by_project_sync(monkeypatch: pytest.MonkeyPatch) -> None:

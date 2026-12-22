@@ -422,7 +422,9 @@ def with_board(result: dict[str, Any], cwd: Path, sync: Sync | None) -> dict[str
         # What sync could not do by itself is passed on: the caller has no other reason to run it.
         passed_on = {k: board[k] for k in ("moved", "not_on_project", "manual") if board.get(k)}
         return {**result, "board": {"ok": True, **passed_on}}
-    return {**result, "board": {"hint": "rerun caliper project sync", **board}}
+    # Its own hint, such as when a rate limit ends, does not say which command to rerun.
+    hint = "; ".join(["rerun caliper project sync", *([board["hint"]] if board.get("hint") else [])])
+    return {**result, "board": {**board, "hint": hint}}
 
 
 def execute(

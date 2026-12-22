@@ -22,6 +22,7 @@ class FakeIssues(GitHub):
     subs: dict[int, list[int]] = field(default_factory=lambda: {1: [10, 11, 12], 2: [20], 30: [31]})
     calls: list[str] = field(default_factory=list)  # every write
     fails_after: int | None = None  # gh fails once this many writes landed
+    meanwhile: int | None = None  # someone else adds this one to the phase right before
     adds_first: bool = False  # GitHub puts an added sub-issue first, not last
 
     def phases(self) -> list[Phase]:
@@ -55,14 +56,18 @@ class FakeIssues(GitHub):
             if n in subs:
                 subs.remove(n)
         subs = self.subs.setdefault(int(phase_id[1:]), [])
+        if self.meanwhile:
+            subs.append(self.meanwhile)
         subs.insert(0 if self.adds_first else len(subs), n)
         return [f"I{s}" for s in subs]
 
-    def move(self, phase_id: str, issue_id: str, *, before: str | None, after: str | None) -> None:
-        self.write(f"move {issue_id} before {before} after {after}")
+    def move(self, phase_id: str, issue_id: str, **beside: str) -> None:
+        # As GitHub was seen to do on 2026-12-22: before puts it right before that one, after right after.
+        ((side, other),) = beside.items()
+        self.write(f"move {issue_id} {side} {other}")
         subs = self.subs[int(phase_id[1:])]
         subs.remove(int(issue_id[1:]))
-        at = subs.index(int(before[1:])) if before else subs.index(int((after or "")[1:])) + 1
+        at = subs.index(int(other[1:])) + (side == "after")
         subs.insert(at, int(issue_id[1:]))
 
 
@@ -161,6 +166,22 @@ def test_an_issue_github_does_not_add_last_is_moved_last() -> None:
     assert gh.subs[1] == [10, 11, 12, 7]
 
 
+def test_an_issue_someone_else_adds_meanwhile_does_not_stop_it() -> None:
+    gh = FakeIssues(meanwhile=99)
+    gh.subs[2] = []
+
+    assert run(gh, "7", "--phase", "2")["ok"] is True
+    assert gh.subs[2] == [99, 7]
+
+
+def test_an_issue_may_go_before_a_closed_one() -> None:
+    gh = FakeIssues(closed={11})
+
+    run(gh, "7", "--phase", "1", "--before", "11")
+
+    assert gh.subs[1] == [10, 7, 11, 12]
+
+
 def test_a_split_issue_is_placed_with_its_pieces() -> None:
     gh = FakeIssues()
 
@@ -200,6 +221,7 @@ def test_a_run_cut_short_is_finished_by_running_it_again(cut: int) -> None:
         (["3", "--phase", "1"], "is_a_phase", "n"),
         (["31", "--phase", "1"], "piece_of_an_issue", "n"),
         (["8", "--phase", "1"], "issue_not_open", "n"),
+        (["4", "--phase", "1"], "issue_not_open", "n"),
         (["7", "--phase", "1", "--before", "20"], "not_in_phase", "before"),
     ],
 )
@@ -214,8 +236,10 @@ def test_what_cannot_be_placed_is_refused_and_changes_nothing(argv: list[str], e
 
 
 def test_the_refusals_say_what_to_do_instead() -> None:
-    gh = FakeIssues(closed={11})
+    gh = FakeIssues(closed={11}, outsiders={3})
+    gh.phase_titles[3] = "Phase 3: Proposed"
 
+    assert "gh issue edit 3 --remove-label phase" in run(gh, "3", "--phase", "1")["hint"]
     assert "caliper phase move 2" in run(gh, "2", "--phase", "1")["hint"]
     assert "gh issue edit 31 --remove-parent" in run(gh, "31", "--phase", "1")["hint"]
     assert run(gh, "7", "--phase", "1", "--before", "20")["hint"] == "its open sub-issues, in order: #10, #12"
@@ -308,6 +332,42 @@ def test_a_sub_issue_github_does_not_list_is_refused(tmp_path: Path, monkeypatch
     reply = json.loads(caliper(tmp_path, "issue", "place", "7", "--phase", "1").stdout)
 
     assert (reply["error"], reply["field"]) == ("too_many_sub_issues", "phase")
+
+
+@pytest.mark.parametrize(
+    ("said", "error"),
+    [({"state": "CLOSED"}, "issue_not_open"), ({"labels": {"nodes": [{"name": "phase"}]}}, "is_a_phase")],
+)
+def test_the_issues_state_and_labels_are_read(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, said: dict[str, Any], error: str
+) -> None:
+    reply = answers([])
+    reply["phase: issue("]["data"]["repository"]["issue"] |= said
+    fake_gh(tmp_path, monkeypatch, reply)
+
+    assert json.loads(caliper(tmp_path, "issue", "place", "7", "--phase", "1").stdout)["error"] == error
+
+
+def test_a_sub_issues_state_is_read(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    fake_gh(tmp_path, monkeypatch, answers([named(10, state="CLOSED"), named(11, state="OPEN")]))
+
+    reply = json.loads(caliper(tmp_path, "issue", "place", "7", "--phase", "1", "--before", "9").stdout)
+
+    assert reply["hint"] == "its open sub-issues, in order: #11"
+
+
+@pytest.mark.parametrize(("missing", "error"), [(7, "no_such_issue"), (8, "command_failed")])
+def test_a_number_that_is_no_issue_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, missing: int, error: str
+) -> None:
+    given = answers([])
+    del given["phase: issue("]  # so that gh fails there, saying what GitHub says of a pull request too
+    fake_gh(tmp_path, monkeypatch, given)
+    gh = tmp_path / "fake-bin" / "gh"
+    said = f"gh: Could not resolve to an Issue with the number of {missing}."
+    gh.write_text(gh.read_text().replace("unexpected call", said))
+
+    assert json.loads(caliper(tmp_path, "issue", "place", "7", "--phase", "1").stdout)["error"] == error
 
 
 def test_a_parent_in_another_repo_is_named_with_it(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

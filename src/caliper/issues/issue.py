@@ -1442,7 +1442,7 @@ def parse_issue_number(arg: str) -> int:
 
 USAGE = (
     "caliper issue start <n> <slug> | status <n> | claim <n> [--force] | next | list | ready <n> | draft <n>"
-    " | finish <n> [--not-planned]"
+    " | finish <n> [--not-planned] | place <n> --phase <phase> [--before <issue>]"
 )
 
 
