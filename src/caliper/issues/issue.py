@@ -1196,7 +1196,7 @@ class Plan:
     urgent: list[Issue]
     unphased: list[OpenIssue]  # by Priority, then number; a split issue stands for its pieces
     triage: list[Issue]  # filed by an outsider, and taken into no issue or phase of ours
-    ancestors: dict[int, list[Issue]]  # the open issues, phases left out, each one is a piece of
+    ancestors: dict[int, list[Issue]]  # each issue of ours that is no phase, with the open ones it is a piece of
 
 
 def open_phases(found: list[OpenIssue], skipped: list[dict[str, Any]]) -> list[Issue]:
@@ -1235,7 +1235,6 @@ def open_phases(found: list[OpenIssue], skipped: list[dict[str, Any]]) -> list[I
 def plan_from(found: list[OpenIssue], skipped: list[dict[str, Any]]) -> Plan:
     phases = open_phases(found, skipped)
     by_number = {i.issue.number: i for i in found}
-    numbers = {p.number for p in phases}
 
     def line(i: OpenIssue) -> list[OpenIssue]:
         """The issue, its open parent, and so on up."""
@@ -1244,7 +1243,8 @@ def plan_from(found: list[OpenIssue], skipped: list[dict[str, Any]]) -> Plan:
             up.append(p)
         return up
 
-    work, triage, unphased, ancestors = [], [], [], {}
+    work: dict[int, OpenIssue] = {}
+    triage, unphased = [], []
     for i in sorted(found, key=lambda i: i.issue.number):
         if i.is_phase:
             continue
@@ -1253,42 +1253,45 @@ def plan_from(found: list[OpenIssue], skipped: list[dict[str, Any]]) -> Plan:
         if i.association not in WRITERS and not any(a.association in WRITERS for a in above):
             triage.append(i.issue)
             continue
-        work.append(i)
-        ancestors[i.issue.number] = [a.issue for a in above if a.issue.number not in numbers]
+        work[i.issue.number] = i
         if not any(a.association in WRITERS for a in above):
             unphased.append(i)
-    urgent = [i.issue for i in work if i.priority == URGENT]
+    # An outsider's issue, or a phase, that ours is under holds nothing up.
+    ancestors = {n: [a.issue for a in line(i)[1:] if a.issue.number in work] for n, i in work.items()}
+    urgent = [i.issue for i in work.values() if i.priority == URGENT]
     unphased.sort(key=lambda i: (i.priority is None, i.priority or "", i.issue.number))
     return Plan(phases, urgent, unphased, triage, ancestors)
+
+
+def standing(gh: GitHub, plan: Plan, i: Issue) -> Issue:
+    """The issue i is a piece of when that one is blocked, as i then waits with it; else i itself."""
+    blocked = [a for a in plan.ancestors[i.number] if any(b.state == "OPEN" for b in gh.blockers(a.number))]
+    return blocked[-1] if blocked else i
 
 
 def first_free(repo: Repo, gh: GitHub, plan: Plan, issues: list[Issue], skipped: list[dict[str, Any]]) -> Issue | None:
     """The first free one of issues, in order, or else the first free one of the open issues that block them."""
     own = {i.number for i in issues}
-    never = own | {p.number for p in plan.phases} | {t.number for t in plan.triage}  # a phase is not work
     outside: dict[int, Issue] = {}  # open blockers from outside issues, in the order first named
     for i in issues:
         found, blockers = pick(repo, gh, i, skipped)
         if found is not None:
             return found
-        outside |= {b.number: b for b in blockers if b.number not in never | outside.keys()}
+        # A phase is not work, and an outsider's issue is not ours to do: neither is in ancestors.
+        outside |= {b.number: b for b in blockers if b.number in plan.ancestors.keys() - own - outside.keys()}
     # None is free, so the blockers come first; one level deep: their own blockers are named in the skip
     # list but not followed.
     for b in outside.values():
         if not under(gh, b.number, own):
-            found, _ = pick(repo, gh, b, skipped)
+            found, _ = pick(repo, gh, standing(gh, plan, b), skipped)
             if found is not None:
                 return found
     return None
 
 
 def first_urgent(repo: Repo, gh: GitHub, plan: Plan, skipped: list[dict[str, Any]]) -> Issue | None:
-    """The first free P0. A piece of a blocked issue is as blocked as that issue, which then stands for it."""
-    stand: dict[int, Issue] = {}
-    for i in plan.urgent:
-        blocked = [a for a in plan.ancestors[i.number] if any(b.state == "OPEN" for b in gh.blockers(a.number))]
-        top = blocked[-1] if blocked else i
-        stand.setdefault(top.number, top)
+    """The first free P0, or else the first free issue that blocks one."""
+    stand = {i.number: i for i in (standing(gh, plan, i) for i in plan.urgent)}
     return first_free(repo, gh, plan, list(stand.values()), skipped)
 
 
@@ -1321,14 +1324,23 @@ def next_issue(repo: Repo, gh: GitHub) -> dict[str, Any]:
         phase, found = first_phased(repo, gh, plan, skipped)
     if found is None:
         source = "unphased"
-        found = first_free(repo, gh, plan, [i.issue for i in plan.unphased], skipped)
+        # What blocks these from outside them is in a phase, whose turn it is not.
+        tries = (pick(repo, gh, i.issue, skipped)[0] for i in plan.unphased)
+        found = next((i for i in tries if i is not None), None)
     return {
         "next": {"number": found.number, "title": found.title, "from": source} if found is not None else None,
         "phase": {"number": phase.number, "title": phase.title} if phase is not None else None,
         # An issue looked at twice, such as a held P0 in the phase, is named once.
         "skipped": list({s["issue"]: s for s in skipped}.values()),
         "unphased": [{"issue": i.issue.number, "title": i.issue.title, "priority": i.priority} for i in plan.unphased],
-        "triage": [{"issue": i.number, "title": i.title} for i in plan.triage],
+        "triage": [
+            {
+                "issue": i.number,
+                "title": i.title,
+                "hint": f"to accept it, caliper issue place {i.number} --phase <phase>; else close it",
+            }
+            for i in plan.triage
+        ],
     }
 
 
