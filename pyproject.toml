@@ -1,6 +1,6 @@
 [project]
 name = "caliper"
-version = "0.10.0"
+version = "0.11.0"
 description = "A repo's own tooling for work with an AI agent: issues, a board, commits, releases and a Python gate."
 readme = "README.md"
 license = "Apache-2.0"
@@ -11,7 +11,7 @@ dependencies = ["tomlkit>=0.15,<0.16"]
 caliper = "caliper.core.cli:main"
 
 [build-system]
-requires = ["uv_build>=0.13.12,<0.14"]
+requires = ["uv_build>=0.13.13,<0.14"]
 build-backend = "uv_build"
 
 [dependency-groups]
@@ -20,7 +20,7 @@ dev = [
     "pytest",
     "pytest-xdist>=3.9.0",
     "ruff",
-    "ty>=0.0.112",
+    "ty>=1.4.0",
 ]
 
 [tool.uv]
