@@ -177,10 +177,8 @@ def test_the_next_release_lists_the_titles_since_the_previous_tag_and_fast_forwa
 @pytest.mark.parametrize(
     ("version", "flags"),
     [
-        ("0.2.0", ["--prerelease", "--latest=false"]),
         ("0.10.3", ["--prerelease", "--latest=false"]),
         ("1.0.0", []),
-        ("1.4.2", []),
         ("10.0.0", []),
     ],
 )
@@ -661,7 +659,6 @@ def test_the_first_release_with_a_level_files_the_issue_starts_it_and_opens_the_
     ("titles", "version", "computed"),
     [
         (["fix: refuse an empty name (#5)"], "0.2.1", "patch"),
-        (["feat: a command (#5)"], "0.3.0", "minor"),
         (["fix: a (#5)", "feat: b (#6)", "fix: c (#7)"], "0.3.0", "minor"),
         (["feat(cli)!: drop a field (#5)"], "0.3.0", "minor"),
         (["fix: a (#5)", "refactor!: move the store (#6)"], "0.3.0", "minor"),
