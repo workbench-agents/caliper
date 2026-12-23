@@ -47,7 +47,7 @@ Needs macOS or Linux, [uv](https://docs.astral.sh/uv/), git and the GitHub CLI. 
 
 | You run | You get |
 |---|---|
-| `caliper issue next` | The next issue, from the board's build order. |
+| `caliper issue next` | The next issue: a P0 first, then the phases in order, then what is in none. |
 | `caliper issue start 12 fix-login` | A branch, a worktree, and the issue In Progress, claimed by your session. |
 | `caliper issue ready 12` | The reviewed PR handed to you, and the issue In Review. |
 | `caliper issue finish 12` | The branch and worktree removed, and the issue closed. |

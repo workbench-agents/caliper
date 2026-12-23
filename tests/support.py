@@ -11,7 +11,7 @@ from typing import Any
 import pytest
 
 from caliper.core import settings
-from caliper.issues.issue import PR, REVIEWED, Comment, GitHub, Issue, Phase
+from caliper.issues.issue import PR, REVIEWED, Comment, GitHub, Issue, OpenIssue
 
 SETTINGS = settings.RepoSettings("octocat", 7)
 REPO = Path(__file__).parents[1]
@@ -65,6 +65,7 @@ class FakeGitHub(GitHub):
     blocked_by: dict[int, list[int]] = field(default_factory=dict)
     runs: dict[str, list[str]] = field(default_factory=dict)  # a head's labels runs, when not one finished run
     comment_reads: list[int] = field(default_factory=list)  # each issue whose comments were read on their own
+    priorities: dict[int, str] = field(default_factory=dict)  # an issue's Priority on the project
     authors: dict[int, str] = field(default_factory=dict)  # an issue's author association, when not OWNER
 
     def issue_state(self, n: int) -> tuple[str, str]:
@@ -136,12 +137,18 @@ class FakeGitHub(GitHub):
     def issue(self, n: int) -> Issue:
         return Issue(n, self.issues[n][0], self.titles.get(n, f"issue {n}"))
 
-    def open_phases(self) -> list[Phase]:
+    def issues_to_plan(self) -> list[OpenIssue]:
         # A phase is a parent the test gave a title; a split issue is a parent too.
         return [
-            Phase(self.issue(p), self.authors.get(p, "OWNER"))
-            for p in self.subs
-            if p in self.titles and self.issues[p][0] == "OPEN"
+            OpenIssue(
+                self.issue(n),
+                self.authors.get(n, "OWNER"),
+                is_phase=n in self.subs and n in self.titles,
+                parent=next((p for p, subs in self.subs.items() if n in subs), None),
+                priority=self.priorities.get(n),
+            )
+            for n, (state, _) in self.issues.items()
+            if state == "OPEN"
         ]
 
     def sub_issues(self, n: int) -> list[Issue]:

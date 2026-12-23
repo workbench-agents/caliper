@@ -11,7 +11,7 @@ caliper is a repo's own tooling: every change starts from an issue on the repo's
 
 ## The issue flow
 
-- `caliper issue next`: the next issue to work on, from the board's build order.
+- `caliper issue next`: the next issue to work on: an open P0, else the next of the lowest phase, else one outside any phase, by Priority. It also lists the issues outside any phase, and outsiders' issues to triage: tell the user of any to triage.
 - `caliper issue start <n> <slug>`: the branch `<n>-<slug>` and its worktree, `../<repo>-worktrees/<repo>-<n>-<slug>` beside the main checkout; the issue moves to In Progress and is claimed for this session. Work in that worktree.
 - Commit there; the hooks check each commit. Open the PR as a draft with `gh pr create --draft`, its body starting `Closes #<n>`.
 - After the review, and once the agreed fixes are pushed: `caliper issue ready <n>`. `caliper issue draft <n>` takes it back.

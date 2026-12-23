@@ -15,7 +15,7 @@ How work moves from an issue to a merged PR on GitHub: branches, worktrees, the 
 ## E3. Work is tracked as issues on the repo's GitHub Project
 
 - The Project is the one `[repo]` in `.caliper.toml` names, linked to the repo. File issues with `--project <its title>`; PRs are not added.
-- Its fields Status, Priority and Size with their options, its views and the order of its items are set by `caliper project sync`, which changes only what differs from what the script describes. The agent runs it after it files or closes an issue, or changes the order of sub-issues, so the order on the board is the order `next` follows (I3). What the API cannot set, a view's grouping among them, the script lists as steps in the web UI.
+- Its fields Status, Priority and Size with their options, its views and the order of its items are set by `caliper project sync`, which changes only what differs from what the script describes. The agent runs it after it files or closes an issue, or changes the order of sub-issues, so the board shows the phases, and the issues in each, in the order `next` follows (I3). What the API cannot set, a view's grouping among them, the script lists as steps in the web UI.
 - Every issue the agent files gets a Priority, `P0` (urgent: other work stops for it), `P1` (next) or `P2` (later), and a Size, `XS`, `S`, `M`, `L` or `XL`, by the lines and topics it will change. The user may change either.
 - **Record:** caliper/issues D015, D023
 - **Enforced by:** what `sync` sets and that a repeat changes nothing — caliper's `tests/issues/test_project.py`. Filing issues on the project with a Priority and a Size, and running `sync` — nothing (judgement).

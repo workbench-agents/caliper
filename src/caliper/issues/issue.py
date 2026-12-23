@@ -166,9 +166,12 @@ class Comment:
 
 
 @dataclass(frozen=True)
-class Phase:
+class OpenIssue:
     issue: Issue
     association: str  # its author's association with the repo
+    is_phase: bool = False  # labelled phase, whoever filed it
+    parent: int | None = None  # None too for a parent in another repo
+    priority: str | None = None  # its Priority on the repo's project
 
 
 OPEN_ISSUES = """
@@ -199,12 +202,23 @@ query($owner: String!, $name: String!, $number: Int!, $login: String!, $project:
 }
 """
 
-# gh issue list cannot give an issue's author association; GraphQL can.
-OPEN_PHASES = """
+# What `next` plans from: gh issue list gives neither an issue's author association nor its Priority.
+OPEN_PLAN = """
 query($owner: String!, $name: String!, $endCursor: String) {
   repository(owner: $owner, name: $name) {
-    issues(states: OPEN, labels: ["phase"], first: 100, after: $endCursor) {
-      nodes { number title authorAssociation }
+    issues(states: OPEN, first: 100, after: $endCursor) {
+      nodes {
+        number title authorAssociation
+        repository { nameWithOwner }
+        labels(first: 100) { nodes { name } }
+        parent { number repository { nameWithOwner } }
+        projectItems(first: 20, includeArchived: false) {
+          nodes {
+            project { number owner { ... on Organization { login } ... on User { login } } }
+            fieldValueByName(name: "Priority") { ... on ProjectV2ItemFieldSingleSelectValue { name } }
+          }
+        }
+      }
       pageInfo { hasNextPage endCursor }
     }
   }
@@ -341,18 +355,31 @@ class GitHub:
             found.append((Issue(node["number"], "OPEN", node["title"]), read))
         return found
 
-    def open_phases(self) -> list[Phase]:
-        """Every open issue labelled phase, whoever filed it: anyone can, through the Phase form."""
+    def issues_to_plan(self) -> list[OpenIssue]:
+        """Every open issue, whoever filed it, with what `next` plans from, in one paginated query."""
         out = self._gh(
-            "api", "graphql", "--paginate", "-F", "owner={owner}", "-F", "name={repo}", "-f", f"query={OPEN_PHASES}",
+            "api", "graphql", "--paginate", "-F", "owner={owner}", "-F", "name={repo}", "-f", f"query={OPEN_PLAN}",
             "--jq", ".data.repository.issues.nodes[]",
         )  # fmt: skip
-        return [
-            Phase(Issue(i["number"], "OPEN", i["title"]), i["authorAssociation"])
-            for line in out.splitlines()
-            if line
-            for i in [json.loads(line)]
-        ]
+        return [self._open_issue(json.loads(line)) for line in out.split("\n") if line]
+
+    def _open_issue(self, node: dict[str, Any]) -> OpenIssue:
+        parent = node["parent"]
+        ours = parent is not None and parent["repository"] == node["repository"]
+        priority = None
+        for item in node["projectItems"]["nodes"]:
+            if item is None:  # on a project not readable
+                continue
+            project = item["project"]
+            if (str(project["number"]), project["owner"]["login"].lower()) == (self.project, self.owner.lower()):
+                priority = (item["fieldValueByName"] or {}).get("name")
+        return OpenIssue(
+            Issue(node["number"], "OPEN", node["title"]),
+            node["authorAssociation"],
+            is_phase=any(label["name"] == "phase" for label in node["labels"]["nodes"]),
+            parent=parent["number"] if ours else None,
+            priority=priority,
+        )
 
     def _linked(self, n: int, kind: str) -> list[Issue]:
         data = self._json("issue", "view", str(n), "--json", kind)[kind]
@@ -1158,18 +1185,33 @@ def under(gh: GitHub, n: int, tops: set[int]) -> bool:
     return False
 
 
-def next_issue(repo: Repo, gh: GitHub) -> dict[str, Any]:
+URGENT = "P0"  # the Priority other work stops for (E3)
+
+
+@dataclass(frozen=True)
+class Plan:
+    """The open issues, sorted into what `next` looks through."""
+
+    phases: list[Issue]  # by the <n> of their title
+    urgent: list[Issue]
+    unphased: list[OpenIssue]  # by Priority, then number; a split issue stands for its pieces
+    triage: list[Issue]  # filed by an outsider, and taken into no issue or phase of ours
+    ancestors: dict[int, list[Issue]]  # each issue of ours that is no phase, with the open ones it is a piece of
+
+
+def open_phases(found: list[OpenIssue], skipped: list[dict[str, Any]]) -> list[Issue]:
     phases: dict[int, Issue] = {}  # by the <n> of their title
-    skipped: list[dict[str, Any]] = []
-    for found_phase in gh.open_phases():
-        p = found_phase.issue
-        if found_phase.association not in WRITERS:
+    for i in found:
+        if not i.is_phase:
+            continue
+        p = i.issue
+        if i.association not in WRITERS:
             # Anyone can file the Phase form; one filed by an outsider is reported, never planned from.
             skipped.append({
                 "issue": p.number,
                 "title": p.title,
                 "reason": "filed_by_outsider",
-                "author_association": found_phase.association,
+                "author_association": i.association,
                 "hint": f"its author has no write access, so it is not a phase; if it is a proposal, "
                 f"gh issue edit {p.number} --remove-label phase",
             })  # fmt: skip
@@ -1187,35 +1229,119 @@ def next_issue(repo: Repo, gh: GitHub) -> dict[str, Any]:
                 hint="renumber one of them with gh issue edit <n> --title, then rerun",
             )
         phases[int(m.group(1))] = p
-    if not phases:
-        return {"phase": None, "next": None, "skipped": skipped}
-    phase = phases[min(phases)]
-    subs = [s for s in gh.sub_issues(phase.number) if s.state == "OPEN"]
-    in_phase = {s.number for s in subs}
-    outside: dict[int, Issue] = {}  # open blockers from outside the phase, in the order first named
-    found = None
-    for i in subs:
+    return [phases[n] for n in sorted(phases)]
+
+
+def plan_from(found: list[OpenIssue], skipped: list[dict[str, Any]]) -> Plan:
+    phases = open_phases(found, skipped)
+    by_number = {i.issue.number: i for i in found}
+
+    def line(i: OpenIssue) -> list[OpenIssue]:
+        """The issue, its open parent, and so on up."""
+        up = [i]
+        while (p := by_number.get(up[-1].parent or 0)) is not None:
+            up.append(p)
+        return up
+
+    work: dict[int, OpenIssue] = {}
+    triage, unphased = [], []
+    for i in sorted(found, key=lambda i: i.issue.number):
+        if i.is_phase:
+            continue
+        above = line(i)[1:]
+        # An outsider's issue is ours once someone with write access took it into an issue or a phase.
+        if i.association not in WRITERS and not any(a.association in WRITERS for a in above):
+            triage.append(i.issue)
+            continue
+        work[i.issue.number] = i
+        if not any(a.association in WRITERS for a in above):
+            unphased.append(i)
+    # An outsider's issue, or a phase, that ours is under holds nothing up.
+    ancestors = {n: [a.issue for a in line(i)[1:] if a.issue.number in work] for n, i in work.items()}
+    urgent = [i.issue for i in work.values() if i.priority == URGENT]
+    unphased.sort(key=lambda i: (i.priority is None, i.priority or "", i.issue.number))
+    return Plan(phases, urgent, unphased, triage, ancestors)
+
+
+def standing(gh: GitHub, plan: Plan, i: Issue) -> Issue:
+    """The issue i is a piece of when that one is blocked, as i then waits with it; else i itself."""
+    blocked = [a for a in plan.ancestors[i.number] if any(b.state == "OPEN" for b in gh.blockers(a.number))]
+    return blocked[-1] if blocked else i
+
+
+def first_free(repo: Repo, gh: GitHub, plan: Plan, issues: list[Issue], skipped: list[dict[str, Any]]) -> Issue | None:
+    """The first free one of issues, in order, or else the first free one of the open issues that block them."""
+    own = {i.number for i in issues}
+    outside: dict[int, Issue] = {}  # open blockers from outside issues, in the order first named
+    for i in issues:
         found, blockers = pick(repo, gh, i, skipped)
         if found is not None:
-            break
-        others = in_phase | outside.keys() | {p.number for p in phases.values()}  # a phase is not work
-        outside |= {b.number: b for b in blockers if b.number not in others and not under(gh, b.number, in_phase)}
-    else:
-        # None is free, so the blockers come first; one level deep: their own blockers are named
-        # in the skip list but not followed.
-        for b in outside.values():
-            found, _ = pick(repo, gh, b, skipped)
+            return found
+        # A phase is not work, and an outsider's issue is not ours to do: neither is in ancestors.
+        outside |= {b.number: b for b in blockers if b.number in plan.ancestors.keys() - own - outside.keys()}
+    # None is free, so the blockers come first; one level deep: their own blockers are named in the skip
+    # list but not followed.
+    for b in outside.values():
+        if not under(gh, b.number, own):
+            found, _ = pick(repo, gh, standing(gh, plan, b), skipped)
             if found is not None:
-                break
-    result: dict[str, Any] = {
-        "phase": {"number": phase.number, "title": phase.title},
-        "next": {"number": found.number, "title": found.title} if found is not None else None,
-        "skipped": skipped,
+                return found
+    return None
+
+
+def first_urgent(repo: Repo, gh: GitHub, plan: Plan, skipped: list[dict[str, Any]]) -> Issue | None:
+    """The first free P0, or else the first free issue that blocks one."""
+    stand = {i.number: i for i in (standing(gh, plan, i) for i in plan.urgent)}
+    return first_free(repo, gh, plan, list(stand.values()), skipped)
+
+
+def first_phased(
+    repo: Repo, gh: GitHub, plan: Plan, skipped: list[dict[str, Any]]
+) -> tuple[Issue | None, Issue | None]:
+    """The lowest phase with an open sub-issue, and the first free one in it; never one of a later phase."""
+    for phase in plan.phases:
+        subs = gh.sub_issues(phase.number)
+        if opened := [s for s in subs if s.state == "OPEN"]:
+            return phase, first_free(repo, gh, plan, opened, skipped)
+        skipped.append({
+            "issue": phase.number,
+            "title": phase.title,
+            "reason": "no_open_sub_issues",
+            "hint": f"caliper issue finish {phase.number}"
+            if subs
+            else f"plan it: caliper issue place <n> --phase {phase.number}",
+        })  # fmt: skip
+    return None, None
+
+
+def next_issue(repo: Repo, gh: GitHub) -> dict[str, Any]:
+    skipped: list[dict[str, Any]] = []
+    plan = plan_from(gh.issues_to_plan(), skipped)
+    phase, source = None, "urgent"
+    found = first_urgent(repo, gh, plan, skipped)
+    if found is None:
+        source = "phase"
+        phase, found = first_phased(repo, gh, plan, skipped)
+    if found is None:
+        source = "unphased"
+        # What blocks these from outside them is in a phase, whose turn it is not.
+        tries = (pick(repo, gh, i.issue, skipped)[0] for i in plan.unphased)
+        found = next((i for i in tries if i is not None), None)
+    return {
+        "next": {"number": found.number, "title": found.title, "from": source} if found is not None else None,
+        "phase": {"number": phase.number, "title": phase.title} if phase is not None else None,
+        # An issue looked at twice, such as a held P0 in the phase, is named once.
+        "skipped": list({s["issue"]: s for s in skipped}.values()),
+        "unphased": [{"issue": i.issue.number, "title": i.issue.title, "priority": i.priority} for i in plan.unphased],
+        "triage": [
+            {
+                "issue": i.number,
+                "title": i.title,
+                "hint": f"to accept it, caliper issue place {i.number} --phase <phase>; else close it",
+            }
+            for i in plan.triage
+        ],
     }
-    if not subs:
-        finish_it = f"caliper issue finish {phase.number}"
-        result["note"] = f"phase #{phase.number} has no open sub-issues; close it with {finish_it}, then rerun"
-    return result
 
 
 @dataclass
