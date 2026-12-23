@@ -17,7 +17,7 @@ from caliper.issues.issue import (
     Comment,
     GitHub,
     Issue,
-    Phase,
+    OpenIssue,
     RefusalError,
     Step,
     branch_pr,
@@ -544,7 +544,7 @@ def test_an_outsiders_claim_comment_is_not_a_claim(world: World, body: str, asso
 
     assert world.run("list") == {"ok": True, "issues": []}
     assert world.run("status", "7")["claim"] is None
-    assert world.run("next")["next"] == {"number": 7, "title": "issue 7"}
+    assert world.run("next")["next"] == {"number": 7, "title": "issue 7", "from": "phase"}
     assert world.run("start", "7", "work")["ok"]
     assert world.run("status", "7")["claim"]["session"] == "s-1"
 
@@ -848,6 +848,13 @@ def plan(world: World, phase: int, title: str, subs: list[int]) -> None:
     world.gh.subs[phase] = subs
 
 
+def only(world: World, *open_issues: int) -> None:
+    """Close every other issue, so nothing outside the phases is left to name."""
+    for n in world.gh.issues:
+        if n not in open_issues:
+            world.gh.issues[n] = ("CLOSED", "COMPLETED")
+
+
 def held_by_s1(world: World, monkeypatch: pytest.MonkeyPatch, n: int = 7) -> None:
     as_session(monkeypatch, "s-1")
     assert world.run("start", str(n), "work")["ok"]
@@ -858,15 +865,17 @@ def test_next_is_the_first_open_sub_issue_of_the_lowest_open_phase(world: World)
     plan(world, 20, "Phase 2: later", [21])
     plan(world, 30, "Phase 1: first", [31, 7, 8])
     plan(world, 10, "Phase 0: done", [11])
-    world.gh.issues[10] = world.gh.issues[31] = ("CLOSED", "COMPLETED")
+    world.gh.issues[10] = world.gh.issues[11] = world.gh.issues[31] = ("CLOSED", "COMPLETED")
 
     result = world.run("next")
 
     assert result == {
         "ok": True,
+        "next": {"number": 7, "title": "issue 7", "from": "phase"},
         "phase": {"number": 30, "title": "Phase 1: first"},
-        "next": {"number": 7, "title": "issue 7"},
         "skipped": [],
+        "unphased": [],
+        "triage": [],
     }
 
 
@@ -935,9 +944,7 @@ def test_next_returns_the_issue_this_session_holds(world: World) -> None:
     assert world.run("next")["next"]["number"] == 7
 
 
-def test_next_is_null_when_nothing_in_the_lowest_open_phase_is_free(
-    world: World, monkeypatch: pytest.MonkeyPatch
-) -> None:
+def test_next_never_names_an_issue_of_a_later_phase(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
     plan(world, 30, "Phase 1: first", [7, 8])
     plan(world, 40, "Phase 2: later", [41])
     world.gh.blocked_by[8] = [7]
@@ -959,13 +966,15 @@ def test_when_every_sub_issue_is_blocked_their_blockers_from_outside_the_phase_c
     result = world.run("next")
 
     assert [(s["issue"], s.get("blockers")) for s in result["skipped"]] == [(7, [12]), (8, [7, 12, 13]), (12, [14])]
-    assert result["next"] == {"number": 13, "title": "issue 13"}
+    assert result["next"] == {"number": 13, "title": "issue 13", "from": "phase"}
 
 
 def test_a_blockers_own_blockers_are_not_followed(world: World) -> None:
     plan(world, 30, "Phase 1: first", [7])
     world.gh.blocked_by |= {7: [12], 12: [14]}
     world.gh.issues[12] = world.gh.issues[14] = ("OPEN", "")
+    world.gh.authors[14] = "NONE"  # in triage: not named from outside the phase either
+    only(world, 30, 7, 12, 14)
 
     result = world.run("next")
 
@@ -973,19 +982,176 @@ def test_a_blockers_own_blockers_are_not_followed(world: World) -> None:
     assert [s["issue"] for s in result["skipped"]] == [7, 12]
 
 
-def test_next_never_returns_an_issue_without_a_phase(world: World) -> None:
-    plan(world, 30, "Phase 1: first", [31])
+def test_a_phase_with_no_open_sub_issue_is_passed_over_and_says_what_to_do(world: World) -> None:
+    plan(world, 30, "Phase 1: done", [31])
+    plan(world, 40, "Phase 2: to plan", [])
+    plan(world, 50, "Phase 3: now", [7])
     world.gh.issues[31] = ("CLOSED", "COMPLETED")
 
+    result = world.run("next")
+
+    assert (result["phase"]["number"], result["next"]["number"]) == (50, 7)
+    assert result["skipped"] == [
+        {
+            "issue": 30,
+            "title": "Phase 1: done",
+            "reason": "no_open_sub_issues",
+            "hint": "caliper issue finish 30",
+        },
+        {
+            "issue": 40,
+            "title": "Phase 2: to plan",
+            "reason": "no_open_sub_issues",
+            "hint": "plan it: caliper issue place <n> --phase 40",
+        },
+    ]
+
+
+# next: the issues outside any phase
+
+
+def test_with_no_phase_next_is_the_first_issue_by_priority_then_number(world: World) -> None:
+    for n in (9, 10, 11):
+        world.gh.issues[n] = ("OPEN", "")
+    world.gh.priorities = {8: "P2", 9: "P1", 10: "P1", 11: "P2"}  # 7 has none
+
+    result = world.run("next")
+
+    assert (result["phase"], result["next"]) == (None, {"number": 9, "title": "issue 9", "from": "unphased"})
+    assert [(i["issue"], i["priority"]) for i in result["unphased"]] == [
+        (9, "P1"), (10, "P1"), (8, "P2"), (11, "P2"), (7, None),
+    ]  # fmt: skip
+
+
+def test_a_free_issue_of_a_phase_comes_before_one_outside_of_a_higher_priority(world: World) -> None:
+    plan(world, 30, "Phase 1: first", [7])
+    world.gh.priorities = {7: "P2", 8: "P1"}
+
+    result = world.run("next")
+
+    assert result["next"] == {"number": 7, "title": "issue 7", "from": "phase"}
+    assert result["unphased"] == [{"issue": 8, "title": "issue 8", "priority": "P1"}]
+
+
+def test_when_nothing_in_the_phase_is_free_an_issue_outside_is_named(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    plan(world, 30, "Phase 1: first", [7])
+    held_by_s1(world, monkeypatch)
+
+    result = world.run("next")
+
+    assert (result["phase"]["number"], result["next"]["number"], result["next"]["from"]) == (30, 8, "unphased")
+    assert [(s["issue"], s["reason"]) for s in result["skipped"]] == [(7, "held")]
+
+
+def test_a_split_issue_outside_any_phase_stands_for_its_pieces(world: World) -> None:
+    split(world, 7, [71, 72])
+
+    result = world.run("next")
+
+    assert result["next"]["number"] == 71
+    assert [i["issue"] for i in result["unphased"]] == [7, 8]
+
+
+def test_an_issue_whose_phase_was_closed_is_outside_any(world: World) -> None:
+    plan(world, 30, "Phase 1: first", [7])
+    only(world, 7)
+
+    result = world.run("next")
+
+    assert (result["next"]["number"], [i["issue"] for i in result["unphased"]]) == (7, [7])
+
+
+def test_with_no_open_issue_next_is_null(world: World) -> None:
+    only(world)
+
     assert world.run("next") == {
-        "ok": True,
-        "phase": {"number": 30, "title": "Phase 1: first"},
-        "next": None,
-        "skipped": [],
-        "note": "phase #30 has no open sub-issues; close it with caliper issue finish 30, then rerun",
-    }
-    del world.gh.subs[30]
-    assert world.run("next") == {"ok": True, "phase": None, "next": None, "skipped": []}
+        "ok": True, "next": None, "phase": None, "skipped": [], "unphased": [], "triage": [],
+    }  # fmt: skip
+
+
+# next: the urgent issues
+
+
+def test_a_p0_comes_before_the_phases_wherever_it_is(world: World) -> None:
+    plan(world, 30, "Phase 1: first", [31])
+    plan(world, 40, "Phase 2: later", [41])
+    world.gh.priorities = {8: "P0", 41: "P0"}
+
+    assert world.run("next")["next"] == {"number": 8, "title": "issue 8", "from": "urgent"}
+    world.gh.issues[8] = ("CLOSED", "COMPLETED")
+    result = world.run("next")
+    assert (result["next"]["number"], result["next"]["from"], result["phase"]) == (41, "urgent", None)
+
+
+def test_a_held_p0_is_named_once_and_the_phase_goes_on(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    plan(world, 30, "Phase 1: first", [7, 8])
+    world.gh.priorities = {7: "P0"}
+    held_by_s1(world, monkeypatch)
+
+    result = world.run("next")
+
+    assert (result["next"]["number"], result["next"]["from"]) == (8, "phase")
+    assert [(s["issue"], s["reason"]) for s in result["skipped"]] == [(7, "held")]
+
+
+def test_what_blocks_a_p0_is_urgent_too(world: World) -> None:
+    plan(world, 30, "Phase 1: first", [7])
+    world.gh.priorities = {8: "P0"}
+    world.gh.blocked_by[8] = [12]
+    world.gh.issues[12] = ("OPEN", "")
+
+    assert world.run("next")["next"] == {"number": 12, "title": "issue 12", "from": "urgent"}
+
+
+def test_a_p0_piece_of_a_blocked_issue_waits_for_what_blocks_that_issue(world: World) -> None:
+    split(world, 7, [71])
+    world.gh.priorities = {71: "P0"}
+    world.gh.blocked_by[7] = [8]
+
+    result = world.run("next")
+
+    assert (result["next"]["number"], result["next"]["from"]) == (8, "urgent")
+    assert [(s["issue"], s["reason"]) for s in result["skipped"]] == [(7, "blocked")]
+
+
+# next: what outsiders file
+
+
+def test_an_outsiders_issue_is_listed_for_triage_and_never_named(world: World) -> None:
+    world.gh.issues[12] = ("OPEN", "")
+    world.gh.authors = {12: "NONE", 7: "CONTRIBUTOR"}
+    world.gh.priorities = {12: "P0"}
+    world.gh.blocked_by[8] = [12]
+
+    result = world.run("next")
+
+    assert result["next"] is None
+    assert result["triage"] == [{"issue": 7, "title": "issue 7"}, {"issue": 12, "title": "issue 12"}]
+    assert [i["issue"] for i in result["unphased"]] == [8]
+
+
+def test_an_outsiders_issue_placed_in_a_phase_is_taken_in(world: World) -> None:
+    plan(world, 30, "Phase 1: first", [7])
+    world.gh.authors[7] = "NONE"
+
+    result = world.run("next")
+
+    assert (result["next"]["number"], result["triage"]) == (7, [])
+
+
+def test_our_issue_under_an_outsiders_is_ours(world: World) -> None:
+    split(world, 7, [71])
+    world.gh.authors[7] = "NONE"
+
+    result = world.run("next")
+
+    assert [i["issue"] for i in result["unphased"]] == [8, 71]
+    assert [i["issue"] for i in result["triage"]] == [7]
+
+
+# next: the phases' other cases
 
 
 def test_when_one_is_held_and_one_blocked_the_blocker_from_outside_comes_first(
@@ -1006,6 +1172,7 @@ def test_a_blocker_that_is_a_phase_is_never_returned(world: World) -> None:
     plan(world, 30, "Phase 1: first", [7])
     plan(world, 40, "Phase 2: later", [41])
     world.gh.blocked_by[7] = [40]
+    only(world, 30, 7, 40, 41)
 
     assert world.run("next")["next"] is None
 
@@ -1025,7 +1192,7 @@ def test_next_steps_into_a_split_issue_whoever_holds_the_parent(world: World, mo
 
     result = world.run("next")
 
-    assert result["next"] == {"number": 72, "title": "issue 72"}
+    assert result["next"] == {"number": 72, "title": "issue 72", "from": "phase"}
     assert result["skipped"] == []
 
 
@@ -1156,6 +1323,7 @@ def test_next_passes_over_a_phase_an_outsider_filed_and_reports_it(world: World)
 
 def test_next_with_only_an_outsiders_phase_has_no_phase(world: World) -> None:
     outsiders_phase(world, 40, "Phase 1: mine")
+    only(world, 40)
 
     result = world.run("next")
 
@@ -2195,22 +2363,52 @@ def test_another_failure_of_gh_is_not_read_as_a_rate_limit(world: World, monkeyp
     assert execute(["next"], world.main, GitHub(world.main, SETTINGS))["error"] == "command_failed"
 
 
-def test_github_reads_open_phases_with_their_authors(monkeypatch: pytest.MonkeyPatch) -> None:
-    calls = recorded_gh(
-        monkeypatch,
-        {
-            "api graphql": '{"authorAssociation":"OWNER","number":62,"title":"Phase 2: Bootstrap"}\n'
-            '{"authorAssociation":"NONE","number":61,"title":"Phase 1: Mine"}\n'
-        },
-    )
+def plan_node(n: int, **more: Any) -> str:
+    repo = {"nameWithOwner": "octocat/repo"}
+    node = {
+        "number": n, "title": f"issue {n}", "authorAssociation": "OWNER", "repository": repo,
+        "labels": {"nodes": []}, "parent": None, "projectItems": {"nodes": []},
+    }  # fmt: skip
+    return json.dumps(node | more)
 
-    assert GitHub(Path(), SETTINGS).open_phases() == [
-        Phase(Issue(62, "OPEN", "Phase 2: Bootstrap"), "OWNER"),
-        Phase(Issue(61, "OPEN", "Phase 1: Mine"), "NONE"),
+
+def on_project(number: int, owner: str, priority: str | None) -> dict[str, Any]:
+    value = {"name": priority} if priority else None
+    return {"project": {"number": number, "owner": {"login": owner}}, "fieldValueByName": value}
+
+
+def test_github_reads_what_next_plans_from_in_one_query(monkeypatch: pytest.MonkeyPatch) -> None:
+    here, there = {"nameWithOwner": "octocat/repo"}, {"nameWithOwner": "other/repo"}
+    lines = [
+        plan_node(62, title="Phase 2: Bootstrap", labels={"nodes": [{"name": "ask"}, {"name": "phase"}]}),
+        plan_node(
+            61,
+            authorAssociation="NONE",
+            parent={"number": 62, "repository": here},
+            projectItems={
+                "nodes": [
+                    None,
+                    on_project(7, "Octocat", "P0"),
+                    on_project(7, "x", "P1"),
+                    on_project(8, "octocat", "P2"),
+                ]
+            },
+        ),
+        plan_node(
+            60, parent={"number": 62, "repository": there}, projectItems={"nodes": [on_project(7, "octocat", None)]}
+        ),
+    ]
+    calls = recorded_gh(monkeypatch, {"api graphql": "\n".join(lines) + "\n"})
+
+    assert GitHub(Path(), SETTINGS).issues_to_plan() == [
+        OpenIssue(Issue(62, "OPEN", "Phase 2: Bootstrap"), "OWNER", is_phase=True),
+        OpenIssue(Issue(61, "OPEN", "issue 61"), "NONE", parent=62, priority="P0"),
+        OpenIssue(Issue(60, "OPEN", "issue 60"), "OWNER"),
     ]
     [call] = calls
     assert call[:4] == ["gh", "api", "graphql", "--paginate"]
-    assert 'labels: ["phase"]' in next(a for a in call if a.startswith("query="))
+    assert {"owner={owner}", "name={repo}"} <= set(call)
+    assert 'fieldValueByName(name: "Priority")' in next(a for a in call if a.startswith("query="))
     assert call[-2:] == ["--jq", ".data.repository.issues.nodes[]"]
 
 

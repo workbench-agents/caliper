@@ -1,0 +1,7 @@
+{
+  "id": "R004.01",
+  "title": "next refuses while an issue has no phase",
+  "statement": "Every issue would have to be in a phase, and next would refuse until each stray one was placed, so the plan could not drift.",
+  "why": "P0s, outsiders' issues and the release's own each needed an exception, and one unplaced chore would stop all work. Listing them in every reply shows the drift without the stop (issue 104).",
+  "of": "D011"
+}

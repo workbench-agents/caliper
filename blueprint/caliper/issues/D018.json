@@ -1,7 +1,7 @@
 {
   "id": "D018.01",
   "title": "Only people with write access count",
-  "statement": "A claim or a phase counts only from someone whose author association is OWNER, MEMBER or COLLABORATOR. outsider-forms.yml labels an outsider's issue on an author-only form a proposal and closes it.",
-  "why": "GitHub cannot limit a form to some people, and an outsider's well-formed comment must never steer the work (E4, I3, blueprint PR 297).",
+  "statement": "A claim, a phase or an issue next returns counts only from an OWNER, MEMBER or COLLABORATOR. next lists an outsider's issue for triage until one of them places it. outsider-forms.yml labels one on an author-only form a proposal and closes it.",
+  "why": "GitHub cannot limit a form to some people, and an outsider's issue or comment must never steer the work unread (E4, I3, blueprint PR 297, issue 107).",
   "topic": "interface"
 }
