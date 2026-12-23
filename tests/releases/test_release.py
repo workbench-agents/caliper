@@ -109,6 +109,7 @@ class World:
 def new_world(tmp: Path) -> World:
     origin, dev = tmp / "origin.git", tmp / "dev"
     git(tmp, "init", "-q", "--bare", "-b", "main", str(origin))
+    # With main checked out in dev, origin refuses a push to main: a test lands on it with World.land.
     git(origin, "worktree", "add", "-q", "--orphan", "-b", "main", str(dev))
     return World(tmp, origin, dev)
 
