@@ -1,4 +1,4 @@
-# caliper 0.9.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# caliper 0.10.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
 name: Bug report
 description: The project did something wrong, or an error told you it is a bug. Open to anyone.
 labels: [bug]

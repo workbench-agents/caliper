@@ -1,4 +1,4 @@
-<!-- caliper 0.9.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line. -->
+<!-- caliper 0.10.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line. -->
 # Contract: commits and release
 
 The form of commits and PR titles, and how a release is made from them. Each rule: claim, how it is enforced, and the records that hold its reasons.
