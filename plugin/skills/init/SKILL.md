@@ -18,8 +18,8 @@ Walk the user through these steps in order, one at a time. Say what each step do
 
 caliper's gate runs ruff, ty, pytest and coverage through `uv run --locked`, on each commit and in CI, and CI fails while pytest finds no test.
 
-- If the repo has no `pyproject.toml`: `uv init`. Then `uv add --dev ruff ty pytest coverage`.
-- Their settings go in `pyproject.toml` and nowhere else: ruff's rules and line length, `[tool.pytest.ini_options]`, `[tool.coverage.run] source` (the code's folder) and `[tool.coverage.report] fail_under`, which the gate enforces. Offer caliper's own as a start, https://github.com/workbench-agents/caliper/blob/main/pyproject.toml, and agree the coverage minimum with the user. Pin the Python with `.python-version`.
+- If the repo has no `pyproject.toml`: `uv init`. Then `uv add --dev ruff ty pytest pytest-xdist coverage`; with pytest-xdist, `.githooks/pytest` runs the tests in parallel, and without it one at a time.
+- Their settings go in `pyproject.toml` and nowhere else: ruff's rules and line length, `[tool.pytest.ini_options]`, `[tool.coverage.run]` with `source` (the code's folder), `patch = ["subprocess"]` and `parallel = true` (or the lines the parallel tests run are not counted), and `[tool.coverage.report] fail_under`, which the gate enforces. Offer caliper's own as a start, https://github.com/workbench-agents/caliper/blob/main/pyproject.toml, and agree the coverage minimum with the user. Pin the Python with `.python-version`.
 - A first test, such as `tests/test_<package>.py` that imports the package and calls something in it, so pytest passes, the total reaches the minimum and no source file is left at 0%. Run it: `uv run --locked pytest`.
 - A `.gitignore` if there is none (`uv init` in an existing git repo writes none): at least `.venv/`, `__pycache__/`, `.coverage*`, `coverage.json`.
 
