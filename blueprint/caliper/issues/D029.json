@@ -1,0 +1,7 @@
+{
+  "id": "D029.01",
+  "title": "An issue is put in a phase by caliper issue place",
+  "statement": "issue place makes an open issue a sub-issue of an open phase, last or before a named sub-issue, out of the phase it was in, and syncs the board. A phase, and a piece of a split issue, are refused. It changes only what differs.",
+  "why": "Setting the parent, the order and the board are separate calls, and a missed one makes next name the wrong issue (E2, I3, issue 106). --before reaches every place with last as the default; --after could not reach the first.",
+  "topic": "interface"
+}

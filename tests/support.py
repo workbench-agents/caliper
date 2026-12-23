@@ -1,3 +1,4 @@
+import json
 import os
 import stat
 import subprocess
@@ -5,6 +6,7 @@ import sys
 from dataclasses import dataclass, field
 from itertools import starmap
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -150,6 +152,43 @@ class FakeGitHub(GitHub):
 
     def blockers(self, n: int) -> list[Issue]:
         return [self.issue(b) for b in self.blocked_by.get(n, [])]
+
+
+def fake_gh(tmp: Path, monkeypatch: pytest.MonkeyPatch, answers: dict[str, Any]) -> Path:
+    """A gh on PATH that answers by the first answer key found in its arguments or its input, and logs each call.
+
+    An answer that is a list is given one item a call, the last one from then on. tmp is the repo the command
+    runs in, with its .caliper.toml."""
+    write_settings(tmp)
+    bin_dir, log = tmp / "fake-bin", tmp / "gh.log"
+    bin_dir.mkdir()
+    gh = bin_dir / "gh"
+    gh.write_text(
+        f"#!{sys.executable}\nimport json, os, sys\n"
+        f"answers = json.loads({json.dumps(answers)!r})\n"
+        "stdin = sys.stdin.read()\n"
+        f"log = {str(log)!r}\n"
+        "said = ' '.join(sys.argv[1:]) + stdin\n"
+        "seen = [json.loads(line)[2] for line in open(log)] if os.path.exists(log) else []\n"
+        "key = next((k for k in answers if k in said), None)\n"
+        "open(log, 'a').write(json.dumps([sys.argv[1:], stdin, key]) + '\\n')\n"
+        "if key is None:\n"
+        "    print('unexpected call', file=sys.stderr)\n"
+        "    sys.exit(1)\n"
+        "answer = answers[key]\n"
+        "if isinstance(answer, list):\n"
+        "    answer = answer[min(seen.count(key), len(answer) - 1)]\n"
+        "print(answer if isinstance(answer, str) else json.dumps(answer))\n"
+    )
+    gh.chmod(0o755)
+    monkeypatch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
+    return log
+
+
+def caliper(tmp: Path, *argv: str, stdin: str = "") -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        [sys.executable, "-m", "caliper", *argv], cwd=tmp, input=stdin, capture_output=True, text=True, check=False
+    )
 
 
 def caliper_on_path(folder: Path) -> str:

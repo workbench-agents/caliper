@@ -1,5 +1,4 @@
 import json
-import os
 import subprocess
 import sys
 from dataclasses import dataclass, field
@@ -11,7 +10,7 @@ import pytest
 from caliper.issues import phase
 from caliper.issues.issue import CommandFailedError
 from caliper.issues.phase import GitHub, Phase, execute
-from tests.support import write_settings
+from tests.support import caliper, fake_gh
 
 GOAL = {"goal": "It works.", "done_when": ["Every sub-issue is closed."]}
 
@@ -542,7 +541,9 @@ def test_a_boards_own_hint_is_kept() -> None:
     def refuse() -> dict[str, Any]:
         return {"ok": False, "error": "rate_limited", "message": "m", "hint": "rerun in a minute"}
 
-    assert execute(["move", "3"], Path(), three(), sync=refuse)["board"]["hint"] == "rerun in a minute"
+    assert execute(["move", "3"], Path(), three(), sync=refuse)["board"]["hint"] == (
+        "rerun caliper project sync; rerun in a minute"
+    )
 
 
 def test_the_board_is_synced_by_project_sync(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -622,43 +623,6 @@ def node(number: int, title: str, blockers: list[int], **more: Any) -> dict[str,
         "number": number, "id": f"I{number}", "title": title, "state": "OPEN", "authorAssociation": "OWNER",
         "blockedBy": blocked_by, **more,
     }  # fmt: skip
-
-
-def fake_gh(tmp: Path, monkeypatch: pytest.MonkeyPatch, answers: dict[str, Any]) -> Path:
-    """A gh on PATH that answers by the first answer key found in its arguments or its input, and logs each call.
-
-    An answer that is a list is given one item a call, the last one from then on. tmp is the repo the command
-    runs in, with its .caliper.toml."""
-    write_settings(tmp)
-    bin_dir, log = tmp / "fake-bin", tmp / "gh.log"
-    bin_dir.mkdir()
-    gh = bin_dir / "gh"
-    gh.write_text(
-        f"#!{sys.executable}\nimport json, sys\n"
-        f"answers = json.loads({json.dumps(answers)!r})\n"
-        "stdin = sys.stdin.read()\n"
-        f"log = {str(log)!r}\n"
-        "said = ' '.join(sys.argv[1:]) + stdin\n"
-        "seen = [json.loads(line)[2] for line in open(log)] if __import__('os').path.exists(log) else []\n"
-        "key = next((k for k in answers if k in said), None)\n"
-        "open(log, 'a').write(json.dumps([sys.argv[1:], stdin, key]) + '\\n')\n"
-        "if key is None:\n"
-        "    print('unexpected call', file=sys.stderr)\n"
-        "    sys.exit(1)\n"
-        "answer = answers[key]\n"
-        "if isinstance(answer, list):\n"
-        "    answer = answer[min(seen.count(key), len(answer) - 1)]\n"
-        "print(answer if isinstance(answer, str) else json.dumps(answer))\n"
-    )
-    gh.chmod(0o755)
-    monkeypatch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
-    return log
-
-
-def caliper(tmp: Path, *argv: str, stdin: str = "") -> subprocess.CompletedProcess[str]:
-    return subprocess.run(
-        [sys.executable, "-m", "caliper", *argv], cwd=tmp, input=stdin, capture_output=True, text=True, check=False
-    )
 
 
 def test_the_command_runs_against_gh(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
