@@ -9,7 +9,7 @@ import pytest
 
 from caliper.releases import commits
 from caliper.releases.commits import HOOK, Commit, CommandFailedError, GitHub, Type, execute
-from tests.support import EXAMPLE, FILES, MANIFEST, caliper_on_path, write_settings
+from tests.support import EXAMPLE, FILES, MANIFEST, caliper_on_path, copy_repos, write_settings
 
 REPO = Path(__file__).parents[2]
 
@@ -300,9 +300,6 @@ class World:
     def __init__(self, root: Path) -> None:
         self.repo = root
         self.gh = FakeGitHub(root)
-        write_settings(root)  # untracked: read from the checkout, as commit-format.yml reads main's
-        for args in (["init", "-q", "-b", "main"], ["config", "user.name", "test"], ["config", "user.email", "t@x"]):
-            assert git(root, *args).returncode == 0
 
     def set_manifest(self, message: str, text: str) -> str:
         path = self.repo / MANIFEST
@@ -338,23 +335,42 @@ class World:
         return execute(["pr", "1"], self.gh, self.repo)
 
 
-@pytest.fixture
-def world(tmp_path: Path) -> World:
-    """main has the rule (the hook is in its tree); `work` branches off it."""
-    w = World(tmp_path)
+def new_world(root: Path) -> World:
+    write_settings(root)  # untracked: read from the checkout, as commit-format.yml reads main's
+    for args in (["init", "-q", "-b", "main"], ["config", "user.name", "test"], ["config", "user.email", "t@x"]):
+        assert git(root, *args).returncode == 0
+    return World(root)
+
+
+@pytest.fixture(scope="module")
+def world_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    w = new_world(tmp_path_factory.mktemp("world"))
     w.commit("chore: start", "README")
     w.commit("chore: the rule", HOOK)
     w.switch("work", new=True)
-    return w
+    return w.repo
 
 
 @pytest.fixture
-def old_world(tmp_path: Path) -> World:
-    """`work` branched off main before main had the rule, as the branch of issue 47 did."""
-    w = World(tmp_path)
+def world(world_repo: Path, tmp_path: Path) -> World:
+    """main has the rule (the hook is in its tree); `work` branches off it."""
+    copy_repos(world_repo, tmp_path)
+    return World(tmp_path)
+
+
+@pytest.fixture(scope="module")
+def old_world_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    w = new_world(tmp_path_factory.mktemp("old_world"))
     w.commit("Start", "README")
     w.switch("work", new=True)
-    return w
+    return w.repo
+
+
+@pytest.fixture
+def old_world(old_world_repo: Path, tmp_path: Path) -> World:
+    """`work` branched off main before main had the rule, as the branch of issue 47 did."""
+    copy_repos(old_world_repo, tmp_path)
+    return World(tmp_path)
 
 
 def test_a_pr_whose_title_and_commits_are_conventional_passes(world):
@@ -517,15 +533,21 @@ def test_a_failed_read_of_github_is_command_failed(world):
 # Only a release PR changes the version (E8).
 
 
-@pytest.fixture
-def released_world(tmp_path: Path) -> World:
-    """main has the rule and the plugin at 0.1.0; `work` branches off it."""
-    w = World(tmp_path)
+@pytest.fixture(scope="module")
+def released_world_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    w = new_world(tmp_path_factory.mktemp("released_world"))
     w.commit("chore: start", "README")
     w.commit("chore: the rule", HOOK)
     w.set_version("chore: the plugin", "0.1.0")
     w.switch("work", new=True)
-    return w
+    return w.repo
+
+
+@pytest.fixture
+def released_world(released_world_repo: Path, tmp_path: Path) -> World:
+    """main has the rule and the plugin at 0.1.0; `work` branches off it."""
+    copy_repos(released_world_repo, tmp_path)
+    return World(tmp_path)
 
 
 def test_a_release_pr_that_changes_the_version_to_the_one_its_title_names_passes(released_world):
@@ -730,7 +752,7 @@ def set_pyproject(world: World, message: str, version: object) -> str:
 @pytest.fixture
 def toml_world(tmp_path: Path) -> World:
     """As released_world, with the version in pyproject.toml under [project]."""
-    w = World(tmp_path)
+    w = new_world(tmp_path)
     write_settings(tmp_path, f'[release]\nname = "x"\npaths = ["src"]\nversion = {PYPROJECT}\n')
     w.commit("chore: start", "README")
     w.commit("chore: the rule", HOOK)

@@ -12,7 +12,7 @@ from caliper.releases import release
 from caliper.issues import issue
 from caliper.issues.issue import Issue
 from caliper.releases.release import TESTS_LIMIT, TESTS_POLL, CommandFailedError, WorkflowRun, execute, release_notes
-from tests.support import FILES, MANIFEST, FakeGitHub, FakePR, write_settings
+from tests.support import FILES, MANIFEST, FakeGitHub, FakePR, copy_repos, write_settings
 
 REPO = Path(__file__).parents[2]
 ZERO = "0" * 40
@@ -56,7 +56,7 @@ class FakeClock(release.Clock):
 class World:
     tmp: Path
     origin: Path  # GitHub
-    dev: Path  # where PRs are squash-merged into main
+    dev: Path  # where PRs are squash-merged into main: a worktree of origin, so a commit here is on its main
     runs: int = 0
     tests: FakeRuns = field(default_factory=FakeRuns)
     clock: FakeClock = field(default_factory=FakeClock)
@@ -77,7 +77,6 @@ class World:
             (self.dev / path).write_text(title)
         git(self.dev, "add", "-A")
         git(self.dev, "commit", "-q", "-m", title)
-        git(self.dev, "push", "-q", "origin", "main")
         return git(self.dev, "rev-parse", "HEAD")
 
     def checkout(self) -> Path:
@@ -107,16 +106,24 @@ class World:
         git(self.origin, "config", "core.hooksPath", str(hooks))
 
 
+def new_world(tmp: Path) -> World:
+    origin, dev = tmp / "origin.git", tmp / "dev"
+    git(tmp, "init", "-q", "--bare", "-b", "main", str(origin))
+    # With main checked out in dev, origin refuses a push to main: a test lands on it with World.land.
+    git(origin, "worktree", "add", "-q", "--orphan", "-b", "main", str(dev))
+    return World(tmp, origin, dev)
+
+
+@pytest.fixture(scope="module")
+def repos(template: Path) -> Path:
+    new_world(template).land("Add the plugin", version="0.1.0")
+    return template
+
+
 @pytest.fixture
-def world(tmp_path: Path) -> World:
-    origin, dev = tmp_path / "origin.git", tmp_path / "dev"
-    git(tmp_path, "init", "-q", "--bare", "-b", "main", str(origin))
-    git(tmp_path, "clone", "-q", str(origin), str(dev))
-    for key, value in (("user.name", "test"), ("user.email", "test@example.com"), ("commit.gpgsign", "false")):
-        git(dev, "config", key, value)
-    w = World(tmp_path, origin, dev)
-    w.land("Add the plugin", version="0.1.0")
-    return w
+def world(repos: Path, tmp_path: Path) -> World:
+    copy_repos(repos, tmp_path)
+    return World(tmp_path, tmp_path / "origin.git", tmp_path / "dev")
 
 
 def test_a_first_release_tags_the_commit_creates_release_and_lists_every_title(world):
@@ -1085,13 +1092,8 @@ def toml_world(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> World:
     """A Python package: its version in pyproject.toml, its project in src/, released as `lib`."""
     monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "s-1")
     monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
-    origin, dev = tmp_path / "origin.git", tmp_path / "dev"
-    git(tmp_path, "init", "-q", "--bare", "-b", "main", str(origin))
-    git(tmp_path, "clone", "-q", str(origin), str(dev))
-    for key, value in (("user.name", "test"), ("user.email", "test@example.com"), ("commit.gpgsign", "false")):
-        git(dev, "config", key, value)
-    (dev / "pyproject.toml").write_text(PYPROJECT)
-    w = World(tmp_path, origin, dev)
+    w = new_world(tmp_path)
+    (w.dev / "pyproject.toml").write_text(PYPROJECT)
     w.land("Start", path="src/lib.py")
     return w
 

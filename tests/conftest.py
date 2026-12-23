@@ -1,19 +1,23 @@
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
 
-from tests.support import clear_git_variables
+from tests.support import isolate_git
 
 
 @pytest.fixture
 def isolated_git(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    clear_git_variables(monkeypatch)
-    (tmp_path / "gitconfig").write_text("")
-    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(tmp_path / "gitconfig"))
-    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
-    for role in ("AUTHOR", "COMMITTER"):
-        monkeypatch.setenv(f"GIT_{role}_NAME", "test")
-        monkeypatch.setenv(f"GIT_{role}_EMAIL", "test@example.com")
+    isolate_git(monkeypatch, tmp_path / "gitconfig")
+
+
+@pytest.fixture(scope="module")
+def template(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Path]:
+    """An empty folder for the repos a file's tests start from: built once, then copied for each test (copy_repos)."""
+    folder = tmp_path_factory.mktemp("template")
+    with pytest.MonkeyPatch.context() as monkeypatch:
+        isolate_git(monkeypatch, tmp_path_factory.mktemp("config") / "gitconfig")
+        yield folder
 
 
 @pytest.fixture
