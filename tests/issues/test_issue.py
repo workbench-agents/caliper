@@ -24,7 +24,7 @@ from caliper.issues.issue import (
     execute,
     run_steps,
 )
-from tests.support import SETTINGS, FakeGitHub, FakePR, clear_git_variables, git
+from tests.support import SETTINGS, FakeGitHub, FakePR, clear_git_variables, copy_repos, git
 
 
 @dataclass
@@ -87,18 +87,25 @@ def test_git_variables_from_the_caller_are_cleared(monkeypatch: pytest.MonkeyPat
     assert not [n for n in os.environ if n.startswith("GIT_")]
 
 
-@pytest.fixture
-def world(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> World:
-    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "s-1")
-    origin = tmp_path / "origin.git"
-    main = tmp_path / "blueprint"
-    git(tmp_path, "init", "-q", "--bare", "-b", "main", str(origin))
-    git(tmp_path, "clone", "-q", str(origin), str(main))
+@pytest.fixture(scope="module")
+def repos(template: Path) -> Path:
+    """GitHub's repo, the user's checkout, and the clone GitHub merges in."""
+    origin, main = template / "origin.git", template / "blueprint"
+    git(template, "init", "-q", "--bare", "-b", "main", str(origin))
+    git(template, "clone", "-q", str(origin), str(main))
     (main / "README").write_text("blueprint\n")
     git(main, "add", "README")
     git(main, "commit", "-q", "-m", "init")
     git(main, "push", "-q", "origin", "main")
-    git(tmp_path, "clone", "-q", str(origin), str(tmp_path / "hub"))
+    git(template, "clone", "-q", str(origin), str(template / "hub"))
+    return template
+
+
+@pytest.fixture
+def world(repos: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> World:
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "s-1")
+    copy_repos(repos, tmp_path)
+    origin, main = tmp_path / "origin.git", tmp_path / "blueprint"
     gh = FakeGitHub(origin=origin, issues={7: ("OPEN", ""), 8: ("OPEN", "")})
     return World(main, origin, tmp_path / "hub", gh)
 
