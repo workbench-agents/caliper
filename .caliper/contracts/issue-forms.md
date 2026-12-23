@@ -1,4 +1,4 @@
-<!-- caliper 0.11.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line. -->
+<!-- caliper 0.11.1 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line. -->
 # Contract: the issue flow — filing issues
 
 Read on demand, before filing or editing an issue; extends `issues.md`. Each rule: claim, how it is enforced, and the records that hold its reasons.
