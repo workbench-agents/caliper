@@ -278,11 +278,16 @@ def test_a_failed_ask_keeps_the_version_known_before_it(bin_dir: Path, repo: Pat
     assert asks(bin_dir) == 2  # the failed ask counts as the day's
 
 
+def cached(bin_dir: Path) -> list[str]:
+    return sorted(f.name for f in (bin_dir.parent / ".cache" / "caliper").iterdir())
+
+
 def test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only(bin_dir: Path, repo: Path) -> None:
     started = time.monotonic()
 
     assert run(bin_dir, repo, FAKE_HANG="1") is None
     assert time.monotonic() - started < 8
+    assert cached(bin_dir) == ["latest", "scope-ok"]  # as below, checked here so only one test waits
 
 
 def test_outside_a_caliper_repo_the_newest_release_is_not_asked(bin_dir: Path, tmp_path: Path) -> None:
@@ -302,11 +307,11 @@ def test_a_problem_and_a_newer_release_make_one_note(bin_dir: Path, repo: Path) 
     assert "caliper repo setup" in context
 
 
-@pytest.mark.parametrize("env", [{"FAKE_TAGS": "0.3.0"}, {"FAKE_OFFLINE": "1"}, {"FAKE_HANG": "1"}])
+@pytest.mark.parametrize("env", [{"FAKE_TAGS": "0.3.0"}, {"FAKE_OFFLINE": "1"}])
 def test_the_ask_leaves_only_its_answer_in_the_cache(bin_dir: Path, repo: Path, env: dict[str, str]) -> None:
     run(bin_dir, repo, None, **env)
 
-    assert sorted(f.name for f in (bin_dir.parent / ".cache" / "caliper").iterdir()) == ["latest", "scope-ok"]
+    assert cached(bin_dir) == ["latest", "scope-ok"]
 
 
 @pytest.mark.parametrize("tags", ["1..", "..", "1.2", "v1.2.3"])
