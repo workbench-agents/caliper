@@ -47,11 +47,11 @@ uvx --from git+https://github.com/workbench-agents/caliper@caliper--v<version> c
 
 The hooks and workflows run the pinned version through `uvx`, so each checkout runs its own pin.
 
-A repo set up before caliper ran the tests in parallel keeps running them one at a time. To change that:
+`.githooks/pytest` runs the tests in parallel in a repo that has pytest-xdist among its packages, with a process for each core whatever `-n` its `addopts` sets. A repo without it keeps running them one at a time. To change that:
 
 1. `uv add --dev pytest-xdist`. `.githooks/pytest` then runs a process for each core.
 2. Under `[tool.coverage.run]` in `pyproject.toml`, set `patch = ["subprocess"]` and `parallel = true`, or the lines the tests run in those processes are not counted.
-3. The tests of one file may now run in several processes at once, in any order. Tests that share something, such as a port or a fixed path, break; `addopts = "--dist loadfile"` under `[tool.pytest.ini_options]` keeps each file's tests in one process. If they still break, leave pytest-xdist out.
+3. The tests of one file may now run in several processes at once, in any order. Tests that share something, such as a port or a fixed path, break; `addopts = "--dist loadfile"` under `[tool.pytest.ini_options]` keeps each file's tests in one process. If they still break, take pytest-xdist and that `--dist` line out again: without the package, pytest refuses the option.
 
 caliper's own repo runs on its last release too: a change to what caliper ships reaches its hooks and workflows when the next release is pinned here.
 

@@ -93,7 +93,8 @@ case "$*" in
   *"coverage json"*) eval "report=\\${{$#}}"; echo '{{"files": {{}}}}' > "$report" ;;
   *"import xdist"*) [ ! -e no-xdist ] || exit 1 ;;
   *"-m pytest"*) echo "$*" > pytest-args.txt
-    env | grep -E '^(MY_LIVE|MY_OTHER|KEPT|PYTEST_ADDOPTS|PYTEST_XDIST_AUTO_NUM_WORKERS)=' > seen.txt ;;
+    env | grep -E '^(MY_LIVE|MY_OTHER|KEPT|PYTEST_(ADDOPTS|DISABLE_PLUGIN_AUTOLOAD|XDIST_AUTO_NUM_WORKERS))=' \\
+      > seen.txt ;;
 esac
 exit 0
 """
@@ -124,6 +125,7 @@ def run_hook(repo: Path) -> subprocess.CompletedProcess[str]:
         "MY_OTHER": "1",
         "KEPT": "1",
         "PYTEST_ADDOPTS": "-x",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
         "PYTEST_XDIST_AUTO_NUM_WORKERS": "1",
     }
     return subprocess.run(["sh", ".githooks/pytest"], cwd=repo, env=env, check=False, capture_output=True, text=True)
