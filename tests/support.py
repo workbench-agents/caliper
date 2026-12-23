@@ -1,5 +1,6 @@
 import json
 import os
+import shutil
 import stat
 import subprocess
 import sys
@@ -35,6 +36,28 @@ def clear_git_variables(monkeypatch: pytest.MonkeyPatch) -> None:
     # would then act on the real repo.
     for name in [n for n in os.environ if n.startswith("GIT_")]:
         monkeypatch.delenv(name)
+
+
+def isolate_git(monkeypatch: pytest.MonkeyPatch, config: Path) -> None:
+    """Keep git off the machine's own config; `config`, which this writes, stands in for the user's."""
+    clear_git_variables(monkeypatch)
+    # No sample hooks in a new repo and no upkeep after a commit or a fetch: both cost time and no test needs them.
+    config.write_text("[init]\n\ttemplateDir =\n[maintenance]\n\tauto = false\n[gc]\n\tauto = 0\n", encoding="utf-8")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(config))
+    monkeypatch.setenv("GIT_CONFIG_NOSYSTEM", "1")
+    for role in ("AUTHOR", "COMMITTER"):
+        monkeypatch.setenv(f"GIT_{role}_NAME", "test")
+        monkeypatch.setenv(f"GIT_{role}_EMAIL", "test@example.com")
+
+
+def copy_repos(template: Path, to: Path) -> None:
+    """A copy of the git repos in `template`, in `to`. The paths git keeps in them, of a remote or a worktree, are
+    moved along, so the copy never reaches the template."""
+    shutil.copytree(template, to, symlinks=True, dirs_exist_ok=True)
+    for pattern in ("*/config", "*/.git/config", "*/.git", "*/worktrees/*/gitdir"):
+        for path in to.glob(pattern):
+            if path.is_file():
+                path.write_text(path.read_text().replace(str(template), str(to)))
 
 
 @dataclass
