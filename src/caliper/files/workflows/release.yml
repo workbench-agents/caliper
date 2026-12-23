@@ -48,7 +48,7 @@ jobs:
       # it reads no cache a PR's run could have written, and GH_TOKEN reaches only the steps below that call gh.
       # caliper @caliper.version@ runs at the commit of its tag, which caliper's ruleset protect-release-tags
       # keeps from moving.
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
           enable-cache: false
       # Waits for the tests first: once they fail or do not finish, it refuses before it writes, and a rerun
