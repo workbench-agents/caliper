@@ -2089,16 +2089,14 @@ def test_ready_refuses_until_a_push_has_reached_the_pr(world: World) -> None:
     assert world.run("ready", "7")["ok"]
 
 
-def test_ready_refuses_a_pr_whose_branch_is_gone_from_origin(world: World) -> None:
-    branch = started(world)
-    world.open_pr(branch)
-    git(world.origin, "branch", "-D", branch)
+def test_ready_is_not_stopped_by_a_branch_that_gave_way_to_one_under_its_name(world: World) -> None:
+    world.open_pr(started(world))
+    git(world.origin, "branch", "topic", "main")
+    git(world.main, "fetch", "-q", "origin")
+    git(world.origin, "branch", "-D", "topic")
+    git(world.origin, "branch", "topic/part", "main")  # git cannot store it while the checkout still has topic
 
-    result = world.run("ready", "7")
-
-    assert result["error"] == "labels_run_unfinished"
-    assert "no commit" in result["message"]
-    assert world.gh.pr(100).draft
+    assert world.run("ready", "7")["ok"]
 
 
 def test_draft_does_not_wait_for_the_labels_run(world: World) -> None:

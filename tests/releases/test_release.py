@@ -3,6 +3,7 @@ import os
 import re
 import subprocess
 import sys
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -406,21 +407,42 @@ def test_a_release_branch_deleted_on_origin_since_the_checkout_is_made_again(wor
     assert world.ref("refs/heads/release") == bump
 
 
+def before_the_push(monkeypatch: pytest.MonkeyPatch, act: Callable[[], object]) -> None:
+    """Has `act` change origin once publish has fetched and checked everything: the notes are made last."""
+    notes = release.release_notes
+
+    def act_first(titles: list[str], previous: str | None) -> str:
+        act()
+        return notes(titles, previous)
+
+    monkeypatch.setattr(release, "release_notes", act_first)
+
+
+def test_a_tag_made_during_the_run_is_never_moved(world, monkeypatch):
+    before = world.land("feat: a feature (#1)")
+    bump = world.land("chore(release): 0.2.0 (#2)", version="0.2.0")
+    made = []
+    before_the_push(monkeypatch, lambda: made.append(world.tag_off_main("blueprint--v0.2.0")))
+
+    reply = world.publish(bump, before)
+
+    assert reply["error"] == "command_failed"
+    assert "git push" in reply["message"]
+    assert [world.ref("refs/tags/blueprint--v0.2.0")] == made
+    assert world.ref("refs/heads/release") is None
+
+
 def test_a_release_branch_moved_during_the_run_is_never_overwritten(world, monkeypatch):
     first = world.land("chore(release): 0.2.0 (#2)", version="0.2.0")
     assert world.publish(first, ZERO)["ok"]
     bump = world.land("chore(release): 0.3.0 (#3)", version="0.3.0")
     moved = git(world.origin, "commit-tree", "-p", first, "-m", "moved by hand", f"{first}^{{tree}}")
-    notes = release.release_notes
+    before_the_push(monkeypatch, lambda: git(world.origin, "update-ref", "refs/heads/release", moved))
 
-    def move_release(titles: list[str], previous: str | None) -> str:
-        git(world.origin, "update-ref", "refs/heads/release", moved)  # after the checks, before the push
-        return notes(titles, previous)
-
-    monkeypatch.setattr(release, "release_notes", move_release)
     reply = world.publish(bump, first)
 
     assert reply["error"] == "command_failed"
+    assert "git push" in reply["message"]
     assert world.ref("refs/heads/release") == moved
     assert world.tags() == ["blueprint--v0.2.0"]
 
