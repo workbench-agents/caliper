@@ -1697,6 +1697,13 @@ def test_finish_refuses_open_pr(world: World) -> None:
     assert world.worktree("7-work").exists()
 
 
+def test_finish_refuses_branch_without_pr(world: World) -> None:
+    started(world)
+
+    assert world.run("finish", "7", "--not-planned")["error"] == "branch_without_pr"
+    assert world.gh.issues[7] == ("OPEN", "")
+
+
 def test_finish_checks_every_branch_before_deleting_any(world: World) -> None:
     first = world.open_pr(started(world, "a"))
     first.state = "CLOSED"
@@ -1705,7 +1712,6 @@ def test_finish_checks_every_branch_before_deleting_any(world: World) -> None:
 
     assert world.run("finish", "7", "--not-planned")["error"] == "branch_without_pr"
     assert world.branches() == (["7-a", "7-b", "main"], ["7-a", "7-b", "main"])
-    assert world.gh.issues[7] == ("OPEN", "")
 
 
 def test_start_refuses_an_issue_with_open_sub_issues(world: World) -> None:

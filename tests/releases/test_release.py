@@ -177,9 +177,10 @@ def test_the_next_release_lists_the_titles_since_the_previous_tag_and_fast_forwa
 @pytest.mark.parametrize(
     ("version", "flags"),
     [
+        ("0.2.0", ["--prerelease", "--latest=false"]),
         ("0.10.3", ["--prerelease", "--latest=false"]),
         ("1.0.0", []),
-        ("10.0.0", []),
+        ("10.4.2", []),
     ],
 )
 def test_a_release_before_1_0_0_is_a_prerelease_and_never_latest(world, version, flags):
