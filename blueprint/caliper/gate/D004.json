@@ -1,7 +1,7 @@
 {
   "id": "D004.01",
   "title": "Each check runs on the repo's config alone",
-  "statement": "The hooks and .githooks/pytest clear git's GIT_* variables, PYTEST_ADDOPTS and COVERAGE_*, and point XDG_CONFIG_HOME at an empty folder, hiding user-level ruff, ty and uv config; .githooks/pytest also clears the variables [gate] unset names.",
+  "statement": "The hooks and .githooks/pytest clear git's GIT_* variables, PYTEST_ADDOPTS, PYTEST_DISABLE_PLUGIN_AUTOLOAD, PYTEST_XDIST_AUTO_NUM_WORKERS and COVERAGE_*, and point XDG_CONFIG_HOME at an empty folder, hiding user-level config; .githooks/pytest also clears the variables [gate] unset names.",
   "why": "A check that runs differently on a laptop and in CI passes in one and fails in the other (C4).",
   "topic": "interface"
 }

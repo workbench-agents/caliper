@@ -1,0 +1,7 @@
+{
+  "id": "D009.01",
+  "title": "The tests run in parallel where the repo has pytest-xdist",
+  "statement": ".githooks/pytest runs pytest with -n auto, a process for each core, when pytest-xdist is among the repo's own packages, and one test at a time when it is not. Settings such as how tests are spread go in pyproject.toml.",
+  "why": "One at a time, caliper's 871 tests took minutes on the user's Mac, who wants under one (#113). Installing the package is the switch, so a repo whose tests cannot run side by side leaves it out and needs no setting. Delegated.",
+  "topic": "interface"
+}

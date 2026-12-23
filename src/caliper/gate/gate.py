@@ -3,7 +3,8 @@
     caliper gate unset
 
 `unset` names the environment variables of the repo's own that .githooks/pytest clears before the tests, beside
-the ones every repo's gate clears (git's GIT_*, PYTEST_ADDOPTS, COVERAGE_*), which .githooks/isolate.sh holds.
+the ones every repo's gate clears (git's GIT_*, pytest's PYTEST_ADDOPTS, PYTEST_DISABLE_PLUGIN_AUTOLOAD and
+PYTEST_XDIST_AUTO_NUM_WORKERS, COVERAGE_*), which .githooks/isolate.sh holds.
 
     [gate]
     unset = ["BLUEPRINT_LIVE"]   # a variable that turns on a test run by hand only

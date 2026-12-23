@@ -25,7 +25,7 @@ Or install it as a tool with `uv tool install`. Not both a tool and the plugin: 
 
 `/caliper:init` walks you through these steps, and the GitHub settings after them (labels, merge settings, the rulesets). By hand:
 
-The repo must be a git repo with a GitHub remote, a GitHub Project of the account that owns it (a user or an organization), and a uv project: the gate runs ruff, ty, pytest and coverage through `uv run --locked`. If it is not one yet, run `uv init` and `uv add --dev ruff ty pytest coverage` first, and put their settings in `pyproject.toml`, as [caliper's own](../pyproject.toml) does.
+The repo must be a git repo with a GitHub remote, a GitHub Project of the account that owns it (a user or an organization), and a uv project: the gate runs ruff, ty, pytest and coverage through `uv run --locked`. If it is not one yet, run `uv init` and `uv add --dev ruff ty pytest pytest-xdist coverage` first, and put their settings in `pyproject.toml`, as [caliper's own](../pyproject.toml) does.
 
 1. Copy [`.caliper.example.toml`](../.caliper.example.toml) to `.caliper.toml` at the root of the repo, and fill it in.
 2. Run `caliper repo setup` from inside the repo. It writes the hooks, the workflows, the issue forms, the PR template and the contracts, pins its version in `.caliper.toml`, and points git at `.githooks/`. Commit what it wrote.
@@ -46,6 +46,12 @@ uvx --from git+https://github.com/workbench-agents/caliper@caliper--v<version> c
 ```
 
 The hooks and workflows run the pinned version through `uvx`, so each checkout runs its own pin.
+
+`.githooks/pytest` runs the tests in parallel in a repo that has pytest-xdist among its packages, with a process for each core whatever `-n` its `addopts` sets. A repo without it keeps running them one at a time. To change that:
+
+1. `uv add --dev pytest-xdist`. `.githooks/pytest` then runs a process for each core.
+2. Under `[tool.coverage.run]` in `pyproject.toml`, set `patch = ["subprocess"]` and `parallel = true`, or the lines the tests run in those processes are not counted.
+3. The tests of one file may now run in several processes at once, in any order. Tests that share something, such as a port or a fixed path, break; `addopts = "--dist loadfile"` under `[tool.pytest.ini_options]` keeps each file's tests in one process. If they still break, take pytest-xdist and that `--dist` line out again: without the package, pytest refuses the option.
 
 caliper's own repo runs on its last release too: a change to what caliper ships reaches its hooks and workflows when the next release is pinned here.
 

@@ -91,7 +91,10 @@ FAKE_UV = """#!/bin/sh
 # In place of the tests, prints the variables they would see.
 case "$*" in
   *"coverage json"*) eval "report=\\${{$#}}"; echo '{{"files": {{}}}}' > "$report" ;;
-  *"-m pytest"*) env | grep -E '^(MY_LIVE|MY_OTHER|KEPT|PYTEST_ADDOPTS)=' > seen.txt ;;
+  *"import xdist"*) [ ! -e no-xdist ] || exit 1 ;;
+  *"-m pytest"*) echo "$*" > pytest-args.txt
+    env | grep -E '^(MY_LIVE|MY_OTHER|KEPT|PYTEST_(ADDOPTS|DISABLE_PLUGIN_AUTOLOAD|XDIST_AUTO_NUM_WORKERS))=' \\
+      > seen.txt ;;
 esac
 exit 0
 """
@@ -122,6 +125,8 @@ def run_hook(repo: Path) -> subprocess.CompletedProcess[str]:
         "MY_OTHER": "1",
         "KEPT": "1",
         "PYTEST_ADDOPTS": "-x",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "PYTEST_XDIST_AUTO_NUM_WORKERS": "1",
     }
     return subprocess.run(["sh", ".githooks/pytest"], cwd=repo, env=env, check=False, capture_output=True, text=True)
 
@@ -133,6 +138,21 @@ def test_the_hook_clears_the_variables_the_table_names_and_keeps_the_rest(hooked
 
     assert result.returncode == 0, result.stderr
     assert (hooked / "seen.txt").read_text().split() == ["KEPT=1"]
+
+
+def test_the_hook_runs_the_tests_in_parallel_where_the_repo_has_pytest_xdist(hooked: Path) -> None:
+    write(hooked, "unset = []\n")
+
+    assert run_hook(hooked).returncode == 0
+    assert (hooked / "pytest-args.txt").read_text().endswith("-m pytest -n auto\n")
+
+
+def test_the_hook_runs_the_tests_one_at_a_time_in_a_repo_without_pytest_xdist(hooked: Path) -> None:
+    write(hooked, "unset = []\n")
+    (hooked / "no-xdist").touch()
+
+    assert run_hook(hooked).returncode == 0
+    assert (hooked / "pytest-args.txt").read_text().endswith("-m pytest\n")
 
 
 def test_the_hook_stops_before_the_tests_on_a_bad_table(hooked: Path) -> None:
