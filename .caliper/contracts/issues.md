@@ -1,4 +1,4 @@
-<!-- caliper 0.11.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line. -->
+<!-- caliper 0.11.1 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line. -->
 # Contract: the issue flow
 
 How work moves from an issue to a merged PR on GitHub: branches, worktrees, the board, and the PR's state. Each rule: claim, how it is enforced, and the records that hold its reasons.
