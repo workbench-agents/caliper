@@ -1,5 +1,5 @@
 #!/bin/sh
-# caliper 0.9.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# caliper 0.10.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
 # The format, lint and type checks a commit must pass (.caliper/contracts/gate.md C4). CI runs this same file.
 . "$(dirname "$0")/isolate.sh"
 echo "== ruff format"
