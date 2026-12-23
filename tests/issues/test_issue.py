@@ -2089,6 +2089,18 @@ def test_ready_refuses_until_a_push_has_reached_the_pr(world: World) -> None:
     assert world.run("ready", "7")["ok"]
 
 
+def test_ready_refuses_a_pr_whose_branch_is_gone_from_origin(world: World) -> None:
+    branch = started(world)
+    world.open_pr(branch)
+    git(world.origin, "branch", "-D", branch)
+
+    result = world.run("ready", "7")
+
+    assert result["error"] == "labels_run_unfinished"
+    assert "no commit" in result["message"]
+    assert world.gh.pr(100).draft
+
+
 def test_draft_does_not_wait_for_the_labels_run(world: World) -> None:
     pr = world.open_pr(started(world))
     world.gh.runs[pr.head] = ["in_progress"]

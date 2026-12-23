@@ -87,8 +87,15 @@ class World:
         write_settings(clone)  # untracked, so the titles on main are only the ones a test lands
         return clone
 
-    def publish(self, commit: str, before: str) -> dict:
-        return execute(["publish", commit, "--before", before], self.checkout(), self.tests, self.clock)
+    def publish(self, commit: str, before: str, checkout: Path | None = None) -> dict:
+        """`checkout` is one made earlier, so origin can have changed since, as while a run waits for the tests."""
+        return execute(["publish", commit, "--before", before], checkout or self.checkout(), self.tests, self.clock)
+
+    def tag_off_main(self, tag: str) -> str:
+        """A tag on a commit no branch has, so that only a fetch of every tag brings it."""
+        sha = git(self.origin, "commit-tree", "-m", "not on main", "main^{tree}")
+        git(self.origin, "tag", tag, sha)
+        return sha
 
     def ref(self, name: str) -> str | None:
         out = git(self.origin, "for-each-ref", "--format=%(objectname)", name)
@@ -98,10 +105,11 @@ class World:
         return git(self.origin, "tag", "--list").split()
 
     def refuse_pushes_to(self, ref: str) -> None:
+        # The hook `update` judges each ref on its own, so the others of the same push go through unless it is atomic.
         hooks = self.tmp / "origin-hooks"
         hooks.mkdir()
-        hook = hooks / "pre-receive"
-        hook.write_text(f'#!/bin/sh\nwhile read -r old new ref; do [ "$ref" = {ref} ] && exit 1; done\nexit 0\n')
+        hook = hooks / "update"
+        hook.write_text(f'#!/bin/sh\n[ "$1" != {ref} ]\n')
         hook.chmod(0o755)
         git(self.origin, "config", "core.hooksPath", str(hooks))
 
@@ -371,6 +379,63 @@ def test_a_tag_at_another_commit_is_refused_and_nothing_is_pushed(world):
     assert "Raise the version" in reply["hint"]
     assert world.ref("refs/tags/blueprint--v0.2.0") == old
     assert world.ref("refs/heads/release") is None
+
+
+def test_a_tag_made_on_origin_since_the_checkout_is_seen(world):
+    before = world.land("feat: a feature (#1)")
+    bump = world.land("chore(release): 0.2.0 (#2)", version="0.2.0")
+    checkout = world.checkout()
+    tagged = world.tag_off_main("blueprint--v0.2.0")
+
+    reply = world.publish(bump, before, checkout)
+
+    assert reply["error"] == "tag_elsewhere"
+    assert world.ref("refs/tags/blueprint--v0.2.0") == tagged
+
+
+def test_a_release_branch_deleted_on_origin_since_the_checkout_is_made_again(world):
+    bump = world.land("chore(release): 0.2.0 (#2)", version="0.2.0")
+    assert world.publish(bump, ZERO)["ok"]
+    checkout = world.checkout()
+    git(world.origin, "branch", "-D", "release")
+
+    reply = world.publish(bump, ZERO, checkout)
+
+    assert reply["ok"] is True, reply
+    assert reply["branch_action"] == "created"
+    assert world.ref("refs/heads/release") == bump
+
+
+def test_a_release_branch_moved_during_the_run_is_never_overwritten(world, monkeypatch):
+    first = world.land("chore(release): 0.2.0 (#2)", version="0.2.0")
+    assert world.publish(first, ZERO)["ok"]
+    bump = world.land("chore(release): 0.3.0 (#3)", version="0.3.0")
+    moved = git(world.origin, "commit-tree", "-p", first, "-m", "moved by hand", f"{first}^{{tree}}")
+    notes = release.release_notes
+
+    def move_release(titles: list[str], previous: str | None) -> str:
+        git(world.origin, "update-ref", "refs/heads/release", moved)  # after the checks, before the push
+        return notes(titles, previous)
+
+    monkeypatch.setattr(release, "release_notes", move_release)
+    reply = world.publish(bump, first)
+
+    assert reply["error"] == "command_failed"
+    assert world.ref("refs/heads/release") == moved
+    assert world.tags() == ["blueprint--v0.2.0"]
+
+
+def test_the_notes_name_a_merge_and_not_the_commits_it_brings(world):
+    git(world.dev, "switch", "-q", "-c", "side")
+    git(world.dev, "commit", "-q", "--allow-empty", "-m", "feat: on the side")
+    git(world.dev, "switch", "-q", "main")
+    git(world.dev, "merge", "-q", "--no-ff", "-m", "fix: the merge (#1)", "side")
+    bump = world.land("chore(release): 0.2.0 (#2)", version="0.2.0")
+
+    reply = world.publish(bump, ZERO)
+
+    assert "the merge (#1)" in reply["notes"]
+    assert "on the side" not in reply["notes"]
 
 
 def test_a_release_branch_that_diverged_from_main_is_refused_and_nothing_is_pushed(world):
@@ -892,6 +957,7 @@ def test_a_run_stopped_while_starting_its_issue_is_finished_by_the_next_run(worl
     assert hub.status == {n: "In Progress"}
     worktree = Path(reply["worktree"])
     assert git(worktree, "branch", "--show-current") == f"{n}-release-0-2-1"
+    assert git(worktree, "config", "core.hooksPath") == ".githooks"
 
 
 def test_a_stopped_run_whose_worktree_path_is_taken_is_refused(world, hub, monkeypatch):
@@ -1017,6 +1083,25 @@ def test_a_tag_off_main_for_the_next_version_is_refused(world, hub):
     assert "blueprint--v0.2.1" in reply["message"]
     assert "--level" in reply["hint"]
     assert hub.calls == []
+
+
+def test_a_tag_made_on_origin_since_the_last_fetch_is_seen(world, hub):
+    released(world, "0.2.0")
+    change_plugin(world, "fix: a (#5)")
+    user_checkout(world)
+    world.tag_off_main("blueprint--v0.2.1")
+
+    assert prepare(world, hub)["error"] == "tag_exists"
+    assert hub.calls == []
+
+
+def test_what_landed_on_main_since_the_last_fetch_is_released(world, hub):
+    released(world, "0.2.0")
+    change_plugin(world, "fix: a (#5)")
+    user_checkout(world)
+    change_plugin(world, "feat: b (#6)")
+
+    assert prepare(world, hub)["version"] == "0.3.0"
 
 
 @pytest.mark.parametrize("version", ["0.2", "v0.2.0"])
