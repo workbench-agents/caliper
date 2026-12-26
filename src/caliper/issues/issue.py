@@ -1052,7 +1052,7 @@ def set_in_review(c: ReviewContext) -> None:
     c.result["status"] = "In Review"
 
 
-# In Review means the PR was reviewed and waits on the user (E5): it is ready and labelled.
+# In Review means the PR was reviewed and only its merge is left (E5): it is ready and labelled.
 READY: list[Step[ReviewContext]] = [
     Step("the issue is open", check=issue_is_open),
     Step("no other session holds it", check=no_other_session_holds_it),
