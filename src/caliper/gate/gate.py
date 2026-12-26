@@ -1,4 +1,4 @@
-"""The repo's own settings for the Python gate (.caliper/contracts/gate.md C4): the table `[gate]` in .caliper.toml.
+"""The repo's own settings for the Python gate (caliper's contract gate, C4): the table `[gate]` in .caliper.toml.
 
     caliper gate unset
 

@@ -1,5 +1,5 @@
 {
-  "description": "Loads caliper's contracts, the repo's .caliper/CONTRACTS.md and the files it names, into every session (on startup, resume, clear, compact and fork) and every subagent, in five slots under Claude Code's cap on a hook's text, unless the repo's CLAUDE.md still imports their index. At the start of a session, it also warns when something caliper needs is missing: uv, git and its identity, gh and its login, and, in a repo that uses caliper, git's hooks path, a caliper on the PATH at another version than the pin, and the gh token's project scope; and, in a repo pinned behind the newest caliper release, says so and tells Claude how the repo moves to it. Says nothing when all is well.",
+  "description": "Loads caliper's contracts, those of the version the repo pins, into every session (on startup, resume, clear, compact and fork) and every subagent, in five slots under Claude Code's cap on a hook's text. They come from the user's cache, which the first session on a version fills; a repo pinned to a version that wrote them into .caliper/ loads them from there, unless its CLAUDE.md imports their index. At the start of a session, it also warns when something caliper needs is missing: uv, git and its identity, gh and its login, and, in a repo that uses caliper, git's hooks path, a caliper on the PATH at another version than the pin, and the gh token's project scope; and, in a repo pinned behind the newest caliper release, says so and tells Claude how the repo moves to it. Says nothing when all is well.",
   "hooks": {
     "SessionStart": [
       {
@@ -24,7 +24,7 @@
               "1",
               "5"
             ],
-            "timeout": 10
+            "timeout": 60
           },
           {
             "type": "command",
@@ -34,7 +34,7 @@
               "2",
               "5"
             ],
-            "timeout": 10
+            "timeout": 60
           },
           {
             "type": "command",
@@ -44,7 +44,7 @@
               "3",
               "5"
             ],
-            "timeout": 10
+            "timeout": 60
           },
           {
             "type": "command",
@@ -54,7 +54,7 @@
               "4",
               "5"
             ],
-            "timeout": 10
+            "timeout": 60
           },
           {
             "type": "command",
@@ -64,7 +64,7 @@
               "5",
               "5"
             ],
-            "timeout": 10
+            "timeout": 60
           }
         ]
       }
@@ -80,7 +80,7 @@
               "1",
               "5"
             ],
-            "timeout": 10
+            "timeout": 60
           },
           {
             "type": "command",
@@ -90,7 +90,7 @@
               "2",
               "5"
             ],
-            "timeout": 10
+            "timeout": 60
           },
           {
             "type": "command",
@@ -100,7 +100,7 @@
               "3",
               "5"
             ],
-            "timeout": 10
+            "timeout": 60
           },
           {
             "type": "command",
@@ -110,7 +110,7 @@
               "4",
               "5"
             ],
-            "timeout": 10
+            "timeout": 60
           },
           {
             "type": "command",
@@ -120,7 +120,7 @@
               "5",
               "5"
             ],
-            "timeout": 10
+            "timeout": 60
           }
         ]
       }

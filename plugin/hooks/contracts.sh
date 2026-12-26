@@ -8,10 +8,12 @@
 # starting "## ") and under BUDGET bytes. The parts arrive in no fixed order; the rules do not depend on order. When
 # there are more parts than slots, the last slot says which were not loaded.
 #
-# The contracts are the repo's .caliper/CONTRACTS.md, with each "@<path>" line replaced by that file under .caliper/,
-# and the mark line caliper writes on each file dropped. Outside a repo that has .caliper/CONTRACTS.md it prints nothing.
-# It needs only sh, git and awk. A repo whose CLAUDE.md still imports the index gets nothing here, so the contracts
-# never load twice while a repo moves off that line.
+# The contracts are those of the version the repo pins in .caliper.toml. They are read from the user's cache, a folder
+# for each version, which `caliper contract write` fills the first time (blueprint/caliper/plugin). A repo pinned to a
+# version that wrote them into the repo still has .caliper/CONTRACTS.md, and they load from there; when its CLAUDE.md
+# also imports that index, this prints nothing, so they never load twice. In the index each "@<path>" line is replaced
+# by that file, and the mark line caliper wrote on each file is dropped. When they cannot be loaded, the first slot says
+# so. Outside a repo with .caliper.toml it prints nothing.
 export LC_ALL=C
 INDEX=.caliper/CONTRACTS.md
 NAME="caliper's contracts"
@@ -21,9 +23,11 @@ BUDGET=9000
 event=$1 slot=$2 slots=$3
 cat >/dev/null  # the hook's input, not needed
 
+here=$(dirname -- "$0")
+. "$here/../lib/pin.sh"
 dir=${CLAUDE_PROJECT_DIR:-$(pwd)}
 root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
-[ -f "$root/$INDEX" ] || exit 0
+[ -f "$root/.caliper.toml" ] || exit 0
 # A memory file that imports the index: an "@" path to it, outside a code block, read from the file's own folder.
 imports() {
   [ -f "$1" ] && awk -v want="$2" '
@@ -33,12 +37,51 @@ imports() {
     END { exit !found }
   ' "$1"
 }
-imports "$root/CLAUDE.md" "$INDEX" || imports "$root/CLAUDE.local.md" "$INDEX" ||
-  imports "$root/.claude/CLAUDE.md" "../$INDEX" && exit 0
-base=$(dirname -- "$root/$INDEX")
 
-# The index, with each "@<path>" line replaced by that file under .caliper/ and caliper's mark lines dropped. A path
-# that leaves .caliper/ or names no readable file is not loaded, and a line says so. Carriage returns and control characters
+# Says in the first slot that the contracts were not loaded, and why; the other slots say nothing. Only ASCII is kept:
+# a tool's output may not be UTF-8, or may be cut inside a character.
+fail() {
+  [ "$slot" = 1 ] || exit 0
+  printf '%s' "caliper's contracts, the rules of this repo's tooling, were not loaded into this session: $1 Tell the user." |
+    tr -d '\000-\010\013-\037\200-\377' | awk -v event="$event" -v RS='\001' '{
+      gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); gsub(/\n/, "\\n")
+      printf "{\"hookSpecificOutput\": {\"hookEventName\": \"%s\", \"additionalContext\": \"%s\"}}\n", event, $0
+    }'
+  exit 0
+}
+
+# Every file the index names is there: a cache some cleaner went through is written again.
+complete() {
+  [ -f "$index" ] || return 1
+  missing=$(tr -d '\r' <"$index" | sed -n 's/^@[[:space:]]*//p' | sed 's/[[:space:]]*$//' |
+    while IFS= read -r path; do [ -f "$folder/$path" ] || echo "$path"; done)
+  [ -z "$missing" ]
+}
+
+# A repo on a version before 0.12.0 holds its contracts, marked. An index without the mark is the repo's own file.
+if [ -f "$root/$INDEX" ] && sed 1q "$root/$INDEX" | grep -qF "$MARK"; then
+  imports "$root/CLAUDE.md" "$INDEX" || imports "$root/CLAUDE.local.md" "$INDEX" ||
+    imports "$root/.claude/CLAUDE.md" "../$INDEX" && exit 0
+  index=$root/$INDEX
+  shown=$INDEX
+else
+  pin=$(read_pin "$root/.caliper.toml")
+  [ -n "$pin" ] || fail ".caliper.toml pins no version of caliper that the plugin can read; caliper repo setup writes the pin."
+  folder=$(cache_dir)/contracts/caliper--v$pin
+  index=$folder/CONTRACTS.md
+  shown=$index
+  if ! complete; then
+    reply=$(cd "$root" && "${CALIPER:-$here/../bin/caliper}" contract write "$folder" 2>&1 | head -c 3000)
+    complete || case $reply in
+      *'"error": "usage"'*) fail "caliper $pin is older than 0.12.0 and cannot give its contracts to this plugin; move the repo to a newer caliper." ;;
+    esac
+    complete || fail "caliper $pin did not write them into $folder. It printed: ${reply:-nothing}."
+  fi
+fi
+base=$(dirname -- "$index")
+
+# The index, with each "@<path>" line replaced by that file in its folder and caliper's mark lines dropped. A path
+# that leaves the folder or names no readable file is not loaded, and a line says so. Carriage returns and control characters
 # other than tab and newline are dropped, so the text is always valid JSON once escaped.
 body() {
   sed "1{/$MARK/d;}" "$1"
@@ -46,22 +89,22 @@ body() {
 }
 
 expand() {
-  body "$root/$INDEX" | while IFS= read -r line || [ -n "$line" ]; do
+  body "$index" | while IFS= read -r line || [ -n "$line" ]; do
     line=$(printf '%s' "$line" | tr -d '\r')
     case $line in
       @*)
         path=$(printf '%s' "${line#@}" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
         case /$path/ in
-          */../*) echo "(caliper: $path, named in $INDEX, leaves .caliper/ and was not loaded.)" ;;
+          */../*) echo "(caliper: $path, named in $shown, leaves its folder and was not loaded.)" ;;
           *) if [ -f "$base/$path" ] && [ -r "$base/$path" ]; then body "$base/$path"
-             else echo "(caliper: $path, named in $INDEX, could not be read and was not loaded.)"; fi ;;
+             else echo "(caliper: $path, named in $shown, could not be read and was not loaded.)"; fi ;;
         esac ;;
       *) printf '%s\n' "$line" ;;
     esac
   done | tr -d '\000-\010\013-\037'
 }
 
-expand | awk -v want="$slot" -v slots="$slots" -v budget="$BUDGET" -v event="$event" -v name="$NAME" -v idx="$INDEX" '
+expand | awk -v want="$slot" -v slots="$slots" -v budget="$BUDGET" -v event="$event" -v name="$NAME" -v idx="$shown" '
   function flush() { if (cur != "") { parts[++n] = cur; cur = "" } }
   function add(block,   room) {
     # A rule goes whole into the next part when it fits one; a rule larger than a part fills parts as it goes.

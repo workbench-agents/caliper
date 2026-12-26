@@ -1,4 +1,4 @@
-"""File a phase and reorder the phases (.caliper/contracts/issue-forms.md I3).
+"""File a phase and reorder the phases (caliper's contract issue-forms, I3).
 
     caliper phase new [--before <phase>]            the phase as JSON on standard input:
                                                     {"name": "...", "goal": "...", "done_when": ["...", ...]}

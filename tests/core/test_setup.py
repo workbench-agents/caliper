@@ -51,7 +51,6 @@ def test_what_it_writes_covers_each_piece(repo: Path) -> None:
         ".github/workflows/tests.yml",
         ".github/ISSUE_TEMPLATE/ask.yml",
         ".github/pull_request_template.md",
-        ".caliper/contracts/core.md",
     ):
         assert (repo / target).is_file(), target
 
@@ -314,19 +313,77 @@ def test_a_file_that_is_not_text_is_left_alone(repo: Path) -> None:
     assert blob.exists()
 
 
-def test_the_contracts_and_their_index_go_under_dot_caliper(repo: Path) -> None:
-    execute([], repo, "1.2.3")
+def old_contracts(repo: Path) -> None:
+    """The contracts as versions before 0.12.0 wrote them into the repo, committed."""
+    (repo / ".caliper" / "contracts").mkdir(parents=True)
+    for target in ("CONTRACTS.md", "contracts/core.md", "contracts/issues.md"):
+        (repo / ".caliper" / target).write_text(f"<!-- caliper 0.11.1 {MARK} -->\n# rules\n")
+    git(repo, "add", "-A")
+    git(repo, "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "chore: all", "--no-verify")
 
-    contracts = sorted(p.name for p in (repo / ".caliper" / "contracts").iterdir())
-    index = (repo / ".caliper" / "CONTRACTS.md").read_text()
-    imported = [line[1:] for line in index.splitlines() if line.startswith("@")]
-    assert imported  # the plugin's hooks load this file, and it names the rest
-    for path in imported:  # an import is read from the folder of the file that holds it
-        assert (repo / ".caliper" / path).is_file(), path
-    on_demand = [name for name in contracts if f"contracts/{name}" not in imported]
-    assert on_demand == ["issue-forms.md"]
-    assert ".caliper/contracts/issue-forms.md" in index
-    assert not (repo / "agent-contracts").exists()
+
+def test_it_writes_no_contracts_and_removes_the_ones_an_earlier_version_wrote(repo: Path) -> None:
+    execute([], repo, "1.2.3")
+    assert not (repo / ".caliper").exists()
+    old_contracts(repo)
+    old = [".caliper/contracts/core.md", ".caliper/contracts/issues.md", ".caliper/CONTRACTS.md"]
+
+    assert check(repo)["stale"] == old
+    assert execute([], repo, "1.2.3")["removed"] == old
+    assert not (repo / ".caliper").exists()
+    assert check(repo)["ok"] is True
+
+
+def test_a_contract_the_repo_made_its_own_is_kept(repo: Path) -> None:
+    old_contracts(repo)
+    own = repo / ".caliper" / "contracts" / "issues.md"
+    own.write_text("# my own\n")
+
+    assert execute([], repo, "1.2.3")["kept"] == [".caliper/contracts/issues.md"]
+    assert check(repo) == {"ok": True, "version": "1.2.3", "kept": [".caliper/contracts/issues.md"]}
+    assert own.read_text() == "# my own\n"
+
+
+def test_a_contract_with_uncommitted_changes_or_behind_a_link_is_never_removed(repo: Path, tmp_path: Path) -> None:
+    execute([], repo, "1.2.3")
+    old_contracts(repo)
+    core, issues = (repo / ".caliper" / "contracts" / name for name in ("core.md", "issues.md"))
+    core.write_text(core.read_text() + "edited\n")
+    outside = tmp_path / "outside.md"
+    outside.write_text(issues.read_text())
+    issues.unlink()
+    issues.symlink_to(outside)
+
+    result = execute([], repo, "1.2.3")
+
+    assert result["removed"] == [".caliper/CONTRACTS.md"]
+    assert result["kept"] == [".caliper/contracts/issues.md", ".caliper/contracts/core.md"]
+    assert core.read_text().endswith("edited\n")
+    assert issues.is_symlink()
+    assert check(repo)["stale"] == [".caliper/contracts/core.md"]
+
+
+def test_removing_the_contracts_says_to_update_the_plugin_first(repo: Path) -> None:
+    assert "note" not in execute([], repo, "1.2.3")
+    old_contracts(repo)
+    assert "Update the plugin before" in execute([], repo, "1.2.3")["note"]
+
+
+def test_a_move_down_links_the_older_version_first() -> None:
+    link = "compare/caliper--v0.9.0...caliper--v0.10.0"
+    assert setup.changes("0.10.0", "0.9.0").endswith(link)
+    assert setup.changes("0.9.0", "0.10.0").endswith(link)
+
+
+def test_a_move_to_another_version_says_where_to_read_what_changed(repo: Path) -> None:
+    assert "changes" not in execute([], repo, "1.2.3")
+    assert "changes" not in execute([], repo, "1.2.3")
+
+    result = execute([], repo, "1.3.0")
+
+    assert result["changes"] == (
+        "https://github.com/workbench-agents/caliper/compare/caliper--v1.2.3...caliper--v1.3.0"
+    )
 
 
 def test_the_repos_own_rules_are_never_touched_wherever_it_keeps_them(repo: Path) -> None:

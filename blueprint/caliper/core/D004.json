@@ -1,7 +1,7 @@
 {
   "id": "D004.01",
   "title": "The contracts' index is a shipped file, not generated",
-  "statement": ".caliper/CONTRACTS.md ships, marked, like the other files, and repo check finds it drifted like any other; no setting chooses which contracts it loads.",
+  "statement": "The index CONTRACTS.md ships like the contracts it names: it says which load in every session and which are read on demand. No setting chooses which contracts load.",
   "why": "Delegated. Once #56 moves the way-of-working rules out, every shipped rule describes caliper's own tooling, so all stay on and there is nothing to choose.",
   "topic": "data"
 }

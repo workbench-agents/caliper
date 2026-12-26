@@ -13,10 +13,8 @@ add() { problems="$problems
 # Claude Code sends the session's folder as "cwd" on standard input; without it, the hook's own.
 cwd=$(sed -n 's/.*"cwd"[[:space:]]*:[[:space:]]*"\([^"\\]*\)".*/\1/p' | head -n 1)
 [ -n "$cwd" ] && [ -d "$cwd" ] || cwd=$(pwd)
-case ${XDG_CACHE_HOME-} in
-  /*) cache=$XDG_CACHE_HOME/caliper ;;
-  *) cache=${HOME:-/tmp}/.cache/caliper ;;
-esac
+. "$(dirname -- "$0")/../lib/pin.sh"
+cache=$(cache_dir)
 
 case $(uname -s) in
   Darwin | Linux) ;;
@@ -47,11 +45,7 @@ if [ -f "$root/.caliper.toml" ]; then
     add "git does not run the repo's hooks, so commits go unchecked: run git config core.hooksPath .githooks in $root."
   fi
   # The pin, read as the plugin's caliper reads it.
-  pin=$(tr -d '\r' <"$root/.caliper.toml" | awk '
-    /^[ \t]*\[/ { inside = ($0 ~ /^[ \t]*\[[ \t]*"?caliper"?[ \t]*\][ \t]*(#.*)?$/); next }
-    inside && /^[ \t]*version[ \t]*=/ {
-      if (match($0, /["\047][0-9]+\.[0-9]+\.[0-9]+["\047]/)) { print substr($0, RSTART + 1, RLENGTH - 2); exit }
-    }')
+  pin=$(read_pin "$root/.caliper.toml")
   # A caliper ahead of the plugin's on the PATH runs whatever version it is: only one at another version than the
   # repo pins makes a command refuse.
   found=$(command -v caliper 2>/dev/null)
@@ -120,12 +114,12 @@ if [ -n "$update" ]; then
 }caliper: $update"
   context="${context:+$context
 }caliper: $update
-The user was shown this note when the session started. Moving to $latest rewrites the files caliper wrote into the repo, its contracts in .caliper/contracts/ among them, so when is the user's to decide: tell them once, where it fits, and do not set aside the task this session was started for, nor start the move unasked. When they say to move, that covers the issue, the commit, the push and the PR below; in the repo's main checkout:
+The user was shown this note when the session started. Moving to $latest rewrites the files caliper wrote into the repo and changes the contracts the plugin loads into its sessions, so when is the user's to decide: tell them once, where it fits, and do not set aside the task this session was started for, nor start the move unasked. When they say to move, that covers the issue, the commit, the push and the PR below; in the repo's main checkout:
 1. File a chore issue for it, as the repo's contracts say, and start it: caliper issue start <n> <slug>.
 2. In its worktree: uvx --from git+$SOURCE_URL@caliper--v$latest caliper repo setup
-3. Read git diff. Most files change only their first line, which names the caliper that wrote them, and the commit caliper runs at; read past those to the rest, .caliper/contracts/ above all, and the release notes ($SOURCE_URL/releases/tag/caliper--v$latest). Tell the user what the new version changes in the rules.
-4. If the repo's CLAUDE.md imports @.caliper/CONTRACTS.md, remove that line: the plugin's hooks load the contracts.
-5. Commit it all as chore: runs on caliper $latest, push, and open its PR as the repo's contracts say. Quote each changed rule in the PR's body: a change to .caliper/contracts/ or .claude/rules/ gets the label pr:contract-change and needs the user's approval of its wording."
+3. Read git diff. Most files change only their first line, which names the caliper that wrote them, and the commit caliper runs at; read past those to the rest. The contracts are not in the diff: read what changed in them, under src/caliper/files/contracts, at $SOURCE_URL/compare/caliper--v$pin...caliper--v$latest (setup's reply names it as changes), and the release notes ($SOURCE_URL/releases/tag/caliper--v$latest). Tell the user what the new version changes in the rules.
+4. If the repo's CLAUDE.md imports @.caliper/CONTRACTS.md, remove that line: setup removed the file, and the plugin's hooks load the contracts.
+5. Commit it all as chore: runs on caliper $latest, push, and open its PR as the repo's contracts say. Quote each changed rule in the PR's body, with the link: the user approves the rules' wording there."
 fi
 printf '{"systemMessage": "%s", "hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": "%s"}}\n' \
   "$(json "$message")" "$(json "$context")"

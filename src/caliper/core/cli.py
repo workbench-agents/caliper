@@ -1,4 +1,4 @@
-"""caliper, a repo's own tooling (.caliper/contracts/core.md E2): `caliper <noun> <verb>`, each noun sent to its piece.
+"""caliper, a repo's own tooling (caliper's contract core, E2): `caliper <noun> <verb>`, each noun sent to its piece.
 
     caliper                               lists the commands
     caliper issue <verb> ...              caliper.issues.issue (E4, E5)
@@ -9,6 +9,7 @@
     caliper pr check <n>                  caliper.releases.commits: a PR's title and commits (E7, E8), for CI
     caliper release prepare|publish       caliper.releases.release (E8)
     caliper gate unset|uncovered          caliper.gate (C4), for .githooks/pytest
+    caliper contract write|show           caliper.core.contract (E2): the contracts, for the plugin's hooks and to read
     caliper repo setup                    caliper.core.setup: writes the files a repo holds itself
     caliper repo check                    caliper.core.setup: those files are as the pinned version writes them
 
@@ -28,7 +29,7 @@ from importlib.metadata import version as installed_version
 from pathlib import Path
 from typing import Any
 
-from caliper.core import settings, setup
+from caliper.core import contract, settings, setup
 from caliper.gate import gate, uncovered
 from caliper.issues import issue, phase, place, project
 from caliper.releases import commits, release
@@ -51,6 +52,7 @@ COMMANDS = {
     "pr": ["check <n>"],
     "release": ["prepare [--level patch|minor|major]", "publish <commit> --before <sha>"],
     "gate": ["unset", "uncovered <coverage.json>"],
+    "contract": ["write <folder>", "show <name>"],
     "repo": ["setup", "check"],
 }
 
@@ -99,6 +101,7 @@ ROUTES: dict[str, Callable[[str, list[str], Path], dict[str, Any]]] = {
         release.execute(argv, cwd) if (argv := release_argv(verb, rest)) is not None else usage("unknown arguments")
     ),
     "gate": gate_argv,
+    "contract": lambda verb, rest, cwd: contract.execute([verb, *rest], cwd, version()),
     "repo": lambda verb, rest, cwd: setup.execute(rest, cwd, version(), check=verb == "check"),
 }
 

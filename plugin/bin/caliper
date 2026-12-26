@@ -15,17 +15,14 @@ command -v uvx >/dev/null 2>&1 ||
   refuse environment "uv is not installed or not on the path." \
     "Tell the user to install uv (https://docs.astral.sh/uv/), then run the command again."
 
-# The pin of the first .caliper.toml from here up: the version key of its [caliper] table. caliper itself checks
-# the file; this only picks the release to run. [ \t] rather than a character class, for old awks.
+. "$(dirname -- "$0")/../lib/pin.sh"
+
+# The pin of the first .caliper.toml from here up.
 pin=
 dir=$(pwd -P)
 while :; do
   if [ -f "$dir/.caliper.toml" ]; then
-    pin=$(tr -d '\r' <"$dir/.caliper.toml" | awk '
-      /^[ \t]*\[/ { inside = ($0 ~ /^[ \t]*\[[ \t]*"?caliper"?[ \t]*\][ \t]*(#.*)?$/); next }
-      inside && /^[ \t]*version[ \t]*=/ {
-        if (match($0, /["\047][0-9]+\.[0-9]+\.[0-9]+["\047]/)) { print substr($0, RSTART + 1, RLENGTH - 2); exit }
-      }')
+    pin=$(read_pin "$dir/.caliper.toml")
     break
   fi
   [ "$dir" = / ] && break
@@ -37,10 +34,7 @@ done
 # With no pin, the latest release runs, from the branch release, which uv fetches each time.
 ref=release
 if [ -n "$pin" ]; then
-  case ${XDG_CACHE_HOME-} in
-    /*) cache=$XDG_CACHE_HOME/caliper ;;
-    *) cache=$HOME/.cache/caliper ;;
-  esac
+  cache=$(cache_dir)
   ref=$(cat "$cache/caliper--v$pin" 2>/dev/null) || ref=
   case $ref in
     [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]*) ;;

@@ -1,4 +1,4 @@
-"""Make a release of the project (.caliper/contracts/releases.md E8), as `[release]` in .caliper.toml describes it.
+"""Make a release of the project (caliper's contract releases, E8), as `[release]` in .caliper.toml describes it.
 
     caliper release prepare [--level patch|minor|major]
     caliper release publish <commit> --before <sha>

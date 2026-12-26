@@ -1,0 +1,7 @@
+{
+  "id": "D020.01",
+  "title": "repo setup removes the contracts earlier versions wrote",
+  "statement": "repo setup removes the marked files in .caliper/ that git has committed as they are, and the folders left empty; repo check calls a marked one left behind drift. One without the mark is kept and named, though the hooks never load it. Delegated (U4).",
+  "why": "A repo moves to the version without the copies with the one command it moves with every time, and loses nothing it made its own (#140).",
+  "topic": "interface"
+}

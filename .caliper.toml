@@ -1,4 +1,4 @@
-# The root of a repo that caliper acts on, and the repo's settings for its tooling (.caliper/contracts/core.md E2).
+# The root of a repo that caliper acts on, and the repo's settings for its tooling (caliper's contract core, E2).
 
 # The facts several pieces of the tooling read.
 [repo]
@@ -11,7 +11,7 @@ name = "caliper"  # tags are caliper--v<version>, releases are titled "caliper <
 paths = ["src", "plugin"]  # the project: a feat or fix changes it, and a release needs a change in it
 version = { file = "pyproject.toml", key = "project.version" }
 
-# The Python gate's own settings (.caliper/contracts/gate.md C4).
+# The Python gate's own settings (caliper's contract gate, C4).
 [gate]
 unset = []
 

@@ -30,7 +30,7 @@ required-version = ">=0.13.6,<0.14"
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
-# .githooks/pytest runs the tests under coverage (.caliper/contracts/gate.md C4). The processes the tests start are
+# .githooks/pytest runs the tests under coverage (caliper's contract gate, C4). The processes the tests start are
 # measured too (patch); a file at 0% is refused by caliper gate uncovered, which coverage cannot do.
 [tool.coverage.run]
 source = ["src"]

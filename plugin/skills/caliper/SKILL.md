@@ -5,7 +5,7 @@ description: "How to work in a repo that uses caliper (a `.caliper.toml` at its 
 
 # Working with caliper
 
-caliper is a repo's own tooling: every change starts from an issue on the repo's GitHub Project and lands through a reviewed PR, commits are Conventional Commits, a release is cut from their titles, and a Python gate (ruff, ty, pytest, coverage) runs the same way locally and in CI. A repo that uses it has `.caliper.toml` at its root, and caliper's rules in `.caliper/contracts/`: the plugin's hooks load them, through `.caliper/CONTRACTS.md`, into every session and subagent: follow them.
+caliper is a repo's own tooling: every change starts from an issue on the repo's GitHub Project and lands through a reviewed PR, commits are Conventional Commits, a release is cut from their titles, and a Python gate (ruff, ty, pytest, coverage) runs the same way locally and in CI. A repo that uses it has `.caliper.toml` at its root, and the plugin's hooks load the rules of the caliper version it pins into every session and subagent: follow them. The repo holds no copy; `caliper contract show <name>` prints one, such as `issue-forms`, which is read before filing an issue.
 
 `caliper` runs the release the repo pins in `.caliper.toml`. When a session starts, the plugin checks what caliper needs (uv, git, gh and its login, and in a caliper repo the token's project scope, the hooks path and a caliper at another version) and shows a note only when something is missing; help the user fix it first. It also says when a newer caliper release is out than the repo pins, with the steps to move to it: tell the user, and move only when they say so. Every command prints one JSON object: `{"ok": true, ...}`, or a refusal with `error`, `message` and a `hint` that says what to do instead. Follow the hint. `caliper` with no arguments lists the commands.
 
@@ -33,7 +33,7 @@ Use the skill `/caliper:init`: it walks the user through what the repo needs, fr
 
 ## Moving to another version
 
-`caliper` runs the pinned version, so it cannot move the pin. In a PR of its own, run the new version's setup, then commit what it changed:
+`caliper` runs the pinned version, so it cannot move the pin. In a PR of its own, run the new version's setup, then commit what it changed. The rules that changed are not in the diff: read them at the link its reply gives as `changes`, under `src/caliper/files/contracts/`, tell the user, and quote each in the PR's body:
 
 ```
 uvx --from git+https://github.com/workbench-agents/caliper@caliper--v<new version> caliper repo setup

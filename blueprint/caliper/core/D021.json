@@ -1,0 +1,7 @@
+{
+  "id": "D021.01",
+  "title": "A move's reply links the comparison of the two versions",
+  "statement": "When repo setup moves the pin from another version, its reply has changes, the GitHub comparison of the two tags. The agent reads the changed rules there and quotes them, with the link, in the body of the PR that moves the repo. Delegated (U4).",
+  "why": "The repo's own diff no longer shows a changed rule, and the user still approves the wording before it binds the repo (#140).",
+  "topic": "interface"
+}

@@ -1,7 +1,7 @@
 {
   "id": "D014.01",
   "title": "pr-labels.yml marks contract changes and drops the review label",
-  "statement": "On a push or reopen, pr-labels.yml removes pr:reviewed; it adds pr:contract-change while the PR edits .caliper/contracts/, its index or .claude/rules/. PR labels start with pr:.",
+  "statement": "On a push or reopen, pr-labels.yml removes pr:reviewed; it adds pr:contract-change while the PR edits .claude/rules/. PR labels start with pr:.",
   "why": "New commits were not reviewed, and a rule's wording needs the user's approval, so both show on the PR without anyone remembering (E5, blueprint PR 11).",
   "topic": "interface"
 }

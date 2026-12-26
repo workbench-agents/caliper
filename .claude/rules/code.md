@@ -1,10 +1,10 @@
 # Contract: agent ↔ code (caliper)
 
-caliper's own architecture, conventions and how it is tested. The rules it ships to every repo that uses it, this one included, are in `.caliper/contracts/`, by piece. Each rule: claim, why, and how it is enforced.
+caliper's own architecture, conventions and how it is tested. The rules it ships to every repo that uses it, this one included, are in `src/caliper/files/contracts/`, by piece; the caliper plugin loads the pinned version's into every session. Each rule: claim, why, and how it is enforced.
 
 ## P1. caliper is the package in `src/caliper`, a folder per piece
 
-- `src/caliper/` holds `core/` (the CLI, the settings, `repo setup`), `issues/` (`issue.py`, `project.py`, `phase.py`, `place.py`), `releases/` (`commits.py`, `release.py`) and `gate/` (`gate.py`, `uncovered.py`). A piece imports another through the package (`from caliper.core import settings`). `files/` holds what `caliper repo setup` writes into a repo, one folder for each place it goes. `plugin/` is the Claude Code plugin: `bin/caliper`, which runs the release a repo pins through uvx, and the skill `caliper`; it holds no code of caliper's, so it needs no version of its own, and Claude Code follows the branch `release` for updates.
+- `src/caliper/` holds `core/` (the CLI, the settings, `repo setup`), `issues/` (`issue.py`, `project.py`, `phase.py`, `place.py`), `releases/` (`commits.py`, `release.py`) and `gate/` (`gate.py`, `uncovered.py`). A piece imports another through the package (`from caliper.core import settings`). `files/` holds what `caliper repo setup` writes into a repo, one folder for each place it goes, and the contracts with their index, which the plugin loads and no repo holds. `plugin/` is the Claude Code plugin: `bin/caliper`, which runs the release a repo pins through uvx, and the skill `caliper`; it holds no code of caliper's, so it needs no version of its own, and Claude Code follows the branch `release` for updates.
 - tomlkit is the only dependency; another needs the user's approval. The dev tools are pinned in `uv.lock`.
 - **Why:** a piece with clear edges can move to a repo of its own when a repo wants it without the rest (workbench-agents/blueprint#337), and each dependency is a cost every repo that installs caliper pays.
 - **Enforced by:** nothing (judgement).
@@ -20,10 +20,10 @@ caliper's own architecture, conventions and how it is tested. The rules it ships
 - A test calls a piece's `execute` (or the CLI's) and asserts on the reply, against a temporary git repo and a fake GitHub, so it holds when the code behind the command is rearranged. The tests of `src/caliper/<piece>/<module>.py` are in `tests/<piece>/test_<module>.py`; a folder of tests holds only those, plus `__init__.py`, and `tests/` also `conftest.py` and `support.py`.
 - Every error code a change introduces a producer for gets a test that produces it. A hook or workflow caliper ships is tested where it can run locally, through the command it calls.
 - **Why:** the reply and the files `repo setup` writes are the contract every repo depends on; the internals are free to change.
-- **Enforced by:** the check `tests` (.caliper/contracts/gate.md C4). That a code has its test — nothing (judgement).
+- **Enforced by:** the check `tests` (caliper's contract gate, C4). That a code has its test — nothing (judgement).
 
 ## P4. A change to what caliper does updates the rules it ships in the same PR
 
-- A PR that changes a command, a hook, a workflow or a form caliper ships revises the rule in `src/caliper/files/contracts/` that describes it, and `caliper repo setup` then writes the new text into `.caliper/contracts/` here too.
+- A PR that changes a command, a hook, a workflow or a form caliper ships revises the rule in `src/caliper/files/contracts/` that describes it. This repo's sessions load the new text once it runs on the release that has it.
 - **Why:** a rule and the check that enforces it land together (level's U7), and a repo that moves to a new version gets both at once.
 - **Enforced by:** nothing (judgement); the review is where a stale rule is caught.
