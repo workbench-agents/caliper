@@ -7,6 +7,8 @@ from typing import Any
 
 import pytest
 
+from caliper.core import contract
+
 PLUGIN = Path(__file__).parents[3] / "plugin"
 HOOK = PLUGIN / "hooks" / "contracts.sh"
 MARK = (
@@ -14,14 +16,16 @@ MARK = (
 )
 
 
-def run(project: Path, event: str = "SessionStart", slot: int = 1, slots: int = 5) -> dict[str, Any] | None:
+def run(
+    project: Path, event: str = "SessionStart", slot: int = 1, slots: int = 5, env: dict[str, str] | None = None
+) -> dict[str, Any] | None:
     result = subprocess.run(
         [str(HOOK), event, str(slot), str(slots)],
         input="{}",
         capture_output=True,
         text=True,
         check=True,
-        env={"PATH": "/usr/bin:/bin", "CLAUDE_PROJECT_DIR": str(project)},
+        env={"PATH": "/usr/bin:/bin", "HOME": str(project), "CLAUDE_PROJECT_DIR": str(project), **(env or {})},
     )
     return json.loads(result.stdout) if result.stdout else None
 
@@ -34,10 +38,12 @@ def context(reply: dict[str, Any] | None) -> str:
 @pytest.fixture
 def repo(tmp_path: Path) -> Path:
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    (tmp_path / ".caliper.toml").write_text('[caliper]\nversion = "1.2.3"\n')
     return tmp_path
 
 
 def contracts(repo: Path, files: dict[str, bytes], index: str | None = None) -> None:
+    """The contracts in the repo, as versions before 0.12.0 wrote them."""
     folder = repo / ".caliper" / "contracts"
     folder.mkdir(parents=True)
     index = index if index is not None else "# index\n\n" + "".join(f"@contracts/{n}\n" for n in files)
@@ -50,9 +56,10 @@ def rule(n: int, size: int) -> bytes:
     return f"## E{n}. Rule {n}\n\n- {'z' * size}\n\n".encode()
 
 
-def test_outside_a_repo_with_contracts_it_says_nothing(tmp_path: Path, repo: Path) -> None:
+def test_outside_a_repo_that_uses_caliper_it_says_nothing(tmp_path: Path) -> None:
     assert run(tmp_path) is None
-    assert run(repo) is None
+    subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+    assert run(tmp_path) is None
 
 
 def test_the_contracts_load_whole_and_without_marks(repo: Path) -> None:
@@ -88,7 +95,7 @@ def test_a_path_that_leaves_caliper_or_cannot_be_read_says_so(repo: Path) -> Non
     text = context(run(repo))
     assert "## E1. Rule 1" in text
     assert "SECRET" not in text
-    assert "../../secret.md, named in .caliper/CONTRACTS.md, leaves .caliper/" in text
+    assert "../../secret.md, named in .caliper/CONTRACTS.md, leaves its folder" in text
     assert "contracts/missing.md, named in .caliper/CONTRACTS.md, could not be read" in text
 
 
@@ -148,13 +155,95 @@ def test_a_line_that_imports_nothing_does_not_silence_the_hook(repo: Path, memor
     assert "## E1. Rule 1" in context(run(repo))
 
 
-def test_the_contracts_caliper_ships_fit_the_slots(repo: Path) -> None:
-    shipped = Path(__file__).parents[3] / "src" / "caliper" / "files"
-    folder = repo / ".caliper" / "contracts"
-    folder.mkdir(parents=True)
-    (repo / ".caliper" / "CONTRACTS.md").write_text((shipped / "caliper" / "CONTRACTS.md").read_text())
-    for path in (shipped / "contracts").iterdir():
-        (folder / path.name).write_text(path.read_text())
-    texts = [context(r) for k in range(1, 6) if (r := run(repo, slot=k)) is not None]
+# The contracts of the pinned version, from the user's cache
+
+FAKE_CALIPER = """#!/bin/sh
+echo "$PWD: $*" >>"$LOG"
+[ -n "$FAIL" ] && { echo '{"ok": false, "error": "environment", "message": "no\\tuv"}'; exit 1; }
+mkdir -p "$3/contracts"
+printf '# index\\n\\n@contracts/a.md\\n' >"$3/CONTRACTS.md"
+printf '## E1. Rule 1\\n' >"$3/contracts/a.md"
+echo '{"ok": true, "written": true}'
+"""
+
+
+@pytest.fixture
+def cached(repo: Path, tmp_path_factory: pytest.TempPathFactory) -> tuple[Path, dict[str, str]]:
+    """The folder of version 1.2.3 in a cache of its own, and the environment that names it and a fake caliper."""
+    tools = tmp_path_factory.mktemp("tools")
+    (tools / "caliper").write_text(FAKE_CALIPER)
+    (tools / "caliper").chmod(0o755)
+    env = {"XDG_CACHE_HOME": str(tools / "cache"), "CALIPER": str(tools / "caliper"), "LOG": str(tools / "log")}
+    return tools / "cache" / "caliper" / "contracts" / "caliper--v1.2.3", env
+
+
+def test_the_pinned_contracts_are_written_once_and_loaded_from_the_cache(
+    repo: Path, cached: tuple[Path, dict[str, str]]
+) -> None:
+    folder, env = cached
+    for _ in range(2):
+        assert "## E1. Rule 1" in context(run(repo, env=env))
+    assert Path(env["LOG"]).read_text(encoding="utf-8") == f"{repo.resolve()}: contract write {folder}\n"
+    assert not (repo / ".caliper").exists()
+
+
+def test_with_no_absolute_xdg_cache_home_the_cache_is_under_home(
+    repo: Path, cached: tuple[Path, dict[str, str]]
+) -> None:
+    run(repo, env={**cached[1], "XDG_CACHE_HOME": "relative"})
+    assert (repo / ".cache" / "caliper" / "contracts" / "caliper--v1.2.3" / "CONTRACTS.md").is_file()
+
+
+def test_contracts_a_repo_still_holds_win_over_the_cache(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
+    contracts(repo, {"b.md": rule(2, 10)})
+    text = context(run(repo, env=cached[1]))
+    assert "## E2. Rule 2" in text
+    assert "## E1." not in text
+    assert not Path(cached[1]["LOG"]).exists()
+
+
+def test_an_import_left_behind_with_no_index_does_not_silence_the_hook(
+    repo: Path, cached: tuple[Path, dict[str, str]]
+) -> None:
+    (repo / "CLAUDE.md").write_text("@.caliper/CONTRACTS.md\n")
+    assert "## E1. Rule 1" in context(run(repo, env=cached[1]))
+
+
+def test_when_caliper_cannot_write_them_the_first_slot_alone_says_so(
+    repo: Path, cached: tuple[Path, dict[str, str]]
+) -> None:
+    env = {**cached[1], "FAIL": "1"}
+    text = context(run(repo, "SubagentStart", env=env))
+    assert "were not loaded into this session" in text
+    assert '"error": "environment"' in text
+    assert "Tell the user." in text
+    assert run(repo, slot=2, env=env) is None
+
+
+def test_with_no_pin_the_first_slot_alone_says_so(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
+    (repo / ".caliper.toml").write_text('[repo]\nowner = "octocat"\n')
+    assert "pins no version of caliper" in context(run(repo, env=cached[1]))
+    assert run(repo, slot=2, env=cached[1]) is None
+
+
+def test_parts_beyond_the_slots_name_the_folder_they_are_in(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
+    folder, env = cached
+    (folder / "contracts").mkdir(parents=True)
+    (folder / "CONTRACTS.md").write_text("@contracts/a.md\n")
+    (folder / "contracts" / "a.md").write_bytes(b"".join(rule(n, 8000) for n in range(1, 4)))
+    assert f"read {folder}/CONTRACTS.md and the files it names" in context(run(repo, slot=2, slots=2, env=env))
+
+
+def test_the_contracts_caliper_ships_fit_the_slots(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
+    folder, env = cached
+    assert contract.execute(["write", str(folder)], repo, "1.2.3")["written"] is True
+    texts = [context(r) for k in range(1, 6) if (r := run(repo, slot=k, env=env)) is not None]
     assert 1 <= len(texts) < 5
+    assert all(len(t) < 9500 for t in texts)
     assert "did not fit" not in "".join(texts)
+
+
+def test_every_slot_waits_for_the_first_fetch_of_a_version() -> None:
+    hooks = json.loads((PLUGIN / "hooks" / "hooks.json").read_text())["hooks"]
+    entries = [h for event in hooks.values() for entry in event for h in entry["hooks"]]
+    assert {h["timeout"] for h in entries if h["command"].endswith("/contracts.sh")} == {60}

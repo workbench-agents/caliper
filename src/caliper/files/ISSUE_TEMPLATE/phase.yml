@@ -1,5 +1,5 @@
 name: Phase
-description: A phase of the build. Its issues are its sub-issues, in the order they are built (.caliper/contracts/issue-forms.md I3).
+description: A phase of the build. Its issues are its sub-issues, in the order they are built (caliper's contract issue-forms, I3).
 title: "Phase <n>: "
 labels: [phase]
 body:

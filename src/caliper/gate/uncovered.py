@@ -1,4 +1,4 @@
-"""Refuse a source file the tests never run (.caliper/contracts/gate.md C4, issue #81).
+"""Refuse a source file the tests never run (caliper's contract gate, C4, issue #81).
 
     caliper gate uncovered <coverage.json>
 

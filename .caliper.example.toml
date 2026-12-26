@@ -1,6 +1,6 @@
 # An example .caliper.toml: every table and key caliper reads, each with what it means and what to write.
 # Copy it to .caliper.toml at the root of a repo and fill it in. caliper refuses a table or key it does not know, a
-# missing key, and a value of the wrong kind, and names the key it refuses (.caliper/contracts/core.md E2).
+# missing key, and a value of the wrong kind, and names the key it refuses (caliper's contract core, E2).
 
 # The release of caliper the repo runs on. caliper repo setup writes it; every other command refuses to run as
 # another version. Leave the table out to run any version.
@@ -29,7 +29,7 @@ paths = ["src", "pyproject.toml"]
 # on a change to this file, so its path filter names the file too.
 version = { file = "pyproject.toml", key = "project.version" }
 
-# The Python gate's own settings: read by caliper gate unset for .githooks/pytest (.caliper/contracts/gate.md C4).
+# The Python gate's own settings: read by caliper gate unset for .githooks/pytest (caliper's contract gate, C4).
 [gate]
 # Environment variables of the repo's own that the tests must not see, cleared before them, such as one that turns
 # on a test meant to run by hand only. Each is a plain name: letters, digits and `_`. An empty list clears none.

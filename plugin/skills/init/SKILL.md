@@ -37,13 +37,13 @@ Write it at the repo's root, using https://github.com/workbench-agents/caliper/b
 
 ## 5. `caliper repo setup`
 
-It writes the hooks, the workflows, the issue forms, the PR template, and the contracts in `.caliper/contracts/` with their index `.caliper/CONTRACTS.md`, pins its version in `.caliper.toml`, and points git at `.githooks/`. Read what it wrote with the user.
+It writes the hooks, the workflows, the issue forms and the PR template, pins its version in `.caliper.toml`, and points git at `.githooks/`. Read what it wrote with the user.
 
 ## 6. The contracts
 
-Nothing goes into `CLAUDE.md`: this plugin's hooks load the contracts, through their index `.caliper/CONTRACTS.md`, into every session and subagent of the repo, so anyone working in it needs the plugin. Check it in a new session (or after `/clear`): ask the agent to quote the heading of E1.
+Nothing goes into `CLAUDE.md`: this plugin's hooks load the contracts of the version `.caliper.toml` pins into every session and subagent of the repo, so anyone working in it needs the plugin. Check it in a new session (or after `/clear`): ask the agent to quote the heading of E1.
 
-The repo's own rules are not caliper's: they stay wherever the repo keeps them (in `CLAUDE.md`, in `.claude/rules/`), never under `.caliper/`, which each version rewrites. caliper says nothing about how the agent works with the user, such as how it decides, reviews or splits work: the repo brings its own rules for that, or the user can install level (`/plugin install level@workbench`, then `/level:init`). This session has not loaded caliper's contracts: read `.caliper/contracts/issues.md` and `.caliper/contracts/issue-forms.md` now, before step 9.
+The repo's own rules are not caliper's: they stay wherever the repo keeps them (in `CLAUDE.md`, in `.claude/rules/`). caliper says nothing about how the agent works with the user, such as how it decides, reviews or splits work: the repo brings its own rules for that, or the user can install level (`/plugin install level@workbench`, then `/level:init`). This session has not loaded caliper's contracts: run `caliper contract show issues` and `caliper contract show issue-forms` now, before step 9.
 
 ## 7. The first commit, on `main`
 
@@ -84,4 +84,4 @@ With the user's yes, for `<owner>/<repo>`, in this order:
 
 ## 9. The first issue
 
-From here on every change starts from an issue (E1), and lands through a PR from its branch. File it as `.caliper/contracts/issue-forms.md` says: the form's headings in order, its label, and `--project <the Project's title>`; give it a Priority and a Size on the board (E3), then `caliper project sync`. Then `caliper issue start <n> <slug>` creates its branch and worktree.
+From here on every change starts from an issue (E1), and lands through a PR from its branch. File it as `caliper contract show issue-forms` says: the form's headings in order, its label, and `--project <the Project's title>`; give it a Priority and a Size on the board (E3), then `caliper project sync`. Then `caliper issue start <n> <slug>` creates its branch and worktree.

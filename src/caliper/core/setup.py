@@ -1,11 +1,12 @@
-"""`caliper repo setup`: write the files a repo holds itself, and pin this version (.caliper/contracts/core.md E2).
+"""`caliper repo setup`: write the files a repo holds itself, and pin this version (caliper's contract core, E2).
 
 caliper ships, under caliper/files, what a repo must hold in its own tree: the git hooks, the workflows, the issue
-forms, the PR template, and the contracts in .caliper/contracts/ with their index .caliper/CONTRACTS.md, which
-the plugin's hooks load; it writes nothing else, so a repo keeps its own rules wherever it likes. `repo setup`
-writes each into the repo with a mark on its first line (after a shebang) saying caliper wrote it. A file that is
-missing or still carries the mark is written; a file without the mark is the repo's own copy, and is kept. It then
-sets `[caliper] version` in .caliper.toml to this version, so the repo runs on it, and points git at .githooks/.
+forms and the PR template; it writes nothing else, so a repo keeps its own rules wherever it likes. `repo setup` writes
+each into the repo with a mark on its first line (after a shebang) saying caliper wrote it. A file that is missing or
+still carries the mark is written; a file without the mark is the repo's own copy, and is kept. It then sets
+`[caliper] version` in .caliper.toml to this version, so the repo runs on it, and points git at .githooks/. The
+contracts are not among the files: the plugin's hooks load the pinned version's (caliper.core.contract), and `repo
+setup` removes the marked copies an earlier version wrote in .caliper/.
 
 Run it again after installing another version, and commit what it changed.
 """
@@ -33,10 +34,10 @@ PLACES = {
     "workflows": ".github/workflows",
     "ISSUE_TEMPLATE": ".github/ISSUE_TEMPLATE",
     "github": ".github",
-    "caliper": ".caliper",
-    "contracts": ".caliper/contracts",
 }
 EXECUTABLE = {"githooks"}
+# Where versions before 0.12.0 wrote the contracts, the inner folder first.
+CONTRACTS = (".caliper/contracts", ".caliper")
 
 
 def source(version: str) -> str:
@@ -92,6 +93,16 @@ def render(item: Shipped, values: dict[str, str]) -> str:
     at = 1 if lines and lines[0].startswith("#!") else 0
     lines.insert(at, mark_line(item.name, values["version"]) + "\n")
     return "".join(lines)
+
+
+def pinned(path: Path) -> str | None:
+    table = tomlkit.parse(path.read_text(encoding="utf-8")).get("caliper")
+    return None if table is None else table.get("version")
+
+
+def changes(before: str, after: str) -> str:
+    """Where the user reads what a move changed, the rules among it: the repo's own diff does not show them."""
+    return f"{REPO_URL}/compare/caliper--v{before}...caliper--v{after}"
 
 
 def pin(path: Path, version: str) -> bool:
@@ -189,9 +200,15 @@ def run(argv: list[str], cwd: Path, version: str, *, check: bool) -> dict[str, A
     report["removed"] = stale(root)
     for target in report["removed"]:
         (root / target).unlink()
-    pinned = pin(path, version)
+    for folder in [root / place for place in CONTRACTS]:
+        if folder.is_dir() and not folder.is_symlink() and not any(folder.iterdir()):
+            folder.rmdir()
+    report["kept"] += own_contracts(root)
+    before = pinned(path)
+    moved = pin(path, version)
     subprocess.run(["git", "config", "core.hooksPath", ".githooks"], cwd=root, check=True, capture_output=True)
-    return {"ok": True, "version": version, "pinned": pinned, **report}
+    reply = {"ok": True, "version": version, "pinned": moved, **report}
+    return {**reply, "changes": changes(before, version)} if moved and before else reply
 
 
 # Files an earlier version wrote outside today's places, by name: the root held .caliper.example.toml until 0.3.0.
@@ -204,7 +221,7 @@ def stale(root: Path) -> list[str]:
     .caliper.toml never does."""
     shipped_now = {item.target for item in shipped()}
     candidates = [root / name for name in RETIRED]
-    for place in PLACES.values():
+    for place in (*PLACES.values(), *CONTRACTS):
         folder = root / place
         candidates += sorted(folder.iterdir()) if folder.is_dir() else []
     found = []
@@ -215,6 +232,14 @@ def stale(root: Path) -> list[str]:
         if marked(read(path)):
             found.append(target)
     return found
+
+
+def own_contracts(root: Path) -> list[str]:
+    """The files in .caliper/ without the mark: the repo's own, kept, though the hooks no longer load them unless the
+    index .caliper/CONTRACTS.md is one of them."""
+    folders = [root / place for place in reversed(CONTRACTS)]
+    paths = [p for folder in folders if folder.is_dir() for p in sorted(folder.glob("*.md"))]
+    return [p.relative_to(root).as_posix() for p in paths if p.is_file() and not marked(read(p))]
 
 
 def tracked(root: Path, target: str) -> bool:
@@ -245,6 +270,7 @@ def compare(root: Path, values: dict[str, str]) -> dict[str, Any]:
             kept.append(item.target)
         elif current != render(item, values) or (item.folder in EXECUTABLE and not os.access(path, os.X_OK)):
             drifted.append(item.target)
+    kept += own_contracts(root)
     removed = stale(root)
     if missing or drifted or removed:
         reply = refusal(

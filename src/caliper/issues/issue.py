@@ -1,4 +1,4 @@
-"""Start or finish work on an issue (.caliper/contracts/issues.md E4), and hand its PR to the user (E5).
+"""Start or finish work on an issue (caliper's contract issues, E4), and hand its PR to the user (E5).
 
     caliper issue start <n> <slug>
     caliper issue status <n>

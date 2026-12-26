@@ -1,0 +1,7 @@
+{
+  "id": "R004.01",
+  "title": "Keeping a copy of the contracts in each repo",
+  "statement": "repo setup writing the contracts into .caliper/contracts/, pinned and reviewed in the repo's PRs, for the hooks to read.",
+  "why": "It clutters every repo with files the pin already names, and each move rewrites them all. Chosen in #75 and reversed by the user (#140).",
+  "of": "D001"
+}

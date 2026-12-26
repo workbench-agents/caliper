@@ -1,0 +1,7 @@
+{
+  "id": "D011.01",
+  "title": "A session whose contracts cannot load is told so",
+  "statement": "With no valid pin, or when the pinned caliper cannot write the contracts, the first slot says they were not loaded, with caliper's reply, and that the agent tells the user; the other slots say nothing. Delegated (U4).",
+  "why": "Loading now needs uv, and the network once; a session that went on without its rules in silence would break them unnoticed (#140).",
+  "of": "D008"
+}

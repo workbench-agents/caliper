@@ -1,0 +1,7 @@
+{
+  "id": "D019.01",
+  "title": "contract write fills a new folder whole; contract show prints one contract",
+  "statement": "caliper contract write <folder> writes the index and the contracts, unmarked, into a folder that does not exist yet, by renaming a finished sibling; one already there is left alone. caliper contract show <name> replies with one's text. Both obey the pin. Delegated (U4).",
+  "why": "The hooks run side by side, so none may see half a folder; a version's contracts never change once released, so a folder is written once. A contract read on demand has no file in the repo to open (#140).",
+  "topic": "interface"
+}

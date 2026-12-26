@@ -1,4 +1,4 @@
-# The required check of .caliper/contracts/releases.md E7 and E8, set in the ruleset protect-main: the PR title,
+# The required check of caliper's contract releases, E7 and E8, set in the ruleset protect-main: the PR title,
 # every commit of the PR made under the rule, that a feat or fix PR changes the project (`[release] paths`
 # in .caliper.toml), and that only a release PR (titled chore(release): <version>) changes the version in
 # `[release] version`, and only to that version.

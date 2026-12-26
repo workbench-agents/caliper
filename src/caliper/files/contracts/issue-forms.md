@@ -1,6 +1,6 @@
 # Contract: the issue flow — filing issues
 
-Read on demand, before filing or editing an issue; extends `issues.md`. Each rule: claim, how it is enforced, and the records that hold its reasons.
+Read on demand, before filing or editing an issue; extends the contract `issues`. Each rule: claim, how it is enforced, and the records that hold its reasons.
 
 ## I2. Every issue follows a form in `.github/ISSUE_TEMPLATE/`
 

@@ -1,4 +1,4 @@
-"""Set up the repo's project board (.caliper/contracts/issues.md E3): its fields, its views and its build order.
+"""Set up the repo's project board (caliper's contract issues, E3): its fields, its views and its build order.
 
     caliper project sync [--dry-run]
 

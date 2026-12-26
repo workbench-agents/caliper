@@ -1,4 +1,4 @@
-"""The repo's settings, in .caliper.toml at its root (.caliper/contracts/core.md E2).
+"""The repo's settings, in .caliper.toml at its root (caliper's contract core, E2).
 
 The file has the shape pyproject.toml has: [repo] holds the facts several pieces of the tooling read. A piece that
 needs settings of its own gets a table of its own, which it checks. The core finds the file, reads it, and refuses

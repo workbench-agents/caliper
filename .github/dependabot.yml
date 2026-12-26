@@ -1,5 +1,5 @@
 # Dependabot version updates of the dev tools and tomlkit in uv.lock. Its PRs come from dependabot/... branches with
-# no issue; issue-link lets a genuine one through (.caliper/contracts/issues.md E1). Titles are Conventional Commits for
+# no issue; issue-link lets a genuine one through (caliper's contract issues, E1). Titles are Conventional Commits for
 # commit-format (E7). Its PRs are labelled pr:dependencies alone (E5).
 # A cooldown keeps a release from being proposed in its first week, when a hijacked one is most likely caught.
 # The actions the workflows pin are left out: the workflows here are the ones caliper ships, written by

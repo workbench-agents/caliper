@@ -1,4 +1,4 @@
-"""Put an issue in a phase, at its place in the order (.caliper/contracts/issue-forms.md I3).
+"""Put an issue in a phase, at its place in the order (caliper's contract issue-forms, I3).
 
     caliper issue place <n> --phase <phase> [--before <issue>]
 

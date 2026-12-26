@@ -1,5 +1,5 @@
 name: Ask
-description: Something the project should do. What is wanted and how to tell it is done (.caliper/contracts/issue-forms.md I2).
+description: Something the project should do. What is wanted and how to tell it is done (caliper's contract issue-forms, I2).
 labels: [ask]
 body:
   - type: markdown

@@ -1,7 +1,7 @@
 {
   "id": "D001.01",
-  "title": "caliper's contracts live under .caliper/",
-  "statement": "repo setup writes the shipped contracts into .caliper/contracts/ and an index, .caliper/CONTRACTS.md, that imports the ones loaded each session and names those read on demand; the plugin's hooks load the index (plugin D008), not a line in CLAUDE.md.",
-  "why": "A repo's own rule shared agent-contracts/ with files each version rewrites, and un-marking a shipped file mixed the two (the user's decision, #38). Imports resolve from the importing file, so the index can import contracts/... .",
+  "title": "The contracts ship in caliper; a repo holds no copy",
+  "statement": "The contracts and their index are files of caliper's package. A repo names the version it wants in .caliper.toml and holds no copy: the plugin's hooks load that version's (plugin D008), and caliper contract show prints one.",
+  "why": "The user's decision (#140, 2026-12-26): declutter the repos that use the plugins; with the version in the toml a copy has no use. It reverses what #75 settled, that the files stay in the repo.",
   "topic": "data"
 }
