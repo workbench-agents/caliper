@@ -1,4 +1,4 @@
-# Keeps the mechanical PR labels of caliper's contract issues, E5 in step with the PR.
+# Keeps the mechanical PR labels in step with the PR (caliper's contract issues, E5).
 name: PR labels
 
 on:
