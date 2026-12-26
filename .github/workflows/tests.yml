@@ -1,5 +1,5 @@
-# caliper 0.11.1 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
-# The repo's tests and checks (.caliper/contracts/gate.md C4), required by the ruleset protect-main.
+# caliper 0.12.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# The repo's tests and checks (caliper's contract gate, C4), required by the ruleset protect-main.
 # Runs on every PR, not only ones touching Python: a required check that never runs blocks the merge.
 # Runs on every commit to main too (workbench-agents/blueprint#197): protect-main does not require a PR to be up to date
 # with main, so two PRs that each pass can break main together, and this run shows it at once. It blocks no merge,
@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
       # The same files a developer runs, pre-commit as a hook and pytest by hand, so local and CI checks cannot drift
-      # (.caliper/contracts/gate.md C4).
+      # (caliper's contract gate, C4).
       - run: .githooks/pre-commit  # ruff format, ruff check, ty, caliper repo check
       - run: .githooks/pytest
       # The total of the run above, from the data it leaves; its minimum was already applied there.

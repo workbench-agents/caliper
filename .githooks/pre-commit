@@ -1,6 +1,6 @@
 #!/bin/sh
-# caliper 0.11.1 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
-# The format, lint and type checks a commit must pass (.caliper/contracts/gate.md C4). CI runs this same file.
+# caliper 0.12.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# The format, lint and type checks a commit must pass (caliper's contract gate, C4). CI runs this same file.
 . "$(dirname "$0")/isolate.sh"
 echo "== ruff format"
 uv run --locked ruff format --check .
@@ -9,7 +9,7 @@ uv run --locked ruff check .
 echo "== ty"
 uv run --locked ty check
 echo "== caliper repo check"
-# The files caliper writes are as the pinned version writes them (.caliper/contracts/core.md E2). Quiet when they are.
+# The files caliper writes are as the pinned version writes them (caliper's contract core, E2). Quiet when they are.
 reply=$(caliper repo check) || {
   printf '%s\n' "$reply" >&2
   exit 1

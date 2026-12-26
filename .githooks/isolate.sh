@@ -1,4 +1,4 @@
-# caliper 0.11.1 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# caliper 0.12.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
 # Sourced by the hooks and by .githooks/pytest. Every tool runs on the repo's own config only, exactly as in CI.
 set -e
 cd "$(git rev-parse --show-toplevel)"
@@ -11,7 +11,7 @@ trap 'rm -rf "$XDG_CONFIG_HOME"' EXIT
 # No local pytest options. .githooks/pytest also clears the repo's own variables, `[gate] unset` in .caliper.toml.
 unset PYTEST_ADDOPTS PYTEST_DISABLE_PLUGIN_AUTOLOAD PYTEST_XDIST_AUTO_NUM_WORKERS
 # The caliper the repo pins, run for this checkout alone, so two worktrees on different pins never meet
-# (.caliper/contracts/core.md E2). It is pinned by commit, so uvx fetches it once and then runs it from uv's cache.
-caliper() { uvx --quiet --from "git+https://github.com/workbench-agents/caliper@a5358b36a352b9a2767dd0a3932a9bd19ae87a77" caliper "$@"; }
+# (caliper's contract core, E2). It is pinned by commit, so uvx fetches it once and then runs it from uv's cache.
+caliper() { uvx --quiet --from "git+https://github.com/workbench-agents/caliper@85b7056c9dfb53fb65aaac596552d2b689d8afcb" caliper "$@"; }
 # No local coverage settings: its config is pyproject.toml's alone.
 for name in $(env | sed -n 's/^\(COVERAGE_[A-Za-z0-9_]*\)=.*/\1/p'); do unset "$name"; done

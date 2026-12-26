@@ -1,6 +1,6 @@
-# caliper 0.11.1 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# caliper 0.12.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
 name: Phase
-description: A phase of the build. Its issues are its sub-issues, in the order they are built (.caliper/contracts/issue-forms.md I3).
+description: A phase of the build. Its issues are its sub-issues, in the order they are built (caliper's contract issue-forms, I3).
 title: "Phase <n>: "
 labels: [phase]
 body:

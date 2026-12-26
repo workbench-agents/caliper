@@ -1,6 +1,6 @@
 #!/bin/sh
-# caliper 0.11.1 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
-# The form a commit message must have (.caliper/contracts/releases.md E7). git runs this at the top of the
+# caliper 0.12.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# The form a commit message must have (caliper's contract releases, E7). git runs this at the top of the
 # worktree and passes the message's file, as a path from there or an absolute one.
 . "$(dirname "$0")/isolate.sh"
 # Quiet when the message passes; the refusal says what to write.
