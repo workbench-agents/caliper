@@ -27,7 +27,7 @@ from caliper.issues.project import (
     kept,
     moves,
 )
-from tests.support import SETTINGS, write_settings
+from tests.support import READ_ONLY, SETTINGS, KnownPeople, author, write_settings
 
 REPO = Path(__file__).parents[2]
 NAME = "dima-lurie/blueprint"
@@ -46,7 +46,7 @@ def live_view(v: project.View, n: int) -> dict[str, Any]:
 
 
 @dataclass
-class FakeBoard(GitHub):
+class FakeBoard(KnownPeople, GitHub):
     """The project and the repo's issues as GitHub's GraphQL API answers for them, in memory."""
 
     fields: list[str] = field(default_factory=lambda: list(FIELDS))
@@ -68,7 +68,7 @@ class FakeBoard(GitHub):
     )
     views: list[dict[str, Any]] = field(default_factory=lambda: [live_view(v, k) for k, v in enumerate(VIEWS)])
     items: list[dict[str, Any]] = field(default_factory=list)  # in the project's order
-    phase_issues: list[dict[str, Any]] = field(default_factory=list)  # number, title, association
+    phase_issues: list[dict[str, Any]] = field(default_factory=list)  # number, title, who filed it
     subs: dict[int, list[int]] = field(default_factory=dict)
     calls: list[str] = field(default_factory=list)
     late: set[int] = field(default_factory=set)  # issues on the project that GitHub does not list yet
@@ -86,8 +86,8 @@ class FakeBoard(GitHub):
         """A pull request or a draft: an item with no issue behind it."""
         self.items.append({"id": item_id, "number": None, "state": None, "repo": None})
 
-    def phase(self, n: int, title: str, subs: list[int], association: str = "OWNER") -> None:
-        self.phase_issues.append({"number": n, "title": title, "association": association})
+    def phase(self, n: int, title: str, subs: list[int], who: str = "OWNER") -> None:
+        self.phase_issues.append({"number": n, "title": title, "who": who})
         self.subs[n] = subs
 
     def order(self) -> list[int | str]:
@@ -124,8 +124,8 @@ class FakeBoard(GitHub):
             ]
         assert query is PHASES_QUERY
         return [
-            {"number": p["number"], "title": p["title"], "authorAssociation": p["association"]}
-            | {"subIssues": self._sub_nodes(p["number"])}
+            {"number": p["number"], "title": p["title"], "authorAssociation": author(p["who"]).association}
+            | {"author": {"login": author(p["who"]).login}, "subIssues": self._sub_nodes(p["number"])}
             for p in self.phase_issues
         ]
 
@@ -253,10 +253,11 @@ def test_a_phase_with_a_title_of_another_form_goes_after_the_numbered_ones() -> 
     assert board.order() == [6, 7, 5]
 
 
-def test_an_outsiders_phase_is_not_a_phase() -> None:
+@pytest.mark.parametrize("who", ["NONE", *READ_ONLY])
+def test_an_outsiders_phase_is_not_a_phase(who: str) -> None:
     board = FakeBoard()
     board.add(3, 2, 1)
-    board.phase(2, "Phase 1: Proposed", [3], association="NONE")
+    board.phase(2, "Phase 1: Proposed", [3], who=who)
 
     result = sync(board)
 
@@ -704,7 +705,7 @@ def test_a_view_of_an_unknown_field_is_refused_before_anything_is_written() -> N
 def test_an_outsiders_phase_off_the_project_is_not_named_missing() -> None:
     board = FakeBoard()
     board.add(1)
-    board.phase(2, "Phase 1: Proposed", [3], association="NONE")
+    board.phase(2, "Phase 1: Proposed", [3], who="NONE")
 
     assert sync(board)["not_on_project"] == []
 

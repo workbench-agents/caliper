@@ -75,7 +75,7 @@ class Phase:
     id: str  # the issue's node id, which the mutations take
     title: str
     is_open: bool
-    association: str  # its author's association with the repo
+    author: issue.Author
     blockers: tuple[str, ...]  # the node ids of the issues it is blocked by, of whatever repo
 
     @property
@@ -97,7 +97,10 @@ PHASES = f"""
 query($owner: String!, $name: String!, $endCursor: String) {{
   repository(owner: $owner, name: $name) {{
     issues(labels: ["{LABEL}"], first: 100, after: $endCursor) {{
-      nodes {{ number id title state authorAssociation blockedBy(first: 100) {{ totalCount nodes {{ id }} }} }}
+      nodes {{
+        number id title state authorAssociation author {{ login }}
+        blockedBy(first: 100) {{ totalCount nodes {{ id }} }}
+      }}
       pageInfo {{ hasNextPage endCursor }}
     }}
   }}
@@ -117,7 +120,7 @@ mutation($issue: ID!, $blocker: ID!) {
 """
 
 
-class GitHub:
+class GitHub(issue.Writers):
     def __init__(self, repo_dir: Path, repo: settings.RepoSettings) -> None:
         self.repo_dir = repo_dir
         self.owner = repo.owner
@@ -153,7 +156,7 @@ class GitHub:
                 )
             found.append(
                 Phase(
-                    node["number"], node["id"], node["title"], node["state"] == "OPEN", node["authorAssociation"],
+                    node["number"], node["id"], node["title"], node["state"] == "OPEN", issue.Author.of(node),
                     tuple(b["id"] for b in blockers["nodes"] if b),  # None: an issue the token cannot read
                 )
             )  # fmt: skip
@@ -183,7 +186,7 @@ def read(gh: GitHub) -> list[Phase]:
     """The phases, open and closed, in their order: those filed by people with write access, by the <n> of
     their title. Open ones that `caliper issue next` would refuse are refused here too."""
     numbered: dict[int, Phase] = {}
-    phases = [p for p in gh.phases() if p.association in issue.WRITERS]
+    phases = [p for p in gh.phases() if gh.is_writer(p.author)]
     for p in phases:
         if p.is_open and TITLE.fullmatch(p.title) is None:
             raise RefusalError(
