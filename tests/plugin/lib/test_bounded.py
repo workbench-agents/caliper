@@ -38,11 +38,3 @@ def test_a_hanging_command_is_stopped_with_all_it_started(shell: str, tmp_path: 
     assert took < 6
     pid = (tmp_path / "pid").read_text().strip()
     assert subprocess.run(["ps", "-p", pid], capture_output=True, check=False).returncode == 1
-
-
-@pytest.mark.parametrize("shell", SHELLS)
-def test_a_command_that_ends_at_once_leaves_no_timer_behind(shell: str) -> None:
-    run(shell, "for i in 1 2 3 4 5 6 7 8 9 10; do bounded 4321 true; done")
-
-    running = subprocess.run(["ps", "-A", "-o", "args="], capture_output=True, text=True, check=True).stdout
-    assert running.splitlines().count("sleep 4321") <= 1

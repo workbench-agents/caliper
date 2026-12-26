@@ -302,13 +302,14 @@ def test_with_every_ask_hanging_the_hook_still_prints_its_other_notes(bin_dir: P
     assert asks(bin_dir) == 0  # a network that hung once is not asked again in the same start
 
 
-def test_a_caliper_on_the_path_that_hangs_is_given_up_on_and_not_called_wrong(bin_dir: Path, repo: Path) -> None:
+def test_a_caliper_on_the_path_that_hangs_is_given_up_on_and_named(bin_dir: Path, repo: Path) -> None:
     tool(bin_dir, "caliper", "#!/bin/sh\nsleep 30\nexit 1\n")
 
     message = note(run(bin_dir, repo, None, FAKE_HOOKS="", FAKE_HANG="1", FAKE_GH_HANG="1"))
 
     assert "git config core.hooksPath .githooks" in message
-    assert "first on the PATH" not in message
+    assert f"({bin_dir}/caliper) gave no answer in 4 seconds" in message
+    assert "unknown version" not in message
     assert not (bin_dir.parent / "gh-api.log").exists()
 
 

@@ -58,7 +58,10 @@ if [ -f "$root/.caliper.toml" ]; then
     "" | "${CLAUDE_PLUGIN_ROOT:-/nonexistent}"/bin/caliper) ;;
     *)
       have=$(cd "$root" && bounded "$ASK_SECONDS" "$found" 2>/dev/null)
-      [ $? = 124 ] && hung=yes
+      if [ $? = 124 ]; then
+        hung=yes
+        add "the caliper first on the PATH ($found) gave no answer in $ASK_SECONDS seconds, so its commands may hang: remove it (uv tool uninstall caliper) and let the plugin's run the pin."
+      fi
       have=$(printf '%s\n' "$have" | sed -n 's/^ *"version": "\([^"]*\)".*/\1/p' | head -n 1)
       if [ -z "$hung" ] && [ -n "$pin" ] && [ "$have" != "$pin" ]; then
         add "the caliper first on the PATH ($found) is ${have:-of unknown version}, and this repo pins $pin, so its commands refuse to run: remove it (uv tool uninstall caliper) and let the plugin's run the pin."

@@ -1,7 +1,7 @@
 {
   "id": "D007.01",
   "title": "The hook never fails the session",
-  "statement": "The hook never fails the session: the scope check, the newest-release lookup and a caliper on the PATH each get 4 s, then are stopped with the processes they started, in silence; after one is stopped the network is not asked again, so it ends inside its 15 s. It says nothing when all is well.",
+  "statement": "The hook never fails the session: the scope check, the newest-release lookup and a caliper on the PATH each get 4 s, then are stopped with the processes they started; only the caliper is named. After one is stopped the network is not asked again, so the hook ends inside its 15 s.",
   "why": "A check of what caliper needs must never stop the work it is checking for, and a hook cut at its timeout loses its other notes (caliper#24, caliper#44, caliper#48).",
   "topic": "interface",
   "section": "failure"
