@@ -1,7 +1,7 @@
 {
   "id": "D013.01",
-  "title": "ready and draft hand a PR to the user and take it back",
+  "title": "ready says a PR is reviewed and can merge, and draft takes it back",
   "statement": "caliper issue ready <n> adds pr:reviewed, marks the PR ready and moves the issue to In Review; draft <n> undoes all three. ready refuses until that push's run of pr-labels.yml has finished.",
-  "why": "The user sees at a glance which PRs wait on them, and a draft cannot merge, so a PR does not merge before its review fixes land (blueprint PR 8 did). The run would remove the label again, so the wait is enforced, not remembered (E5, blueprint PR 157).",
+  "why": "The user sees which PRs wait on them, or on the agent where the way of working lets it merge, and a draft cannot merge, so a PR does not merge before its review fixes land (blueprint PR 8 did). The run would remove the label again, so the wait is enforced (E5, blueprint PR 157).",
   "topic": "interface"
 }

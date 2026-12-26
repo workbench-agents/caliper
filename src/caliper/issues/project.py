@@ -46,7 +46,7 @@ class Choice:
 STATUSES = [
     Choice("Todo", "GREEN", "This item hasn't been started"),
     Choice("In Progress", "YELLOW", "This is actively being worked on"),
-    Choice("In Review", "BLUE", "Its PR is ready and waits on the user"),
+    Choice("In Review", "BLUE", "Its PR is reviewed and waits for its merge"),
     Choice("Done", "PURPLE", "This has been completed"),
 ]
 PRIORITIES = [

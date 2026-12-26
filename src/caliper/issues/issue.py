@@ -1,4 +1,4 @@
-"""Start or finish work on an issue (caliper's contract issues, E4), and hand its PR to the user (E5).
+"""Start or finish work on an issue (caliper's contract issues, E4), and mark its PR reviewed and ready (E5).
 
     caliper issue start <n> <slug>
     caliper issue status <n>
@@ -1052,7 +1052,7 @@ def set_in_review(c: ReviewContext) -> None:
     c.result["status"] = "In Review"
 
 
-# In Review means the PR was reviewed and waits on the user (E5): it is ready and labelled.
+# In Review means the PR's review is settled and it waits for its merge (E5): it is ready and labelled.
 READY: list[Step[ReviewContext]] = [
     Step("the issue is open", check=issue_is_open),
     Step("no other session holds it", check=no_other_session_holds_it),
