@@ -3,8 +3,10 @@
 # shows the user one note and tells Claude the same, each line with its fix; when all is well it prints nothing.
 # In a repo pinned behind the newest caliper release it also says so, and tells Claude how the repo moves to it.
 # It never fails the session: every exit is 0. It needs only the shell and POSIX tools, and reaches the network only
-# inside a repo that uses caliper, for the gh token's scopes and the newest release, each at most once a day.
+# inside a repo that uses caliper, for the gh token's scopes and the newest release, each at most once a day and given
+# ASK_SECONDS, so both end well inside the 15 seconds hooks.json gives the hook.
 SOURCE_URL=https://github.com/workbench-agents/caliper
+ASK_SECONDS=5
 problems=
 update=
 add() { problems="$problems
@@ -14,6 +16,7 @@ add() { problems="$problems
 cwd=$(sed -n 's/.*"cwd"[[:space:]]*:[[:space:]]*"\([^"\\]*\)".*/\1/p' | head -n 1)
 [ -n "$cwd" ] && [ -d "$cwd" ] || cwd=$(pwd)
 . "$(dirname -- "$0")/../lib/pin.sh"
+. "$(dirname -- "$0")/../lib/bounded.sh"
 cache=$(cache_dir)
 
 case $(uname -s) in
@@ -57,9 +60,10 @@ if [ -f "$root/.caliper.toml" ]; then
         add "the caliper first on the PATH ($found) is ${have:-of unknown version}, and this repo pins $pin, so its commands refuse to run: remove it (uv tool uninstall caliper) and let the plugin's run the pin."
       fi ;;
   esac
-  # A classic token lists its scopes; a fine-grained one lists none, and is not judged. Asked at most once a day.
+  # A classic token lists its scopes; a fine-grained one lists none, and is not judged. Asked at most once a day; no answer,
+  # from a missing or hanging network, counts as the day's too.
   if [ -n "$gh" ] && [ -z "$(find "$cache/scope-ok" -mtime -1 2>/dev/null)" ]; then
-    scopes=$(gh api -i user 2>/dev/null | tr -d '\r' | sed -n 's/^[Xx]-[Oo][Aa]uth-[Ss]copes: *//p')
+    scopes=$(bounded "$ASK_SECONDS" gh api -i user 2>/dev/null | tr -d '\r' | sed -n 's/^[Xx]-[Oo][Aa]uth-[Ss]copes: *//p')
     case ", $scopes," in
       ", ," | *", project,"* | *" project,"*) mkdir -p "$cache" 2>/dev/null && { touch "$cache/scope-ok"; } 2>/dev/null ;;
       *) add "the gh token lacks the project scope, so the board cannot be read or moved: run gh auth refresh -s project." ;;
@@ -68,23 +72,15 @@ if [ -f "$root/.caliper.toml" ]; then
 fi
 
 # The newest release, from the tags of caliper's repo: git, not the GitHub API, so it spends no API budget. Asked at
-# most once a day, failed or not, and given 5 seconds, so a slow or missing network never holds the session; a failed
-# ask keeps the version cached before it. The ask is a file in the cache, so a killed git leaves no pipe open.
+# most once a day, failed or not, so a slow or missing network never holds the session; a failed ask keeps the version
+# cached before it.
 newer() { [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -t . -k 1,1n -k 2,2n -k 3,3n | tail -n 1)" = "$2" ]; }
 if [ -f "$root/.caliper.toml" ] && [ -n "$git" ] && [ -n "$pin" ]; then
   if [ -z "$(find "$cache/latest" -mtime -1 2>/dev/null)" ] && mkdir -p "$cache" 2>/dev/null && [ -w "$cache" ]; then
-    asked=$cache/latest.$$
-    {  # 2>/dev/null: a shell reports the timer it killed
-      GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -oBatchMode=yes' git ls-remote --tags "$SOURCE_URL" 'caliper--v*' >"$asked" 2>/dev/null </dev/null &
-      ask=$!
-      (sleep 5 && kill "$ask") >/dev/null 2>&1 &
-      timer=$!
-      wait "$ask" && newest=$(sed -n 's|.*refs/tags/caliper--v\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)$|\1|p' "$asked" |
-        sort -t . -k 1,1n -k 2,2n -k 3,3n | tail -n 1) || newest=
-      kill "$timer"
-      wait "$timer"
-    } 2>/dev/null
-    rm -f "$asked"
+    tags=$(GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -oBatchMode=yes' \
+      bounded "$ASK_SECONDS" git ls-remote --tags "$SOURCE_URL" 'caliper--v*' 2>/dev/null) || tags=
+    newest=$(printf '%s\n' "$tags" | sed -n 's|.*refs/tags/caliper--v\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)$|\1|p' |
+      sort -t . -k 1,1n -k 2,2n -k 3,3n | tail -n 1)
     # A write that fails is let be (a file the user cannot write): touch, not a redirection on ':', whose failure
     # would end the shell. A folder that cannot be written is never asked from, so it cannot ask every session.
     if [ -n "$newest" ]; then

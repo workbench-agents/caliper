@@ -13,7 +13,7 @@ HOOK = Path(__file__).parents[3] / "plugin" / "hooks" / "requirements.sh"
 # happens to have (gh is in /usr/bin on GitHub's runners) never reaches the hook.
 SYSTEM_TOOLS = (
     "sh", "sed", "awk", "tr", "head", "tail", "sort", "uname", "dirname", "pwd", "find", "mkdir", "touch", "rm",
-    "sleep",
+    "sleep", "ps",
 )  # fmt: skip
 
 GOOD = {
@@ -36,6 +36,7 @@ case "$*" in
   "auth token") [ -z "$FAKE_LOGGED_OUT" ] && echo tok || exit 1 ;;
   "api -i user")
     echo call >> "$HOME/gh-api.log"
+    [ -n "$FAKE_GH_HANG" ] && { sleep 30; exit 1; }
     printf 'HTTP/2.0 200 OK\\r\\nX-Oauth-Scopes: %s\\r\\n\\r\\n' "${FAKE_SCOPES-gist, project, repo}" ;;
 esac
 """,
@@ -69,7 +70,7 @@ def run(bin_dir: Path, cwd: Path, fakes: dict[str, str] | None = None, /, **env:
         capture_output=True,
         text=True,
         check=False,
-        timeout=10,
+        timeout=15,  # what hooks.json gives the hook
     )
     assert result.returncode == 0, result.stderr
     assert not result.stderr
@@ -288,6 +289,18 @@ def test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only(bin
     assert run(bin_dir, repo, FAKE_HANG="1") is None
     assert time.monotonic() - started < 8
     assert cached(bin_dir) == ["latest", "scope-ok"]  # as below, checked here so only one test waits
+
+
+def test_with_every_ask_hanging_the_hook_still_prints_its_other_notes(bin_dir: Path, repo: Path) -> None:
+    env = {"FAKE_HANG": "1", "FAKE_GH_HANG": "1", "FAKE_HOOKS": ""}  # run() gives the hook its 15 seconds
+
+    message = note(run(bin_dir, repo, None, **env))
+
+    assert "git config core.hooksPath .githooks" in message
+    assert "project scope" not in message  # no answer is not a missing scope
+    started = time.monotonic()
+    assert "git config core.hooksPath .githooks" in note(run(bin_dir, repo, None, **env))
+    assert time.monotonic() - started < 4  # neither is asked again that day
 
 
 def test_outside_a_caliper_repo_the_newest_release_is_not_asked(bin_dir: Path, tmp_path: Path) -> None:
