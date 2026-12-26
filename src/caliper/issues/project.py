@@ -453,7 +453,9 @@ def field_ids(board: Board, view: View) -> list[str]:
     return [board.fields[f] for f in view.fields]
 
 
-def sync(gh: GitHub, *, dry_run: bool) -> dict[str, Any]:
+def sync(gh: GitHub, *, dry_run: bool, just_added: dict[int, str] | None = None) -> dict[str, Any]:
+    """`just_added` are the items of open issues just put on the project, by issue number: GitHub lists a new item a
+    little late, so one it leaves out is placed by its id."""
     board = gh.board()
     if STATUS not in board.selects:
         raise RefusalError(
@@ -507,13 +509,15 @@ def sync(gh: GitHub, *, dry_run: bool) -> dict[str, Any]:
 
     phases = gh.phases()
     current = [i.id for i in board.items]
-    planned = moves(current, build_order(phases, board.items))
+    listed = {i.number for i in board.items}
+    items = [*board.items, *(Item(i, n, True) for n, i in (just_added or {}).items() if n not in listed)]
+    planned = moves(current, build_order(phases, items))  # an item not in current always moves
     if not dry_run:
         for item, after in planned:
             gh.move(board.id, item, after)
-    result["items"] = len(current)
+    result["items"] = len(items)
     result["moved"] = len(planned)
-    missing = unplanned_missing(phases, board.items)
+    missing = unplanned_missing(phases, items)
     result["not_on_project"] = missing
     if missing:
         add = f"gh project item-add {gh.project} --owner {gh.owner} --url <issue url>"
@@ -522,18 +526,20 @@ def sync(gh: GitHub, *, dry_run: bool) -> dict[str, Any]:
     return result
 
 
-def dispatch(argv: list[str], cwd: Path, gh: GitHub | None) -> dict[str, Any]:
+def dispatch(argv: list[str], cwd: Path, gh: GitHub | None, added: dict[int, str] | None) -> dict[str, Any]:
     match argv:
         case ["sync", *rest] if rest in ([], ["--dry-run"]):
             # The settings are read once the arguments are checked.
-            return sync(gh or GitHub(cwd, settings.load(cwd).repo), dry_run=bool(rest))
+            return sync(gh or GitHub(cwd, settings.load(cwd).repo), dry_run=bool(rest), just_added=added)
         case _:
             raise RefusalError(ErrorCode.USAGE, f"usage: {USAGE}")
 
 
-def execute(argv: list[str], cwd: Path, gh: GitHub | None = None) -> dict[str, Any]:
+def execute(
+    argv: list[str], cwd: Path, gh: GitHub | None = None, added: dict[int, str] | None = None
+) -> dict[str, Any]:
     try:
-        return {"ok": True, **dispatch(argv, cwd, gh)}
+        return {"ok": True, **dispatch(argv, cwd, gh, added)}
     except RefusalError as e:
         envelope: dict[str, Any] = {"ok": False, "error": e.code, "message": e.message}
         if e.hint:

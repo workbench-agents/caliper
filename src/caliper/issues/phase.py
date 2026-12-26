@@ -159,13 +159,15 @@ class GitHub:
             )  # fmt: skip
         return found
 
-    def create(self, title: str, body: str) -> int:
-        board = json.loads(self._gh("project", "view", self.project, "--owner", self.owner, "--format", "json"))
-        url = self._gh(
-            "issue", "create", "--title", title, "--label", LABEL, "--project", board["title"], "--body-file", "-",
-            stdin=body,
-        )  # fmt: skip
-        return int(url.strip().rsplit("/", 1)[-1])  # gh prints the new issue's URL, which ends in its number
+    def create(self, title: str, body: str) -> tuple[int, str]:
+        """File the issue; returns its number and its URL."""
+        url = self._gh("issue", "create", "--title", title, "--label", LABEL, "--body-file", "-", stdin=body).strip()
+        return int(url.rsplit("/", 1)[-1]), url  # gh prints the new issue's URL, which ends in its number
+
+    def add_to_board(self, url: str) -> str:
+        """Put the issue on the project; returns its item's id, which it has before the project lists the item."""
+        out = self._gh("project", "item-add", self.project, "--owner", self.owner, "--url", url, "--format", "json")
+        return json.loads(out)["id"]
 
     def retitle(self, number: int, title: str) -> None:
         self._gh("issue", "edit", str(number), "--title", title)
@@ -341,7 +343,8 @@ def parse_input(text: str) -> tuple[str, str]:
     return name, f"### Goal\n\n{goal.strip()}\n\n### Done when\n\n{outcomes}\n"
 
 
-def new(gh: GitHub, text: str | None, before_arg: str | None) -> dict[str, Any]:
+def new(gh: GitHub, text: str | None, before_arg: str | None) -> tuple[dict[str, Any], dict[int, str]]:
+    """Files the phase and puts it in its place; also returns its item on the board, by its number."""
     if text is None:
         raise RefusalError(ErrorCode.BAD_INPUT, "standard input is closed", hint=f"pass {INPUT} on standard input")
     name, body = parse_input(text)
@@ -360,8 +363,11 @@ def new(gh: GitHub, text: str | None, before_arg: str | None) -> dict[str, Any]:
     with cut_short(
         "the phase may be filed: rerun the same command, which then refuses and names the move to finish with"
     ):
-        number = gh.create(title, body)
+        number, url = gh.create(title, body)
     finish = move_command(number, before)
+    add = f"gh project item-add {gh.project} --owner {gh.owner} --url {url}"
+    with cut_short(f"issue #{number} was filed, but may not be on the project: run {add}, then finish with {finish}"):
+        added = {number: gh.add_to_board(url)}
     with cut_short(f"issue #{number} was filed; finish with {finish}"):
         phases = read(gh)
     created = next((p for p in phases if p.number == number), None)
@@ -371,7 +377,7 @@ def new(gh: GitHub, text: str | None, before_arg: str | None) -> dict[str, Any]:
             f"issue #{number} was filed, but GitHub does not list it yet as a phase filed by someone with write access",
             hint=f"once gh issue view {number} shows it, finish with {finish}",
         )
-    return place(gh, phases, created, before)
+    return place(gh, phases, created, before), added
 
 
 def move(gh: GitHub, phase_arg: str, before_arg: str | None) -> dict[str, Any]:
@@ -400,24 +406,27 @@ def dispatch(argv: list[str], cwd: Path, gh: GitHub | None, stdin: str | None, s
     def connect() -> GitHub:  # the settings are read once the arguments are checked
         return GitHub(cwd, settings.load(cwd).repo)
 
+    added: dict[int, str] = {}
     match argv:
         case ["new", *rest]:
             before = before_of(rest)
             # Python starts with no sys.stdin when the caller closed it.
             text = stdin if stdin is not None else sys.stdin.read() if sys.stdin is not None else None
-            result = new(gh or connect(), text, before)
+            result, added = new(gh or connect(), text, before)
         case ["move", phase, *rest]:
             before = before_of(rest)
             result = move(gh or connect(), issue_number(phase, "phase"), before)
         case _:
             raise RefusalError(ErrorCode.USAGE, f"usage: {USAGE}")
-    return with_board(result, cwd, sync)
+    return with_board(result, cwd, sync, added)
 
 
-def with_board(result: dict[str, Any], cwd: Path, sync: Sync | None) -> dict[str, Any]:
+def with_board(
+    result: dict[str, Any], cwd: Path, sync: Sync | None, added: dict[int, str] | None = None
+) -> dict[str, Any]:
     """The result with what `project sync` made of it: the board's order is the phases' (E3), so it follows at
-    once, and a failure there leaves the phases as set."""
-    board = (sync or (lambda: project.execute(["sync"], cwd)))()
+    once, and a failure there leaves the phases as set. `added` are the items just put on the board."""
+    board = (sync or (lambda: project.execute(["sync"], cwd, added=added)))()
     if board["ok"]:
         # What sync could not do by itself is passed on: the caller has no other reason to run it.
         passed_on = {k: board[k] for k in ("moved", "not_on_project", "manual") if board.get(k)}

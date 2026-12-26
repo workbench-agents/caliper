@@ -1,0 +1,7 @@
+{
+  "id": "R005.01",
+  "title": "Wait for the board to list a phase just filed",
+  "statement": "After phase new files a phase, read the board again until it lists the new item, then sync.",
+  "why": "GitHub lists a new item a little late, and each read costs the whole board and may still come too soon. The add returns the item's id, which places it at once (issue 130). Delegated.",
+  "of": "D028"
+}
