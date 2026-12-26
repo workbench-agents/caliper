@@ -1,7 +1,7 @@
 {
   "id": "D002.01",
-  "title": "The plugin holds no caliper code",
-  "statement": "The plugin holds a launcher, hooks and skills, and no code of caliper's: the launcher runs a released caliper through uvx. The files a repo must hold still come from caliper repo setup.",
+  "title": "The plugin holds none of the package's code",
+  "statement": "The plugin holds a launcher, hooks and skills, and none of the package's code: the launcher runs a released caliper through uvx. The files a repo must hold still come from caliper repo setup.",
   "why": "git and GitHub read hooks, workflows and forms from the repo, not from a plugin; caliper's code has one home, its package (caliper#16, caliper#21).",
   "topic": "scope"
 }
