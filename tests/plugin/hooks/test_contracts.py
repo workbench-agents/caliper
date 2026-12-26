@@ -1,7 +1,11 @@
 """plugin/hooks/contracts.sh, run as Claude Code runs it: a command with its args, the hook's input on stdin."""
 
 import json
+import os
+import re
+import shutil
 import subprocess
+import time
 from pathlib import Path
 from typing import Any
 
@@ -17,10 +21,15 @@ MARK = (
 
 
 def run(
-    project: Path, event: str = "SessionStart", slot: int = 1, slots: int = 5, env: dict[str, str] | None = None
+    project: Path,
+    event: str = "SessionStart",
+    slot: int = 1,
+    slots: int = 5,
+    env: dict[str, str] | None = None,
+    hook: Path = HOOK,
 ) -> dict[str, Any] | None:
     result = subprocess.run(
-        [str(HOOK), event, str(slot), str(slots)],
+        [str(hook), event, str(slot), str(slots)],
         input="{}",
         capture_output=True,
         text=True,
@@ -218,6 +227,83 @@ def test_when_caliper_cannot_write_them_the_first_slot_alone_says_so(
     assert '"error": "environment"' in text
     assert "Tell the user." in text
     assert run(repo, slot=2, env=env) is None
+
+
+def with_uv(env: dict[str, str]) -> dict[str, str]:
+    """The environment with a uvx on the PATH, so a failure to write the contracts is one of fetching them."""
+    uvx = Path(env["CALIPER"]).with_name("uvx")
+    uvx.write_text("#!/bin/sh\nexit 1\n")
+    uvx.chmod(0o755)
+    return {**env, "PATH": f"{uvx.parent}:/usr/bin:/bin"}
+
+
+def tries(env: dict[str, str]) -> int:
+    return len(Path(env["LOG"]).read_text(encoding="utf-8").splitlines())
+
+
+def test_a_failed_fetch_is_told_to_every_start_and_tried_again_only_minutes_later(
+    repo: Path, cached: tuple[Path, dict[str, str]]
+) -> None:
+    folder, env = cached[0], with_uv(cached[1])
+    failed = folder.with_name(f"{folder.name}.failed")
+    assert run(repo, slot=2, env={**env, "FAIL": "1"}) is None  # any slot's failure counts for all
+    for event in ("SessionStart", "SubagentStart"):
+        text = context(run(repo, event, env=env))
+        assert '"error": "environment"' in text
+        assert f"not tried again for 5 minutes from then; to try sooner, delete {failed}" in text
+    assert tries(env) == 1
+    assert [f.name for f in folder.parent.iterdir()] == [failed.name]
+
+    then = time.time() - 6 * 60
+    os.utime(failed, (then, then))
+    assert "## E1. Rule 1" in context(run(repo, env=env))
+    assert tries(env) == 2
+    assert not failed.exists()
+
+
+def test_contracts_in_the_cache_load_whatever_failed_before(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
+    folder, env = cached
+    run(repo, env=env)
+    folder.with_name(f"{folder.name}.failed").write_text("why\n")
+    assert "## E1. Rule 1" in context(run(repo, env=env))
+
+
+def test_without_uv_the_next_start_tries_again(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
+    run(repo, env={**cached[1], "FAIL": "1"})
+    assert "## E1. Rule 1" in context(run(repo, env=cached[1]))
+
+
+def test_a_cache_that_cannot_be_written_still_says_why(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
+    env = with_uv(cached[1])
+    Path(env["XDG_CACHE_HOME"]).write_text("a file, so no folder can be made in it\n", encoding="utf-8")
+    text = context(run(repo, env={**env, "FAIL": "1"}))
+    assert '"error": "environment"' in text
+    assert "not tried again" not in text
+
+
+def test_a_launcher_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up(
+    repo: Path, cached: tuple[Path, dict[str, str]], tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    # The hook as shipped, but with a limit of 1 second, so the test need not wait it out.
+    text = HOOK.read_text()
+    [limit] = re.findall(r"^FETCH_SECONDS=(\d+)$", text, re.MULTILINE)
+    assert int(limit) <= 50  # of the 60 that hooks.json gives
+    plugin = tmp_path_factory.mktemp("plugin")
+    shutil.copytree(PLUGIN, plugin, dirs_exist_ok=True)
+    hook = plugin / "hooks" / "contracts.sh"
+    hook.write_text(text.replace(f"FETCH_SECONDS={limit}", "FETCH_SECONDS=1"))
+    env = with_uv(cached[1])
+    Path(env["CALIPER"]).write_text(
+        '#!/bin/sh\necho "$*" >>"$LOG"\necho fetching >&2\nsleep 30\nsleep 30\n', encoding="utf-8"
+    )
+
+    started = time.monotonic()
+    told = context(run(repo, env=env, hook=hook))
+    assert time.monotonic() - started < 10
+    assert "within 1 seconds and was stopped, as on a network that hangs. It printed: fetching" in told
+    assert "Tell the user." in told
+    assert told.partition("at 20")[2] in context(run(repo, "SubagentStart", env=env, hook=hook))
+    assert tries(env) == 1
 
 
 def test_an_index_without_the_mark_is_the_repo_s_own_and_is_not_loaded(

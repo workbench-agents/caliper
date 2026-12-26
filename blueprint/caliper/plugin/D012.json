@@ -1,0 +1,7 @@
+{
+  "id": "D012.01",
+  "title": "A failed fetch of the contracts is not tried again for 5 minutes",
+  "statement": "The reason is kept beside the version's folder, as caliper--v<version>.failed. For 5 minutes every session and subagent start gives it, with how to try sooner, and fetches nothing. Without uv, or with a caliper too old to write them, nothing is kept. Delegated (U4).",
+  "why": "On a network that hangs, each start and each subagent would wait the 45 seconds again; a few minutes is short enough that a network that is back is soon used (#144).",
+  "of": "D008"
+}

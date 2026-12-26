@@ -11,7 +11,9 @@
 # The contracts are those of the version the repo pins in .caliper.toml. They are read from the user's cache, a folder
 # for each version, which `caliper contract write` fills the first time (blueprint/caliper/plugin). A repo pinned to a
 # version that wrote them into the repo still has .caliper/CONTRACTS.md, and they load from there; when its CLAUDE.md
-# also imports that index, this prints nothing, so they never load twice. In the index each "@<path>" line is replaced
+# also imports that index, this prints nothing, so they never load twice. Writing them takes the network: it is given
+# FETCH_SECONDS, less than the 60 hooks.json gives the hook, and one that fails is not tried again by any session or
+# subagent for RETRY_MINUTES, which are told why meanwhile. In the index each "@<path>" line is replaced
 # by that file, and the mark line caliper wrote on each file is dropped. When they cannot be loaded, the first slot says
 # so. Outside a repo with .caliper.toml it prints nothing.
 export LC_ALL=C
@@ -19,12 +21,15 @@ INDEX=.caliper/CONTRACTS.md
 NAME="caliper's contracts"
 MARK="wrote this file (caliper repo setup)"
 BUDGET=9000
+FETCH_SECONDS=45
+RETRY_MINUTES=5
 
 event=$1 slot=$2 slots=$3
 cat >/dev/null  # the hook's input, not needed
 
 here=$(dirname -- "$0")
 . "$here/../lib/pin.sh"
+. "$here/../lib/bounded.sh"
 dir=${CLAUDE_PROJECT_DIR:-$(pwd)}
 root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
 [ -f "$root/.caliper.toml" ] || exit 0
@@ -70,12 +75,28 @@ else
   folder=$(cache_dir)/contracts/caliper--v$pin
   index=$folder/CONTRACTS.md
   shown=$index
+  failed=$folder.failed  # why the last try failed, for as long as it is not tried again
   if ! complete; then
-    reply=$(cd "$root" && "${CALIPER:-$here/../bin/caliper}" contract write "$folder" 2>&1 | head -c 3000)
-    complete || case $reply in
-      *'"error": "usage"'*) fail "caliper $pin is older than 0.12.0 and cannot give its contracts to this plugin; move the repo to a newer caliper." ;;
-    esac
-    complete || fail "caliper $pin did not write them into $folder. It printed: ${reply:-nothing}."
+    if [ -z "$(find "$failed" -mmin "-$RETRY_MINUTES" 2>/dev/null)" ]; then
+      reply=$(cd "$root" && bounded "$FETCH_SECONDS" "${CALIPER:-$here/../bin/caliper}" contract write "$folder" 2>&1)
+      status=$?
+      if complete; then
+        rm -f "$failed"
+      else
+        case $reply in
+          *'"error": "usage"'*) fail "caliper $pin is older than 0.12.0 and cannot give its contracts to this plugin; move the repo to a newer caliper." ;;
+        esac
+        did="did not write them into $folder"
+        [ "$status" = 124 ] && did="$did within $FETCH_SECONDS seconds and was stopped, as on a network that hangs"
+        why="at $(date -u +%Y-%m-%dT%H:%M:%SZ), caliper $pin $did. It printed: $(printf '%s' "${reply:-nothing}" | head -c 3000)."
+        # Without uv nothing was fetched, so the next start may try at once. The slots run side by side: each writes a
+        # file of its own and moves it into place, so none reads half a reason.
+        command -v uvx >/dev/null 2>&1 || fail "$why"
+        { mkdir -p "$(dirname -- "$failed")" && printf '%s\n' "$why" >"$failed.$$" && mv -f "$failed.$$" "$failed"; } 2>/dev/null ||
+          fail "$why"
+      fi
+    fi
+    complete || fail "$(cat "$failed") It is not tried again for $RETRY_MINUTES minutes from then; to try sooner, delete $failed and start a session."
   fi
 fi
 base=$(dirname -- "$index")
