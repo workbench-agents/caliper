@@ -264,7 +264,7 @@ def test_a_slot_whose_fetch_fails_loads_what_another_fetched(repo: Path, cached:
     env = with_uv(cached[1])
     caliper = Path(env["CALIPER"])
     # The other slot, a moment behind: it writes the files after this one's fetch has failed.
-    behind = f"(sleep 1; FAIL= LOG=/dev/null {caliper}.good contract write $3) >/dev/null 2>&1 &"
+    behind = f"(sleep 0.3; FAIL= LOG=/dev/null {caliper}.good contract write $3) >/dev/null 2>&1 &"
     caliper.with_name("caliper.good").write_text(FAKE_CALIPER, encoding="utf-8")
     caliper.with_name("caliper.good").chmod(0o755)
     caliper.write_text(f"#!/bin/sh\n{behind}\nexit 1\n", encoding="utf-8")
@@ -274,7 +274,28 @@ def test_a_slot_whose_fetch_fails_loads_what_another_fetched(repo: Path, cached:
 def test_contracts_in_the_cache_load_whatever_failed_before(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
     folder, env = cached
     run(repo, env=env)
-    folder.with_name(f"{folder.name}.failed").write_text("why\n")
+    failed = folder.with_name(f"{folder.name}.failed")
+    failed.write_text(f"{int(time.time())}\nwhy\n")
+    assert "## E1. Rule 1" in context(run(repo, env=env))
+    assert not failed.exists()
+
+
+def test_a_refusal_about_one_repo_is_not_told_to_the_others(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
+    env = with_uv(cached[1])
+    caliper = Path(env["CALIPER"])
+    caliper.write_text("""#!/bin/sh\necho '{"ok": false, "error": "bad_settings"}'\n""", encoding="utf-8")
+    assert "bad_settings" in context(run(repo, env=env))
+    caliper.write_text(FAKE_CALIPER, encoding="utf-8")
+    assert "## E1. Rule 1" in context(run(repo, env=env))
+
+
+@pytest.mark.parametrize("damaged", ["", "why\n", "0179\nwhy\n"])
+def test_a_damaged_note_of_a_failure_is_passed_over(
+    repo: Path, cached: tuple[Path, dict[str, str]], damaged: str
+) -> None:
+    folder, env = cached
+    folder.parent.mkdir(parents=True)
+    folder.with_name(f"{folder.name}.failed").write_text(damaged)
     assert "## E1. Rule 1" in context(run(repo, env=env))
 
 

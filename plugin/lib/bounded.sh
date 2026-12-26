@@ -12,11 +12,11 @@ bounded() {
     "$@" 2>&3 3>&- </dev/null &
     ran=$!
     (
-      nap=
-      trap 'kill "$nap"; exit 1' TERM  # set first, so no sleep is left behind by a command that ends at once
-      sleep "$limit" &
-      nap=$!
-      wait "$nap" || exit 1
+      left=$limit  # a second at a time: killed, this leaves a sleep behind for a second at most
+      while [ "$left" -gt 0 ]; do
+        sleep 1
+        left=$((left - 1))
+      done
       trap '' TERM  # once it stops the command, it finishes
       stop "$ran"
       exit 0

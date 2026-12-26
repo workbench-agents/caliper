@@ -64,9 +64,10 @@ complete() {
 }
 
 # Whether the last try failed within RETRY_MINUTES. A time still to come, from a clock set back, does not count.
+# Seconds and not ISO-8601, as sh cannot reckon with the latter.
 failed_lately() {
   since=$(sed 1q "$failed" 2>/dev/null) now=$(date +%s)
-  case $since in "" | *[!0-9]*) return 1 ;; esac
+  case $since in "" | 0* | *[!0-9]*) return 1 ;; esac
   [ "$since" -le "$now" ] && [ "$now" -lt $((since + RETRY_MINUTES * 60)) ]
 }
 
@@ -83,7 +84,9 @@ else
   index=$folder/CONTRACTS.md
   shown=$index
   failed=$folder.failed  # when the last try failed, in seconds since 1970, and from the second line why
-  if ! complete; then
+  if complete; then
+    [ ! -f "$failed" ] || rm -f "$failed"
+  else
     if ! failed_lately; then
       reply=$(cd "$root" && bounded "$FETCH_SECONDS" "${CALIPER:-$here/../bin/caliper}" contract write "$folder" 2>&1)
       status=$?
@@ -96,8 +99,10 @@ else
         did="did not write them into $folder"
         [ "$status" = 124 ] && did="$did within $FETCH_SECONDS seconds and was stopped, as on a network that hangs"
         why="at $(date -u +%Y-%m-%dT%H:%M:%SZ), caliper $pin $did. It printed: $(printf '%s' "${reply:-nothing}" | head -c 3000)."
-        # Without uv nothing was fetched, so the next start may try at once.
+        # Only a failed fetch is remembered. Without uv nothing was fetched, and a refusal of caliper's own, such as
+        # bad_settings, is about this repo, while the file is read in every repo on the version.
         command -v uvx >/dev/null 2>&1 || fail "$why"
+        case $reply in *'"error": "environment"'*) ;; *'"ok": false'*) fail "$why" ;; esac
         # The slots run side by side, and one that fetched may be about to finish: its files serve them all. Each writes
         # a file of its own and moves it into place, so none reads half a reason.
         sleep 2
