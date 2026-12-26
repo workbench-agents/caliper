@@ -2,8 +2,9 @@
 # no issue; issue-link lets a genuine one through (caliper's contract issues, E1). Titles are Conventional Commits for
 # commit-format (E7). Its PRs are labelled pr:dependencies alone (E5).
 # A cooldown keeps a release from being proposed in its first week, when a hijacked one is most likely caught.
-# The actions the workflows pin are left out: the workflows here are the ones caliper ships, written by
-# caliper repo setup from src/caliper/files/workflows, so a moved pin belongs there, not in .github/.
+# The actions the workflows pin are left out. Most workflows are the ones caliper ships, written by caliper repo setup
+# from src/caliper/files/workflows, so a moved pin belongs there, and a bump in .github/ would be refused as drift.
+# codeql.yml and scorecard.yml are this repo's own (from oss-kit), and their pins are moved by hand.
 version: 2
 updates:
   - package-ecosystem: uv
