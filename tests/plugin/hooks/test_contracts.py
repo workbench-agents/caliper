@@ -1,7 +1,6 @@
 """plugin/hooks/contracts.sh, run as Claude Code runs it: a command with its args, the hook's input on stdin."""
 
 import json
-import os
 import re
 import shutil
 import subprocess
@@ -241,8 +240,9 @@ def tries(env: dict[str, str]) -> int:
     return len(Path(env["LOG"]).read_text(encoding="utf-8").splitlines())
 
 
+@pytest.mark.parametrize("minutes", [6, -60])  # a time still to come, from a clock set back, is no recent failure
 def test_a_failed_fetch_is_told_to_every_start_and_tried_again_only_minutes_later(
-    repo: Path, cached: tuple[Path, dict[str, str]]
+    repo: Path, cached: tuple[Path, dict[str, str]], minutes: int
 ) -> None:
     folder, env = cached[0], with_uv(cached[1])
     failed = folder.with_name(f"{folder.name}.failed")
@@ -254,11 +254,21 @@ def test_a_failed_fetch_is_told_to_every_start_and_tried_again_only_minutes_late
     assert tries(env) == 1
     assert [f.name for f in folder.parent.iterdir()] == [failed.name]
 
-    then = time.time() - 6 * 60
-    os.utime(failed, (then, then))
+    failed.write_text(f"{int(time.time()) - minutes * 60}\nwhy\n")
     assert "## E1. Rule 1" in context(run(repo, env=env))
     assert tries(env) == 2
     assert not failed.exists()
+
+
+def test_a_slot_whose_fetch_fails_loads_what_another_fetched(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
+    env = with_uv(cached[1])
+    caliper = Path(env["CALIPER"])
+    # The other slot, a moment behind: it writes the files after this one's fetch has failed.
+    behind = f"(sleep 1; FAIL= LOG=/dev/null {caliper}.good contract write $3) >/dev/null 2>&1 &"
+    caliper.with_name("caliper.good").write_text(FAKE_CALIPER, encoding="utf-8")
+    caliper.with_name("caliper.good").chmod(0o755)
+    caliper.write_text(f"#!/bin/sh\n{behind}\nexit 1\n", encoding="utf-8")
+    assert "## E1. Rule 1" in context(run(repo, env=env))
 
 
 def test_contracts_in_the_cache_load_whatever_failed_before(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:

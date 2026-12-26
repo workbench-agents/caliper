@@ -1,8 +1,10 @@
 # Runs a command that may hang, for the plugin's hooks; sourced by them, never run.
 
 # bounded <seconds> <command> [<argument>...]: the command, with its output and its status; when it is still running
-# after that many seconds, it is stopped with everything it started, and the status is 124. All of them are gone before
-# this returns, at most a second later, so none holds the caller's pipe open or keeps a lock.
+# after that many seconds, it is stopped with every process that descends from it, and the status is 124. They are gone
+# before this returns, a second later, so none keeps a lock or holds the pipe of a caller that reads the output. Two are
+# out of its reach: a process that left the command's tree, as a daemon does, and, on a system without ps, any but the
+# command itself.
 bounded() {
   limit=$1
   shift
@@ -10,9 +12,10 @@ bounded() {
     "$@" 2>&3 3>&- </dev/null &
     ran=$!
     (
+      nap=
+      trap 'kill "$nap"; exit 1' TERM  # set first, so no sleep is left behind by a command that ends at once
       sleep "$limit" &
       nap=$!
-      trap 'kill "$nap"' TERM
       wait "$nap" || exit 1
       trap '' TERM  # once it stops the command, it finishes
       stop "$ran"

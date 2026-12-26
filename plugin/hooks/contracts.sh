@@ -63,6 +63,13 @@ complete() {
   [ -z "$missing" ]
 }
 
+# Whether the last try failed within RETRY_MINUTES. A time still to come, from a clock set back, does not count.
+failed_lately() {
+  since=$(sed 1q "$failed" 2>/dev/null) now=$(date +%s)
+  case $since in "" | *[!0-9]*) return 1 ;; esac
+  [ "$since" -le "$now" ] && [ "$now" -lt $((since + RETRY_MINUTES * 60)) ]
+}
+
 # A repo on a version before 0.12.0 holds its contracts, marked. An index without the mark is the repo's own file.
 if [ -f "$root/$INDEX" ] && sed 1q "$root/$INDEX" | grep -qF "$MARK"; then
   imports "$root/CLAUDE.md" "$INDEX" || imports "$root/CLAUDE.local.md" "$INDEX" ||
@@ -75,9 +82,9 @@ else
   folder=$(cache_dir)/contracts/caliper--v$pin
   index=$folder/CONTRACTS.md
   shown=$index
-  failed=$folder.failed  # why the last try failed, for as long as it is not tried again
+  failed=$folder.failed  # when the last try failed, in seconds since 1970, and from the second line why
   if ! complete; then
-    if [ -z "$(find "$failed" -mmin "-$RETRY_MINUTES" 2>/dev/null)" ]; then
+    if ! failed_lately; then
       reply=$(cd "$root" && bounded "$FETCH_SECONDS" "${CALIPER:-$here/../bin/caliper}" contract write "$folder" 2>&1)
       status=$?
       if complete; then
@@ -89,14 +96,20 @@ else
         did="did not write them into $folder"
         [ "$status" = 124 ] && did="$did within $FETCH_SECONDS seconds and was stopped, as on a network that hangs"
         why="at $(date -u +%Y-%m-%dT%H:%M:%SZ), caliper $pin $did. It printed: $(printf '%s' "${reply:-nothing}" | head -c 3000)."
-        # Without uv nothing was fetched, so the next start may try at once. The slots run side by side: each writes a
-        # file of its own and moves it into place, so none reads half a reason.
+        # Without uv nothing was fetched, so the next start may try at once.
         command -v uvx >/dev/null 2>&1 || fail "$why"
-        { mkdir -p "$(dirname -- "$failed")" && printf '%s\n' "$why" >"$failed.$$" && mv -f "$failed.$$" "$failed"; } 2>/dev/null ||
-          fail "$why"
+        # The slots run side by side, and one that fetched may be about to finish: its files serve them all. Each writes
+        # a file of its own and moves it into place, so none reads half a reason.
+        sleep 2
+        if complete; then
+          rm -f "$failed"
+        else
+          { mkdir -p "$(dirname -- "$failed")" && printf '%s\n%s\n' "$(date +%s)" "$why" >"$failed.$$" && mv -f "$failed.$$" "$failed"; } 2>/dev/null ||
+            fail "$why"
+        fi
       fi
     fi
-    complete || fail "$(cat "$failed") It is not tried again for $RETRY_MINUTES minutes from then; to try sooner, delete $failed and start a session."
+    complete || fail "$(sed 1d "$failed") It is not tried again for $RETRY_MINUTES minutes from then; to try sooner, delete $failed and start a session."
   fi
 fi
 base=$(dirname -- "$index")
