@@ -365,8 +365,10 @@ def new(gh: GitHub, text: str | None, before_arg: str | None) -> tuple[dict[str,
     ):
         number, url = gh.create(title, body)
     finish = move_command(number, before)
-    with cut_short(f"issue #{number} was filed; finish with {finish}"):
+    add = f"gh project item-add {gh.project} --owner {gh.owner} --url {url}"
+    with cut_short(f"issue #{number} was filed, but may not be on the project: run {add}, then finish with {finish}"):
         added = {number: gh.add_to_board(url)}
+    with cut_short(f"issue #{number} was filed; finish with {finish}"):
         phases = read(gh)
     created = next((p for p in phases if p.number == number), None)
     if created is None:

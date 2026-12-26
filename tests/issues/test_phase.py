@@ -10,7 +10,7 @@ import pytest
 from caliper.issues import phase
 from caliper.issues.issue import CommandFailedError
 from caliper.issues.phase import GitHub, Phase, execute
-from tests.support import caliper, fake_gh
+from tests.support import SETTINGS, caliper, fake_gh
 
 GOAL = {"goal": "It works.", "done_when": ["Every sub-issue is closed."]}
 
@@ -31,6 +31,9 @@ class FakePhases(GitHub):
     doubled: list[list[int]] = field(default_factory=list)  # the open numbers after a write that left two alike
     reads_fail_after: int | None = None  # gh fails to list the phases once this many writes landed
     listed_late: bool = False  # GitHub does not list a new issue among the phases yet
+
+    def __post_init__(self) -> None:
+        super().__init__(Path(), SETTINGS)
 
     def add(self, number: int, title: str, *, closed: bool = False, association: str = "OWNER") -> None:
         self.titles[number] = title
@@ -576,6 +579,19 @@ def test_the_sync_is_told_of_the_item_a_new_phase_got(monkeypatch: pytest.Monkey
     execute(["new"], Path(), three(), stdin=json.dumps({"name": "Fourth", **GOAL}))
 
     assert told == [{101: "item 101"}]
+
+
+def test_a_phase_that_could_not_be_put_on_the_board_is_named_with_the_step_to_add_it() -> None:
+    gh = three()
+    gh.fails_after = 1
+
+    result = run(gh, "new", stdin={"name": "Fourth", **GOAL})
+
+    assert result["error"] == "command_failed"
+    assert result["hint"] == (
+        "issue #101 was filed, but may not be on the project: run gh project item-add 7 --owner octocat "
+        "--url https://github.com/octocat/repo/issues/101, then finish with caliper phase move 101"
+    )
 
 
 def test_a_refusal_does_not_sync_the_board() -> None:
