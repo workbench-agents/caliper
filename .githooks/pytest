@@ -1,6 +1,6 @@
 #!/bin/sh
-# caliper 0.11.1 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
-# The tests, as the check `tests` runs them in CI (.caliper/contracts/gate.md C4); run it by hand the same way.
+# caliper 0.12.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# The tests, as the check `tests` runs them in CI (caliper's contract gate, C4); run it by hand the same way.
 # Not a hook: git never runs a file of this name.
 # The tests run under coverage (issue workbench-agents/blueprint#81): the total must reach fail_under in pyproject.toml, and no source file may
 # be left at 0%, which coverage itself does not check (caliper gate uncovered).

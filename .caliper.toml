@@ -17,4 +17,4 @@ unset = []
 
 [caliper]
 # The release of caliper the repo runs on; caliper repo setup writes it.
-version = "0.11.1"
+version = "0.12.0"

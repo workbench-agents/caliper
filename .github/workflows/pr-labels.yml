@@ -1,5 +1,5 @@
-# caliper 0.11.1 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
-# Keeps the mechanical PR labels of .caliper/contracts/issues.md E5 in step with the PR.
+# caliper 0.12.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# Keeps the mechanical PR labels of caliper's contract issues, E5 in step with the PR.
 name: PR labels
 
 on:
@@ -36,9 +36,8 @@ jobs:
       - name: pr:contract-change follows whether a contract is edited
         run: |
           files=$(gh api --paginate "repos/$GH_REPO/pulls/$PR/files" --jq '.[].filename')  # a failed read fails the step
-          # caliper's contracts and their index, and the rules Claude Code loads from .claude/rules/; a repo's
-          # rules kept elsewhere are not seen here.
-          if grep -qE '^(\.caliper/contracts/|\.caliper/CONTRACTS\.md$|\.claude/rules/)' <<<"$files"; then
+          # The rules Claude Code loads from .claude/rules/; a repo's rules kept elsewhere are not seen here.
+          if grep -q '^\.claude/rules/' <<<"$files"; then
             gh pr edit "$PR" --add-label pr:contract-change
           else
             gh pr edit "$PR" --remove-label pr:contract-change

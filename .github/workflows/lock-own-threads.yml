@@ -1,4 +1,4 @@
-# caliper 0.11.1 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# caliper 0.12.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
 # Locks each issue and pull request that the repo's own people open, and each pull request Dependabot opens, so only collaborators comment on them.
 # An outsider's issue, a Proposal (CONTRIBUTING.md, issue workbench-agents/blueprint#136) or a Bug report (workbench-agents/blueprint#286), stays open to its thread. GitHub has no setting
 # that limits comments alone; a locked conversation takes comments from collaborators only.

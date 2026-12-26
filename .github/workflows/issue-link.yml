@@ -1,5 +1,5 @@
-# caliper 0.11.1 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
-# The required check of .caliper/contracts/issues.md E1, set in the ruleset protect-main: a PR
+# caliper 0.12.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# The required check of caliper's contract issues, E1, set in the ruleset protect-main: a PR
 # comes from branch <n>-<slug>, is linked to open issue n, and is the only open PR linked to it. A PR that
 # Dependabot opened passes with no issue (E1): its author is dependabot[bot], which no person can be, it comes from
 # this repo, not a fork, and its branch is dependabot/... (github.actor is not used: it is whoever acted last).
