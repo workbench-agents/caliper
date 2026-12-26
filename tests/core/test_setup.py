@@ -319,6 +319,7 @@ def old_contracts(repo: Path) -> None:
     for target in ("CONTRACTS.md", "contracts/core.md", "contracts/issues.md"):
         (repo / ".caliper" / target).write_text(f"<!-- caliper 0.11.1 {MARK} -->\n# rules\n")
     git(repo, "add", "-A")
+    git(repo, "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "chore: all", "--no-verify")
 
 
 def test_it_writes_no_contracts_and_removes_the_ones_an_earlier_version_wrote(repo: Path) -> None:
@@ -341,6 +342,37 @@ def test_a_contract_the_repo_made_its_own_is_kept(repo: Path) -> None:
     assert execute([], repo, "1.2.3")["kept"] == [".caliper/contracts/issues.md"]
     assert check(repo) == {"ok": True, "version": "1.2.3", "kept": [".caliper/contracts/issues.md"]}
     assert own.read_text() == "# my own\n"
+
+
+def test_a_contract_with_uncommitted_changes_or_behind_a_link_is_never_removed(repo: Path, tmp_path: Path) -> None:
+    execute([], repo, "1.2.3")
+    old_contracts(repo)
+    core, issues = (repo / ".caliper" / "contracts" / name for name in ("core.md", "issues.md"))
+    core.write_text(core.read_text() + "edited\n")
+    outside = tmp_path / "outside.md"
+    outside.write_text(issues.read_text())
+    issues.unlink()
+    issues.symlink_to(outside)
+
+    result = execute([], repo, "1.2.3")
+
+    assert result["removed"] == [".caliper/CONTRACTS.md"]
+    assert result["kept"] == [".caliper/contracts/issues.md", ".caliper/contracts/core.md"]
+    assert core.read_text().endswith("edited\n")
+    assert issues.is_symlink()
+    assert check(repo)["stale"] == [".caliper/contracts/core.md"]
+
+
+def test_removing_the_contracts_says_to_update_the_plugin_first(repo: Path) -> None:
+    assert "note" not in execute([], repo, "1.2.3")
+    old_contracts(repo)
+    assert "Update the plugin before" in execute([], repo, "1.2.3")["note"]
+
+
+def test_a_move_down_links_the_older_version_first() -> None:
+    link = "compare/caliper--v0.9.0...caliper--v0.10.0"
+    assert setup.changes("0.10.0", "0.9.0").endswith(link)
+    assert setup.changes("0.9.0", "0.10.0").endswith(link)
 
 
 def test_a_move_to_another_version_says_where_to_read_what_changed(repo: Path) -> None:

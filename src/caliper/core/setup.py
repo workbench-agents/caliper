@@ -101,8 +101,10 @@ def pinned(path: Path) -> str | None:
 
 
 def changes(before: str, after: str) -> str:
-    """Where the user reads what a move changed, the rules among it: the repo's own diff does not show them."""
-    return f"{REPO_URL}/compare/caliper--v{before}...caliper--v{after}"
+    """Where the user reads what a move changed, the rules among it: the repo's own diff does not show them. The older
+    version comes first, as GitHub shows nothing for the other order."""
+    older, newer = sorted([before, after], key=lambda v: [int(n) if n.isdigit() else 0 for n in v.split(".")])
+    return f"{REPO_URL}/compare/caliper--v{older}...caliper--v{newer}"
 
 
 def pin(path: Path, version: str) -> bool:
@@ -197,22 +199,31 @@ def run(argv: list[str], cwd: Path, version: str, *, check: bool) -> dict[str, A
     report: dict[str, list[str]] = {"written": [], "updated": [], "unchanged": [], "kept": []}
     for item in shipped():
         report[write(root, item, render(item, values))].append(item.target)
-    report["removed"] = stale(root)
+    copies = marked_contracts(root)
+    report["removed"] = [*(t for t in copies if committed(root, t)), *stale(root)]
     for target in report["removed"]:
         (root / target).unlink()
     for folder in [root / place for place in CONTRACTS]:
         if folder.is_dir() and not folder.is_symlink() and not any(folder.iterdir()):
             folder.rmdir()
-    report["kept"] += own_contracts(root)
+    report["kept"] += [*own_contracts(root), *marked_contracts(root)]
     before = pinned(path)
     moved = pin(path, version)
     subprocess.run(["git", "config", "core.hooksPath", ".githooks"], cwd=root, check=True, capture_output=True)
-    reply = {"ok": True, "version": version, "pinned": moved, **report}
+    reply: dict[str, Any] = {"ok": True, "version": version, "pinned": moved, **report}
+    if copies:
+        reply["note"] = NOTE
     return {**reply, "changes": changes(before, version)} if moved and before else reply
 
 
 # Files an earlier version wrote outside today's places, by name: the root held .caliper.example.toml until 0.3.0.
 RETIRED = (".caliper.example.toml",)
+
+
+NOTE = (
+    "The contracts are no longer in the repo: caliper's plugin loads them. Update the plugin before this is merged "
+    "(claude plugin update caliper@workbench); an older one finds no contracts here and says nothing."
+)
 
 
 def stale(root: Path) -> list[str]:
@@ -221,7 +232,7 @@ def stale(root: Path) -> list[str]:
     .caliper.toml never does."""
     shipped_now = {item.target for item in shipped()}
     candidates = [root / name for name in RETIRED]
-    for place in (*PLACES.values(), *CONTRACTS):
+    for place in PLACES.values():
         folder = root / place
         candidates += sorted(folder.iterdir()) if folder.is_dir() else []
     found = []
@@ -235,11 +246,27 @@ def stale(root: Path) -> list[str]:
 
 
 def own_contracts(root: Path) -> list[str]:
-    """The files in .caliper/ without the mark: the repo's own, kept, though the hooks no longer load them unless the
-    index .caliper/CONTRACTS.md is one of them."""
-    folders = [root / place for place in reversed(CONTRACTS)]
-    paths = [p for folder in folders if folder.is_dir() for p in sorted(folder.glob("*.md"))]
-    return [p.relative_to(root).as_posix() for p in paths if p.is_file() and not marked(read(p))]
+    """The files in .caliper/ without the mark: the repo's own, kept, though the hooks never load them."""
+    return [target for target, ours in held_contracts(root) if not ours]
+
+
+def marked_contracts(root: Path) -> list[str]:
+    """The contracts an earlier version wrote that are still in .caliper/, whether git has them or not."""
+    return [target for target, ours in held_contracts(root) if ours]
+
+
+def held_contracts(root: Path) -> list[tuple[str, bool]]:
+    """The contracts in .caliper/, each with whether caliper wrote it. A link is never caliper's."""
+    folders = [root / place for place in CONTRACTS]
+    paths = [p for f in folders if f.is_dir() and not f.is_symlink() for p in sorted(f.glob("*.md"))]
+    return [(p.relative_to(root).as_posix(), not p.is_symlink() and marked(read(p))) for p in paths if p.is_file()]
+
+
+def committed(root: Path, target: str) -> bool:
+    """git has the file as it is now, so removing it loses nothing."""
+    command = ["git", "diff", "--quiet", "HEAD", "--", target]
+    result = subprocess.run(command, cwd=root, capture_output=True, check=False)
+    return result.returncode == 0 and tracked(root, target)
 
 
 def tracked(root: Path, target: str) -> bool:
@@ -271,13 +298,14 @@ def compare(root: Path, values: dict[str, str]) -> dict[str, Any]:
         elif current != render(item, values) or (item.folder in EXECUTABLE and not os.access(path, os.X_OK)):
             drifted.append(item.target)
     kept += own_contracts(root)
-    removed = stale(root)
+    removed = [*marked_contracts(root), *stale(root)]
     if missing or drifted or removed:
         reply = refusal(
             "drift",
             f"{len(missing) + len(drifted) + len(removed)} file(s) are not as caliper {values['version']} writes them.",
             "Run `caliper repo setup` and commit what it writes; to keep an edited file as the repo's own, delete its "
-            "first line, the mark.",
+            "first line, the mark. Setup leaves a contract in .caliper/ that has uncommitted changes: commit or drop "
+            "them first.",
         )
         return {**reply, "missing": missing, "drifted": drifted, "stale": removed}
     return {"ok": True, "version": values["version"], "kept": kept}

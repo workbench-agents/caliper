@@ -1,4 +1,5 @@
 import json
+import shutil
 from pathlib import Path
 
 import pytest
@@ -26,18 +27,37 @@ def test_write_fills_a_new_folder_with_the_index_and_the_contracts_as_shipped(tm
     assert [p.name for p in folder.parent.iterdir()] == [folder.name]  # nothing temporary is left
 
 
-def test_write_leaves_a_folder_that_is_there_alone(tmp_path: Path) -> None:
+def test_write_leaves_a_complete_folder_and_repairs_one_that_is_not(tmp_path: Path) -> None:
     (tmp_path / "there").mkdir()
 
+    assert execute(["write", "there"], tmp_path, "1.2.3")["written"] is True
     assert execute(["write", "there"], tmp_path, "1.2.3")["written"] is False
-    assert list((tmp_path / "there").iterdir()) == []
+    (tmp_path / "there" / "contracts" / "core.md").unlink()
+    assert execute(["write", "there"], tmp_path, "1.2.3")["written"] is True
+    assert (tmp_path / "there" / "contracts" / "core.md").is_file()
+    assert (tmp_path / "there").stat().st_mode & 0o055 == 0o055
+    assert [p.name for p in tmp_path.iterdir()] == ["there"]
+
+
+def test_write_refuses_a_folder_of_other_files(tmp_path: Path) -> None:
+    (tmp_path / "docs").mkdir()
+    (tmp_path / "docs" / "mine.md").write_text("mine")
+
+    assert execute(["write", "docs"], tmp_path, "1.2.3")["error"] == "not_a_folder"
+    assert (tmp_path / "docs" / "mine.md").read_text() == "mine"
+
+
+def test_write_refuses_where_it_cannot_write(tmp_path: Path) -> None:
+    (tmp_path / "file").write_text("")
+
+    assert execute(["write", "file/there"], tmp_path, "1.2.3")["error"] == "not_writable"
 
 
 def test_write_that_loses_the_race_leaves_the_winners_folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     folder = tmp_path / "there"
 
-    def rename(_self: Path, _target: Path) -> Path:
-        folder.mkdir()
+    def rename(self: Path, _target: Path) -> Path:
+        shutil.copytree(self, folder)
         (folder / "CONTRACTS.md").write_text("the winner's")
         raise OSError("not empty")
 

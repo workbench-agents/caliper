@@ -38,31 +38,44 @@ imports() {
   ' "$1"
 }
 
-# Says in the first slot that the contracts were not loaded, and why; the other slots say nothing.
+# Says in the first slot that the contracts were not loaded, and why; the other slots say nothing. Only ASCII is kept:
+# a tool's output may not be UTF-8, or may be cut inside a character.
 fail() {
   [ "$slot" = 1 ] || exit 0
   printf '%s' "caliper's contracts, the rules of this repo's tooling, were not loaded into this session: $1 Tell the user." |
-    tr -d '\000-\010\013-\037' | awk -v event="$event" -v RS='\001' '{
+    tr -d '\000-\010\013-\037\200-\377' | awk -v event="$event" -v RS='\001' '{
       gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); gsub(/\n/, "\\n")
       printf "{\"hookSpecificOutput\": {\"hookEventName\": \"%s\", \"additionalContext\": \"%s\"}}\n", event, $0
     }'
   exit 0
 }
 
-if [ -f "$root/$INDEX" ]; then
+# Every file the index names is there: a cache some cleaner went through is written again.
+complete() {
+  [ -f "$index" ] || return 1
+  missing=$(tr -d '\r' <"$index" | sed -n 's/^@[[:space:]]*//p' | sed 's/[[:space:]]*$//' |
+    while IFS= read -r path; do [ -f "$folder/$path" ] || echo "$path"; done)
+  [ -z "$missing" ]
+}
+
+# A repo on a version before 0.12.0 holds its contracts, marked. An index without the mark is the repo's own file.
+if [ -f "$root/$INDEX" ] && sed 1q "$root/$INDEX" | grep -qF "$MARK"; then
   imports "$root/CLAUDE.md" "$INDEX" || imports "$root/CLAUDE.local.md" "$INDEX" ||
     imports "$root/.claude/CLAUDE.md" "../$INDEX" && exit 0
   index=$root/$INDEX
   shown=$INDEX
 else
   pin=$(read_pin "$root/.caliper.toml")
-  [ -n "$pin" ] || fail ".caliper.toml pins no version of caliper; caliper repo setup writes the pin."
+  [ -n "$pin" ] || fail ".caliper.toml pins no version of caliper that the plugin can read; caliper repo setup writes the pin."
   folder=$(cache_dir)/contracts/caliper--v$pin
   index=$folder/CONTRACTS.md
   shown=$index
-  if [ ! -f "$index" ]; then
+  if ! complete; then
     reply=$(cd "$root" && "${CALIPER:-$here/../bin/caliper}" contract write "$folder" 2>&1 | head -c 3000)
-    [ -f "$index" ] || fail "caliper $pin did not write them into $folder. It printed: ${reply:-nothing}."
+    complete || case $reply in
+      *'"error": "usage"'*) fail "caliper $pin is older than 0.12.0 and cannot give its contracts to this plugin; move the repo to a newer caliper." ;;
+    esac
+    complete || fail "caliper $pin did not write them into $folder. It printed: ${reply:-nothing}."
   fi
 fi
 base=$(dirname -- "$index")

@@ -220,6 +220,38 @@ def test_when_caliper_cannot_write_them_the_first_slot_alone_says_so(
     assert run(repo, slot=2, env=env) is None
 
 
+def test_an_index_without_the_mark_is_the_repo_s_own_and_is_not_loaded(
+    repo: Path, cached: tuple[Path, dict[str, str]]
+) -> None:
+    contracts(repo, {"b.md": rule(2, 10)})
+    (repo / ".caliper" / "CONTRACTS.md").write_text("# ours\n@contracts/b.md\n")
+    text = context(run(repo, env=cached[1]))
+    assert "## E1. Rule 1" in text
+    assert "ours" not in text
+
+
+def test_a_cache_with_a_missing_file_is_written_again(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
+    folder, env = cached
+    folder.mkdir(parents=True)
+    (folder / "CONTRACTS.md").write_text("# half\n@contracts/gone.md\n")
+    text = context(run(repo, env=env))
+    assert "## E1. Rule 1" in text
+    assert "half" not in text
+
+
+def test_a_pin_too_old_to_give_its_contracts_says_so(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
+    caliper = Path(cached[1]["CALIPER"])
+    caliper.write_text('#!/bin/sh\nprintf \'{"ok": false, "error": "usage"} \\377\'\n', encoding="utf-8")
+    text = context(run(repo, env=cached[1]))
+    assert "1.2.3 is older than 0.12.0" in text
+    caliper.write_text("#!/bin/sh\nprintf 'bad \\377 byte'\n", encoding="utf-8")
+    assert "It printed: bad  byte" in context(run(repo, env=cached[1]))
+
+
+def test_the_hook_runs_the_plugin_s_own_launcher(repo: Path) -> None:
+    assert "uv is not installed" in context(run(repo))
+
+
 def test_with_no_pin_the_first_slot_alone_says_so(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
     (repo / ".caliper.toml").write_text('[repo]\nowner = "octocat"\n')
     assert "pins no version of caliper" in context(run(repo, env=cached[1]))
