@@ -1,4 +1,4 @@
 # The Blueprint release this repository uses: the blueprint command runs it, whatever release of the
 # plugin is installed. blueprint repo setup wrote it; a move to another release changes this line.
 [blueprint]
-version = "0.9.1"
+version = "0.11.0"
