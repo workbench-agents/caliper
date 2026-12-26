@@ -1,0 +1,7 @@
+{
+  "id": "D030.01",
+  "title": "A phase just filed is put on the board by its item's id",
+  "statement": "phase new puts the phase on the project with gh project item-add and hands the item's id to the sync, which places the item by that id when the project does not list it yet. Only that phase is covered: any other issue the project does not list is still named.",
+  "why": "GitHub lists a new item a little late, so the sync called it missing. Its id is known from the add, so there is nothing to wait for; reading the board again until it shows costs a full read each time and may still end too soon (issue 130). Delegated.",
+  "of": "D028"
+}

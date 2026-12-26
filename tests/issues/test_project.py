@@ -71,6 +71,7 @@ class FakeBoard(GitHub):
     phase_issues: list[dict[str, Any]] = field(default_factory=list)  # number, title, association
     subs: dict[int, list[int]] = field(default_factory=dict)
     calls: list[str] = field(default_factory=list)
+    late: set[int] = field(default_factory=set)  # issues on the project that GitHub does not list yet
     foreign: set[int] = field(default_factory=set)  # sub-issues that are another repo's
     owner_known: bool = True  # False: GitHub has no account of the owner's name
 
@@ -119,6 +120,7 @@ class FakeBoard(GitHub):
                     else {"number": i["number"], "state": i["state"], "repository": {"nameWithOwner": i["repo"]}},
                 }
                 for i in self.items
+                if i["number"] not in self.late
             ]
         assert query is PHASES_QUERY
         return [
@@ -316,6 +318,31 @@ def test_a_dry_run_reports_and_changes_nothing() -> None:
     assert result["moved"] == 1
     assert result["views_created"] == ["Build order"]
     assert result["options_added"] == {"Status": ["Todo"]}
+
+
+def test_an_item_just_added_is_placed_before_the_project_lists_it() -> None:
+    board = FakeBoard()
+    board.add(1, 2, 3, 9)
+    board.phase(1, "Phase 1: First", [2])
+    board.phase(9, "Phase 2: New", [4])
+    board.late = {9}
+
+    result = execute(["sync"], Path(), board, added={9: "I9"})
+
+    assert board.order() == [1, 2, 9, 3]
+    assert result["items"] == 4
+    assert result["not_on_project"] == [4]  # one that really is off it is still named
+
+
+def test_an_item_just_added_that_the_project_lists_is_not_counted_twice() -> None:
+    board = FakeBoard()
+    board.add(1, 9)
+    board.phase(1, "Phase 1: First", [])
+    board.phase(9, "Phase 2: New", [])
+
+    result = execute(["sync"], Path(), board, added={9: "I9"})
+
+    assert (result["items"], result["moved"], result["not_on_project"]) == (2, 0, [])
 
 
 def test_a_sub_issue_not_on_the_project_is_named() -> None:

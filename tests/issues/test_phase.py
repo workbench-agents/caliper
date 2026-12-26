@@ -64,12 +64,17 @@ class FakePhases(GitHub):
     def numbers(self) -> list[int]:
         return sorted(int(t.split(":")[0].split()[1]) for n, t in self.titles.items() if n not in self.closed)
 
-    def create(self, title: str, body: str) -> int:
+    def create(self, title: str, body: str) -> tuple[int, str]:
         self.last += 1
         self.write(f"create {self.last}")
         self.add(self.last, title)
         self.bodies[self.last] = body
-        return self.last
+        return self.last, f"https://github.com/octocat/repo/issues/{self.last}"
+
+    def add_to_board(self, url: str) -> str:
+        number = url.rsplit("/", 1)[-1]
+        self.write(f"board {number}")
+        return f"item {number}"
 
     def retitle(self, number: int, title: str) -> None:
         self.write(f"retitle {number}")
@@ -140,7 +145,7 @@ def test_a_new_phase_goes_last_blocked_by_the_one_before() -> None:
 
     assert gh.chain()[-1] == (101, "Phase 4: Fourth", [3])
     assert result["linked"] == [{"phase": 101, "blocked_by": 3}]
-    assert gh.calls == ["create 101", "block 101 by 3"]  # the phases before it are left as they are
+    assert gh.calls == ["create 101", "board 101", "block 101 by 3"]  # the phases before it are left as they are
 
 
 def test_a_new_phase_before_another_renumbers_the_ones_after_and_relinks_the_chain() -> None:
@@ -209,7 +214,7 @@ def test_a_closed_phase_numbered_among_the_open_ones_renames_none_of_them() -> N
 
     assert result["renamed"] == []
     assert gh.titles[101] == "Phase 10: Last"  # after every phase, closed ones too
-    assert gh.calls == ["create 101", "block 101 by 3"]
+    assert gh.calls == ["create 101", "board 101", "block 101 by 3"]
 
 
 def test_a_closed_issue_labelled_phase_under_another_title_is_passed_over() -> None:
@@ -392,7 +397,7 @@ def test_a_run_cut_short_anywhere_leaves_a_valid_plan_and_names_the_move_that_fi
         moved = int(argv[1]) if argv[0] == "move" else 101
         rest = [n for n, _, _ in gh.chain() if n != moved]
         assert rest == [n for n in order if n != moved]
-        finish = result["hint"].removeprefix("finish with caliper phase ").split()
+        finish = result["hint"].rpartition("finish with caliper phase ")[2].split()
         assert finish[0] == "move"
         assert run(gh, *finish)["ok"] is True
         assert [n for n, _, _ in gh.chain()] == order
@@ -547,16 +552,30 @@ def test_a_boards_own_hint_is_kept() -> None:
 
 
 def test_the_board_is_synced_by_project_sync(monkeypatch: pytest.MonkeyPatch) -> None:
-    calls: list[tuple[list[str], Path]] = []
+    calls: list[tuple[list[str], Path, dict[int, str] | None]] = []
 
-    def record(argv: list[str], cwd: Path) -> dict[str, Any]:
-        calls.append((argv, cwd))
+    def record(argv: list[str], cwd: Path, *, added: dict[int, str] | None) -> dict[str, Any]:
+        calls.append((argv, cwd, added))
         return synced()
 
     monkeypatch.setattr(phase.project, "execute", record)
 
     assert execute(["move", "3"], Path("here"), three())["board"] == {"ok": True, "moved": 2}
-    assert calls == [(["sync"], Path("here"))]
+    assert calls == [(["sync"], Path("here"), {})]
+
+
+def test_the_sync_is_told_of_the_item_a_new_phase_got(monkeypatch: pytest.MonkeyPatch) -> None:
+    told: list[dict[int, str] | None] = []
+
+    def record(argv: list[str], cwd: Path, *, added: dict[int, str] | None) -> dict[str, Any]:
+        told.append(added)
+        return synced()
+
+    monkeypatch.setattr(phase.project, "execute", record)
+
+    execute(["new"], Path(), three(), stdin=json.dumps({"name": "Fourth", **GOAL}))
+
+    assert told == [{101: "item 101"}]
 
 
 def test_a_refusal_does_not_sync_the_board() -> None:
@@ -635,7 +654,7 @@ def test_the_command_runs_against_gh(tmp_path: Path, monkeypatch: pytest.MonkeyP
             "addBlockedBy": {"data": {}},
             "removeBlockedBy": {"data": {}},
             "blockedBy(first": ["\n".join(map(json.dumps, before)), "\n".join(map(json.dumps, after))],
-            "project view": {"title": "Board"},
+            "project item-add": {"id": "PVTI_9"},
             "issue create": "https://github.com/octocat/repo/issues/9\n",
             "issue edit": "",
         },
@@ -653,8 +672,11 @@ def test_the_command_runs_against_gh(tmp_path: Path, monkeypatch: pytest.MonkeyP
     assert reply["board"]["error"] == "command_failed"  # this gh has no board: the phases stay as set
     calls = [(argv, stdin) for argv, stdin, _ in map(json.loads, log.read_text().splitlines())]
     created = next((argv, stdin) for argv, stdin in calls if argv[:2] == ["issue", "create"])
-    assert created[0][2:] == ["--title", "Phase 3: Wedge", "--label", "phase", "--project", "Board", "--body-file", "-"]
+    assert created[0][2:] == ["--title", "Phase 3: Wedge", "--label", "phase", "--body-file", "-"]
     assert created[1].startswith("### Goal\n\nIt works.")
+    assert next(argv for argv, _ in calls if argv[:2] == ["project", "item-add"])[2:] == [
+        "7", "--owner", "octocat", "--url", "https://github.com/octocat/repo/issues/9", "--format", "json",
+    ]  # fmt: skip
     assert [argv[2:] for argv, _ in calls if argv[:2] == ["issue", "edit"]] == [
         ["9", "--title", "Phase 4: Wedge"],
         ["2", "--title", "Phase 3: Second"],
