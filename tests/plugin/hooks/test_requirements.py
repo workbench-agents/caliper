@@ -13,7 +13,7 @@ HOOK = Path(__file__).parents[3] / "plugin" / "hooks" / "requirements.sh"
 # happens to have (gh is in /usr/bin on GitHub's runners) never reaches the hook.
 SYSTEM_TOOLS = (
     "sh", "sed", "awk", "tr", "head", "tail", "sort", "uname", "dirname", "pwd", "find", "mkdir", "touch", "rm",
-    "sleep", "ps",
+    "sleep", "ps", "env",
 )  # fmt: skip
 
 GOOD = {
@@ -25,6 +25,7 @@ case "$*" in
     [ -z "$FAKE_NO_IDENT" ] && echo "Ada <ada@example.com> 0 +0000" || exit 128 ;;
   "ls-remote --tags https://github.com/workbench-agents/caliper caliper--v*")
     echo call >> "$HOME/ls-remote.log"
+    [ "$GIT_TERMINAL_PROMPT" = 0 ] || exit 128  # a git that may prompt would wait for an answer
     [ -n "$FAKE_OFFLINE" ] && exit 128
     [ -n "$FAKE_HANG" ] && exec sleep 30
     printf 'f00\trefs/tags/other--v9.9.9\n'
@@ -298,9 +299,17 @@ def test_with_every_ask_hanging_the_hook_still_prints_its_other_notes(bin_dir: P
 
     assert "git config core.hooksPath .githooks" in message
     assert "project scope" not in message  # no answer is not a missing scope
-    started = time.monotonic()
-    assert "git config core.hooksPath .githooks" in note(run(bin_dir, repo, None, **env))
-    assert time.monotonic() - started < 4  # neither is asked again that day
+    assert asks(bin_dir) == 0  # a network that hung once is not asked again in the same start
+
+
+def test_a_caliper_on_the_path_that_hangs_is_given_up_on_and_not_called_wrong(bin_dir: Path, repo: Path) -> None:
+    tool(bin_dir, "caliper", "#!/bin/sh\nsleep 30\nexit 1\n")
+
+    message = note(run(bin_dir, repo, None, FAKE_HOOKS="", FAKE_HANG="1", FAKE_GH_HANG="1"))
+
+    assert "git config core.hooksPath .githooks" in message
+    assert "first on the PATH" not in message
+    assert not (bin_dir.parent / "gh-api.log").exists()
 
 
 def test_outside_a_caliper_repo_the_newest_release_is_not_asked(bin_dir: Path, tmp_path: Path) -> None:

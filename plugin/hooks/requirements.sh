@@ -3,10 +3,12 @@
 # shows the user one note and tells Claude the same, each line with its fix; when all is well it prints nothing.
 # In a repo pinned behind the newest caliper release it also says so, and tells Claude how the repo moves to it.
 # It never fails the session: every exit is 0. It needs only the shell and POSIX tools, and reaches the network only
-# inside a repo that uses caliper, for the gh token's scopes and the newest release, each at most once a day and given
-# ASK_SECONDS, so both end well inside the 15 seconds hooks.json gives the hook.
+# inside a repo that uses caliper, for the gh token's scopes and the newest release, each at most once a day; a
+# caliper on the PATH that is not the plugin's may reach it too. Each is given ASK_SECONDS, and once one was stopped the
+# network is not asked again, so the hook ends inside the 15 seconds hooks.json gives it.
 SOURCE_URL=https://github.com/workbench-agents/caliper
-ASK_SECONDS=5
+ASK_SECONDS=4
+hung=  # set once an ask was stopped
 problems=
 update=
 add() { problems="$problems
@@ -55,15 +57,19 @@ if [ -f "$root/.caliper.toml" ]; then
   case $found in
     "" | "${CLAUDE_PLUGIN_ROOT:-/nonexistent}"/bin/caliper) ;;
     *)
-      have=$(cd "$root" && "$found" 2>/dev/null | sed -n 's/^ *"version": "\([^"]*\)".*/\1/p' | head -n 1)
-      if [ -n "$pin" ] && [ "$have" != "$pin" ]; then
+      have=$(cd "$root" && bounded "$ASK_SECONDS" "$found" 2>/dev/null)
+      [ $? = 124 ] && hung=yes
+      have=$(printf '%s\n' "$have" | sed -n 's/^ *"version": "\([^"]*\)".*/\1/p' | head -n 1)
+      if [ -z "$hung" ] && [ -n "$pin" ] && [ "$have" != "$pin" ]; then
         add "the caliper first on the PATH ($found) is ${have:-of unknown version}, and this repo pins $pin, so its commands refuse to run: remove it (uv tool uninstall caliper) and let the plugin's run the pin."
       fi ;;
   esac
   # A classic token lists its scopes; a fine-grained one lists none, and is not judged. Asked at most once a day; no answer,
   # from a missing or hanging network, counts as the day's too.
-  if [ -n "$gh" ] && [ -z "$(find "$cache/scope-ok" -mtime -1 2>/dev/null)" ]; then
-    scopes=$(bounded "$ASK_SECONDS" gh api -i user 2>/dev/null | tr -d '\r' | sed -n 's/^[Xx]-[Oo][Aa]uth-[Ss]copes: *//p')
+  if [ -n "$gh" ] && [ -z "$hung" ] && [ -z "$(find "$cache/scope-ok" -mtime -1 2>/dev/null)" ]; then
+    scopes=$(bounded "$ASK_SECONDS" gh api -i user 2>/dev/null)
+    [ $? = 124 ] && hung=yes
+    scopes=$(printf '%s\n' "$scopes" | tr -d '\r' | sed -n 's/^[Xx]-[Oo][Aa]uth-[Ss]copes: *//p')
     case ", $scopes," in
       ", ," | *", project,"* | *" project,"*) mkdir -p "$cache" 2>/dev/null && { touch "$cache/scope-ok"; } 2>/dev/null ;;
       *) add "the gh token lacks the project scope, so the board cannot be read or moved: run gh auth refresh -s project." ;;
@@ -76,9 +82,9 @@ fi
 # cached before it.
 newer() { [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -t . -k 1,1n -k 2,2n -k 3,3n | tail -n 1)" = "$2" ]; }
 if [ -f "$root/.caliper.toml" ] && [ -n "$git" ] && [ -n "$pin" ]; then
-  if [ -z "$(find "$cache/latest" -mtime -1 2>/dev/null)" ] && mkdir -p "$cache" 2>/dev/null && [ -w "$cache" ]; then
-    tags=$(GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -oBatchMode=yes' \
-      bounded "$ASK_SECONDS" git ls-remote --tags "$SOURCE_URL" 'caliper--v*' 2>/dev/null) || tags=
+  if [ -z "$hung" ] && [ -z "$(find "$cache/latest" -mtime -1 2>/dev/null)" ] && mkdir -p "$cache" 2>/dev/null && [ -w "$cache" ]; then
+    tags=$(bounded "$ASK_SECONDS" env GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -oBatchMode=yes' \
+      git ls-remote --tags "$SOURCE_URL" 'caliper--v*' 2>/dev/null) || tags=
     newest=$(printf '%s\n' "$tags" | sed -n 's|.*refs/tags/caliper--v\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)$|\1|p' |
       sort -t . -k 1,1n -k 2,2n -k 3,3n | tail -n 1)
     # A write that fails is let be (a file the user cannot write): touch, not a redirection on ':', whose failure
