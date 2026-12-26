@@ -10,7 +10,7 @@ import pytest
 from caliper.issues import phase
 from caliper.issues.issue import CommandFailedError
 from caliper.issues.phase import GitHub, Phase, execute
-from tests.support import READ_ONLY, SETTINGS, KnownPeople, author, caliper, fake_gh
+from tests.support import MAY_WRITE, READ_ONLY, SETTINGS, KnownPeople, author, caliper, fake_gh
 
 GOAL = {"goal": "It works.", "done_when": ["Every sub-issue is closed."]}
 
@@ -503,6 +503,15 @@ def test_an_outsiders_phase_is_not_a_phase(who: str) -> None:
     run(gh, "new", "--before", "1", stdin={"name": "Zero", **GOAL})
     assert gh.titles[7] == "Phase 1: Mine first"  # never renamed, and no phase is linked to it
     assert all(7 not in blockers for blockers in gh.blocked_by.values())
+
+
+@pytest.mark.parametrize("who", MAY_WRITE)
+def test_a_phase_of_a_member_or_collaborator_with_write_access_is_a_phase(who: str) -> None:
+    gh = three()
+    gh.authors[3] = who
+
+    assert run(gh, "move", "3", "--before", "1")["ok"]
+    assert gh.titles[3] == "Phase 1: Third"
 
 
 def test_a_phase_with_a_title_of_another_form_is_refused() -> None:

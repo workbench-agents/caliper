@@ -37,7 +37,7 @@ jobs:
           case $ASSOCIATION in
             MEMBER | COLLABORATOR)
               permission=$(gh api "repos/$GH_REPO/collaborators/$AUTHOR/permission" --jq .permission)  # a failed read fails the step
-              case $permission in admin | write) exit 0 ;; esac  # maintain reads as write
+              case $permission in read | none) ;; *) exit 0 ;; esac  # triage reads as read
               ;;
           esac
           # Remove the labels it has, which its form set: removing one it does not have fails.

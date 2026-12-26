@@ -2749,6 +2749,17 @@ def test_the_label_workflow_removes_the_label_ready_adds() -> None:
     assert f"--remove-label {REVIEWED}" in workflow
 
 
+def test_a_failed_look_up_of_a_permission_stops_the_command(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    def fail(self: FakeGitHub, login: str) -> str:
+        raise CommandFailedError(["gh", "api"], "boom")
+
+    monkeypatch.setattr(FakeGitHub, "permission", fail)
+    world.gh.add_comment(7, issue.Claim("s-9", "2026-12-01T00:00:00Z").render(), "writer")
+
+    assert world.run("start", "7", "work")["error"] == "command_failed"
+    assert not world.worktree("7-work").exists()
+
+
 def test_a_members_permission_is_looked_up_once(monkeypatch: pytest.MonkeyPatch) -> None:
     calls = recorded_gh(monkeypatch, {"api repos/{owner}/{repo}/collaborators/ann/permission": "write\n"})
     gh = GitHub(Path(), SETTINGS)
@@ -2804,6 +2815,13 @@ def test_the_workflows_take_a_read_only_member_for_an_outsider(
     if association != "OWNER":  # the job's own condition leaves the owner out
         forms = run_workflow(tmp_path, "outsider-forms.yml", author, association, permission)
         assert forms == (0, [] if ours else ["issue edit 7", "issue close 7", "issue comment 7"])
+
+
+def test_the_outsider_forms_job_runs_for_everyone_but_the_owner() -> None:
+    # GitHub evaluates the job's condition, which no test here can: only that it leaves the rest to the script is held.
+    workflow = (FILES / "workflows" / "outsider-forms.yml").read_text()
+    [condition] = re.findall(r"^    if: >-\n((?:      .*\n)+)", workflow, re.MULTILINE)
+    assert re.findall(r"author_association.*", condition) == ["author_association != 'OWNER'"]
 
 
 def test_the_workflows_close_an_outsiders_form_and_lock_dependabots_pr(tmp_path: Path) -> None:

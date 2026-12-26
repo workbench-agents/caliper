@@ -27,7 +27,7 @@ from caliper.issues.project import (
     kept,
     moves,
 )
-from tests.support import READ_ONLY, SETTINGS, KnownPeople, author, write_settings
+from tests.support import MAY_WRITE, READ_ONLY, SETTINGS, KnownPeople, author, write_settings
 
 REPO = Path(__file__).parents[2]
 NAME = "dima-lurie/blueprint"
@@ -263,6 +263,17 @@ def test_an_outsiders_phase_is_not_a_phase(who: str) -> None:
 
     assert board.order() == [1, 2, 3]
     assert result["not_on_project"] == []
+
+
+@pytest.mark.parametrize("who", MAY_WRITE)
+def test_a_phase_of_a_member_or_collaborator_with_write_access_is_a_phase(who: str) -> None:
+    board = FakeBoard()
+    board.add(3, 2, 1)
+    board.phase(2, "Phase 1: First", [3], who=who)
+
+    sync(board)
+
+    assert board.order() == [2, 3, 1]
 
 
 def test_pull_requests_drafts_and_other_repos_issues_go_last_as_they_were() -> None:
