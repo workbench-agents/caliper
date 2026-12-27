@@ -1,10 +1,7 @@
 # What the plugin's scripts read of a repo's pin and keep in the user's cache; sourced by them, never run.
 
 # The repo's settings, in one file with those of the workbench's other tools; caliper's are in the section [caliper].
-# Before it, caliper's were in OLD_SETTINGS, which nothing reads any more.
 SETTINGS=.workbench.toml
-OLD_SETTINGS=.caliper.toml
-SINCE=0.13.0  # the first version that reads SETTINGS; an earlier one finds no settings here
 
 # The start of the awk programs below. It leaves of each line what is code: without comments, the inside of multi-line
 # strings, and the lines within an array, where what looks like a header is not one.

@@ -5,8 +5,7 @@ forms and the PR template; it writes nothing else, so a repo keeps its own rules
 each into the repo with a mark on its first line (after a shebang) saying caliper wrote it. A file that is missing or
 still carries the mark is written; a file without the mark is the repo's own copy, and is kept. It then sets
 `[caliper] version` in .workbench.toml to this version, so the repo runs on it, and points git at .githooks/. The
-contracts are not among the files: the plugin's hooks load the pinned version's (caliper.core.contract), and `repo
-setup` removes the marked copies an earlier version wrote in .caliper/.
+contracts are not among the files: the plugin's hooks load the pinned version's (caliper.core.contract).
 
 Run it again after installing another version, and commit what it changed.
 """
@@ -36,8 +35,6 @@ PLACES = {
     "github": ".github",
 }
 EXECUTABLE = {"githooks"}
-# Where versions before 0.12.0 wrote the contracts, the inner folder first.
-CONTRACTS = (".caliper/contracts", ".caliper")
 
 
 def source(version: str) -> str:
@@ -219,74 +216,24 @@ def run(argv: list[str], cwd: Path, version: str, *, check: bool) -> dict[str, A
     report: dict[str, list[str]] = {"written": [], "updated": [], "unchanged": [], "kept": []}
     for item in shipped():
         report[write(root, item, render(item, values))].append(item.target)
-    copies = marked_contracts(root)
-    report["removed"] = [*(t for t in copies if committed(root, t)), *stale(root)]
+    report["removed"] = stale(root)
     for target in report["removed"]:
         (root / target).unlink()
-    for folder in [root / place for place in CONTRACTS]:
-        if folder.is_dir() and not folder.is_symlink() and not any(folder.iterdir()):
-            folder.rmdir()
-    report["kept"] += [*own_contracts(root), *marked_contracts(root)]
     if moved := before != version:
         path.write_bytes(prepared.repinned.encode("utf-8"))
     subprocess.run(["git", "config", "core.hooksPath", ".githooks"], cwd=root, check=True, capture_output=True)
     reply: dict[str, Any] = {"ok": True, "version": version, "pinned": moved, **report}
-    if copies:
-        reply["note"] = NOTE
     return {**reply, "changes": changes(before, version)} if moved and before else reply
 
 
-# Files an earlier version wrote outside today's places, by name: the root held .caliper.example.toml until 0.3.0.
-RETIRED = (".caliper.example.toml",)
-
-
-NOTE = (
-    "The contracts are no longer in the repo: caliper's plugin loads them. Update the plugin before this is merged "
-    "(claude plugin update caliper@workbench); an older one finds no contracts here and says nothing."
-)
-
-
 def stale(root: Path) -> list[str]:
-    """The files an earlier version wrote, with the mark still on them, that this version no longer ships: in
-    today's places, and the retired names. Only a file git tracks counts, so an uncommitted copy is never lost, and
-    the settings file never does."""
+    """The files an earlier version wrote into today's places, with the mark still on them, that this version no
+    longer ships. Only a file git tracks counts, so an uncommitted copy is never lost."""
     shipped_now = {item.target for item in shipped()}
-    candidates = [root / name for name in RETIRED]
-    for place in PLACES.values():
-        folder = root / place
-        candidates += sorted(folder.iterdir()) if folder.is_dir() else []
-    found = []
-    for path in candidates:
-        target = path.relative_to(root).as_posix()
-        if target in shipped_now or target == settings.FILE or not path.is_file() or not tracked(root, target):
-            continue
-        if marked(read(path)):
-            found.append(target)
-    return found
-
-
-def own_contracts(root: Path) -> list[str]:
-    """The files in .caliper/ without the mark: the repo's own, kept, though the hooks never load them."""
-    return [target for target, ours in held_contracts(root) if not ours]
-
-
-def marked_contracts(root: Path) -> list[str]:
-    """The contracts an earlier version wrote that are still in .caliper/, whether git has them or not."""
-    return [target for target, ours in held_contracts(root) if ours]
-
-
-def held_contracts(root: Path) -> list[tuple[str, bool]]:
-    """The contracts in .caliper/, each with whether caliper wrote it. A link is never caliper's."""
-    folders = [root / place for place in CONTRACTS]
-    paths = [p for f in folders if f.is_dir() and not f.is_symlink() for p in sorted(f.glob("*.md"))]
-    return [(p.relative_to(root).as_posix(), not p.is_symlink() and marked(read(p))) for p in paths if p.is_file()]
-
-
-def committed(root: Path, target: str) -> bool:
-    """git has the file as it is now, so removing it loses nothing."""
-    command = ["git", "diff", "--quiet", "HEAD", "--", target]
-    result = subprocess.run(command, cwd=root, capture_output=True, check=False)
-    return result.returncode == 0 and tracked(root, target)
+    folders = [root / place for place in PLACES.values()]
+    paths = [path for folder in folders if folder.is_dir() for path in sorted(folder.iterdir()) if path.is_file()]
+    targets = {path.relative_to(root).as_posix(): path for path in paths}
+    return [t for t, p in targets.items() if t not in shipped_now and marked(read(p)) and tracked(root, t)]
 
 
 def tracked(root: Path, target: str) -> bool:
@@ -317,15 +264,13 @@ def compare(root: Path, values: dict[str, str]) -> dict[str, Any]:
             kept.append(item.target)
         elif current != render(item, values) or (item.folder in EXECUTABLE and not os.access(path, os.X_OK)):
             drifted.append(item.target)
-    kept += own_contracts(root)
-    removed = [*marked_contracts(root), *stale(root)]
+    removed = stale(root)
     if missing or drifted or removed:
         reply = refusal(
             "drift",
             f"{len(missing) + len(drifted) + len(removed)} file(s) are not as caliper {values['version']} writes them.",
             "Run `caliper repo setup` and commit what it writes; to keep an edited file as the repo's own, delete its "
-            "first line, the mark. Setup leaves a contract in .caliper/ that has uncommitted changes: commit or drop "
-            "them first.",
+            "first line, the mark.",
         )
         return {**reply, "missing": missing, "drifted": drifted, "stale": removed}
     return {"ok": True, "version": values["version"], "kept": kept}

@@ -300,7 +300,7 @@ class GitHub(BaseGitHub):
         return [r["status"] for r in runs]
 
     def set_reviewed(self, pr: int, *, reviewed: bool) -> None:
-        # The label is made first, so a repo set up before it was renamed from pr:ai-reviewed needs no step of its own.
+        # The label is made first, so a repo that lacks it needs no step of its own.
         self._gh("label", "create", REVIEWED, "--color", REVIEWED_COLOR, "--description", REVIEWED_ABOUT, "--force")
         self._gh("pr", "edit", str(pr), "--add-label" if reviewed else "--remove-label", REVIEWED)
 

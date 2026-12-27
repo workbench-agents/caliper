@@ -27,9 +27,6 @@ from caliper.core.reply import RefusalError
 
 FILE = ".workbench.toml"
 SECTION = "caliper"
-SINCE = (0, 13, 0)  # the first version that reads FILE; the plugin's pin.sh has it too
-OLD = ".caliper.toml"  # where the settings were before; never read, only named to a repo that has not moved
-OLD_RUN = "uvx --from git+https://github.com/workbench-agents/caliper@caliper--v<that version> caliper"
 EXAMPLE = "https://github.com/workbench-agents/caliper/blob/main/.workbench.example.toml"  # every table and key
 ERROR = "bad_settings"
 TABLES = ("repo", "release", "gate")
@@ -142,21 +139,7 @@ def find(cwd: Path) -> Path:
             return folder / FILE
     raise SettingsError(
         message=f"No {FILE} in {cwd} or any folder above it.",
-        hint=move_hint(cwd) or f"Run the command inside a repo that has {FILE} at its root.",
-    )
-
-
-def move_hint(cwd: Path) -> str | None:
-    """What to do in a repo that still has its settings in .caliper.toml, which caliper does not read."""
-    old = next((folder / OLD for folder in [cwd, *cwd.parents] if (folder / OLD).is_file()), None)
-    if old is None:
-        return None
-    return (
-        f"caliper no longer reads {old}. If the repo's main branch has {FILE} already, bring it in. If not, the repo "
-        f"has to move, in a PR of its own: move the tables to {FILE} beside it, as "
-        f"{', '.join(f'[{SECTION}.{t}]' for t in TABLES)}, leave the old version out, delete {OLD}, and run "
-        f"`caliper repo setup`, which pins its own version in [{SECTION}]; {EXAMPLE} shows the file. Before the move, "
-        f"only the version {OLD} pins runs here, for the move's own issue too: {OLD_RUN} issue start <n> <slug>."
+        hint=f"Run the command inside a repo that has {FILE} at its root.",
     )
 
 
@@ -177,7 +160,7 @@ def load(cwd: Path) -> Settings:
     if SECTION not in data:
         raise SettingsError(
             message=f"{path} has no [{SECTION}] section.",
-            hint=move_hint(path.parent) or f"Add [{REPO}] with owner and project; {EXAMPLE} shows every table.",
+            hint=f"Add [{REPO}] with owner and project; {EXAMPLE} shows every table.",
             field=SECTION,
         )
     section = table_of(path, SECTION, data[SECTION])

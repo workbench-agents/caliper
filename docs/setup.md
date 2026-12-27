@@ -46,7 +46,7 @@ Run that version's setup, in a PR of its own, and commit what it changed:
 uvx --from git+https://github.com/workbench-agents/caliper@caliper--v<version> caliper repo setup
 ```
 
-Update the plugin first: one older than 0.13.0 does not read `.workbench.toml`, so it loads no contracts and says nothing. A repo that still has `.caliper.toml` moves to `.workbench.toml` first, in the same PR: write its tables there as `[caliper.repo]`, `[caliper.release]` and `[caliper.gate]`, without the old version, and delete it. The rules that changed are not in your diff; `changes` in setup's reply links the comparison of the two versions, where they are under `src/caliper/files/contracts/`.
+The rules that changed are not in your diff; `changes` in setup's reply links the comparison of the two versions, where they are under `src/caliper/files/contracts/`.
 
 The hooks and workflows run the pinned version through `uvx`, so each checkout runs its own pin. caliper's own repo runs on a release too: a change to what caliper ships reaches its hooks and workflows when that release is pinned here.
 

@@ -65,6 +65,8 @@ def test_outside_a_repo_that_uses_caliper_it_says_nothing(tmp_path: Path) -> Non
     assert run(tmp_path) is None
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     assert run(tmp_path) is None
+    (tmp_path / ".workbench.toml").write_text('[level]\nversion = "2.0.0"\n')
+    assert run(tmp_path) is None
 
 
 def test_the_contracts_load_whole(repo: Path) -> None:
@@ -292,22 +294,6 @@ def test_a_cache_with_a_missing_file_is_written_again(repo: Path, cached: tuple[
     assert "half" not in text
 
 
-def test_a_pin_from_before_the_shared_file_says_so_whatever_the_cache_holds(
-    repo: Path, cached: tuple[Path, dict[str, str]]
-) -> None:
-    folder, env = cached
-    (repo / ".workbench.toml").write_text('[caliper]\nversion = "0.12.2"\n')
-    old = folder.with_name("caliper--v0.12.2")
-    old.mkdir(parents=True)
-    (old / "CONTRACTS.md").write_text("# old\n")
-    assert "pins caliper 0.12.2, which is older than 0.13.0" in context(run(repo, env=env))
-
-
-def test_the_first_version_that_reads_the_shared_file_loads(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
-    (repo / ".workbench.toml").write_text('[caliper]\nversion = "0.13.0"\n')
-    assert "## E1. Rule 1" in context(run(repo, env=cached[1]))
-
-
 def test_a_reply_that_is_not_utf8_is_shown(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
     Path(cached[1]["CALIPER"]).write_text("#!/bin/sh\nprintf 'bad \\377 byte'\n", encoding="utf-8")
     assert "It printed: bad  byte" in context(run(repo, env=cached[1]))
@@ -321,31 +307,6 @@ def test_with_no_pin_the_first_slot_alone_says_so(repo: Path, cached: tuple[Path
     (repo / ".workbench.toml").write_text('[caliper.repo]\nowner = "octocat"\n[level]\nversion = "2.0.0"\n')
     assert "pins no version of caliper" in context(run(repo, env=cached[1]))
     assert run(repo, slot=2, env=cached[1]) is None
-
-
-@pytest.mark.parametrize("text", [None, '[level]\nversion = "2.0.0"\n'])
-def test_a_repo_with_its_settings_in_the_old_file_is_told_to_move(
-    repo: Path, cached: tuple[Path, dict[str, str]], text: str | None
-) -> None:
-    (repo / ".workbench.toml").unlink()
-    (repo / ".caliper.toml").write_text('[caliper]\nversion = "1.2.3"\n')
-    if text is not None:
-        (repo / ".workbench.toml").write_text(text)
-    for event in ("SessionStart", "SubagentStart"):
-        told = context(run(repo, event, env=cached[1]))
-        assert "in .caliper.toml, which caliper no longer reads" in told
-        assert "[caliper.repo], [caliper.release] and [caliper.gate]" in told
-        assert "caliper--v<that version> caliper issue start" in told
-        assert "Tell the user." in told
-    assert run(repo, slot=2, env=cached[1]) is None
-    assert not Path(cached[1]["LOG"]).exists()
-
-
-def test_an_old_file_left_behind_in_a_repo_that_moved_changes_nothing(
-    repo: Path, cached: tuple[Path, dict[str, str]]
-) -> None:
-    (repo / ".caliper.toml").write_text('[caliper]\nversion = "9.9.9"\n')
-    assert "## E1. Rule 1" in context(run(repo, env=cached[1]))
 
 
 def test_a_repo_that_uses_only_other_tools_hears_nothing(repo: Path) -> None:
