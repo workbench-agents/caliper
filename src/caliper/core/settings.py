@@ -39,13 +39,14 @@ VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
 HEADER = re.compile(r"""^[ \t]*\[[ \t]*["']?caliper["']?[ \t]*\][ \t]*(?:#[^\r\n]*)?(?=\r?$)""", re.MULTILINE)
 TABLE = re.compile(r"^[ \t]*\[", re.MULTILINE)
 VERSION_LINE = re.compile(r"""^[ \t]*version[ \t]*=[ \t]*("[^"\r\n]*"|'[^'\r\n]*')""", re.MULTILINE)
-LONG_STRING = re.compile(r'"""(?s:.*?)"""|\'\'\'(?s:.*?)\'\'\'')
+# A string or a comment, whichever starts first, so quotes in a comment open no string.
+TOKEN = re.compile(r'''"""(?s:.*?)"""|\'{3}(?s:.*?)\'{3}|"(?:\\.|[^"\\\r\n])*"|\'[^\'\r\n]*\'|#[^\r\n]*''')
 
 
 def find_pin(text: str) -> tuple[re.Match[str] | None, re.Match[str] | None]:
     """The [caliper] header and its version line, where the plugin's shell reads them. The inside of a multi-line string
     is blanked first, at the same length, so a line in it that looks like a header is not one."""
-    plain = LONG_STRING.sub(lambda m: re.sub(r"[^\r\n]", " ", m[0]), text)
+    plain = TOKEN.sub(lambda m: re.sub(r"[^\r\n]", " ", m[0]) if m[0].startswith(('"""', "'''")) else m[0], text)
     if (header := HEADER.search(plain)) is None:
         return None, None
     after = TABLE.search(plain, header.end())

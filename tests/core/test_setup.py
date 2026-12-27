@@ -96,7 +96,7 @@ version = { file = "pyproject.toml", key = "project.version" }
 [blueprint]
 version = '0.0.2'
 """
-NOTE = 'note = """\n[caliper]\nversion = "9.9.9"\n"""\n'
+NOTE = '# """ opens nothing here\nnote = """\n[caliper]\nversion = "9.9.9"\n"""\n'
 REPO_TABLE = '[caliper.repo]\nowner = "octocat"\nproject = 7\n'
 
 
