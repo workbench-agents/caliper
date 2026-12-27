@@ -25,11 +25,10 @@ body:
     attributes:
       label: How to make it happen again
       description: The steps, from a fresh folder if you can.
-  # The version's description is Blueprint's own: the command that prints it.
   - type: input
     id: version
     attributes:
       label: Version
-      description: The `version` in the reply of `blueprint status show` (or the version Claude Code shows for the plugin, if that command fails), and your OS and `uv --version`.
+      description: The version of the project you ran, and your OS. For a Claude Code plugin, the version Claude Code shows for it, and `uv --version`.
     validations:
       required: true
