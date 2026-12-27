@@ -6,6 +6,8 @@ from pathlib import Path
 
 import pytest
 
+from caliper.core import settings
+
 LAUNCHER = Path(__file__).parents[3] / "plugin" / "bin" / "caliper"
 
 # A uvx that prints how it was called, as caliper's JSON reply, and exits with $FAKE_STATUS.
@@ -161,6 +163,43 @@ def test_the_old_settings_file_pins_nothing(tmp_path: Path, uvx: Path) -> None:
     (repo / ".caliper.toml").write_text('[caliper]\nversion = "1.9.0"\n')
 
     assert "git+https://github.com/workbench-agents/caliper@release" in called(run(repo, uvx))
+
+
+# What the shell and the Python read of the same text: the pin, or None for no section, or for one Python refuses.
+READ_ALIKE = {
+    "a comment that ends with quotes": (
+        '[other]\nversion = "8.8.8"  # see """\n[caliper]\nversion = "9.9.9"\n',
+        "9.9.9",
+    ),
+    "quotes in a literal string": ('[other]\nx = \'say """hi\'\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
+    "quotes in a basic string": ('[other]\nx = "it\'\'\'s # \\" ["\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
+    "the other quotes in a long string": ('[other]\nx = """\n\'\'\'\n"""\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
+    "an escaped quote in a long string": ('[other]\nx = """a \\""" b"""\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
+    "a header in a long string": ("[other]\nx = '''\n[caliper]\nversion = \"8.8.8\"\n'''\n", None),
+    "a header in an array": ('[other]\nx = [\n["caliper"]\n]\nversion = "8.8.8"\n', None),
+    "a header in an array, then one": ('[other]\nx = [ # [\n["caliper"],\n]\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
+    "an array of tables before it": ('[[other]]\nx = [[1], [2]]\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
+    "a version in a comment": ('[caliper]\n# version = "8.8.8"\nversion = "9.9.9"  # "8.8.8"\n', "9.9.9"),
+}
+PIN = Path(__file__).parents[3] / "plugin" / "lib" / "pin.sh"
+REPO_TABLE = '[caliper.repo]\nowner = "o"\nproject = 1\n'
+
+
+@pytest.mark.parametrize(("text", "pin"), READ_ALIKE.values(), ids=READ_ALIKE.keys())
+def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str, pin: str | None) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text(text)
+
+    script = f'. "{PIN}"; read_pin "$1"; has_section "$1" && echo section'
+    told = subprocess.run(["sh", "-c", script, "sh", path], capture_output=True, text=True, check=False).stdout.split()
+
+    assert told == ([] if pin is None else [pin, "section"])
+    if pin is None:
+        with pytest.raises(settings.SettingsError):
+            settings.load(tmp_path)
+    else:
+        path.write_text(text + REPO_TABLE)
+        assert settings.load(tmp_path).pin == pin
 
 
 def test_the_exit_status_of_caliper_comes_back(tmp_path: Path, uvx: Path) -> None:
