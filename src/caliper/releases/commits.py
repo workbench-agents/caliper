@@ -22,7 +22,6 @@ refused for several reasons gives the first in that envelope and all of them und
 
 import json
 import re
-import subprocess
 import tomllib
 from dataclasses import asdict, dataclass, field
 from enum import StrEnum
@@ -30,6 +29,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 
 from caliper.core import settings
+from caliper.core.reply import CommandFailedError, RefusalError, internal, json_lines, refusal, run
 
 
 class Type(StrEnum):
@@ -53,7 +53,6 @@ class ErrorCode(StrEnum):
     VERSION_CHANGE = "version_change"
     VERSION_UNREADABLE = "version_unreadable"
     COMMAND_FAILED = "command_failed"
-    INTERNAL = "internal"
 
 
 TYPES = ", ".join(Type)
@@ -179,21 +178,17 @@ def read_version(text: str, spec: VersionSpec) -> str | None:
     return value or None
 
 
-class RefusalError(Exception):
-    def __init__(self, code: ErrorCode, message: str, hint: str, problems: list["RefusalError"] | None = None) -> None:
-        super().__init__(message)
-        self.code = code
-        self.message = message
-        self.hint = hint
-        self.problems = problems or []
+class ProblemsError(RefusalError):
+    """The refusal of a PR: its first problem, and all of them."""
+
+    def __init__(self, problems: list[RefusalError]) -> None:
+        first = problems[0]
+        super().__init__(first.code, first.message, first.hint)
+        self.problems = problems
 
     def envelope(self) -> dict[str, Any]:
-        return {"ok": False, "error": self.code, "message": self.message, "hint": self.hint}
-
-
-class CommandFailedError(Exception):
-    def __init__(self, argv: list[str], stderr: str) -> None:
-        super().__init__(f"{' '.join(argv)}: {stderr.strip()}")
+        problems = [{"error": p.code, "message": p.message, "hint": p.hint} for p in self.problems]
+        return {**super().envelope(), "problems": problems}
 
 
 @dataclass(frozen=True)
@@ -259,16 +254,11 @@ class Commit:
 # The pull requests of the current repository: gh takes it from GH_REPO, or else from the git remote.
 class GitHub:
     def _gh(self, *args: str) -> str:
-        argv = ["gh", *args]
-        proc = subprocess.run(argv, capture_output=True, text=True, check=False)
-        if proc.returncode != 0:
-            raise CommandFailedError(argv, proc.stderr or proc.stdout)
-        return proc.stdout
+        return run(["gh", *args])
 
     def _each(self, endpoint: str, jq: str) -> list[dict[str, Any]]:
         out = self._gh("api", "--paginate", f"repos/{{owner}}/{{repo}}/{endpoint}?per_page=100", "--jq", f".[] | {jq}")
-        # One JSON value per line. Only "\n" ends one: gh prints U+0085 raw, and splitlines would cut there.
-        return [json.loads(line) for line in out.split("\n") if line]
+        return json_lines(out)
 
     def title(self, n: int) -> str:
         return json.loads(self._gh("api", f"repos/{{owner}}/{{repo}}/pulls/{n}", "--jq", "{title}"))["title"]
@@ -459,8 +449,7 @@ def check_pr(gh: GitHub, n: int, release: ReleaseSettings) -> dict[str, Any]:
     except RefusalError as e:
         problems.append(e)
     if problems or subject is None:
-        first = problems[0]
-        raise RefusalError(first.code, first.message, first.hint, problems)
+        raise ProblemsError(problems)
     return {"pr": n, "title": asdict(subject), "commits": asdict(commits), "version": version}
 
 
@@ -474,27 +463,13 @@ def dispatch(argv: list[str], cwd: Path, gh: GitHub | None) -> dict[str, Any]:
             raise RefusalError(ErrorCode.USAGE, "Unknown arguments.", USAGE)
 
 
-def execute(argv: list[str], gh: GitHub | None = None, cwd: Path | None = None) -> dict[str, Any]:
+def execute(argv: list[str], cwd: Path, gh: GitHub | None = None) -> dict[str, Any]:
     try:
-        return {"ok": True, **dispatch(argv, cwd or Path.cwd(), gh)}
-    except settings.SettingsError as e:
-        return e.envelope()
+        return {"ok": True, **dispatch(argv, cwd, gh)}
     except RefusalError as e:
-        reply = e.envelope()
-        if e.problems:
-            reply["problems"] = [{"error": p.code, "message": p.message, "hint": p.hint} for p in e.problems]
-        return reply
+        return e.envelope()
     except CommandFailedError as e:
-        return {
-            "ok": False,
-            "error": ErrorCode.COMMAND_FAILED,
-            "message": str(e),
-            "hint": "Reading the PR from GitHub failed. Check that gh is logged in and the PR exists, then run again.",
-        }
+        hint = "Reading the PR from GitHub failed. Check that gh is logged in and the PR exists, then run again."
+        return refusal(ErrorCode.COMMAND_FAILED, str(e), hint)
     except Exception as e:  # the caller gets an envelope, never a traceback
-        return {
-            "ok": False,
-            "error": ErrorCode.INTERNAL,
-            "message": f"{type(e).__name__}: {e}",
-            "hint": "This is a bug in caliper.",
-        }
+        return internal(e)

@@ -30,6 +30,7 @@ from pathlib import Path
 from typing import Any
 
 from caliper.core import contract, settings, setup
+from caliper.core.reply import internal, refusal
 from caliper.gate import gate, uncovered
 from caliper.issues import issue, phase, place, project
 from caliper.releases import commits, release
@@ -75,10 +76,6 @@ def usage(message: str) -> dict[str, Any]:
     }
 
 
-def refusal(error: str, message: str, hint: str) -> dict[str, Any]:
-    return {"ok": False, "error": error, "message": message, "hint": hint}
-
-
 def release_argv(verb: str, rest: list[str]) -> list[str] | None:
     if verb == "publish":
         return ["publish", *rest]
@@ -95,8 +92,8 @@ ROUTES: dict[str, Callable[[str, list[str], Path], dict[str, Any]]] = {
     "issue": lambda verb, rest, cwd: (place if verb == "place" else issue).execute([verb, *rest], cwd),
     "project": lambda verb, rest, cwd: project.execute([verb, *rest], cwd),
     "phase": lambda verb, rest, cwd: phase.execute([verb, *rest], cwd),
-    "commit": lambda _verb, rest, cwd: commits.execute(["message", *rest], cwd=cwd),
-    "pr": lambda _verb, rest, cwd: commits.execute(["pr", *rest], cwd=cwd),
+    "commit": lambda _verb, rest, cwd: commits.execute(["message", *rest], cwd),
+    "pr": lambda _verb, rest, cwd: commits.execute(["pr", *rest], cwd),
     "release": lambda verb, rest, cwd: (
         release.execute(argv, cwd) if (argv := release_argv(verb, rest)) is not None else usage("unknown arguments")
     ),
@@ -178,6 +175,6 @@ def main() -> int:
     try:
         result = execute(sys.argv[1:], Path.cwd())
     except Exception as e:  # the caller gets an envelope, never a traceback
-        result = refusal("internal", f"{type(e).__name__}: {e}", "This is a bug in caliper.")
+        result = internal(e)
     sys.stdout.write(json.dumps(result, indent=2) + "\n")
     return 0 if result["ok"] else 1

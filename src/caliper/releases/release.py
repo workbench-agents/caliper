@@ -23,7 +23,6 @@ is not Latest. Running it again for one version is harmless, and after a refusal
 Prints one JSON object: {"ok": true, ...} or {"ok": false, "error", "message", "hint"}.
 """
 
-import importlib
 import json
 import os
 import re
@@ -34,9 +33,12 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
+import tomlkit
+
 from caliper.releases import commits
 from caliper.issues import issue
 from caliper.core import settings
+from caliper.core.reply import CommandFailedError, RefusalError, internal, refusal, run
 from caliper.releases.commits import VERSION, ReleaseSettings, Type, UnreadableVersionError, VersionSpec, read_version
 
 BRANCH = "release"
@@ -79,7 +81,6 @@ class ErrorCode(StrEnum):
     RELEASE_PR_OPEN = "release_pr_open"
     RELEASE_ISSUE_OPEN = "release_issue_open"
     COMMAND_FAILED = "command_failed"
-    INTERNAL = "internal"
 
 
 class Level(StrEnum):
@@ -97,19 +98,6 @@ class Action(StrEnum):
     ALREADY_THERE = "already_there"
 
 
-class RefusalError(Exception):
-    def __init__(self, code: ErrorCode, message: str, hint: str) -> None:
-        super().__init__(message)
-        self.code = code
-        self.message = message
-        self.hint = hint
-
-
-class CommandFailedError(Exception):
-    def __init__(self, argv: list[str], stderr: str) -> None:
-        super().__init__(f"{' '.join(argv)}: {stderr.strip()}")
-
-
 class Repo:
     def __init__(self, path: Path) -> None:
         self.path = path
@@ -118,10 +106,7 @@ class Repo:
         return subprocess.run(["git", *args], cwd=self.path, capture_output=True, text=True, check=False)
 
     def git(self, *args: str) -> str:
-        proc = self._run(*args)
-        if proc.returncode != 0:
-            raise CommandFailedError(["git", *args], proc.stderr or proc.stdout)
-        return proc.stdout
+        return run(["git", *args], self.path)
 
     def oid(self, ref: str) -> str | None:
         proc = self._run("rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}")
@@ -162,7 +147,7 @@ def previous_tag(repo: Repo, prefix: str, commit: str, tag: str | None = None) -
 def item(title: str) -> tuple[str, str]:
     try:
         subject = commits.parse(title)
-    except commits.RefusalError:
+    except RefusalError:
         return OTHER, f"- {title}"
     if subject.merge or subject.type is None:
         return OTHER, f"- {title}"
@@ -256,22 +241,22 @@ def wait_for_tests(gh: "GitHub", commit: str, clock: Clock) -> WorkflowRun:
     deadline = clock.now() + TESTS_LIMIT
     rerun = "rerun this run of the Release workflow: it publishes once the tests have passed"
     while True:
-        run = max(gh.tests_runs(commit), key=lambda r: r.id, default=None)
-        if run is not None and run.status == "completed":
-            if run.conclusion == "success":
-                return run
+        found = max(gh.tests_runs(commit), key=lambda r: r.id, default=None)
+        if found is not None and found.status == "completed":
+            if found.conclusion == "success":
+                return found
             raise RefusalError(
                 ErrorCode.TESTS_FAILED,
-                f"The tests of {commit[:12]} on main ended `{run.conclusion}` ({run.url}), so nothing was tagged "
+                f"The tests of {commit[:12]} on main ended `{found.conclusion}` ({found.url}), so nothing was tagged "
                 "or published.",
                 f"If the cause is not in the code (a flaky test, a runner that failed, a cancel), rerun them with "
-                f"`gh run rerun {run.id}`, and once they pass, {rerun}. If main is broken at this commit, this version "
-                "cannot be released from it: tell the user, who fixes main and then skips the version with a PR "
-                "titled `chore(release): <next version>` that sets the next version by hand.",
+                f"`gh run rerun {found.id}`, and once they pass, {rerun}. If main is broken at this commit, this "
+                "version cannot be released from it: tell the user, who fixes main and then skips the version with a "
+                "PR titled `chore(release): <next version>` that sets the next version by hand.",
             )
         if clock.now() >= deadline:
             minutes = TESTS_LIMIT // 60
-            if run is None:
+            if found is None:
                 raise RefusalError(
                     ErrorCode.TESTS_UNFINISHED,
                     f"No run of {TESTS_WORKFLOW} on main started for {commit[:12]} within {minutes} minutes, so "
@@ -281,9 +266,9 @@ def wait_for_tests(gh: "GitHub", commit: str, clock: Clock) -> WorkflowRun:
                 )
             raise RefusalError(
                 ErrorCode.TESTS_UNFINISHED,
-                f"The tests of {commit[:12]} on main ({run.url}) had not finished after {minutes} minutes, so "
+                f"The tests of {commit[:12]} on main ({found.url}) had not finished after {minutes} minutes, so "
                 "nothing was tagged or published.",
-                f"Wait for them (`gh run watch {run.id}`); once they pass, {rerun}.",
+                f"Wait for them (`gh run watch {found.id}`); once they pass, {rerun}.",
             )
         clock.sleep(TESTS_POLL)
 
@@ -342,13 +327,6 @@ def release_flags(version: str) -> list[str]:
 
 
 class GitHub(issue.GitHub):
-    def _gh_input(self, text: str, *args: str) -> str:
-        argv = ["gh", *args]
-        proc = subprocess.run(argv, cwd=self.repo_dir, input=text, capture_output=True, text=True, check=False)
-        if proc.returncode != 0:
-            raise CommandFailedError(argv, proc.stderr or proc.stdout)
-        return proc.stdout
-
     def tests_runs(self, sha: str) -> list[WorkflowRun]:
         """The runs of the tests on the commit, from its push to main."""
         found = self._json(
@@ -367,29 +345,21 @@ class GitHub(issue.GitHub):
 
     # gh files an issue on a project by the project's title, which the board itself holds.
     def project_title(self) -> str:
-        return self._json("project", "view", self.project, "--owner", self.owner, "--format", "json")["title"]
+        return self._json("project", "view", str(self.project), "--owner", self.owner, "--format", "json")["title"]
 
     # gh prints the new issue's or PR's URL, which ends in its number.
     def create_issue(self, title: str, body: str) -> int:
-        url = self._gh_input(
-            body,
-            "issue",
-            "create",
-            "--title",
-            title,
-            "--label",
-            "chore",
-            "--project",
-            self.project_title(),
-            "--body-file",
-            "-",
-        )
+        url = self._gh(
+            "issue", "create", "--title", title, "--label", "chore", "--project", self.project_title(),
+            "--body-file", "-", stdin=body,
+        )  # fmt: skip
         return int(url.strip().rsplit("/", 1)[-1])
 
     def create_pr(self, branch: str, title: str, body: str) -> int:
-        url = self._gh_input(
-            body, "pr", "create", "--draft", "--base", "main", "--head", branch, "--title", title, "--body-file", "-"
-        )
+        url = self._gh(
+            "pr", "create", "--draft", "--base", "main", "--head", branch, "--title", title, "--body-file", "-",
+            stdin=body,
+        )  # fmt: skip
         return int(url.strip().rsplit("/", 1)[-1])
 
 
@@ -408,7 +378,7 @@ def step(titles: list[str], current: tuple[int, int, int]) -> Level | None:
     for title in titles:
         try:
             subject = commits.parse(title)
-        except commits.RefusalError:
+        except RefusalError:
             continue  # free text, from before E7
         if subject.breaking:
             found.append(Level.MAJOR if current[0] >= 1 else Level.MINOR)
@@ -469,8 +439,6 @@ def write_version(text: str, spec: VersionSpec, old: str, new: str) -> str:
         ending = "\n" if text.endswith("\n") else ""
         written = json.dumps(data, indent=json_indent(text), ensure_ascii=False) + ending
     else:
-        # Loaded here, not at the top: only prepare writes TOML, and publish runs on the runner's bare python3.
-        tomlkit = importlib.import_module("tomlkit")
         document = tomlkit.parse(text)
         set_key(document, spec.key, new)
         written = tomlkit.dumps(document)
@@ -560,7 +528,7 @@ def release_of(title: str) -> str | None:
     try:
         # A squash merge adds ` (#<n>)` to the PR's title.
         return commits.released(commits.parse(PR_SUFFIX.sub("", title)))
-    except commits.RefusalError:
+    except RefusalError:
         return None
 
 
@@ -620,7 +588,7 @@ def pr_body(n: int, plan: Plan, release: ReleaseSettings) -> str:
 def add_worktree(starter: issue.Repo, branch: str) -> Path:
     path = starter.worktree_path(branch)
     if path.exists():
-        raise issue.RefusalError(
+        raise RefusalError(
             issue.ErrorCode.PATH_EXISTS,
             f"{path} already exists, and is not the worktree of {branch}",
             hint="look at what is in it and remove it, then run this again",
@@ -643,9 +611,9 @@ def start_issue(starter: issue.Repo, gh: GitHub, n: int, slug: str) -> Path:
     # the steps of start after the worktree are done again, as they may not have been.
     holder = issue.held(issue.find_claim(gh, n))
     if holder is not None and holder.session != issue.this_session():
-        refusal = issue.held_refusal(n, holder, issue.liveness(holder))
-        refusal.hint = f"{refusal.hint}, then run this again"
-        raise refusal
+        refused = issue.held_refusal(n, holder, issue.liveness(holder))
+        refused.hint = f"{refused.hint}, then run this again"
+        raise refused
     if holder is None:
         issue.claim(starter, gh, n)
     starter.git("config", "core.hooksPath", ".githooks")
@@ -659,7 +627,7 @@ def commit_version(worktree: Path, plan: Plan, spec: VersionSpec) -> None:
     if work.git("log", "-1", "--format=%s").strip() == title and work.version_at("HEAD", spec) == plan.version:
         return  # an earlier run made it
     if work.git("status", "--porcelain").strip():
-        raise issue.RefusalError(
+        raise RefusalError(
             issue.ErrorCode.DIRTY_WORKTREE,
             f"{worktree} has changes an earlier run did not commit",
             hint=f"look at them, discard them with git -C {worktree} checkout -- ., then run this again",
@@ -682,7 +650,7 @@ def prepare(cwd: Path, gh: GitHub | None, chosen: Level | None) -> dict[str, Any
             "Run `caliper release prepare` on the user's machine, logged in to gh as the user.",
         )
     if issue.this_session() is None:  # the release's issue is claimed for this session, after it is filed
-        raise issue.RefusalError(
+        raise RefusalError(
             issue.ErrorCode.NO_SESSION,
             "CLAUDE_CODE_SESSION_ID is not set: the release's issue is claimed for the session running this.",
             hint="Run `caliper release prepare` from a Claude Code session.",
@@ -738,18 +706,9 @@ def execute(argv: list[str], cwd: Path, gh: GitHub | None = None, clock: Clock |
     then = RERUN if argv[:1] == ["publish"] else AGAIN
     try:
         return {"ok": True, **dispatch(argv, cwd, gh, clock)}
-    except RefusalError as e:
-        return {"ok": False, "error": e.code, "message": e.message, "hint": e.hint}
-    except settings.SettingsError as e:
-        return e.envelope()
-    except issue.RefusalError as e:  # from starting the release's issue, as issue.py start refuses it
-        return {"ok": False, "error": e.code, "message": e.message, "hint": e.hint or f"Read the message. {then}"}
-    except (CommandFailedError, issue.CommandFailedError) as e:
-        return {"ok": False, "error": ErrorCode.COMMAND_FAILED, "message": str(e), "hint": f"Read the error. {then}"}
+    except RefusalError as e:  # one from starting the release's issue may have no hint
+        return {**e.envelope(), "hint": e.hint or f"Read the message. {then}"}
+    except CommandFailedError as e:
+        return refusal(ErrorCode.COMMAND_FAILED, str(e), f"Read the error. {then}")
     except Exception as e:  # the caller gets an envelope, never a traceback
-        return {
-            "ok": False,
-            "error": ErrorCode.INTERNAL,
-            "message": f"{type(e).__name__}: {e}",
-            "hint": "This is a bug in caliper.",
-        }
+        return internal(e)

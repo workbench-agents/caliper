@@ -85,7 +85,6 @@ fi
 # The newest release, from the tags of caliper's repo: git, not the GitHub API, so it spends no API budget. Asked at
 # most once a day, failed or not, so a slow or missing network never holds the session; a failed ask keeps the version
 # cached before it.
-newer() { [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -t . -k 1,1n -k 2,2n -k 3,3n | tail -n 1)" = "$2" ]; }
 if [ -n "$uses" ] && [ -n "$git" ] && [ -n "$pin" ]; then
   if [ -z "$hung" ] && [ -z "$(find "$cache/latest" -mtime -1 2>/dev/null)" ] && mkdir -p "$cache" 2>/dev/null && [ -w "$cache" ]; then
     tags=$(bounded "$ASK_SECONDS" env GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -oBatchMode=yes' \
@@ -101,7 +100,7 @@ if [ -n "$uses" ] && [ -n "$git" ] && [ -n "$pin" ]; then
     fi
   fi
   latest=$(head -n 1 "$cache/latest" 2>/dev/null | sed -n '/^[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*$/p')
-  if [ -n "$latest" ] && newer "$pin" "$latest"; then
+  if [ -n "$latest" ] && older "$pin" "$latest"; then
     update="$latest is out, and this repo pins $pin: ask Claude to move the repo to it, in a PR of its own."
   fi
 fi

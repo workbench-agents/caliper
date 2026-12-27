@@ -13,22 +13,17 @@ Prints one JSON object: {"ok": true, "unset": [<name>, ...]} or {"ok": false, "e
 """
 
 import re
-from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
 from caliper.core import settings
+from caliper.core.reply import internal, refusal
 
 TABLE = "gate"
 PATH = f"{settings.SECTION}.{TABLE}"
 # A name the shell can unset, and that .githooks/pytest can read out of this script's JSON as it is.
 NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 USAGE = "Run `caliper gate unset`."
-
-
-class ErrorCode(StrEnum):
-    USAGE = "usage"
-    INTERNAL = "internal"
 
 
 def parse_gate(values: dict[str, Any]) -> list[str]:
@@ -45,17 +40,12 @@ def parse_gate(values: dict[str, Any]) -> list[str]:
     return names
 
 
-def execute(argv: list[str], cwd: Path | None = None) -> dict[str, Any]:
+def execute(argv: list[str], cwd: Path) -> dict[str, Any]:
     try:
         if argv != ["unset"]:
-            return {"ok": False, "error": ErrorCode.USAGE, "message": f"Unknown arguments: {argv}.", "hint": USAGE}
-        return {"ok": True, "unset": parse_gate(settings.load(cwd or Path.cwd()).table(TABLE))}
+            return refusal("usage", f"Unknown arguments: {argv}.", USAGE)
+        return {"ok": True, "unset": parse_gate(settings.load(cwd).table(TABLE))}
     except settings.SettingsError as e:
         return e.envelope()
     except Exception as e:  # the caller gets an envelope, never a traceback
-        return {
-            "ok": False,
-            "error": ErrorCode.INTERNAL,
-            "message": f"{type(e).__name__}: {e}",
-            "hint": "This is a bug in caliper.",
-        }
+        return internal(e)

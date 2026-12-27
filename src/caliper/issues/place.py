@@ -19,9 +19,8 @@ from pathlib import Path
 from typing import Any
 
 from caliper.core import settings
+from caliper.core.reply import CommandFailedError, RefusalError
 from caliper.issues import phase
-from caliper.issues.issue import CommandFailedError
-from caliper.issues.phase import RefusalError
 
 USAGE = "caliper issue place <n> --phase <phase> [--before <issue>]"
 
@@ -132,12 +131,12 @@ class GitHub(phase.GitHub):
 
     def add(self, phase_id: str, issue_id: str) -> list[str]:
         """Make the issue a sub-issue of the phase, taken from any other; the phase's sub-issues, in their order."""
-        nodes = self._mutate(ADD, phase=phase_id, issue=issue_id)["addSubIssue"]["issue"]["subIssues"]["nodes"]
+        nodes = self._graphql(ADD, {"phase": phase_id, "issue": issue_id})["addSubIssue"]["issue"]["subIssues"]["nodes"]
         return [n["id"] for n in nodes if n]
 
     def move(self, phase_id: str, issue_id: str, **beside: str) -> None:
         """Put the sub-issue right before=, or right after=, another one of the phase."""
-        self._mutate(MOVE, phase=phase_id, issue=issue_id, **beside)
+        self._graphql(MOVE, {"phase": phase_id, "issue": issue_id, **beside})
 
 
 def place(gh: GitHub, n: int, phase_arg: str, before_arg: str | None) -> dict[str, Any]:

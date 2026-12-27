@@ -15,31 +15,17 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
+from caliper.core.reply import RefusalError, internal, refusal
+
 
 class ErrorCode(StrEnum):
     USAGE = "usage"
     NO_FILE = "no_file"
     UNREADABLE = "unreadable"
     UNCOVERED = "uncovered"
-    INTERNAL = "internal"
 
 
 USAGE = "Run `caliper gate uncovered <coverage.json>`, the report `coverage json` writes."
-
-
-class RefusalError(Exception):
-    def __init__(self, code: ErrorCode, message: str, hint: str, uncovered: list[str] | None = None) -> None:
-        super().__init__(message)
-        self.code = code
-        self.message = message
-        self.hint = hint
-        self.uncovered = uncovered
-
-    def envelope(self) -> dict[str, Any]:
-        reply: dict[str, Any] = {"ok": False, "error": self.code, "message": self.message, "hint": self.hint}
-        if self.uncovered is not None:
-            reply["uncovered"] = self.uncovered
-        return reply
 
 
 def read_report(path: Path) -> dict[str, Any]:
@@ -70,26 +56,20 @@ def dispatch(argv: list[str]) -> dict[str, Any]:
     if len(argv) != 1 or argv[0].startswith("-"):
         raise RefusalError(ErrorCode.USAGE, f"Expected one argument, the report; got {argv}.", USAGE)
     files = read_report(Path(argv[0]))
-    found = uncovered(files)
-    if found:
-        raise RefusalError(
+    if found := uncovered(files):
+        refused = refusal(
             ErrorCode.UNCOVERED,
             f"{len(found)} source file(s) with no line run by the tests.",
             "Add a test that runs each file through its command, or delete the file.",
-            found,
         )
-    return {"files": len(files)}
+        return {**refused, "uncovered": found}
+    return {"ok": True, "files": len(files)}
 
 
 def execute(argv: list[str]) -> dict[str, Any]:
     try:
-        return {"ok": True, **dispatch(argv)}
+        return dispatch(argv)
     except RefusalError as e:
         return e.envelope()
     except Exception as e:  # the caller gets an envelope, never a traceback
-        return {
-            "ok": False,
-            "error": ErrorCode.INTERNAL,
-            "message": f"{type(e).__name__}: {e}",
-            "hint": "This is a bug in caliper.",
-        }
+        return internal(e)

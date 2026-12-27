@@ -1298,16 +1298,11 @@ def test_a_json_version_file_keeps_its_own_indent(world, hub):
 def test_the_release_issue_is_filed_on_the_board_by_its_own_title(monkeypatch):
     calls: list[list[str]] = []
 
-    def gh(self: release.GitHub, *args: str) -> str:
+    def gh(self: release.GitHub, *args: str, stdin: str | None = None) -> str:
         calls.append(list(args))
-        return '{"title": "The board"}'
-
-    def gh_input(self: release.GitHub, text: str, *args: str) -> str:
-        calls.append(list(args))
-        return "https://github.com/o/r/issues/12\n"
+        return '{"title": "The board"}' if stdin is None else "https://github.com/o/r/issues/12\n"
 
     monkeypatch.setattr(release.GitHub, "_gh", gh)
-    monkeypatch.setattr(release.GitHub, "_gh_input", gh_input)
     hub = release.GitHub(Path(), release.settings.RepoSettings("octocat", 7))
 
     assert hub.create_issue("Release 0.2.0", "body") == 12

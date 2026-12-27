@@ -35,7 +35,7 @@ def test_a_missing_pieces_table_is_refused_when_the_piece_asks_for_it(tmp_path: 
         load(write(tmp_path, GOOD)).table("release")
 
     assert e.value.field == "caliper.release"
-    assert ".workbench.example.toml" in e.value.hint
+    assert ".workbench.example.toml" in e.value.envelope()["hint"]
 
 
 def test_the_file_is_found_from_a_folder_below_it(tmp_path: Path) -> None:
@@ -163,7 +163,7 @@ def test_a_repo_with_its_settings_in_the_old_file_is_told_to_move(tmp_path: Path
     if text is not None:
         write(tmp_path, text)
 
-    hint = refusal(tmp_path).hint
+    hint = refusal(tmp_path).envelope()["hint"]
 
     assert f"no longer reads {tmp_path / '.caliper.toml'}" in hint
     assert "[caliper.repo], [caliper.release], [caliper.gate]" in hint
