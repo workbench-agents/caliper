@@ -409,7 +409,7 @@ def test_an_owner_github_does_not_know_is_refused_naming_the_setting(tmp_path: P
 
     assert reply["ok"] is False
     assert reply["error"] == "bad_settings"
-    assert reply["field"] == "repo.owner"
+    assert reply["field"] == "caliper.repo.owner"
     assert board.calls == []
 
 
@@ -540,7 +540,7 @@ def test_an_interrupt_is_reported(monkeypatch: pytest.MonkeyPatch) -> None:
 def fake_gh(tmp: Path, monkeypatch: pytest.MonkeyPatch, answers: dict[str, Any]) -> Path:
     """A gh on PATH that answers by the first answer key found in its arguments or its input, and logs each call.
 
-    tmp is the repo the script runs in, with its .caliper.toml."""
+    tmp is the repo the script runs in, with its .workbench.toml."""
     write_settings(tmp)
     bin_dir, log = tmp / "fake-bin", tmp / "gh.log"
     bin_dir.mkdir()
@@ -635,17 +635,17 @@ def test_a_rate_limited_gh_is_refused_with_when_to_rerun(tmp_path: Path, monkeyp
 
 
 def test_a_bad_settings_file_is_refused_naming_its_key(tmp_path: Path) -> None:
-    (tmp_path / ".caliper.toml").write_text('[repo]\nowner = "octocat"\nproject = 0\n')
+    (tmp_path / ".workbench.toml").write_text('[caliper.repo]\nowner = "octocat"\nproject = 0\n')
 
     reply = execute(["sync"], tmp_path)
 
     assert reply["ok"] is False
     assert reply["error"] == "bad_settings"
-    assert reply["field"] == "repo.project"
+    assert reply["field"] == "caliper.repo.project"
 
 
 def test_a_bad_argument_is_refused_before_the_settings_are_read(tmp_path: Path) -> None:
-    (tmp_path / ".caliper.toml").write_text("")
+    (tmp_path / ".workbench.toml").write_text("")
 
     assert execute(["sync", "--force"], tmp_path)["error"] == "usage"
 

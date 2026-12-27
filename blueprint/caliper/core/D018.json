@@ -1,7 +1,7 @@
 {
   "id": "D018.01",
   "title": "The settings example stays in caliper's repo",
-  "statement": ".caliper.example.toml, which lists every table and key with what it means, lives at the root of caliper's repo; repo setup does not write it into repos, and a refusal gives its URL.",
+  "statement": ".workbench.example.toml, which lists every table and key of caliper's with what it means, lives at the root of caliper's repo; repo setup does not write it into repos, and a refusal gives its URL.",
   "why": "In a repo it was noise: the example belongs to caliper alone (the user, #25).",
   "topic": "data"
 }

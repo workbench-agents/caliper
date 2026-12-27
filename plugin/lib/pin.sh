@@ -1,10 +1,23 @@
 # What the plugin's scripts read of a repo's pin and keep in the user's cache; sourced by them, never run.
 
-# The version a .caliper.toml pins: the version key of its [caliper] table, or nothing. caliper itself checks the file;
-# this only picks the release to run. [ \t] rather than a character class, for old awks.
+# The repo's settings, in one file with those of the workbench's other tools; caliper's are in the section [caliper].
+# Before it, caliper's were in OLD_SETTINGS, which nothing reads any more.
+SETTINGS=.workbench.toml
+OLD_SETTINGS=.caliper.toml
+
+# Whether a .workbench.toml has settings of caliper's: the table [caliper], or one beneath it such as [caliper.repo].
+has_section() {
+  [ -f "$1" ] && tr -d '\r' <"$1" | awk '
+    /^[ \t]*\[[ \t]*["\047]?caliper["\047]?[ \t]*[].]/ { found = 1; exit }
+    END { exit !found }'
+}
+
+# The version a .workbench.toml pins: the version key of its [caliper] table, or nothing. That of another table, such as
+# [caliper.release] or [level], is not it. caliper itself checks the file; this only picks the release to run. [ \t]
+# rather than a character class, for old awks.
 read_pin() {
   tr -d '\r' <"$1" | awk '
-    /^[ \t]*\[/ { inside = ($0 ~ /^[ \t]*\[[ \t]*"?caliper"?[ \t]*\][ \t]*(#.*)?$/); next }
+    /^[ \t]*\[/ { inside = ($0 ~ /^[ \t]*\[[ \t]*["\047]?caliper["\047]?[ \t]*\][ \t]*(#.*)?$/); next }
     inside && /^[ \t]*version[ \t]*=/ {
       if (match($0, /["\047][0-9]+\.[0-9]+\.[0-9]+["\047]/)) { print substr($0, RSTART + 1, RLENGTH - 2); exit }
     }'

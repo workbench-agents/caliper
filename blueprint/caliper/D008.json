@@ -1,7 +1,7 @@
 {
   "id": "D008.01",
   "title": "A repo runs a released, pinned version of caliper",
-  "statement": "[caliper] version in .caliper.toml pins the release a repo uses, installed from its tag caliper--v<version>. Moving to another version is a PR of its own.",
+  "statement": "[caliper] version in .workbench.toml pins the release a repo uses, installed from its tag caliper--v<version>. Moving to another version is a PR of its own.",
   "why": "Every repo stays on code that was reviewed and released, and a change one repo needs lands in caliper first (blueprint#337).",
   "topic": "conventions"
 }

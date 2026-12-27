@@ -77,10 +77,78 @@ def test_it_pins_its_version_and_points_git_at_the_hooks(repo: Path) -> None:
     result = execute([], repo, "1.2.3")
 
     assert result["pinned"] is True
-    assert '[caliper]\nversion = "1.2.3"' in (repo / ".caliper.toml").read_text().replace(
+    assert '[caliper]\nversion = "1.2.3"' in (repo / ".workbench.toml").read_text().replace(
         "# The release of caliper the repo runs on; caliper repo setup writes it.\n", ""
     )
     assert git(repo, "config", "core.hooksPath") == ".githooks"
+
+
+PIN_ADDED = '# The release of caliper the repo runs on; caliper repo setup writes it.\n[caliper]\nversion = "1.2.3"\n'
+OTHERS = """# shared by the tools
+[level]
+version = "0.0.1"  # level's own
+
+[caliper.release]
+name = "lib"
+paths = ["src"]
+version = { file = "pyproject.toml", key = "project.version" }
+
+[blueprint]
+version = '0.0.2'
+"""
+REPO_TABLE = '[caliper.repo]\nowner = "octocat"\nproject = 7\n'
+
+
+@pytest.mark.parametrize(
+    ("before", "after"),
+    [
+        # The pin's value alone changes, wherever the section stands, with the rest of its line.
+        (
+            f"[caliper]  # ours\nversion='1.0.0' # pin\n{REPO_TABLE}{OTHERS}",
+            f'[caliper]  # ours\nversion="1.2.3" # pin\n{REPO_TABLE}{OTHERS}',
+        ),
+        (f'{OTHERS}{REPO_TABLE}["caliper"]\nversion = "1.0.0"', f'{OTHERS}{REPO_TABLE}["caliper"]\nversion = "1.2.3"'),
+        (
+            f'{OTHERS}[caliper]\nversion = "1.0.0"\n[caliper.repo]\nowner = "o"\nproject = 1\n',
+            f'{OTHERS}[caliper]\nversion = "1.2.3"\n[caliper.repo]\nowner = "o"\nproject = 1\n',
+        ),
+        # The section is there without a version.
+        (f"[caliper]\n{REPO_TABLE}{OTHERS}", f'[caliper]\nversion = "1.2.3"\n{REPO_TABLE}{OTHERS}'),
+        # There is none yet: it goes last.
+        (f"{REPO_TABLE}{OTHERS}", f"{REPO_TABLE}{OTHERS}\n{PIN_ADDED}"),
+        (f"{OTHERS}{REPO_TABLE}".rstrip("\n"), f"{OTHERS}{REPO_TABLE}\n{PIN_ADDED}"),
+    ],
+)
+@pytest.mark.parametrize("end", ["\n", "\r\n"])
+def test_only_the_pin_changes_in_a_file_other_tools_share(repo: Path, before: str, after: str, end: str) -> None:
+    path = repo / ".workbench.toml"
+    path.write_bytes(before.replace("\n", end).encode())
+
+    result = execute([], repo, "1.2.3")
+
+    assert result["pinned"] is True
+    # A file with no line ending in it to follow would get "\n"; each here has one.
+    assert path.read_bytes() == after.replace("\n", end).encode()
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        '[caliper]\n"version" = "1.0.0"\n' + REPO_TABLE + OTHERS,
+        'caliper.version = "1.0.0"\n' + OTHERS + REPO_TABLE,
+        # The header it would find is inside a string.
+        'note = """\n[caliper]\nversion = "9.9.9"\n"""\n' + OTHERS + REPO_TABLE,
+    ],
+)
+def test_a_file_whose_pin_it_cannot_place_is_refused_and_nothing_is_written(repo: Path, text: str) -> None:
+    path = repo / ".workbench.toml"
+    path.write_text(text)
+
+    result = execute([], repo, "1.2.3")
+
+    assert (result["error"], result["field"]) == ("bad_settings", "caliper.version")
+    assert path.read_text() == text
+    assert not (repo / ".githooks").exists()
 
 
 def test_the_pin_it_writes_is_the_one_the_commands_accept(repo: Path) -> None:
@@ -106,7 +174,7 @@ def test_another_version_updates_the_marked_files_and_the_pin(repo: Path) -> Non
 
     assert set(result["updated"]) == SHIPPED
     assert result["pinned"] is True
-    assert 'version = "1.3.0"' in (repo / ".caliper.toml").read_text()
+    assert 'version = "1.3.0"' in (repo / ".workbench.toml").read_text()
 
 
 def test_a_file_without_the_mark_is_the_repos_own_and_is_kept(repo: Path) -> None:
@@ -128,12 +196,12 @@ def test_arguments_are_refused(repo: Path) -> None:
 
 
 def test_settings_without_a_release_table_are_refused_before_anything_is_written(repo: Path) -> None:
-    (repo / ".caliper.toml").write_text('[repo]\nowner = "octocat"\nproject = 7\n')
+    (repo / ".workbench.toml").write_text('[caliper.repo]\nowner = "octocat"\nproject = 7\n')
 
     result = execute([], repo, "1.2.3")
 
     assert result["error"] == "bad_settings"
-    assert result["field"] == "release"
+    assert result["field"] == "caliper.release"
     assert not (repo / ".githooks").exists()
 
 
@@ -150,7 +218,8 @@ def test_a_crash_is_reported_as_internal(repo: Path, monkeypatch: pytest.MonkeyP
 
 
 def test_a_version_file_any_path_reads_as_itself_in_the_workflow(repo: Path) -> None:
-    write_settings(repo, '[release]\nname = "x"\npaths = ["p"]\nversion = { file = "my dir/v, #1].json", key = "v" }\n')
+    version = '{ file = "my dir/v, #1].json", key = "v" }'
+    write_settings(repo, f'[caliper.release]\nname = "x"\npaths = ["p"]\nversion = {version}\n')
 
     execute([], repo, "1.2.3")
 
@@ -165,7 +234,7 @@ def test_outside_a_git_repo_it_refuses_before_it_writes(tmp_path: Path) -> None:
 
     assert result["error"] == "no_git"
     assert not (tmp_path / ".githooks").exists()
-    assert "[caliper]" not in (tmp_path / ".caliper.toml").read_text()
+    assert "[caliper]" not in (tmp_path / ".workbench.toml").read_text()
 
 
 def test_a_folder_where_a_file_goes_is_refused_before_it_writes(repo: Path) -> None:
@@ -291,8 +360,8 @@ def test_no_file_is_written_at_the_root(repo: Path) -> None:
     assert not (repo / ".caliper.example.toml").exists()
 
 
-def test_a_marked_caliper_toml_is_never_removed(repo: Path) -> None:
-    settings_file = repo / ".caliper.toml"
+def test_a_marked_settings_file_is_never_removed(repo: Path) -> None:
+    settings_file = repo / ".workbench.toml"
     settings_file.write_text(f"# caliper 0.2.0 {MARK}\n" + settings_file.read_text())
     git(repo, "add", "-A")
 

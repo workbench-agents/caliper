@@ -58,7 +58,7 @@ def called(result: subprocess.CompletedProcess[str]) -> list[str]:
 def test_it_runs_the_release_the_repo_pins_by_its_commit_with_the_arguments(tmp_path: Path, uvx: Path) -> None:
     repo = tmp_path / "repo"
     repo.mkdir()
-    (repo / ".caliper.toml").write_text('[repo]\nowner = "o"\n\n[caliper]\n# the pin\nversion = "1.2.3"\n')
+    (repo / ".workbench.toml").write_text('[caliper.repo]\nowner = "o"\n\n[caliper]\n# the pin\nversion = "1.2.3"\n')
 
     argv = called(run(repo, uvx, "issue", "start", "7", "a b"))
 
@@ -72,7 +72,7 @@ def test_it_runs_the_release_the_repo_pins_by_its_commit_with_the_arguments(tmp_
 def test_the_commit_is_looked_up_once_per_version(tmp_path: Path, uvx: Path) -> None:
     repo = tmp_path / "repo"
     repo.mkdir()
-    (repo / ".caliper.toml").write_text('[caliper]\nversion = "1.2.3"\n')
+    (repo / ".workbench.toml").write_text('[caliper]\nversion = "1.2.3"\n')
 
     for _ in range(3):
         assert f"git+https://github.com/workbench-agents/caliper@{COMMIT}" in called(run(repo, uvx))
@@ -83,7 +83,7 @@ def test_the_commit_is_looked_up_once_per_version(tmp_path: Path, uvx: Path) -> 
 def test_when_the_commit_cannot_be_found_it_runs_the_tag(tmp_path: Path, uvx: Path) -> None:
     repo = tmp_path / "repo"
     repo.mkdir()
-    (repo / ".caliper.toml").write_text('[caliper]\nversion = "1.2.3"\n')
+    (repo / ".workbench.toml").write_text('[caliper]\nversion = "1.2.3"\n')
 
     argv = called(run(repo, uvx, FAKE_NO_TAG="1"))
 
@@ -98,13 +98,18 @@ def test_when_the_commit_cannot_be_found_it_runs_the_tag(tmp_path: Path, uvx: Pa
         "[caliper]\nversion = '0.9.0'\n",  # a literal string
         '[ caliper ]  # spaced\nversion="0.9.0"\n',
         '["caliper"]\n\tversion = "0.9.0"  # quoted name, a tab\n',
-        '[gate]\nunset = [\n  "A",\n]\n\n[caliper]\nversion = "0.9.0"\n',  # after a multi-line array
+        '[caliper.gate]\nunset = [\n  "A",\n]\n\n[caliper]\nversion = "0.9.0"\n',  # after a multi-line array
+        "['caliper']\nversion = \"0.9.0\"\n",  # a literal name
+        # Among the other tools' sections, and before and after a version key that is not the pin.
+        '[caliper.release]\nversion = "1.0.0"\n[level]\nversion = "2.0.0"\n[caliper]\nversion = "0.9.0"\n',
+        '[blueprint]\nversion = "3.0.0"\n[caliper]\nversion = "0.9.0"\n[caliper.release]\nversion = "1.0.0"\n',
+        '[caliper]\nversion = "0.9.0"\n[level]\nversion = "2.0.0"\n[blueprint]\nversion = "3.0.0"\n',
     ],
 )
 def test_it_reads_the_pin_however_the_table_is_written(tmp_path: Path, uvx: Path, text: str) -> None:
     repo = tmp_path / "repo"
     repo.mkdir()
-    (repo / ".caliper.toml").write_bytes(text.encode())
+    (repo / ".workbench.toml").write_bytes(text.encode())
 
     called(run(repo, uvx))
 
@@ -114,7 +119,7 @@ def test_it_reads_the_pin_however_the_table_is_written(tmp_path: Path, uvx: Path
 def test_it_reads_the_pin_from_a_folder_below_the_root(tmp_path: Path, uvx: Path) -> None:
     repo = tmp_path / "repo"
     (repo / "a" / "b").mkdir(parents=True)
-    (repo / ".caliper.toml").write_text('[caliper]\nversion = "0.9.0"\n')
+    (repo / ".workbench.toml").write_text('[caliper]\nversion = "0.9.0"\n')
 
     called(run(repo / "a" / "b", uvx))
 
@@ -124,9 +129,10 @@ def test_it_reads_the_pin_from_a_folder_below_the_root(tmp_path: Path, uvx: Path
 @pytest.mark.parametrize(
     "text",
     [
-        None,  # no .caliper.toml: a repo before its first setup
-        '[repo]\nowner = "o"\n',  # no [caliper] table
-        '[release]\nversion = { file = "x.json", key = "version" }\n',  # a version key in another table
+        None,  # no .workbench.toml: a repo before its first setup
+        '[caliper.repo]\nowner = "o"\n',  # no [caliper] table
+        '[caliper.release]\nversion = { file = "x.json", key = "version" }\n',  # a version key in another table
+        '[caliper.release]\nversion = "1.0.0"\n[level]\nversion = "2.0.0"\n',  # nor that of another tool
         '[caliper.x]\nversion = "1.0.0"\n',  # a table whose name only starts with caliper
     ],
 )
@@ -134,7 +140,15 @@ def test_without_a_pin_it_runs_the_latest_release(tmp_path: Path, uvx: Path, tex
     repo = tmp_path / "repo"
     repo.mkdir()
     if text is not None:
-        (repo / ".caliper.toml").write_text(text)
+        (repo / ".workbench.toml").write_text(text)
+
+    assert "git+https://github.com/workbench-agents/caliper@release" in called(run(repo, uvx))
+
+
+def test_the_old_settings_file_pins_nothing(tmp_path: Path, uvx: Path) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / ".caliper.toml").write_text('[caliper]\nversion = "0.9.0"\n')
 
     assert "git+https://github.com/workbench-agents/caliper@release" in called(run(repo, uvx))
 

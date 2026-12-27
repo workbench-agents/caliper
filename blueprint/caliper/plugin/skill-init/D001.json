@@ -1,7 +1,7 @@
 {
   "id": "D001.01",
   "title": "The skill init sets up a repo for caliper with the user",
-  "statement": "/caliper:init walks the user through setting up a repo, one step at a time: what caliper needs, a uv project with the gate's tools, a GitHub Project, .caliper.toml, repo setup, a check that the plugin loads the contracts, the GitHub settings, and the first issue.",
+  "statement": "/caliper:init walks the user through setting up a repo, one step at a time: what caliper needs, a uv project with the gate's tools, a GitHub Project, .workbench.toml, repo setup, a check that the plugin loads the contracts, the GitHub settings, and the first issue.",
   "why": "A repo needs a dozen settings in the right order before its first PR can merge, most of them on GitHub where a mistake blocks everything (the user's ask, caliper#32).",
   "topic": "purpose"
 }

@@ -460,7 +460,7 @@ def sync(gh: GitHub, *, dry_run: bool, just_added: dict[int, str] | None = None)
         raise RefusalError(
             ErrorCode.NO_STATUS_FIELD,
             f"project {gh.project} has no Status field",
-            hint="a new project has one; check repo.project in .caliper.toml",
+            hint="a new project has one; check caliper.repo.project in .workbench.toml",
         )
     result: dict[str, Any] = {"dry_run": dry_run}
     ids_of = {view.name: field_ids(board, view) for view in VIEWS}  # every view is checked before anything is written

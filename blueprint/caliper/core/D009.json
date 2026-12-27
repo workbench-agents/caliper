@@ -1,7 +1,7 @@
 {
   "id": "D009.01",
   "title": "A command refuses to run as another version than the pin",
-  "statement": "When .caliper.toml pins a version, every command but repo setup refuses with version_mismatch to run as another; the hint says how to run the pinned one, and that moving is a PR of its own.",
+  "statement": "When [caliper] in .workbench.toml pins a version, every command but repo setup refuses with version_mismatch to run as another; the hint says how to run the pinned one, and that moving is a PR of its own.",
   "why": "A released, pinned version keeps every repo on code that was reviewed and released (E2); the hint came with caliper#3.",
   "topic": "interface"
 }

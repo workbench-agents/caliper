@@ -1,6 +1,6 @@
 #!/bin/sh
 # caliper, as the plugin puts it on the Bash tool's PATH. It runs the caliper release the repo pins in
-# .caliper.toml ([caliper] version), fetched and run by uvx, so every repo runs its own pin. In a repo with no pin
+# .workbench.toml ([caliper] version), fetched and run by uvx, so every repo runs its own pin. In a repo with no pin
 # yet, such as one about to run `caliper repo setup` for the first time, it runs the latest release.
 # When it cannot run caliper, it answers in caliper's reply envelope.
 SOURCE_URL=https://github.com/workbench-agents/caliper
@@ -17,12 +17,12 @@ command -v uvx >/dev/null 2>&1 ||
 
 . "$(dirname -- "$0")/../lib/pin.sh"
 
-# The pin of the first .caliper.toml from here up.
+# The pin of the first .workbench.toml from here up.
 pin=
 dir=$(pwd -P)
 while :; do
-  if [ -f "$dir/.caliper.toml" ]; then
-    pin=$(read_pin "$dir/.caliper.toml")
+  if [ -f "$dir/$SETTINGS" ]; then
+    pin=$(read_pin "$dir/$SETTINGS")
     break
   fi
   [ "$dir" = / ] && break

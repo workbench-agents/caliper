@@ -609,13 +609,13 @@ def test_the_script_run_as_the_workflow_runs_it_stops_on_failed_tests(world, mon
 
 
 def test_publish_refuses_a_bad_settings_file(tmp_path: Path) -> None:
-    (tmp_path / ".caliper.toml").write_text("[repo]\nproject = 7\n")
+    (tmp_path / ".workbench.toml").write_text("[caliper.repo]\nproject = 7\n")
 
     reply = execute(["publish", "a" * 40, "--before", "b" * 40], tmp_path)
 
     assert reply["ok"] is False
     assert reply["error"] == "bad_settings"
-    assert reply["field"] == "repo.owner"
+    assert reply["field"] == "caliper.repo.owner"
 
 
 # The release PR: `caliper release prepare [--level patch|minor|major]`
@@ -1184,10 +1184,10 @@ def test_other_arguments_of_the_release_pr_are_refused(world, hub, argv):
     assert hub.calls == []
 
 
-# The version file and the project as [release] names them.
+# The version file and the project as [caliper.release] names them.
 
 TOML_RELEASE = (
-    '[release]\nname = "lib"\npaths = ["src"]\nversion = { file = "pyproject.toml", key = "project.version" }\n'
+    '[caliper.release]\nname = "lib"\npaths = ["src"]\nversion = { file = "pyproject.toml", key = "project.version" }\n'
 )
 PYPROJECT = '# the package\n[project]\nname = "lib"  # its name on PyPI\nversion = "0.1.0"\n\n[tool.x]\ny = 1\n'
 

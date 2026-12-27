@@ -104,7 +104,7 @@ def test_the_commands_obey_the_pin(tmp_path: Path) -> None:
     git(tmp_path, "init", "-q", "-b", "main")
     write_settings(tmp_path)
     assert cli.execute(["contract", "show", "core"], tmp_path)["ok"] is True
-    settings = tmp_path / ".caliper.toml"
+    settings = tmp_path / ".workbench.toml"
     settings.write_text(settings.read_text() + "\n[caliper]\nversion = " + json.dumps("0.0.1") + "\n")
 
     assert cli.execute(["contract", "show", "core"], tmp_path)["error"] == "version_mismatch"

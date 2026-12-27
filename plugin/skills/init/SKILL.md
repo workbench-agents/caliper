@@ -1,6 +1,6 @@
 ---
 name: init
-description: "Set up a repo to use caliper, step by step with the user: check what caliper needs, make the repo a uv project with the gate's tools and a first test, write .caliper.toml, run caliper repo setup, check the plugin loads the contracts, push main, then set the GitHub side (labels, merge settings, the Actions policy, the rulesets) and file the first issue. Use it when the user wants to start using caliper in a repo, or a repo's caliper setup is incomplete."
+description: "Set up a repo to use caliper, step by step with the user: check what caliper needs, make the repo a uv project with the gate's tools and a first test, write .workbench.toml, run caliper repo setup, check the plugin loads the contracts, push main, then set the GitHub side (labels, merge settings, the Actions policy, the rulesets) and file the first issue. Use it when the user wants to start using caliper in a repo, or a repo's caliper setup is incomplete."
 ---
 
 # Setting up a repo for caliper
@@ -12,7 +12,7 @@ Walk the user through these steps in order, one at a time. Say what each step do
 - uv (`uvx --version`), git with an identity (`git config user.name` and `user.email`), and gh logged in (`gh auth status`), its token with the `project` scope (`gh auth refresh -s project` adds it).
 - A GitHub repo, owned by a user or an organization, and its board, a GitHub Project of that same owner: caliper finds an issue's card by asking the issue for its items, and an organization's issue was seen not to list its card on a user's Project. `gh repo view --json nameWithOwner,visibility,defaultBranchRef,isEmpty` shows it. The default branch must be `main`, which caliper's commands and workflows name; an empty repo gets it from the first push in step 7.
 - A private repo needs a paid GitHub plan for rulesets (step 8).
-- caliper acts on the repo whose root holds `.caliper.toml`, and refuses a repo nested in another.
+- caliper acts on the repo whose root holds `.workbench.toml`, and refuses a repo nested in another.
 
 ## 2. A uv project with the gate's tools, and a first test
 
@@ -27,21 +27,21 @@ caliper's gate runs ruff, ty, pytest and coverage through `uv run --locked`, on 
 
 Issues live on a GitHub Project of the repo's own owner, a user or an organization (E3). Ask whether to use one or create one: `gh project create --owner <owner> --title "<title>"` gives its number; link it with `gh project link <number> --owner <owner> --repo <owner>/<repo>`. On a public repo, make the Project public too (`gh project edit <number> --owner <owner> --visibility PUBLIC`), or the links to it lead nowhere.
 
-## 4. `.caliper.toml`
+## 4. `.workbench.toml`
 
-Write it at the repo's root, using https://github.com/workbench-agents/caliper/blob/main/.caliper.example.toml as the guide to its keys, with the user's answers. Leave out its `[caliper]` table: `repo setup` writes the pin, at its own version.
+Write it at the repo's root, or add to the one that is there, which the workbench's tools share, using https://github.com/workbench-agents/caliper/blob/main/.workbench.example.toml as the guide to its keys, with the user's answers. Leave out the table `[caliper]` itself, which holds only the pin: `repo setup` writes it, at its own version. A repo that has a `.caliper.toml` is set up, and only has to move: write its tables here as `[caliper.repo]`, `[caliper.release]` and `[caliper.gate]`, and delete it.
 
-- `[repo]`: the Project's owner and number.
-- `[release]`: the project's name (tags are `<name>--v<version>`), the paths that ship (what a `feat` or `fix` must change), and the file and key of the version, such as `pyproject.toml` and `project.version`.
-- `[gate]`: environment variables the tests must not see, often none: `unset = []`.
+- `[caliper.repo]`: the Project's owner and number.
+- `[caliper.release]`: the project's name (tags are `<name>--v<version>`), the paths that ship (what a `feat` or `fix` must change), and the file and key of the version, such as `pyproject.toml` and `project.version`.
+- `[caliper.gate]`: environment variables the tests must not see, often none: `unset = []`.
 
 ## 5. `caliper repo setup`
 
-It writes the hooks, the workflows, the issue forms and the PR template, pins its version in `.caliper.toml`, and points git at `.githooks/`. Read what it wrote with the user.
+It writes the hooks, the workflows, the issue forms and the PR template, pins its version in `.workbench.toml`, and points git at `.githooks/`. Read what it wrote with the user.
 
 ## 6. The contracts
 
-Nothing goes into `CLAUDE.md`: this plugin's hooks load the contracts of the version `.caliper.toml` pins into every session and subagent of the repo, so anyone working in it needs the plugin. Check it in a new session (or after `/clear`): ask the agent to quote the heading of E1.
+Nothing goes into `CLAUDE.md`: this plugin's hooks load the contracts of the version `.workbench.toml` pins into every session and subagent of the repo, so anyone working in it needs the plugin. Check it in a new session (or after `/clear`): ask the agent to quote the heading of E1.
 
 The repo's own rules are not caliper's: they stay wherever the repo keeps them (in `CLAUDE.md`, in `.claude/rules/`). caliper says nothing about how the agent works with the user, such as how it decides, reviews or splits work: the repo brings its own rules for that, or the user can install level (`/plugin install level@workbench`, then `/level:init`). This session has not loaded caliper's contracts: run `caliper contract show issues` and `caliper contract show issue-forms` now, before step 9.
 
@@ -80,7 +80,7 @@ With the user's yes, for `<owner>/<repo>`, in this order:
          {"context": "commit-format", "integration_id": 15368}, {"context": "tests", "integration_id": 15368}]}}]}
   ```
 
-- **The ruleset `protect-release-tags`**, so a release's tag never moves (the release workflow tags `<name>--v<version>`): `{"name": "protect-release-tags", "target": "tag", "enforcement": "active", "conditions": {"ref_name": {"include": ["refs/tags/<name>--v*"], "exclude": []}}, "rules": [{"type": "deletion"}, {"type": "update"}, {"type": "non_fast_forward"}]}`, with `<name>` from `[release] name`.
+- **The ruleset `protect-release-tags`**, so a release's tag never moves (the release workflow tags `<name>--v<version>`): `{"name": "protect-release-tags", "target": "tag", "enforcement": "active", "conditions": {"ref_name": {"include": ["refs/tags/<name>--v*"], "exclude": []}}, "rules": [{"type": "deletion"}, {"type": "update"}, {"type": "non_fast_forward"}]}`, with `<name>` from `[caliper.release] name`.
 
 ## 9. The first issue
 

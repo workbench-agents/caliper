@@ -42,15 +42,17 @@ else
   add "the GitHub CLI, gh, is not installed: install it from https://cli.github.com, then run gh auth login."
 fi
 
-# In a repo that uses caliper: the first .caliper.toml from the session's folder up.
+# In a repo that uses caliper: the first .workbench.toml from the session's folder up, when it has a section [caliper].
 root=$cwd
-while [ ! -f "$root/.caliper.toml" ] && [ "$root" != / ]; do root=$(dirname -- "$root"); done
-if [ -f "$root/.caliper.toml" ]; then
+while [ ! -f "$root/$SETTINGS" ] && [ "$root" != / ]; do root=$(dirname -- "$root"); done
+uses=
+has_section "$root/$SETTINGS" && uses=yes
+if [ -n "$uses" ]; then
   if [ -n "$git" ] && [ "$(git -C "$root" config core.hooksPath)" != .githooks ]; then
     add "git does not run the repo's hooks, so commits go unchecked: run git config core.hooksPath .githooks in $root."
   fi
   # The pin, read as the plugin's caliper reads it.
-  pin=$(read_pin "$root/.caliper.toml")
+  pin=$(read_pin "$root/$SETTINGS")
   # A caliper ahead of the plugin's on the PATH runs whatever version it is: only one at another version than the
   # repo pins makes a command refuse.
   found=$(command -v caliper 2>/dev/null)
@@ -84,7 +86,7 @@ fi
 # most once a day, failed or not, so a slow or missing network never holds the session; a failed ask keeps the version
 # cached before it.
 newer() { [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -t . -k 1,1n -k 2,2n -k 3,3n | tail -n 1)" = "$2" ]; }
-if [ -f "$root/.caliper.toml" ] && [ -n "$git" ] && [ -n "$pin" ]; then
+if [ -n "$uses" ] && [ -n "$git" ] && [ -n "$pin" ]; then
   if [ -z "$hung" ] && [ -z "$(find "$cache/latest" -mtime -1 2>/dev/null)" ] && mkdir -p "$cache" 2>/dev/null && [ -w "$cache" ]; then
     tags=$(bounded "$ASK_SECONDS" env GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -oBatchMode=yes' \
       git ls-remote --tags "$SOURCE_URL" 'caliper--v*' 2>/dev/null) || tags=
@@ -123,8 +125,7 @@ The user was shown this note when the session started. Moving to $latest rewrite
 1. File a chore issue for it, as the repo's contracts say, and start it: caliper issue start <n> <slug>.
 2. In its worktree: uvx --from git+$SOURCE_URL@caliper--v$latest caliper repo setup
 3. Read git diff. Most files change only their first line, which names the caliper that wrote them, and the commit caliper runs at; read past those to the rest. The contracts are not in the diff: read what changed in them, under src/caliper/files/contracts, at $SOURCE_URL/compare/caliper--v$pin...caliper--v$latest (setup's reply names it as changes), and the release notes ($SOURCE_URL/releases/tag/caliper--v$latest). Tell the user what the new version changes in the rules.
-4. If the repo's CLAUDE.md imports @.caliper/CONTRACTS.md, remove that line: setup removed the file, and the plugin's hooks load the contracts.
-5. Commit it all as chore: runs on caliper $latest, push, and open its PR as the repo's contracts say. Quote each changed rule in the PR's body, with the link: the user approves the rules' wording there."
+4. Commit it all as chore: runs on caliper $latest, push, and open its PR as the repo's contracts say. Quote each changed rule in the PR's body, with the link: the user approves the rules' wording there."
 fi
 printf '{"systemMessage": "%s", "hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": "%s"}}\n' \
   "$(json "$message")" "$(json "$context")"
