@@ -99,6 +99,8 @@ def test_when_the_commit_cannot_be_found_it_runs_the_tag(tmp_path: Path, uvx: Pa
         '[ caliper ]  # spaced\nversion="0.9.0"\n',
         '["caliper"]\n\tversion = "0.9.0"  # quoted name, a tab\n',
         '[caliper.gate]\nunset = [\n  "A",\n]\n\n[caliper]\nversion = "0.9.0"\n',  # after a multi-line array
+        # A header and a version inside another tool's multi-line string, and quotes in a comment, are neither.
+        '# """\n[level]\nnote = """\n[caliper]\nversion = "9.9.9"\n"""\n[caliper]\nversion = "0.9.0"\n',
         "['caliper']\nversion = \"0.9.0\"\n",  # a literal name
         # Among the other tools' sections, and before and after a version key that is not the pin.
         '[caliper.release]\nversion = "1.0.0"\n[level]\nversion = "2.0.0"\n[caliper]\nversion = "0.9.0"\n',

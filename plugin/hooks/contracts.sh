@@ -61,7 +61,7 @@ failed_lately() {
   [ "$since" -le "$now" ] && [ "$now" -lt $((since + RETRY_MINUTES * 60)) ]
 }
 
-[ -n "$moved" ] || fail "this repo keeps its settings for caliper in $OLD_SETTINGS, which caliper no longer reads: they go in $SETTINGS at the repo's root, one file for the workbench's tools, as [caliper.repo], [caliper.release] and [caliper.gate]. If the repo's main branch has $SETTINGS already, bring it in. If not, the repo needs to move, in a PR of its own and when the user says so: write those tables from $OLD_SETTINGS, delete it, and run caliper repo setup, which pins the version in [caliper]."
+[ -n "$moved" ] || fail "this repo keeps its settings for caliper in $OLD_SETTINGS, which caliper no longer reads: they go in $SETTINGS at the repo's root, one file for the workbench's tools, as [caliper.repo], [caliper.release] and [caliper.gate]. If the repo's main branch has $SETTINGS already, bring it in. If not, the repo needs to move, in a PR of its own and when the user says so: write those tables from $OLD_SETTINGS, leave the old version out, delete $OLD_SETTINGS, and run caliper repo setup, which pins its own version in [caliper]. Before the move, only the version $OLD_SETTINGS pins runs here, for the move's own issue too: uvx --from git+https://github.com/workbench-agents/caliper@caliper--v<that version> caliper issue start <n> <slug>."
 pin=$(read_pin "$settings")
 [ -n "$pin" ] || fail "$SETTINGS pins no version of caliper that the plugin can read; caliper repo setup writes the pin."
 folder=$(cache_dir)/contracts/caliper--v$pin

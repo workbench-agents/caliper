@@ -26,6 +26,7 @@ from typing import Any
 FILE = ".workbench.toml"
 SECTION = "caliper"
 OLD = ".caliper.toml"  # where the settings were before; never read, only named to a repo that has not moved
+OLD_RUN = "uvx --from git+https://github.com/workbench-agents/caliper@caliper--v<that version> caliper"
 EXAMPLE = "https://github.com/workbench-agents/caliper/blob/main/.workbench.example.toml"  # every table and key
 ERROR = "bad_settings"
 TABLES = ("repo", "release", "gate")
@@ -122,9 +123,11 @@ def move_hint(cwd: Path) -> str | None:
     if old is None:
         return None
     return (
-        f"caliper no longer reads {old}: move its tables to {FILE} beside it, as "
-        f"{', '.join(f'[{SECTION}.{t}]' for t in TABLES)}, delete it, and run `caliper repo setup`, which writes "
-        f"[{SECTION}]; {EXAMPLE} shows the file. If the repo's main branch has moved already, pull it instead."
+        f"caliper no longer reads {old}. If the repo's main branch has {FILE} already, bring it in. If not, the repo "
+        f"has to move, in a PR of its own: move the tables to {FILE} beside it, as "
+        f"{', '.join(f'[{SECTION}.{t}]' for t in TABLES)}, leave the old version out, delete {OLD}, and run "
+        f"`caliper repo setup`, which pins its own version in [{SECTION}]; {EXAMPLE} shows the file. Before the move, "
+        f"only the version {OLD} pins runs here, for the move's own issue too: {OLD_RUN} issue start <n> <slug>."
     )
 
 

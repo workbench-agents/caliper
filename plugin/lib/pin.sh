@@ -5,9 +5,15 @@
 SETTINGS=.workbench.toml
 OLD_SETTINGS=.caliper.toml
 
+# The start of the awk programs below: passes over comments and the inside of multi-line strings, where a line that
+# looks like a header is not one.
+SKIP='
+    !quoted && /^[ \t]*#/ { next }
+    { was = quoted; if (gsub(/"""|\047\047\047/, "&") % 2) quoted = !quoted; if (was) next }'
+
 # Whether a .workbench.toml has settings of caliper's: the table [caliper], or one beneath it such as [caliper.repo].
 has_section() {
-  [ -f "$1" ] && tr -d '\r' <"$1" | awk '
+  [ -f "$1" ] && tr -d '\r' <"$1" | awk "$SKIP"'
     /^[ \t]*\[[ \t]*["\047]?caliper["\047]?[ \t]*[].]/ { found = 1; exit }
     END { exit !found }'
 }
@@ -16,7 +22,7 @@ has_section() {
 # [caliper.release] or [level], is not it. caliper itself checks the file; this only picks the release to run. [ \t]
 # rather than a character class, for old awks.
 read_pin() {
-  tr -d '\r' <"$1" | awk '
+  tr -d '\r' <"$1" | awk "$SKIP"'
     /^[ \t]*\[/ { inside = ($0 ~ /^[ \t]*\[[ \t]*["\047]?caliper["\047]?[ \t]*\][ \t]*(#.*)?$/); next }
     inside && /^[ \t]*version[ \t]*=/ {
       if (match($0, /["\047][0-9]+\.[0-9]+\.[0-9]+["\047]/)) { print substr($0, RSTART + 1, RLENGTH - 2); exit }

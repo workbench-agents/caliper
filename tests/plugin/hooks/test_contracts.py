@@ -328,6 +328,7 @@ def test_a_repo_with_its_settings_in_the_old_file_is_told_to_move(
         told = context(run(repo, event, env=cached[1]))
         assert "in .caliper.toml, which caliper no longer reads" in told
         assert "[caliper.repo], [caliper.release] and [caliper.gate]" in told
+        assert "caliper--v<that version> caliper issue start" in told
         assert "Tell the user." in told
     assert run(repo, slot=2, env=cached[1]) is None
     assert not Path(cached[1]["LOG"]).exists()

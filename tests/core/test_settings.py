@@ -161,6 +161,8 @@ def test_a_repo_with_its_settings_in_the_old_file_is_told_to_move(tmp_path: Path
 
     assert f"no longer reads {tmp_path / '.caliper.toml'}" in hint
     assert "[caliper.repo], [caliper.release], [caliper.gate]" in hint
+    assert "leave the old version out" in hint
+    assert "caliper--v<that version> caliper issue start" in hint
 
 
 def test_the_example_file_is_valid_and_has_every_table(tmp_path: Path) -> None:
