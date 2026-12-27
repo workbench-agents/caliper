@@ -1,7 +1,7 @@
 {
   "id": "D004.01",
   "title": "A launcher with its hooks, and two skills",
-  "statement": "The plugin is the launcher bin/caliper with its session-start hook (launcher), the skill caliper (skill-caliper) and the skill init (skill-init), each with a record.",
+  "statement": "The plugin is the launcher bin/caliper with its hooks and the shell they share in lib/ (launcher), the skill caliper (skill-caliper) and the skill init (skill-init), each with a record.",
   "why": "Each is changed on its own: the launcher with caliper's commands, a skill with how the agent is told to use them.",
   "topic": "components"
 }

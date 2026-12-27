@@ -2,6 +2,6 @@
   "id": "D006.01",
   "title": "The plugin sets no version and follows the branch release",
   "statement": "plugin.json sets no version; Claude Code follows the commits of the branch release, which moves only when caliper releases.",
-  "why": "caliper keeps one version home, pyproject.toml, and the plugin holds no code that a version would describe (caliper#21).",
+  "why": "caliper keeps one version home, pyproject.toml, and the branch's commits already tell one release of the plugin from another (caliper#21).",
   "topic": "conventions"
 }
