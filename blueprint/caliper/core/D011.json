@@ -2,6 +2,6 @@
   "id": "D011.01",
   "title": "repo setup writes what the version ships and pins it",
   "statement": "repo setup writes each shipped file that is missing or still marked, fills in the version and settings, keeps an unmarked file, removes a marked file git tracks that the version no longer ships, sets [caliper] version, changing no other byte of .workbench.toml, and points git at .githooks/.",
-  "why": "A repo moves to a version with one command and one PR, and loses a file a version retires, such as .caliper.example.toml; an uncommitted copy is never lost (E2, caliper#25, caliper PR 26).",
+  "why": "A repo moves to a version with one command and one PR, and loses a file a version retires; an uncommitted copy is never lost (E2, caliper#25, caliper PR 26).",
   "topic": "interface"
 }
