@@ -16,7 +16,7 @@ pytestmark = pytest.mark.usefixtures("isolated_git", "isolated_claude")
 
 @pytest.fixture
 def repo(tmp_path: Path) -> Path:
-    """A git repo caliper acts on: .caliper.toml at its root."""
+    """A git repo caliper acts on: .workbench.toml at its root."""
     folder = tmp_path / "repo"
     folder.mkdir()
     git(folder, "init", "-q", "-b", "main")
@@ -131,8 +131,13 @@ def test_outside_a_repo_with_caliper_toml_it_refuses(monkeypatch: pytest.MonkeyP
     result = execute(["issue", "next"], tmp_path)
 
     assert result["error"] == "no_repo"
-    assert ".caliper.toml" in result["hint"]
+    assert ".workbench.toml" in result["hint"]
     assert calls == []
+
+    (tmp_path / ".caliper.toml").write_text('[caliper]\nversion = "0.12.2"\n')
+    result = execute(["issue", "next"], tmp_path)
+    assert result["error"] == "no_repo"
+    assert "no longer reads" in result["hint"]
 
 
 def test_a_git_repo_inside_a_marked_repo_is_refused(monkeypatch: pytest.MonkeyPatch, repo: Path) -> None:
@@ -151,7 +156,7 @@ def test_a_git_repo_inside_a_marked_repo_is_refused(monkeypatch: pytest.MonkeyPa
 
 
 def pin(repo: Path, version: str) -> None:
-    path = repo / ".caliper.toml"
+    path = repo / ".workbench.toml"
     path.write_text(path.read_text() + f'\n[caliper]\nversion = "{version}"\n')
 
 
@@ -161,6 +166,16 @@ def test_the_pinned_version_runs(monkeypatch: pytest.MonkeyPatch, repo: Path) ->
 
     assert execute(["issue", "next"], repo)["ok"] is True
     assert calls == [["next"]]
+
+
+@pytest.mark.parametrize(("old", "says"), [("0.12.1", "Run `caliper repo setup`"), ("0.13.0", "Run the pinned one")])
+def test_a_pin_that_cannot_read_the_shared_file_is_told_to_repin(repo: Path, old: str, says: str) -> None:
+    pin(repo, old)
+
+    result = execute(["issue", "next"], repo)
+
+    assert result["error"] == "version_mismatch"
+    assert result["hint"].startswith(says)
 
 
 def test_another_version_is_refused_with_how_to_install_the_pinned_one(

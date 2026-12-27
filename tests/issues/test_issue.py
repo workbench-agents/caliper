@@ -2441,7 +2441,7 @@ def test_github_set_status_refuses_an_owner_github_does_not_know(monkeypatch: py
 
     with pytest.raises(settings.SettingsError) as e:
         GitHub(Path(), SETTINGS).set_status(10, "Todo")
-    assert e.value.field == "repo.owner"
+    assert e.value.field == "caliper.repo.owner"
     assert len(calls) == 1  # nothing written
 
 
@@ -2726,18 +2726,18 @@ def test_a_step_may_have_only_a_check_or_only_an_apply() -> None:
 
 def test_a_bad_settings_file_is_refused_naming_its_key(tmp_path: Path) -> None:
     git(tmp_path, "init", "-q")
-    (tmp_path / ".caliper.toml").write_text('[repo]\nowner = "octocat"\n')
+    (tmp_path / ".workbench.toml").write_text('[caliper.repo]\nowner = "octocat"\n')
 
     reply = execute(["status", "1"], tmp_path)
 
     assert reply["ok"] is False
     assert reply["error"] == "bad_settings"
-    assert reply["field"] == "repo.project"
+    assert reply["field"] == "caliper.repo.project"
 
 
 def test_a_bad_argument_is_refused_before_the_settings_are_read(tmp_path: Path) -> None:
     git(tmp_path, "init", "-q")
-    (tmp_path / ".caliper.toml").write_text("")
+    (tmp_path / ".workbench.toml").write_text("")
 
     reply = execute(["status", "abc"], tmp_path)
 

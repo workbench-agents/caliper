@@ -1,7 +1,7 @@
 {
   "id": "D005.01",
   "title": "core is the way into caliper",
-  "statement": "core routes caliper <noun> <verb> to the pieces, finds and reads .caliper.toml, and writes and checks the files a repo holds (repo setup, repo check).",
+  "statement": "core routes caliper <noun> <verb> to the pieces, finds and reads [caliper] in .workbench.toml, and writes and checks the files a repo holds (repo setup, repo check).",
   "why": "Every piece needs the router, the settings and the pin; one piece owns them, so the others stay apart (blueprint#337).",
   "topic": "purpose"
 }

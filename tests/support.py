@@ -16,14 +16,16 @@ from caliper.issues.issue import PR, REVIEWED, Author, Comment, GitHub, Issue, O
 SETTINGS = settings.RepoSettings("octocat", 7)
 REPO = Path(__file__).parents[1]
 FILES = REPO / "src" / "caliper" / "files"  # what caliper repo setup writes into a repo
-EXAMPLE = REPO / ".caliper.example.toml"  # caliper's own; repo setup writes it into no repo
+EXAMPLE = REPO / ".workbench.example.toml"  # caliper's own; repo setup writes it into no repo
 MANIFEST = "plugin/.claude-plugin/plugin.json"
-RELEASE = f'[release]\nname = "blueprint"\npaths = ["plugin"]\nversion = {{ file = "{MANIFEST}", key = "version" }}\n'
+RELEASE = (
+    f'[caliper.release]\nname = "blueprint"\npaths = ["plugin"]\nversion = {{ file = "{MANIFEST}", key = "version" }}\n'
+)
 
 
 def write_settings(folder: Path, release: str = RELEASE) -> None:
-    """A .caliper.toml with SETTINGS and a [release] table, as a repo the scripts run in has."""
-    (folder / settings.FILE).write_text(f'[repo]\nowner = "octocat"\nproject = 7\n\n{release}')
+    """A .workbench.toml with SETTINGS and a [caliper.release] table, as a repo the scripts run in has."""
+    (folder / settings.FILE).write_text(f'[caliper.repo]\nowner = "octocat"\nproject = 7\n\n{release}')
 
 
 def git(cwd: Path, *args: str) -> str:
@@ -212,7 +214,7 @@ def fake_gh(tmp: Path, monkeypatch: pytest.MonkeyPatch, answers: dict[str, Any])
     """A gh on PATH that answers by the first answer key found in its arguments or its input, and logs each call.
 
     An answer that is a list is given one item a call, the last one from then on. tmp is the repo the command
-    runs in, with its .caliper.toml."""
+    runs in, with its .workbench.toml."""
     write_settings(tmp)
     bin_dir, log = tmp / "fake-bin", tmp / "gh.log"
     bin_dir.mkdir()

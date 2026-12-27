@@ -628,17 +628,17 @@ def test_other_arguments_are_refused(argv: list[str]) -> None:
 
 
 def test_a_bad_argument_is_refused_before_the_settings_are_read(tmp_path: Path) -> None:
-    (tmp_path / ".caliper.toml").write_text("")
+    (tmp_path / ".workbench.toml").write_text("")
 
     assert execute(["move", "1", "--force"], tmp_path)["error"] == "usage"
 
 
 def test_a_bad_settings_file_is_refused_naming_its_key(tmp_path: Path) -> None:
-    (tmp_path / ".caliper.toml").write_text('[repo]\nowner = "octocat"\nproject = 0\n')
+    (tmp_path / ".workbench.toml").write_text('[caliper.repo]\nowner = "octocat"\nproject = 0\n')
 
     reply = execute(["move", "1"], tmp_path)
 
-    assert (reply["error"], reply["field"]) == ("bad_settings", "repo.project")
+    assert (reply["error"], reply["field"]) == ("bad_settings", "caliper.repo.project")
 
 
 def test_a_crash_is_reported_as_internal(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -1,13 +1,13 @@
 ---
 name: caliper
-description: "How to work in a repo that uses caliper (a `.caliper.toml` at its root): start, review and finish work on an issue, sync the board, check commits, cut a release, and move to another version, all through the `caliper` command. Use it before you file or start an issue, open or finish a PR, make a release, or work out which caliper command to run. To set up a repo, use the skill init."
+description: "How to work in a repo that uses caliper (a `.workbench.toml` at its root): start, review and finish work on an issue, sync the board, check commits, cut a release, and move to another version, all through the `caliper` command. Use it before you file or start an issue, open or finish a PR, make a release, or work out which caliper command to run. To set up a repo, use the skill init."
 ---
 
 # Working with caliper
 
-caliper is a repo's own tooling: every change starts from an issue on the repo's GitHub Project and lands through a reviewed PR, commits are Conventional Commits, a release is cut from their titles, and a Python gate (ruff, ty, pytest, coverage) runs the same way locally and in CI. A repo that uses it has `.caliper.toml` at its root, and the plugin's hooks load the rules of the caliper version it pins into every session and subagent: follow them. The repo holds no copy; `caliper contract show <name>` prints one, such as `issue-forms`, which is read before filing an issue.
+caliper is a repo's own tooling: every change starts from an issue on the repo's GitHub Project and lands through a reviewed PR, commits are Conventional Commits, a release is cut from their titles, and a Python gate (ruff, ty, pytest, coverage) runs the same way locally and in CI. A repo that uses it has `.workbench.toml` at its root, and the plugin's hooks load the rules of the caliper version it pins into every session and subagent: follow them. The repo holds no copy; `caliper contract show <name>` prints one, such as `issue-forms`, which is read before filing an issue.
 
-`caliper` runs the release the repo pins in `.caliper.toml`. When a session starts, the plugin checks what caliper needs (uv, git, gh and its login, and in a caliper repo the token's project scope, the hooks path and a caliper at another version) and shows a note only when something is missing; help the user fix it first. It also says when a newer caliper release is out than the repo pins, with the steps to move to it: tell the user, and move only when they say so. Every command prints one JSON object: `{"ok": true, ...}`, or a refusal with `error`, `message` and a `hint` that says what to do instead. Follow the hint. `caliper` with no arguments lists the commands.
+`caliper` runs the release the repo pins in `.workbench.toml`. When a session starts, the plugin checks what caliper needs (uv, git, gh and its login, and in a caliper repo the token's project scope, the hooks path and a caliper at another version) and shows a note only when something is missing; help the user fix it first. It also says when a newer caliper release is out than the repo pins, with the steps to move to it: tell the user, and move only when they say so. Every command prints one JSON object: `{"ok": true, ...}`, or a refusal with `error`, `message` and a `hint` that says what to do instead. Follow the hint. `caliper` with no arguments lists the commands.
 
 ## The issue flow
 
@@ -29,7 +29,7 @@ Only when the user asks: `caliper release prepare` files the release's issue and
 
 ## Setting up a new repo
 
-Use the skill `/caliper:init`: it walks the user through what the repo needs, from a uv project and `.caliper.toml` to the GitHub settings. A file `repo setup` wrote has a mark on its first line; never edit it by hand. `caliper repo check` refuses one that differs from what the pinned version writes. To change a marked file, change it in caliper, or delete its mark to make it the repo's own.
+Use the skill `/caliper:init`: it walks the user through what the repo needs, from a uv project and `.workbench.toml` to the GitHub settings. A file `repo setup` wrote has a mark on its first line; never edit it by hand. `caliper repo check` refuses one that differs from what the pinned version writes. To change a marked file, change it in caliper, or delete its mark to make it the repo's own.
 
 ## Moving to another version
 

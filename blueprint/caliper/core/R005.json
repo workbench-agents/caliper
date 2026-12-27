@@ -1,0 +1,7 @@
+{
+  "id": "R005.01",
+  "title": "A .workbench/ folder for the tools' settings",
+  "statement": "One folder at the repo's root that holds a settings file and what each tool keeps in the repo.",
+  "why": "The folders it was to gather, .caliper/ and .level/, went when the plugins began to load the contracts, so one file at the root is enough (the user, #88).",
+  "of": "D016"
+}

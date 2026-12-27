@@ -67,7 +67,7 @@ Needs macOS or Linux, [uv](https://docs.astral.sh/uv/), git and the GitHub CLI. 
 ## More
 
 - [Setup by hand, without Claude Code, and moving to a new version](docs/setup.md)
-- [Every setting in `.caliper.toml`](.caliper.example.toml)
+- [Every setting of caliper's in `.workbench.toml`](.workbench.example.toml)
 - [Blueprint](https://github.com/workbench-agents/blueprint), a design-record system, runs on caliper and is in the same marketplace, [workbench](https://github.com/workbench-agents/workbench).
 - Proposals and bug reports are welcome as issues, pull requests are not: [CONTRIBUTING.md](CONTRIBUTING.md). Report a vulnerability privately: [SECURITY.md](SECURITY.md).
 

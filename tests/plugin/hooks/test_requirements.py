@@ -82,7 +82,7 @@ def run(bin_dir: Path, cwd: Path, fakes: dict[str, str] | None = None, /, **env:
 def repo(tmp_path: Path) -> Path:
     folder = tmp_path / "repo"
     (folder / "sub").mkdir(parents=True)
-    (folder / ".caliper.toml").write_text('[caliper]\nversion = "0.2.0"\n')
+    (folder / ".workbench.toml").write_text('[caliper]\nversion = "0.2.0"\n')
     return folder
 
 
@@ -99,6 +99,8 @@ def test_all_well_in_a_caliper_repo_says_nothing(bin_dir: Path, repo: Path) -> N
 
 
 def test_all_well_outside_a_caliper_repo_says_nothing_and_asks_no_scopes(bin_dir: Path, tmp_path: Path) -> None:
+    assert run(bin_dir, tmp_path, FAKE_SCOPES="repo") is None
+    (tmp_path / ".workbench.toml").write_text('[level]\nversion = "0.2.0"\n')
     assert run(bin_dir, tmp_path, FAKE_SCOPES="repo") is None
 
 

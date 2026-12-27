@@ -4,7 +4,7 @@ caliper ships, under caliper/files, what a repo must hold in its own tree: the g
 forms and the PR template; it writes nothing else, so a repo keeps its own rules wherever it likes. `repo setup` writes
 each into the repo with a mark on its first line (after a shebang) saying caliper wrote it. A file that is missing or
 still carries the mark is written; a file without the mark is the repo's own copy, and is kept. It then sets
-`[caliper] version` in .caliper.toml to this version, so the repo runs on it, and points git at .githooks/. The
+`[caliper] version` in .workbench.toml to this version, so the repo runs on it, and points git at .githooks/. The
 contracts are not among the files: the plugin's hooks load the pinned version's (caliper.core.contract), and `repo
 setup` removes the marked copies an earlier version wrote in .caliper/.
 
@@ -14,13 +14,12 @@ Run it again after installing another version, and commit what it changed.
 import json
 import os
 import subprocess
+import tomllib
 from dataclasses import dataclass
 from importlib.resources import files
 from importlib.resources.abc import Traversable
 from pathlib import Path
 from typing import Any
-
-import tomlkit
 
 from caliper.core import settings
 from caliper.releases import commits
@@ -95,11 +94,6 @@ def render(item: Shipped, values: dict[str, str]) -> str:
     return "".join(lines)
 
 
-def pinned(path: Path) -> str | None:
-    table = tomlkit.parse(path.read_text(encoding="utf-8")).get("caliper")
-    return None if table is None else table.get("version")
-
-
 def changes(before: str, after: str) -> str:
     """Where the user reads what a move changed, the rules among it: the repo's own diff does not show them. The older
     version comes first, as GitHub shows nothing for the other order."""
@@ -107,18 +101,35 @@ def changes(before: str, after: str) -> str:
     return f"{REPO_URL}/compare/caliper--v{older}...caliper--v{newer}"
 
 
-def pin(path: Path, version: str) -> bool:
-    document = tomlkit.parse(path.read_text(encoding="utf-8"))
-    table = document.get("caliper")
-    if table is not None and table.get("version") == version:
-        return False
-    if table is None:
-        table = tomlkit.table()
-        table.add(tomlkit.comment("The release of caliper the repo runs on; caliper repo setup writes it."))
-        document.add("caliper", table)
-    table["version"] = version
-    path.write_text(tomlkit.dumps(document), encoding="utf-8")
-    return True
+def with_pin(text: str, version: str) -> str:
+    """The text of .workbench.toml with `[caliper] version` set. Other tools' sections share the file, so it changes
+    only that value, or adds the line, or the section at the end, and keeps every other character. What it wrote is
+    read back, and a file laid out in a way this does not follow, such as `caliper = {}`, is refused."""
+    end = "\r\n" if "\r\n" in text else "\n"
+    line = f'version = "{version}"'
+    header, found = settings.find_pin(text)
+    if header:
+        if found:
+            new = f'{text[: found.start(1)]}"{version}"{text[found.end(1) :]}'
+        else:
+            new = f"{text[: header.end()]}{end}{line}{text[header.end() :]}"
+    else:
+        comment = "# The release of caliper the repo runs on; caliper repo setup writes it."
+        gap = end if text.endswith("\n") else end * 2
+        new = f"{text}{gap}{comment}{end}[caliper]{end}{line}{end}"
+    wanted = tomllib.loads(text)
+    wanted[settings.SECTION]["version"] = version
+    try:
+        same = tomllib.loads(new) == wanted
+    except tomllib.TOMLDecodeError:
+        same = False
+    if not same:
+        raise settings.SettingsError(
+            message=f"caliper cannot tell where {settings.FILE} sets [caliper] version.",
+            hint=f"Write [caliper] on a line of its own with {line} below it, then run `caliper repo setup` again.",
+            field="caliper.version",
+        )
+    return new
 
 
 def write(root: Path, item: Shipped, text: str) -> str:
@@ -150,12 +161,24 @@ def execute(argv: list[str], cwd: Path, version: str, *, check: bool = False) ->
         return refusal("internal", f"{type(e).__name__}: {e}", "This is a bug in caliper.")
 
 
-def prepare(argv: list[str], cwd: Path, version: str, verb: str) -> tuple[Path, dict[str, str]] | dict[str, Any]:
+@dataclass(frozen=True)
+class Prepared:
+    path: Path  # .workbench.toml
+    values: dict[str, str]  # what the shipped files are written with
+    before: str | None  # the version the repo pins now
+    repinned: str  # the text of .workbench.toml that pins this version
+
+
+def prepare(argv: list[str], cwd: Path, version: str, verb: str) -> Prepared | dict[str, Any]:
     if argv:
         return refusal("usage", f"Unknown arguments: {argv}.", f"Run `caliper repo {verb}`, with no arguments.")
     try:
         path = settings.find(cwd.resolve())
-        release = commits.parse_release(settings.load(path.parent).table(commits.TABLE))
+        loaded = settings.load(path.parent)
+        release = commits.parse_release(loaded.table(commits.TABLE))
+        # As bytes, so the line endings stay as they are.
+        text = path.read_bytes().decode("utf-8")
+        repinned = text if verb == "check" or loaded.pin == version else with_pin(text, version)
     except settings.SettingsError as e:
         return e.envelope()
     root = path.parent
@@ -185,14 +208,14 @@ def prepare(argv: list[str], cwd: Path, version: str, verb: str) -> tuple[Path, 
         "source": f"git+{REPO_URL}@{commit}",
         "release_version_file": json.dumps(release.version.file),
     }
-    return path, values
+    return Prepared(path, values, loaded.pin, repinned)
 
 
 def run(argv: list[str], cwd: Path, version: str, *, check: bool) -> dict[str, Any]:
     prepared = prepare(argv, cwd, version, "check" if check else "setup")
     if isinstance(prepared, dict):
         return prepared
-    path, values = prepared
+    path, values, before = prepared.path, prepared.values, prepared.before
     root = path.parent
     if check:
         return compare(root, values)
@@ -207,8 +230,8 @@ def run(argv: list[str], cwd: Path, version: str, *, check: bool) -> dict[str, A
         if folder.is_dir() and not folder.is_symlink() and not any(folder.iterdir()):
             folder.rmdir()
     report["kept"] += [*own_contracts(root), *marked_contracts(root)]
-    before = pinned(path)
-    moved = pin(path, version)
+    if moved := before != version:
+        path.write_bytes(prepared.repinned.encode("utf-8"))
     subprocess.run(["git", "config", "core.hooksPath", ".githooks"], cwd=root, check=True, capture_output=True)
     reply: dict[str, Any] = {"ok": True, "version": version, "pinned": moved, **report}
     if copies:
@@ -229,7 +252,7 @@ NOTE = (
 def stale(root: Path) -> list[str]:
     """The files an earlier version wrote, with the mark still on them, that this version no longer ships: in
     today's places, and the retired names. Only a file git tracks counts, so an uncommitted copy is never lost, and
-    .caliper.toml never does."""
+    the settings file never does."""
     shipped_now = {item.target for item in shipped()}
     candidates = [root / name for name in RETIRED]
     for place in PLACES.values():

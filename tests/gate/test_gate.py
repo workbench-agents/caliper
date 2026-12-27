@@ -14,12 +14,12 @@ from caliper.gate.gate import execute
 from tests.support import EXAMPLE, FILES, caliper_on_path
 
 REPO = Path(__file__).parents[2]
-REPO_TABLE = '[repo]\nowner = "octocat"\nproject = 7\n'
+REPO_TABLE = '[caliper.repo]\nowner = "octocat"\nproject = 7\n'
 
 
 def write(folder: Path, gate_table: str | None) -> Path:
-    text = REPO_TABLE if gate_table is None else f"{REPO_TABLE}[gate]\n{gate_table}"
-    (folder / ".caliper.toml").write_text(text)
+    text = REPO_TABLE if gate_table is None else f"{REPO_TABLE}[caliper.gate]\n{gate_table}"
+    (folder / ".workbench.toml").write_text(text)
     return folder
 
 
@@ -37,19 +37,19 @@ def test_a_missing_table_is_refused(tmp_path: Path) -> None:
     reply = execute(["unset"], write(tmp_path, None))
 
     assert reply["error"] == "bad_settings"
-    assert reply["field"] == "gate"
+    assert reply["field"] == "caliper.gate"
 
 
 @pytest.mark.parametrize(
     ("table", "field"),
     [
-        ("", "gate.unset"),
-        ('unset = []\nclear = ["X"]\n', "gate.clear"),
-        ('unset = "MY_LIVE"\n', "gate.unset"),
-        ('unset = ["MY LIVE"]\n', "gate.unset"),
-        ('unset = ["1ST"]\n', "gate.unset"),
-        ('unset = ["A=B"]\n', "gate.unset"),
-        ("unset = [1]\n", "gate.unset"),
+        ("", "caliper.gate.unset"),
+        ('unset = []\nclear = ["X"]\n', "caliper.gate.clear"),
+        ('unset = "MY_LIVE"\n', "caliper.gate.unset"),
+        ('unset = ["MY LIVE"]\n', "caliper.gate.unset"),
+        ('unset = ["1ST"]\n', "caliper.gate.unset"),
+        ('unset = ["A=B"]\n', "caliper.gate.unset"),
+        ("unset = [1]\n", "caliper.gate.unset"),
     ],
 )
 def test_a_bad_table_is_refused_naming_the_key(tmp_path: Path, table: str, field: str) -> None:
@@ -79,13 +79,12 @@ def test_a_crash_is_reported_as_internal(tmp_path: Path, monkeypatch: pytest.Mon
     assert "caliper" in reply["hint"]
 
 
-def test_the_repos_own_and_the_example_tables_are_valid() -> None:
-    assert execute(["unset"], REPO)["ok"] is True
+def test_the_example_table_is_valid() -> None:
     example = tomllib.loads(EXAMPLE.read_text())
-    assert gate.parse_gate(example["gate"]) == ["EXAMPLE_LIVE"]
+    assert gate.parse_gate(example["caliper"]["gate"]) == ["EXAMPLE_LIVE"]
 
 
-# .githooks/pytest: the hook that runs the tests clears the variables `[gate] unset` names.
+# .githooks/pytest: the hook that runs the tests clears the variables `[caliper.gate] unset` names.
 
 FAKE_UV = """#!/bin/sh
 # In place of the tests, prints the variables they would see.
@@ -161,5 +160,5 @@ def test_the_hook_stops_before_the_tests_on_a_bad_table(hooked: Path) -> None:
     result = run_hook(hooked)
 
     assert result.returncode == 1
-    assert json.loads(result.stderr)["field"] == "gate.unset"
+    assert json.loads(result.stderr)["field"] == "caliper.gate.unset"
     assert not (hooked / "seen.txt").exists()

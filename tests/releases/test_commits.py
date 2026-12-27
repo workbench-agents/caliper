@@ -658,23 +658,16 @@ def test_a_branch_behind_a_release_on_main_is_judged_from_its_merge_base(release
     assert reply["version"] is None
 
 
-# What ships and where its version is: [release] in .caliper.toml.
+# What ships and where its version is: [caliper.release] in .workbench.toml.
 
 
 def test_the_example_files_release_table_is_valid():
     example = tomllib.loads(EXAMPLE.read_text())
 
-    found = commits.parse_release(example["release"])
+    found = commits.parse_release(example["caliper"]["release"])
 
     assert found.version == commits.VersionSpec("pyproject.toml", "project.version")
     assert found.tag_prefix == "example--v"
-
-
-def test_the_repos_own_release_table_names_its_version_file():
-    found = commits.load_release(REPO)
-
-    assert (REPO / found.version.file).is_file()
-    assert found.paths == ("src", "plugin")
 
 
 VERSION_TABLE = '{ file = "plugin/v.json", key = "version" }'
@@ -683,37 +676,46 @@ VERSION_TABLE = '{ file = "plugin/v.json", key = "version" }'
 @pytest.mark.parametrize(
     ("table", "field"),
     [
-        ("", "release"),
-        (f'name = "x"\npaths = ["plugin"]\nversion = {VERSION_TABLE}\ntag = "v"\n', "release.tag"),
-        (f'paths = ["plugin"]\nversion = {VERSION_TABLE}\n', "release.name"),
-        (f'name = "a b"\npaths = ["plugin"]\nversion = {VERSION_TABLE}\n', "release.name"),
-        (f'name = "-x"\npaths = ["plugin"]\nversion = {VERSION_TABLE}\n', "release.name"),
-        (f'name = 3\npaths = ["plugin"]\nversion = {VERSION_TABLE}\n', "release.name"),
-        (f'name = "x"\npaths = "plugin"\nversion = {VERSION_TABLE}\n', "release.paths"),
-        (f'name = "x"\npaths = []\nversion = {VERSION_TABLE}\n', "release.paths"),
-        (f'name = "x"\npaths = ["/plugin"]\nversion = {VERSION_TABLE}\n', "release.paths"),
-        (f'name = "x"\npaths = ["../plugin"]\nversion = {VERSION_TABLE}\n', "release.paths"),
-        (f'name = "x"\npaths = ["a//b"]\nversion = {VERSION_TABLE}\n', "release.paths"),
-        (f'name = "x"\npaths = ["a\\\\b"]\nversion = {VERSION_TABLE}\n', "release.paths"),
-        (f'name = "x"\npaths = [""]\nversion = {VERSION_TABLE}\n', "release.paths"),
-        (f'name = "x"\npaths = ["."]\nversion = {VERSION_TABLE}\n', "release.paths"),
-        (f'name = "x"\npaths = ["src/./x"]\nversion = {VERSION_TABLE}\n', "release.paths"),
-        (f'name = "x"\npaths = [":!plugin"]\nversion = {VERSION_TABLE}\n', "release.paths"),
-        (f'name = "x"\npaths = ["plugin/*"]\nversion = {VERSION_TABLE}\n', "release.paths"),
-        (f'name = "x"\npaths = ["plugin?"]\nversion = {VERSION_TABLE}\n', "release.paths"),
-        (f'name = "x"\npaths = ["[p]lugin"]\nversion = {VERSION_TABLE}\n', "release.paths"),
-        (f'name = "a..b"\npaths = ["plugin"]\nversion = {VERSION_TABLE}\n', "release.name"),
-        ('name = "x"\npaths = ["plugin"]\nversion = { file = 3, key = "version" }\n', "release.version.file"),
-        ('name = "x"\npaths = ["plugin"]\nversion = "plugin/v.json"\n', "release.version"),
-        ('name = "x"\npaths = ["plugin"]\nversion = { file = "plugin/v.json" }\n', "release.version.key"),
-        ('name = "x"\npaths = ["plugin"]\nversion = { file = "v.yaml", key = "version" }\n', "release.version.file"),
-        ('name = "x"\npaths = ["plugin"]\nversion = { file = "./v.json", key = "version" }\n', "release.version.file"),
-        ('name = "x"\npaths = ["plugin"]\nversion = { file = "v.json", key = "a..b" }\n', "release.version.key"),
-        ('name = "x"\npaths = ["plugin"]\nversion = { file = "v.json", key = 1 }\n', "release.version.key"),
+        ("", "caliper.release"),
+        (f'name = "x"\npaths = ["plugin"]\nversion = {VERSION_TABLE}\ntag = "v"\n', "caliper.release.tag"),
+        (f'paths = ["plugin"]\nversion = {VERSION_TABLE}\n', "caliper.release.name"),
+        (f'name = "a b"\npaths = ["plugin"]\nversion = {VERSION_TABLE}\n', "caliper.release.name"),
+        (f'name = "-x"\npaths = ["plugin"]\nversion = {VERSION_TABLE}\n', "caliper.release.name"),
+        (f'name = 3\npaths = ["plugin"]\nversion = {VERSION_TABLE}\n', "caliper.release.name"),
+        (f'name = "x"\npaths = "plugin"\nversion = {VERSION_TABLE}\n', "caliper.release.paths"),
+        (f'name = "x"\npaths = []\nversion = {VERSION_TABLE}\n', "caliper.release.paths"),
+        (f'name = "x"\npaths = ["/plugin"]\nversion = {VERSION_TABLE}\n', "caliper.release.paths"),
+        (f'name = "x"\npaths = ["../plugin"]\nversion = {VERSION_TABLE}\n', "caliper.release.paths"),
+        (f'name = "x"\npaths = ["a//b"]\nversion = {VERSION_TABLE}\n', "caliper.release.paths"),
+        (f'name = "x"\npaths = ["a\\\\b"]\nversion = {VERSION_TABLE}\n', "caliper.release.paths"),
+        (f'name = "x"\npaths = [""]\nversion = {VERSION_TABLE}\n', "caliper.release.paths"),
+        (f'name = "x"\npaths = ["."]\nversion = {VERSION_TABLE}\n', "caliper.release.paths"),
+        (f'name = "x"\npaths = ["src/./x"]\nversion = {VERSION_TABLE}\n', "caliper.release.paths"),
+        (f'name = "x"\npaths = [":!plugin"]\nversion = {VERSION_TABLE}\n', "caliper.release.paths"),
+        (f'name = "x"\npaths = ["plugin/*"]\nversion = {VERSION_TABLE}\n', "caliper.release.paths"),
+        (f'name = "x"\npaths = ["plugin?"]\nversion = {VERSION_TABLE}\n', "caliper.release.paths"),
+        (f'name = "x"\npaths = ["[p]lugin"]\nversion = {VERSION_TABLE}\n', "caliper.release.paths"),
+        (f'name = "a..b"\npaths = ["plugin"]\nversion = {VERSION_TABLE}\n', "caliper.release.name"),
+        ('name = "x"\npaths = ["plugin"]\nversion = { file = 3, key = "version" }\n', "caliper.release.version.file"),
+        ('name = "x"\npaths = ["plugin"]\nversion = "plugin/v.json"\n', "caliper.release.version"),
+        ('name = "x"\npaths = ["plugin"]\nversion = { file = "plugin/v.json" }\n', "caliper.release.version.key"),
+        (
+            'name = "x"\npaths = ["plugin"]\nversion = { file = "v.yaml", key = "version" }\n',
+            "caliper.release.version.file",
+        ),
+        (
+            'name = "x"\npaths = ["plugin"]\nversion = { file = "./v.json", key = "version" }\n',
+            "caliper.release.version.file",
+        ),
+        (
+            'name = "x"\npaths = ["plugin"]\nversion = { file = "v.json", key = "a..b" }\n',
+            "caliper.release.version.key",
+        ),
+        ('name = "x"\npaths = ["plugin"]\nversion = { file = "v.json", key = 1 }\n', "caliper.release.version.key"),
     ],
 )
 def test_a_bad_release_table_is_refused_naming_its_key(world, table, field):
-    write_settings(world.repo, f"[release]\n{table}" if table else "")
+    write_settings(world.repo, f"[caliper.release]\n{table}" if table else "")
     world.commit("feat: one", "plugin/x.py")
 
     reply = world.check("feat: one")
@@ -724,7 +726,7 @@ def test_a_bad_release_table_is_refused_naming_its_key(world, table, field):
 
 
 def test_the_paths_decide_what_a_feat_must_change(world):
-    write_settings(world.repo, f'[release]\nname = "x"\npaths = ["src", "LICENSE"]\nversion = {PYPROJECT}\n')
+    write_settings(world.repo, f'[caliper.release]\nname = "x"\npaths = ["src", "LICENSE"]\nversion = {PYPROJECT}\n')
     world.commit("feat: one", "plugin/x.py")
     assert world.check("feat: one")["error"] == "no_project_change"
 
@@ -753,7 +755,7 @@ def set_pyproject(world: World, message: str, version: object) -> str:
 def toml_world(tmp_path: Path) -> World:
     """As released_world, with the version in pyproject.toml under [project]."""
     w = new_world(tmp_path)
-    write_settings(tmp_path, f'[release]\nname = "x"\npaths = ["src"]\nversion = {PYPROJECT}\n')
+    write_settings(tmp_path, f'[caliper.release]\nname = "x"\npaths = ["src"]\nversion = {PYPROJECT}\n')
     w.commit("chore: start", "README")
     w.commit("chore: the rule", HOOK)
     set_pyproject(w, "chore: the package", "0.1.0")

@@ -1,4 +1,4 @@
-"""The repo's own settings for the Python gate (caliper's contract gate, C4): the table `[gate]` in .caliper.toml.
+"""The repo's own settings for the Python gate (caliper's contract gate, C4): `[caliper.gate]` in .workbench.toml.
 
     caliper gate unset
 
@@ -6,7 +6,7 @@
 the ones every repo's gate clears (git's GIT_*, pytest's PYTEST_ADDOPTS, PYTEST_DISABLE_PLUGIN_AUTOLOAD and
 PYTEST_XDIST_AUTO_NUM_WORKERS, COVERAGE_*), which .githooks/isolate.sh holds.
 
-    [gate]
+    [caliper.gate]
     unset = ["BLUEPRINT_LIVE"]   # a variable that turns on a test run by hand only
 
 Prints one JSON object: {"ok": true, "unset": [<name>, ...]} or {"ok": false, "error", "message", "hint"}.
@@ -20,6 +20,7 @@ from typing import Any
 from caliper.core import settings
 
 TABLE = "gate"
+PATH = f"{settings.SECTION}.{TABLE}"
 # A name the shell can unset, and that .githooks/pytest can read out of this script's JSON as it is.
 NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
 USAGE = "Run `caliper gate unset`."
@@ -31,15 +32,15 @@ class ErrorCode(StrEnum):
 
 
 def parse_gate(values: dict[str, Any]) -> list[str]:
-    settings.check_keys(TABLE, values, {"unset"})
+    settings.check_keys(PATH, values, {"unset"})
     names = values["unset"]
     if not isinstance(names, list) or not all(isinstance(n, str) and NAME.fullmatch(n) for n in names):
         raise settings.SettingsError(
-            message=f"{TABLE}.unset in {settings.FILE} must be a list of environment variable names: letters, "
+            message=f"{PATH}.unset in {settings.FILE} must be a list of environment variable names: letters, "
             "digits and `_`, not starting with a digit.",
             hint=f'Write the variables to clear, for example unset = ["MY_LIVE"], or unset = []. '
             f"{settings.EXAMPLE} shows an example.",
-            field=f"{TABLE}.unset",
+            field=f"{PATH}.unset",
         )
     return names
 

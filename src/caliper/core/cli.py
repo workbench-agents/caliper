@@ -13,8 +13,8 @@
     caliper repo setup                    caliper.core.setup: writes the files a repo holds itself
     caliper repo check                    caliper.core.setup: those files are as the pinned version writes them
 
-caliper acts on the repo it is run in: the first folder from here up that holds .caliper.toml, which must be the
-root of the git repo it is run in. When .caliper.toml pins `[caliper] version`, every command but `repo setup`
+caliper acts on the repo it is run in: the first folder from here up that holds .workbench.toml, which must be the
+root of the git repo it is run in. When .workbench.toml pins `[caliper] version`, every command but `repo setup`
 refuses to run as another version.
 
 Prints one JSON object: {"ok": true, ...} or {"ok": false, "error", "message", "hint"?, ...}.
@@ -121,7 +121,7 @@ def find_root(cwd: Path) -> Path | dict[str, Any]:
         return refusal(
             "no_repo",
             f"{here} is not in a repo caliper acts on: no {settings.FILE} in it or any folder above.",
-            f"Run caliper from inside a repo that has {settings.FILE} at its root.",
+            settings.move_hint(here) or f"Run caliper from inside a repo that has {settings.FILE} at its root.",
         )
     top = git_top(here)
     if top is not None and top != root:
@@ -134,13 +134,19 @@ def find_root(cwd: Path) -> Path | dict[str, Any]:
 
 
 def pinned(root: Path) -> dict[str, Any] | None:
-    """A refusal when .caliper.toml pins another version of caliper than this one."""
+    """A refusal when .workbench.toml pins another version of caliper than this one."""
     try:
         pin = settings.load(root).pin
     except settings.SettingsError as e:
         return e.envelope()
     if pin is None or pin == version():
         return None
+    if tuple(int(n) for n in pin.split(".")) < settings.SINCE:
+        return refusal(
+            "version_mismatch",
+            f"{settings.FILE} pins caliper {pin}, which does not read that file; this is caliper {version()}.",
+            "Run `caliper repo setup`, which pins this version, in a PR of its own.",
+        )
     return refusal(
         "version_mismatch",
         f"{settings.FILE} pins caliper {pin}; this is caliper {version()}.",

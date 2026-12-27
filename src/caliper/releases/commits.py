@@ -5,13 +5,13 @@
 
 `message` judges a commit message (the hook .githooks/commit-msg). `pr` judges a pull request
 through the GitHub API (the check .github/workflows/commit-format.yml): its title, its commits,
-that a `feat` or `fix` PR changes the project, the paths `[release] paths` in .caliper.toml names, and
-that only a release PR, titled `chore(release): <version>`, changes the version in `[release] version`,
+that a `feat` or `fix` PR changes the project, the paths `[caliper.release] paths` in .workbench.toml names, and
+that only a release PR, titled `chore(release): <version>`, changes the version in `[caliper.release] version`,
 and only to that version (E8).
 
-This module also owns the table `[release]`, which release.py reads too:
+This module also owns the table `[caliper.release]`, which release.py reads too:
 
-    [release]
+    [caliper.release]
     name = "blueprint"   # tags are <name>--v<version>, releases are titled "<name> <version>"
     paths = ["plugin"]   # the project: what a feat or fix changes, and what a release needs a change in
     version = { file = "plugin/.claude-plugin/plugin.json", key = "version" }  # JSON or TOML; a dotted key
@@ -71,6 +71,7 @@ VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
 RELEASE_SCOPE = "release"
 USAGE = "Run `caliper commit check <file>` or `caliper pr check <number>`."
 TABLE = "release"
+PATH = f"{settings.SECTION}.{TABLE}"
 NAME = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9._-]*[A-Za-z0-9])?")  # safe in a tag and a file name
 VERSION_FORMATS = (".json", ".toml")
 
@@ -100,9 +101,9 @@ class ReleaseSettings:
 
 def bad(key: str, message: str, hint: str) -> settings.SettingsError:
     return settings.SettingsError(
-        message=f"{TABLE}.{key} in {settings.FILE} {message}",
+        message=f"{PATH}.{key} in {settings.FILE} {message}",
         hint=f"{hint} {settings.EXAMPLE} shows an example.",
-        field=f"{TABLE}.{key}",
+        field=f"{PATH}.{key}",
     )
 
 
@@ -118,7 +119,7 @@ def relative_path(text: object) -> str | None:
 
 
 def parse_release(values: dict[str, Any]) -> ReleaseSettings:
-    settings.check_keys(TABLE, values, {"name", "paths", "version"})
+    settings.check_keys(PATH, values, {"name", "paths", "version"})
     name, paths, version = values["name"], values["paths"], values["version"]
     if not isinstance(name, str) or not NAME.fullmatch(name) or ".." in name:  # git refuses `..` in a tag
         raise bad(
@@ -136,7 +137,7 @@ def parse_release(values: dict[str, Any]) -> ReleaseSettings:
         )
     if not isinstance(version, dict):
         raise bad("version", "must be a table with a file and a key.", 'Write version = { file = "...", key = "..." }.')
-    settings.check_keys(f"{TABLE}.version", version, {"file", "key"})
+    settings.check_keys(f"{PATH}.version", version, {"file", "key"})
     file, key = relative_path(version["file"]), version["key"]
     if file is None or PurePosixPath(file).suffix not in VERSION_FORMATS:
         raise bad(

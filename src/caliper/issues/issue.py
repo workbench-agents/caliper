@@ -190,9 +190,9 @@ class Writers:
 def unknown_owner(owner: str) -> settings.SettingsError:
     # repositoryOwner answers null, not an error, for a login GitHub does not know.
     return settings.SettingsError(
-        message=f"GitHub has no user or organization {owner!r}, the repo.owner in {settings.FILE}",
+        message=f"GitHub has no user or organization {owner!r}, the {settings.REPO}.owner in {settings.FILE}",
         hint="Write the user or organization the GitHub Project belongs to, as its URL shows it.",
-        field="repo.owner",
+        field=f"{settings.REPO}.owner",
     )
 
 

@@ -4,7 +4,7 @@ The short way is the plugin and `/caliper:init`, as the [README](../README.md) s
 
 ## What the plugin does
 
-- It puts `caliper` on the agent's PATH. That `caliper` runs the release the repo pins in `.caliper.toml`, or the latest one before the first setup.
+- It puts `caliper` on the agent's PATH. That `caliper` runs the release the repo pins in `.workbench.toml`, or the latest one before the first setup.
 - It adds two skills. `/caliper:init` sets a repo up. `/caliper:caliper` tells the agent how to work in one.
 - At the start of each session it checks what caliper needs, and shows a note only when something is missing:
   - uv, git and its identity, gh and its login;
@@ -27,8 +27,8 @@ Or install it as a tool with `uv tool install`. Not both a tool and the plugin: 
 
 The repo must be a git repo with a GitHub remote, a GitHub Project of the account that owns it (a user or an organization), and a uv project: the gate runs ruff, ty, pytest and coverage through `uv run --locked`. If it is not one yet, run `uv init` and `uv add --dev ruff ty pytest pytest-xdist coverage` first, and put their settings in `pyproject.toml`, as [caliper's own](../pyproject.toml) does.
 
-1. Copy [`.caliper.example.toml`](../.caliper.example.toml) to `.caliper.toml` at the root of the repo, and fill it in.
-2. Run `caliper repo setup` from inside the repo. It writes the hooks, the workflows, the issue forms and the PR template, pins its version in `.caliper.toml`, and points git at `.githooks/`. Commit what it wrote.
+1. Copy [`.workbench.example.toml`](../.workbench.example.toml) to `.workbench.toml` at the root of the repo, and fill it in. When the repo has that file already, for another of the workbench's tools, add caliper's sections to it: each tool reads its own and ignores the rest.
+2. Run `caliper repo setup` from inside the repo. It writes the hooks, the workflows, the issue forms and the PR template, pins its version in `.workbench.toml`, and points git at `.githooks/`. Commit what it wrote.
 3. Install the caliper plugin (`/plugin install caliper@workbench`): its hooks load the contracts of the pinned version into every session and subagent. Your repo holds no copy: they are kept in `~/.cache/caliper/contracts/`, a folder for each version, and `caliper contract show <name>` prints one. Nothing goes into `CLAUDE.md`, and the repo's own rules stay wherever it keeps them.
 
 ## The files caliper writes
@@ -45,7 +45,7 @@ Run that version's setup, in a PR of its own, and commit what it changed:
 uvx --from git+https://github.com/workbench-agents/caliper@caliper--v<version> caliper repo setup
 ```
 
-Update the plugin first: one older than 0.12.0 loads contracts only from `.caliper/`, which setup removes. The rules that changed are not in your diff; `changes` in setup's reply links the comparison of the two versions, where they are under `src/caliper/files/contracts/`.
+Update the plugin first: one older than 0.13.0 does not read `.workbench.toml`, so it loads no contracts and says nothing. A repo that still has `.caliper.toml` moves to `.workbench.toml` first, in the same PR: write its tables there as `[caliper.repo]`, `[caliper.release]` and `[caliper.gate]`, without the old version, and delete it. The rules that changed are not in your diff; `changes` in setup's reply links the comparison of the two versions, where they are under `src/caliper/files/contracts/`.
 
 The hooks and workflows run the pinned version through `uvx`, so each checkout runs its own pin.
 
@@ -61,7 +61,7 @@ caliper's own repo runs on its last release too: a change to what caliper ships 
 
 | Piece | Commands | Rules |
 |---|---|---|
-| core | `caliper`, `caliper repo setup`, `caliper contract …`, `.caliper.toml` | E2 |
+| core | `caliper`, `caliper repo setup`, `caliper contract …`, `.workbench.toml` | E2 |
 | issue flow | `caliper issue …`, `caliper project sync`, `caliper phase …`, the workflows issue-link, issue-recheck and pr-labels, the forms Ask, Chore and Phase, the PR template | E1, E3 to E5, E9, I2, I3 |
 | commits and release | `caliper commit check`, `caliper pr check`, `caliper release …`, the workflows commit-format and release | E7, E8 |
 | Python gate | `caliper gate …`, the hooks, the workflow tests | C4 |
