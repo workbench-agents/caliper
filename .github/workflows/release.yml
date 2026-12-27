@@ -1,13 +1,13 @@
-# caliper 0.12.2 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
-# Publishes a release when the version (`[release] version` in .caliper.toml) changes on main (issue workbench-agents/blueprint#91, under
+# caliper 0.13.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# Publishes a release when the version (`[caliper.release] version` in .workbench.toml) changes on main (issue workbench-agents/blueprint#91, under
 # workbench-agents/blueprint#77): waits for the run of tests.yml on the same commit and stops, writing nothing, unless it passes (workbench-agents/blueprint#238);
-# then tags the commit <name>--v<version> (`[release] name`), fast-forwards the branch release to it (users
+# then tags the commit <name>--v<version> (`[caliper.release] name`), fast-forwards the branch release to it (users
 # install from release), and creates the GitHub release, whose notes are the PR titles on main since the
 # previous tag; while the version's major is 0 it is a pre-release and never Latest (workbench-agents/blueprint#198, workbench-agents/blueprint#238).
 # caliper release publish does the checks, the tag and the branch and gives the release's flags; this file adds the
 # GitHub release. A rerun is harmless.
 # The path filter fires on any change to the version file; the script compares the version before and after.
-# A workflow cannot read .caliper.toml, so caliper repo setup writes `[release] version.file` into the filter.
+# A workflow cannot read .workbench.toml, so caliper repo setup writes `[caliper.release] version.file` into the filter.
 name: Release
 
 on:
@@ -47,7 +47,7 @@ jobs:
           fetch-depth: 0  # all of main's history and every tag: the notes and the checks read them
       # This job's token can push. setup-uv, pinned by commit, takes it as its default github-token to fetch uv;
       # it reads no cache a PR's run could have written, and GH_TOKEN reaches only the steps below that call gh.
-      # caliper 0.12.2 runs at the commit of its tag, which caliper's ruleset protect-release-tags
+      # caliper 0.13.0 runs at the commit of its tag, which caliper's ruleset protect-release-tags
       # keeps from moving.
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
@@ -57,7 +57,7 @@ jobs:
       - name: wait for the tests, check, tag, fast-forward release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: uvx --from "git+https://github.com/workbench-agents/caliper@366bbc611534fdc33e5c0ecd8140291da5b7ceda" caliper release publish "$AFTER" --before "$BEFORE" | tee "$RUNNER_TEMP/release.json"
+        run: uvx --from "git+https://github.com/workbench-agents/caliper@a34b10a1ba1cfcb26016f999b3292268269b7d7e" caliper release publish "$AFTER" --before "$BEFORE" | tee "$RUNNER_TEMP/release.json"
       # Text from PR titles reaches gh only through a file and quoted variables, never as shell code.
       - name: create the GitHub release
         env:

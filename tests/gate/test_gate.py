@@ -79,7 +79,8 @@ def test_a_crash_is_reported_as_internal(tmp_path: Path, monkeypatch: pytest.Mon
     assert "caliper" in reply["hint"]
 
 
-def test_the_example_table_is_valid() -> None:
+def test_the_repos_own_and_the_example_tables_are_valid() -> None:
+    assert execute(["unset"], REPO)["ok"] is True
     example = tomllib.loads(EXAMPLE.read_text())
     assert gate.parse_gate(example["caliper"]["gate"]) == ["EXAMPLE_LIVE"]
 
