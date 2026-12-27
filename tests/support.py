@@ -252,15 +252,12 @@ def caliper_on_path(folder: Path) -> str:
     hooks call it, and refuses any other call; returns a PATH with it first. No `caliper` is on it, so a hook that
     called one would fail."""
     folder.mkdir(parents=True, exist_ok=True)
-    shims = {
-        # Only as the hooks call it: --from the pinned source, then caliper and its arguments.
-        "uvx": (
-            '#!/bin/sh\ncase "$*" in *"--from @caliper.source@ caliper "*|*"--from git+"*" caliper "*) ;; '
-            '*) echo "uvx called as: $*" >&2; exit 9 ;; esac\n'
-            f'while [ "$1" != caliper ]; do shift; done\nshift\nexec "{sys.executable}" -m caliper "$@"\n'
-        ),
-    }
-    for name, text in shims.items():
-        (folder / name).write_text(text)
-        (folder / name).chmod((folder / name).stat().st_mode | stat.S_IEXEC)
+    uvx = folder / "uvx"
+    # Only as the hooks call it: --from the pinned source, then caliper and its arguments.
+    uvx.write_text(
+        '#!/bin/sh\ncase "$*" in *"--from @caliper.source@ caliper "*|*"--from git+"*" caliper "*) ;; '
+        '*) echo "uvx called as: $*" >&2; exit 9 ;; esac\n'
+        f'while [ "$1" != caliper ]; do shift; done\nshift\nexec "{sys.executable}" -m caliper "$@"\n'
+    )
+    uvx.chmod(uvx.stat().st_mode | stat.S_IEXEC)
     return f"{folder}{os.pathsep}{os.environ['PATH']}"

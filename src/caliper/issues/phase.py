@@ -19,7 +19,6 @@ Prints one JSON object: {"ok": true, ...} or {"ok": false, "error", "message", "
 
 import json
 import re
-import subprocess
 import sys
 from collections.abc import Callable, Generator
 from contextlib import contextmanager
@@ -29,11 +28,12 @@ from pathlib import Path
 from typing import Any
 
 from caliper.core import settings
+from caliper.core.reply import CommandFailedError, RefusalError
 from caliper.issues import issue, project
 
 USAGE = "caliper phase new [--before <phase>] | move <phase> [--before <phase>]"
-LABEL = project.PHASE_LABEL
-TITLE = re.compile(r"Phase ([0-9]+): (.+)")
+LABEL = issue.PHASE_LABEL
+TITLE = issue.PHASE_TITLE
 NAME_MAX = 200  # GitHub takes a title of 256 characters
 INPUT = '{"name": "<a line>", "goal": "<text>", "done_when": ["<outcome>", ...]}'
 
@@ -43,21 +43,8 @@ class ErrorCode(StrEnum):
     BAD_INPUT = "bad_input"
     NOT_A_PHASE = "not_a_phase"
     PHASE_EXISTS = "phase_exists"
-    BAD_PHASE_TITLE = "bad_phase_title"
     TOO_MANY_BLOCKERS = "too_many_blockers"
-    RATE_LIMITED = "rate_limited"
     COMMAND_FAILED = "command_failed"
-    INTERRUPTED = "interrupted"
-    INTERNAL = "internal"
-
-
-class RefusalError(Exception):
-    def __init__(self, code: StrEnum, message: str, hint: str | None = None, field: str | None = None) -> None:
-        super().__init__(message)
-        self.code = code
-        self.message = message
-        self.hint = hint
-        self.field = field
 
 
 class CutShortError(Exception):
@@ -120,31 +107,11 @@ mutation($issue: ID!, $blocker: ID!) {
 """
 
 
-class GitHub(issue.Writers):
-    def __init__(self, repo_dir: Path, repo: settings.RepoSettings) -> None:
-        self.repo_dir = repo_dir
-        self.owner = repo.owner
-        self.project = str(repo.project)
-
-    def _gh(self, *args: str, stdin: str | None = None) -> str:
-        argv = ["gh", *args]
-        proc = subprocess.run(argv, cwd=self.repo_dir, input=stdin, capture_output=True, text=True, check=False)
-        if proc.returncode != 0:
-            raise issue.CommandFailedError(argv, proc.stderr or proc.stdout)
-        return proc.stdout
-
-    def _mutate(self, query: str, **variables: str) -> Any:
-        body = json.dumps({"query": query, "variables": variables})
-        return json.loads(self._gh("api", "graphql", "--input", "-", stdin=body))["data"]
-
+class GitHub(issue.BaseGitHub):
     def phases(self) -> list[Phase]:
         """Every issue labelled phase, open or closed, whoever filed it."""
-        out = self._gh(
-            "api", "graphql", "--paginate", "-F", "owner={owner}", "-F", "name={repo}", "-f", f"query={PHASES}",
-            "--jq", ".data.repository.issues.nodes[]",
-        )  # fmt: skip
         found = []
-        for node in (json.loads(line) for line in out.split("\n") if line):
+        for node in self._issues(PHASES):
             blockers = node["blockedBy"]
             # One page is read; a longer list would be cut short without saying so.
             if blockers["totalCount"] > len(blockers["nodes"]):
@@ -169,39 +136,26 @@ class GitHub(issue.Writers):
 
     def add_to_board(self, url: str) -> str:
         """Put the issue on the project; returns its item's id, which it has before the project lists the item."""
-        out = self._gh("project", "item-add", self.project, "--owner", self.owner, "--url", url, "--format", "json")
+        out = self._gh(
+            "project", "item-add", str(self.project), "--owner", self.owner, "--url", url, "--format", "json"
+        )
         return json.loads(out)["id"]
 
     def retitle(self, number: int, title: str) -> None:
         self._gh("issue", "edit", str(number), "--title", title)
 
     def block(self, phase: Phase, blocker: Phase) -> None:
-        self._mutate(BLOCK, issue=phase.id, blocker=blocker.id)
+        self._graphql(BLOCK, {"issue": phase.id, "blocker": blocker.id})
 
     def unblock(self, phase: Phase, blocker: Phase) -> None:
-        self._mutate(UNBLOCK, issue=phase.id, blocker=blocker.id)
+        self._graphql(UNBLOCK, {"issue": phase.id, "blocker": blocker.id})
 
 
 def read(gh: GitHub) -> list[Phase]:
     """The phases, open and closed, in their order: those filed by people with write access, by the <n> of
     their title. Open ones that `caliper issue next` would refuse are refused here too."""
-    numbered: dict[int, Phase] = {}
     phases = [p for p in gh.phases() if gh.is_writer(p.author)]
-    for p in phases:
-        if p.is_open and TITLE.fullmatch(p.title) is None:
-            raise RefusalError(
-                ErrorCode.BAD_PHASE_TITLE,
-                f"phase #{p.number} is titled {p.title!r}, not 'Phase <n>: <name>'",
-                hint=f"rename it with gh issue edit {p.number} --title, or remove its {LABEL} label, then rerun",
-            )
-        if not p.is_open:
-            continue
-        if (other := numbered.setdefault(p.ordinal, p)) is not p:
-            raise RefusalError(
-                ErrorCode.BAD_PHASE_TITLE,
-                f"phases #{other.number} and #{p.number} are both numbered {p.ordinal}",
-                hint="renumber one of them with gh issue edit <n> --title, then rerun",
-            )
+    issue.by_ordinal([p for p in phases if p.is_open])
     # A closed one of another title has no number to keep.
     return sorted((p for p in phases if TITLE.fullmatch(p.title)), key=lambda p: (p.ordinal, p.number))
 
@@ -280,7 +234,7 @@ def cut_short(hint: str) -> Generator[None]:
     """A failure of gh or an interrupt inside says how to go on from what was done."""
     try:
         yield
-    except (issue.CommandFailedError, KeyboardInterrupt) as e:
+    except (CommandFailedError, KeyboardInterrupt) as e:
         raise CutShortError(e, hint) from e
 
 
@@ -448,27 +402,9 @@ def execute(
 def reply(work: Callable[[], dict[str, Any]], cwd: Path) -> dict[str, Any]:
     try:
         return {"ok": True, **work()}
-    except RefusalError as e:
-        envelope: dict[str, Any] = {"ok": False, "error": e.code, "message": e.message}
-        if e.hint:
-            envelope["hint"] = e.hint
-        if e.field:
-            envelope["field"] = e.field
-        return envelope
-    except settings.SettingsError as e:
-        return e.envelope()
     except CutShortError as e:
-        if isinstance(e.cause, issue.CommandFailedError):
-            failed = {"ok": False, "error": ErrorCode.COMMAND_FAILED, "message": str(e.cause)}
-            envelope = issue.rate_limited(e.cause, cwd) or failed
-        else:
-            envelope = {"ok": False, "error": ErrorCode.INTERRUPTED, "message": "interrupted"}
+        envelope = issue.failure(e.cause, cwd)
         # A rate limit's own hint says when.
-        envelope["hint"] = f"{envelope['hint']}; {e.hint}" if "hint" in envelope else e.hint
-        return envelope
-    except issue.CommandFailedError as e:
-        return issue.rate_limited(e, cwd) or {"ok": False, "error": ErrorCode.COMMAND_FAILED, "message": str(e)}
-    except KeyboardInterrupt:
-        return {"ok": False, "error": ErrorCode.INTERRUPTED, "message": "interrupted"}
-    except Exception as e:  # the caller gets an envelope, never a traceback
-        return {"ok": False, "error": ErrorCode.INTERNAL, "message": f"{type(e).__name__}: {e}"}
+        return {**envelope, "hint": f"{envelope['hint']}; {e.hint}" if "hint" in envelope else e.hint}
+    except (Exception, KeyboardInterrupt) as e:
+        return issue.failure(e, cwd)

@@ -2292,7 +2292,7 @@ def test_branch_pr_prefers_open_then_latest() -> None:
 def recorded_gh(monkeypatch: pytest.MonkeyPatch, outputs: dict[str, str]) -> list[list[str]]:
     calls: list[list[str]] = []
 
-    def fake_run(argv: list[str], cwd: Path) -> str:
+    def fake_run(argv: list[str], cwd: Path, _stdin: str | None = None) -> str:
         calls.append(argv)
         return outputs.get(" ".join(argv[1:3]), "")
 
@@ -2483,7 +2483,7 @@ def rate_limited_gh(monkeypatch: pytest.MonkeyPatch, said: str, answer: str | No
 
     real = issue.run
 
-    def fake_run(argv: list[str], cwd: Path) -> str:
+    def fake_run(argv: list[str], cwd: Path, _stdin: str | None = None) -> str:
         if argv[0] != "gh":
             return real(argv, cwd)
         if argv[1:3] == ["api", "rate_limit"] and answer is not None:
@@ -2615,6 +2615,13 @@ def test_github_reads_all_comments_of_an_issue_with_more_than_one_page(monkeypat
         (Issue(51, "OPEN", "Long"), [Comment(301, "a claim", OCTOCAT), Comment(399, "the last", OCTOCAT)])
     ]
     assert calls[1][:4] == ["gh", "api", "--paginate", "repos/{owner}/{repo}/issues/51/comments"]
+
+
+def test_a_comment_holding_a_line_separator_is_read_whole(monkeypatch: pytest.MonkeyPatch) -> None:
+    comment = '{"id": 301, "body": "one\u0085two\u2028three", "author_association": "OWNER", "login": "octocat"}\n'
+    recorded_gh(monkeypatch, {"api --paginate": comment})
+
+    assert GitHub(Path(), SETTINGS).comments(51) == [Comment(301, "one\u0085two\u2028three", OCTOCAT)]
 
 
 def node(n: int, state: str, title: str) -> str:

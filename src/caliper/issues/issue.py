@@ -30,13 +30,16 @@ from datetime import UTC, datetime
 from enum import StrEnum
 from functools import cached_property
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 from caliper.core import settings
+from caliper.core.reply import CommandFailedError, RefusalError, json_lines, run
 
 REVIEWED = "pr:reviewed"
 REVIEWED_COLOR, REVIEWED_ABOUT = "5319E7", "PR: its current commits were reviewed; ready to merge"
 LABELS_WORKFLOW = "pr-labels.yml"  # removes REVIEWED when a PR gets new commits
+PHASE_LABEL = "phase"
+PHASE_TITLE = re.compile(r"Phase ([0-9]+): (.+)")
 
 
 class ErrorCode(StrEnum):
@@ -67,35 +70,6 @@ class ErrorCode(StrEnum):
     COMMAND_FAILED = "command_failed"
     INTERRUPTED = "interrupted"
     INTERNAL = "internal"
-
-
-class RefusalError(Exception):
-    def __init__(
-        self,
-        code: ErrorCode,
-        message: str,
-        hint: str | None = None,
-        field: str | None = None,
-    ) -> None:
-        super().__init__(message)
-        self.code = code
-        self.message = message
-        self.hint = hint
-        self.field = field
-
-
-class CommandFailedError(Exception):
-    def __init__(self, argv: list[str], stderr: str) -> None:
-        super().__init__(f"{' '.join(argv)}: {stderr.strip()}")
-        self.argv = argv
-        self.stderr = stderr
-
-
-def run(argv: list[str], cwd: Path) -> str:
-    proc = subprocess.run(argv, cwd=cwd, capture_output=True, text=True, check=False)
-    if proc.returncode != 0:
-        raise CommandFailedError(argv, proc.stderr or proc.stdout)
-    return proc.stdout
 
 
 RATE_LIMIT = re.compile(r"rate limit", re.IGNORECASE)  # gh says "API rate limit exceeded" or "secondary rate limit"
@@ -164,18 +138,38 @@ class Author:
         return cls((node["author"] or {}).get("login"), node["authorAssociation"])
 
 
-class Writers:
-    """Tells who has write access to the repo; a base of each piece's GitHub."""
+class BaseGitHub:
+    """What each piece's GitHub has: gh, run in the repo, its GraphQL API, and who may write to the repo."""
 
-    repo_dir: Path
+    def __init__(self, repo_dir: Path, repo: settings.RepoSettings) -> None:
+        self.repo_dir = repo_dir
+        self.owner = repo.owner
+        self.project = repo.project
+
+    def _gh(self, *args: str, stdin: str | None = None) -> str:
+        return run(["gh", *args], self.repo_dir, stdin)
+
+    def _graphql(self, query: str, variables: dict[str, Any]) -> Any:
+        body = json.dumps({"query": query, "variables": variables})
+        return json.loads(self._gh("api", "graphql", "--input", "-", stdin=body))["data"]
+
+    def _pages(self, query: str, jq: str, **fields: str) -> list[Any]:
+        """What jq finds on each page of a query, one JSON value a line; the fields are those gh fills in."""
+        args = [f for k, v in fields.items() for f in ("-F", f"{k}={v}")]
+        return json_lines(self._gh("api", "graphql", "--paginate", *args, "-f", f"query={query}", "--jq", jq))
+
+    def _issues(self, query: str) -> list[Any]:
+        """The issues of the repo that the query reads."""
+        return self._pages(query, ".data.repository.issues.nodes[]", owner="{owner}", name="{repo}")
 
     @cached_property
     def _permissions(self) -> dict[str, str]:
         return {}
 
     def permission(self, login: str) -> str:
-        path = f"repos/{{owner}}/{{repo}}/collaborators/{login}/permission"
-        return run(["gh", "api", path, "--jq", ".permission"], self.repo_dir).strip()
+        return self._gh(
+            "api", f"repos/{{owner}}/{{repo}}/collaborators/{login}/permission", "--jq", ".permission"
+        ).strip()
 
     def is_writer(self, author: Author) -> bool:
         if author.association == "OWNER":
@@ -267,15 +261,7 @@ query($owner: String!, $name: String!, $endCursor: String) {
 """
 
 
-class GitHub(Writers):
-    def __init__(self, repo_dir: Path, repo: settings.RepoSettings) -> None:
-        self.repo_dir = repo_dir
-        self.owner = repo.owner
-        self.project = str(repo.project)
-
-    def _gh(self, *args: str) -> str:
-        return run(["gh", *args], self.repo_dir)
-
+class GitHub(BaseGitHub):
     def _json(self, *args: str) -> Any:
         return json.loads(self._gh(*args))
 
@@ -363,12 +349,7 @@ class GitHub(Writers):
             "api", "--paginate", f"repos/{{owner}}/{{repo}}/issues/{n}/comments",
             "--jq", ".[] | {id, body, author_association, login: .user.login}",
         )  # fmt: skip
-        return [
-            Comment(c["id"], c["body"], Author(c["login"], c["author_association"]))
-            for line in out.splitlines()
-            if line
-            for c in [json.loads(line)]
-        ]
+        return [Comment(c["id"], c["body"], Author(c["login"], c["author_association"])) for c in json_lines(out)]
 
     def add_comment(self, n: int, body: str) -> None:
         self._gh("api", "-X", "POST", f"repos/{{owner}}/{{repo}}/issues/{n}/comments", "-f", f"body={body}")
@@ -378,15 +359,8 @@ class GitHub(Writers):
 
     def open_issues_with_comments(self) -> list[tuple[Issue, list[Comment]]]:
         """Every open issue with its comments, in one paginated query rather than a call per issue."""
-        out = self._gh(
-            "api", "graphql", "--paginate", "-F", "owner={owner}", "-F", "name={repo}", "-f", f"query={OPEN_ISSUES}",
-            "--jq", ".data.repository.issues.nodes[]",
-        )  # fmt: skip
         found = []
-        for line in out.splitlines():
-            if not line:
-                continue
-            node = json.loads(line)
+        for node in self._issues(OPEN_ISSUES):
             comments = node["comments"]
             # The query reads an issue's last 100 comments; one with more is read in full on its own.
             if comments["totalCount"] > len(comments["nodes"]):
@@ -398,11 +372,7 @@ class GitHub(Writers):
 
     def issues_to_plan(self) -> list[OpenIssue]:
         """Every open issue, whoever filed it, with what `next` plans from, in one paginated query."""
-        out = self._gh(
-            "api", "graphql", "--paginate", "-F", "owner={owner}", "-F", "name={repo}", "-f", f"query={OPEN_PLAN}",
-            "--jq", ".data.repository.issues.nodes[]",
-        )  # fmt: skip
-        return [self._open_issue(json.loads(line)) for line in out.split("\n") if line]
+        return [self._open_issue(node) for node in self._issues(OPEN_PLAN)]
 
     def _open_issue(self, node: dict[str, Any]) -> OpenIssue:
         parent = node["parent"]
@@ -412,12 +382,12 @@ class GitHub(Writers):
             if item is None:  # on a project not readable
                 continue
             project = item["project"]
-            if (str(project["number"]), project["owner"]["login"].lower()) == (self.project, self.owner.lower()):
+            if (project["number"], project["owner"]["login"].lower()) == (self.project, self.owner.lower()):
                 priority = (item["fieldValueByName"] or {}).get("name")
         return OpenIssue(
             Issue(node["number"], "OPEN", node["title"]),
             Author.of(node),
-            is_phase=any(label["name"] == "phase" for label in node["labels"]["nodes"]),
+            is_phase=any(label["name"] == PHASE_LABEL for label in node["labels"]["nodes"]),
             parent=parent["number"] if ours else None,
             priority=priority,
         )
@@ -963,14 +933,18 @@ def create_worktree(c: StartContext) -> None:
     c.repo.git("worktree", "add", "-q", str(c.path), c.branch)
 
 
-def leave_claim(c: StartContext) -> None:
-    # A claim this session already holds is rewritten rather than left open beside a new one.
+def write_claim(c: "StartContext | ClaimContext") -> dict[str, Any]:
+    """Claims the issue for this session: an open claim is rewritten rather than left open beside a new one."""
     claim = Claim(this_session(), now())
     if c.found is not None and c.holder is not None:
         c.gh.edit_comment(c.found[0], claim.render())
     else:
         c.gh.add_comment(c.n, claim.render())
-    c.result["claim"] = asdict(claim)
+    return asdict(claim)
+
+
+def leave_claim(c: StartContext) -> None:
+    c.result["claim"] = write_claim(c)
 
 
 def point_git_at_hooks(c: StartContext) -> None:
@@ -1169,7 +1143,30 @@ def list_held(repo: Repo, gh: GitHub) -> dict[str, Any]:
     return {"issues": held_issues}
 
 
-PHASE_TITLE = re.compile(r"Phase ([0-9]+): .+")
+class Titled(Protocol):
+    @property
+    def number(self) -> int: ...
+    @property
+    def title(self) -> str: ...
+
+
+def by_ordinal[P: Titled](phases: list[P]) -> dict[int, P]:
+    """The open phases, by the <n> of their titles, which are refused when one has no <n> or two have the same."""
+    found: dict[int, P] = {}
+    for p in phases:
+        if (m := PHASE_TITLE.fullmatch(p.title)) is None:
+            raise RefusalError(
+                ErrorCode.BAD_PHASE_TITLE,
+                f"phase #{p.number} is titled {p.title!r}, not 'Phase <n>: <name>'",
+                hint=f"rename it with gh issue edit {p.number} --title, or remove its {PHASE_LABEL} label, then rerun",
+            )
+        if (other := found.setdefault(int(m.group(1)), p)) is not p:
+            raise RefusalError(
+                ErrorCode.BAD_PHASE_TITLE,
+                f"phases #{other.number} and #{p.number} are both numbered {int(m.group(1))}",
+                hint="renumber one of them with gh issue edit <n> --title, then rerun",
+            )
+    return found
 
 
 def pick(repo: Repo, gh: GitHub, i: Issue, skipped: list[dict[str, Any]]) -> tuple[Issue | None, list[Issue]]:
@@ -1241,7 +1238,7 @@ class Plan:
 
 
 def open_phases(gh: GitHub, found: list[OpenIssue], skipped: list[dict[str, Any]]) -> list[Issue]:
-    phases: dict[int, Issue] = {}  # by the <n> of their title
+    ours: list[Issue] = []
     for i in found:
         if not i.is_phase:
             continue
@@ -1254,23 +1251,11 @@ def open_phases(gh: GitHub, found: list[OpenIssue], skipped: list[dict[str, Any]
                 "reason": "filed_by_outsider",
                 "author_association": i.author.association,
                 "hint": f"its author has no write access, so it is not a phase; if it is a proposal, "
-                f"gh issue edit {p.number} --remove-label phase",
+                f"gh issue edit {p.number} --remove-label {PHASE_LABEL}",
             })  # fmt: skip
             continue
-        if (m := PHASE_TITLE.fullmatch(p.title)) is None:
-            raise RefusalError(
-                ErrorCode.BAD_PHASE_TITLE,
-                f"phase #{p.number} is titled {p.title!r}, not 'Phase <n>: <name>'",
-                hint=f"rename it with gh issue edit {p.number} --title, or remove its phase label, then rerun",
-            )
-        if (other := phases.get(int(m.group(1)))) is not None:
-            raise RefusalError(
-                ErrorCode.BAD_PHASE_TITLE,
-                f"phases #{other.number} and #{p.number} are both numbered {m.group(1)}",
-                hint="renumber one of them with gh issue edit <n> --title, then rerun",
-            )
-        phases[int(m.group(1))] = p
-    return [phases[n] for n in sorted(phases)]
+        ours.append(p)
+    return [p for _, p in sorted(by_ordinal(ours).items())]
 
 
 def plan_from(gh: GitHub, found: list[OpenIssue], skipped: list[dict[str, Any]]) -> Plan:
@@ -1418,13 +1403,8 @@ def move_claim(c: ClaimContext) -> None:
     if c.found is not None and c.holder is not None and c.holder.session == this_session():
         c.result.update(claim=asdict(c.holder), previous=None)
         return
-    new = Claim(this_session(), now())
-    if c.found is not None and c.holder is not None:
-        c.gh.edit_comment(c.found[0], new.render())
-    else:
-        c.gh.add_comment(c.n, new.render())
     previous = {**asdict(c.holder), **(c.state or {})} if c.holder else None
-    c.result.update(claim=asdict(new), previous=previous)
+    c.result.update(claim=write_claim(c), previous=previous)
     if c.holder is not None and c.state is not None and c.state["state"] == SessionState.ACTIVE:
         c.result["warning"] = (
             f"session {c.holder.session} still runs and may go on working in the issue's worktree; stop it"
@@ -1652,33 +1632,27 @@ def dispatch(argv: list[str], repo: Repo, gh: GitHub | None, cwd: Path) -> dict[
             raise RefusalError(ErrorCode.USAGE, f"usage: {USAGE}")
 
 
+def failure(e: BaseException, cwd: Path) -> dict[str, Any]:
+    """The reply for what stopped a command of this piece: a refusal, gh or git failing, an interrupt or a crash."""
+    match e:
+        case RefusalError():
+            return e.envelope()
+        case CommandFailedError():
+            failed = {"ok": False, "error": ErrorCode.COMMAND_FAILED, "message": str(e)}
+            return rate_limited(e, cwd) or failed
+        case KeyboardInterrupt():
+            return {"ok": False, "error": ErrorCode.INTERRUPTED, "message": "interrupted"}
+        case _:  # the caller gets an envelope, never a traceback
+            return {"ok": False, "error": ErrorCode.INTERNAL, "message": f"{type(e).__name__}: {e}"}
+
+
 def execute(argv: list[str], cwd: Path, gh: GitHub | None = None) -> dict[str, Any]:
     repo: Repo | None = None
     try:
         repo = Repo.at(cwd)
         envelope: dict[str, Any] = {"ok": True, **dispatch(argv, repo, gh, cwd)}
-    except RefusalError as e:
-        envelope = {"ok": False, "error": e.code, "message": e.message}
-        if e.hint:
-            envelope["hint"] = e.hint
-        if e.field:
-            envelope["field"] = e.field
-    except settings.SettingsError as e:
-        envelope = e.envelope()
-    except CommandFailedError as e:
-        envelope = rate_limited(e, cwd) or {"ok": False, "error": ErrorCode.COMMAND_FAILED, "message": str(e)}
-    except KeyboardInterrupt:
-        envelope = {
-            "ok": False,
-            "error": ErrorCode.INTERRUPTED,
-            "message": "interrupted",
-        }
-    except Exception as e:  # the caller gets an envelope, never a traceback
-        envelope = {
-            "ok": False,
-            "error": ErrorCode.INTERNAL,
-            "message": f"{type(e).__name__}: {e}",
-        }
+    except (Exception, KeyboardInterrupt) as e:
+        envelope = failure(e, cwd)
     if repo is not None and repo.removed:
         envelope["removed"] = repo.removed
     return envelope

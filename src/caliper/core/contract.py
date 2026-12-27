@@ -10,11 +10,9 @@ from importlib.resources import files
 from pathlib import Path
 from typing import Any
 
+from caliper.core.reply import refusal
+
 INDEX = "CONTRACTS.md"
-
-
-def refusal(error: str, message: str, hint: str) -> dict[str, Any]:
-    return {"ok": False, "error": error, "message": message, "hint": hint}
 
 
 def contracts() -> dict[str, str]:

@@ -88,11 +88,6 @@ def test_large_contracts_are_cut_at_rule_boundaries_under_the_cap(repo: Path) ->
     assert all(f"## E{n}. Rule {n}" in "".join(texts) for n in range(1, 7))
 
 
-def test_parts_beyond_the_slots_are_named(repo: Path) -> None:
-    contracts(repo, {"a.md": b"".join(rule(n, 8000) for n in range(1, 4))})
-    assert "Parts 3 to 3 of caliper's contracts did not fit" in context(run(repo, slot=2, slots=2))
-
-
 def test_a_path_that_leaves_its_folder_or_cannot_be_read_says_so(repo: Path) -> None:
     index = "@contracts/a.md\r\n@../../secret.md\n@contracts/closed.md\n"
     contracts(repo, {"a.md": rule(1, 10), "closed.md": b"CLOSED\n"}, index=index)
@@ -358,12 +353,14 @@ def test_a_repo_that_uses_only_other_tools_hears_nothing(repo: Path) -> None:
     assert run(repo) is None
 
 
-def test_parts_beyond_the_slots_name_the_folder_they_are_in(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
+def test_parts_beyond_the_slots_are_named_with_their_folder(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
     folder, env = cached
     (folder / "contracts").mkdir(parents=True)
     (folder / "CONTRACTS.md").write_text("@contracts/a.md\n")
     (folder / "contracts" / "a.md").write_bytes(b"".join(rule(n, 8000) for n in range(1, 4)))
-    assert f"read {folder}/CONTRACTS.md and the files it names" in context(run(repo, slot=2, slots=2, env=env))
+    text = context(run(repo, slot=2, slots=2, env=env))
+    assert "Parts 3 to 3 of caliper's contracts did not fit" in text
+    assert f"read {folder}/CONTRACTS.md and the files it names" in text
 
 
 def test_the_contracts_caliper_ships_fit_the_slots(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:

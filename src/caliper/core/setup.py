@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Any
 
 from caliper.core import settings
+from caliper.core.reply import internal, refusal
 from caliper.releases import commits
 
 REPO_URL = "https://github.com/workbench-agents/caliper"
@@ -150,15 +151,11 @@ def write(root: Path, item: Shipped, text: str) -> str:
     return state
 
 
-def refusal(error: str, message: str, hint: str) -> dict[str, Any]:
-    return {"ok": False, "error": error, "message": message, "hint": hint}
-
-
 def execute(argv: list[str], cwd: Path, version: str, *, check: bool = False) -> dict[str, Any]:
     try:
         return run(argv, cwd, version, check=check)
     except Exception as e:  # the caller gets an envelope, never a traceback
-        return refusal("internal", f"{type(e).__name__}: {e}", "This is a bug in caliper.")
+        return internal(e)
 
 
 @dataclass(frozen=True)

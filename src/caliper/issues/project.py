@@ -19,20 +19,16 @@ With --dry-run, it reports what it would change and changes nothing.
 Prints one JSON object: {"ok": true, ...} or {"ok": false, "error", "message", "hint"?}.
 """
 
-import json
-import re
-import subprocess
 import sys
-from dataclasses import dataclass, field
+from bisect import bisect_left
+from dataclasses import asdict, dataclass
 from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
 from caliper.issues import issue
 from caliper.core import settings
-
-PHASE_LABEL = "phase"
-PHASE_TITLE = re.compile(r"Phase (\d+): ")
+from caliper.core.reply import RefusalError
 
 
 @dataclass(frozen=True)
@@ -94,20 +90,9 @@ class ErrorCode(StrEnum):
     NO_STATUS_FIELD = "no_status_field"
     UNKNOWN_FIELD = "unknown_field"
     TOO_MANY_SUB_ISSUES = "too_many_sub_issues"
-    COMMAND_FAILED = "command_failed"
-    INTERRUPTED = "interrupted"
-    INTERNAL = "internal"
 
 
 USAGE = "caliper project sync [--dry-run]"
-
-
-class RefusalError(Exception):
-    def __init__(self, code: ErrorCode, message: str, hint: str | None = None) -> None:
-        super().__init__(message)
-        self.code = code
-        self.message = message
-        self.hint = hint
 
 
 @dataclass(frozen=True)
@@ -157,7 +142,7 @@ class PhaseIssue:
     number: int
     title: str
     author: issue.Author
-    subs: tuple[Node, ...] = field(default_factory=tuple)
+    subs: tuple[Node, ...] = ()
 
 
 PROJECT_QUERY = """
@@ -212,7 +197,7 @@ SUBS = "subIssues(first: 100) { totalCount nodes { number repository { nameWithO
 PHASES_QUERY = f"""
 query($owner: String!, $name: String!, $endCursor: String) {{
   repository(owner: $owner, name: $name) {{
-    issues(labels: ["{PHASE_LABEL}"], first: 100, after: $endCursor) {{
+    issues(labels: ["{issue.PHASE_LABEL}"], first: 100, after: $endCursor) {{
       nodes {{ number title authorAssociation author {{ login }} {SUBS} }}
       pageInfo {{ hasNextPage endCursor }}
     }}
@@ -253,33 +238,14 @@ mutation($project: ID!, $item: ID!, $after: ID) {
 """
 
 
-class GitHub(issue.Writers):
+class GitHub(issue.BaseGitHub):
     def __init__(self, repo_dir: Path, repo: settings.RepoSettings) -> None:
-        self.repo_dir = repo_dir
-        self.owner = repo.owner
-        self.project = repo.project
+        super().__init__(repo_dir, repo)
         self._name: str | None = None
-
-    def _graphql(self, query: str, variables: dict[str, Any]) -> Any:
-        body = json.dumps({"query": query, "variables": variables})
-        argv = ["gh", "api", "graphql", "--input", "-"]
-        proc = subprocess.run(argv, cwd=self.repo_dir, input=body, capture_output=True, text=True, check=False)
-        if proc.returncode != 0:
-            raise issue.CommandFailedError(argv, proc.stderr or proc.stdout)
-        return json.loads(proc.stdout)["data"]
-
-    def _pages(self, query: str, jq: str, **fields: str) -> list[Any]:
-        args = [f for k, v in fields.items() for f in ("-F", f"{k}={v}")]
-        out = issue.run(
-            ["gh", "api", "graphql", "--paginate", *args, "-f", f"query={query}", "--jq", jq], self.repo_dir
-        )
-        return [json.loads(line) for line in out.splitlines() if line]
 
     def repo_name(self) -> str:
         if self._name is None:
-            self._name = issue.run(
-                ["gh", "repo", "view", "--json", "nameWithOwner", "--jq", ".nameWithOwner"], self.repo_dir
-            ).strip()
+            self._name = self._gh("repo", "view", "--json", "nameWithOwner", "--jq", ".nameWithOwner").strip()
         return self._name
 
     def board(self) -> Board:
@@ -337,10 +303,9 @@ class GitHub(issue.Writers):
 
     def phases(self) -> list[PhaseIssue]:
         """Every issue labelled phase, open or closed, whoever filed it, with its tree of sub-issues."""
-        nodes = self._pages(PHASES_QUERY, ".data.repository.issues.nodes[]", owner="{owner}", name="{repo}")
         return [
             PhaseIssue(p["number"], p["title"], issue.Author.of(p), self._children(p["number"], p["subIssues"]))
-            for p in nodes
+            for p in self._issues(PHASES_QUERY)
         ]
 
     def create_view(self, project: str, view: View, field_ids: list[str]) -> str:
@@ -370,7 +335,7 @@ def build_order(phases: list[PhaseIssue], items: list[Item]) -> list[str]:
     """The item ids in build order (I3)."""
 
     def rank(p: PhaseIssue) -> tuple[int, int]:
-        m = PHASE_TITLE.match(p.title)
+        m = issue.PHASE_TITLE.fullmatch(p.title)
         return (int(m.group(1)) if m else sys.maxsize, p.number)
 
     by_number = {i.number: i for i in items if i.number is not None}
@@ -395,18 +360,9 @@ def kept(current: list[str], target: list[str]) -> set[str]:
     tails: list[int] = []  # tails[k]: the position in seq ending the best increasing run of length k + 1
     prev = [-1] * len(seq)
     for pos, value in enumerate(seq):
-        lo, hi = 0, len(tails)
-        while lo < hi:
-            mid = (lo + hi) // 2
-            if seq[tails[mid]] < value:
-                lo = mid + 1
-            else:
-                hi = mid
-        prev[pos] = tails[lo - 1] if lo else -1
-        if lo == len(tails):
-            tails.append(pos)
-        else:
-            tails[lo] = pos
+        k = bisect_left(tails, value, key=seq.__getitem__)
+        prev[pos] = tails[k - 1] if k else -1
+        tails[k : k + 1] = [pos]
     stay: set[str] = set()
     pos = tails[-1] if tails else -1
     while pos != -1:
@@ -427,18 +383,7 @@ def select_options(spec: list[Choice], live: list[Option]) -> list[dict[str, str
     names = {s.name for s in spec}
     if [o.name for o in live if o.name in names] == [s.name for s in spec]:
         return None
-    wanted = [
-        {"id": have[s.name].id, "name": s.name, "color": have[s.name].color, "description": have[s.name].description}
-        if s.name in have
-        else {"name": s.name, "color": s.color, "description": s.description}
-        for s in spec
-    ]
-    extra = [
-        {"id": o.id, "name": o.name, "color": o.color, "description": o.description}
-        for o in live
-        if o.name not in names
-    ]
-    return wanted + extra
+    return [asdict(have.get(s.name, s)) for s in spec] + [asdict(o) for o in live if o.name not in names]
 
 
 def field_ids(board: Board, view: View) -> list[str]:
@@ -469,9 +414,7 @@ def sync(gh: GitHub, *, dry_run: bool, just_added: dict[int, str] | None = None)
     for name, spec in SELECTS.items():
         if name not in board.selects:
             if not dry_run:
-                gh.create_select(
-                    board.id, name, [{"name": c.name, "color": c.color, "description": c.description} for c in spec]
-                )
+                gh.create_select(board.id, name, [asdict(c) for c in spec])
             created_fields.append(name)
             continue
         live_names = {o.name for o in board.selects[name]}
@@ -539,16 +482,5 @@ def execute(
 ) -> dict[str, Any]:
     try:
         return {"ok": True, **dispatch(argv, cwd, gh, added)}
-    except RefusalError as e:
-        envelope: dict[str, Any] = {"ok": False, "error": e.code, "message": e.message}
-        if e.hint:
-            envelope["hint"] = e.hint
-        return envelope
-    except settings.SettingsError as e:
-        return e.envelope()
-    except issue.CommandFailedError as e:
-        return issue.rate_limited(e, cwd) or {"ok": False, "error": ErrorCode.COMMAND_FAILED, "message": str(e)}
-    except KeyboardInterrupt:
-        return {"ok": False, "error": ErrorCode.INTERRUPTED, "message": "interrupted"}
-    except Exception as e:  # the caller gets an envelope, never a traceback
-        return {"ok": False, "error": ErrorCode.INTERNAL, "message": f"{type(e).__name__}: {e}"}
+    except (Exception, KeyboardInterrupt) as e:
+        return issue.failure(e, cwd)

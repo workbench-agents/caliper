@@ -17,7 +17,7 @@ REPO = Path(__file__).parents[2]
 def check(tmp_path: Path, message: str) -> dict:
     file = tmp_path / "COMMIT_EDITMSG"
     file.write_text(message, encoding="utf-8")
-    return execute(["message", str(file)])
+    return execute(["message", str(file)], file.parent)
 
 
 @pytest.mark.parametrize("commit_type", list(Type))
@@ -143,7 +143,7 @@ def test_an_empty_message_is_refused(tmp_path, message):
 
 
 def test_a_missing_file_is_refused(tmp_path):
-    reply = execute(["message", str(tmp_path / "absent")])
+    reply = execute(["message", str(tmp_path / "absent")], tmp_path)
     assert reply["error"] == "no_file"
     assert reply["hint"]
 
@@ -166,7 +166,7 @@ def test_a_missing_file_is_refused(tmp_path):
     ],
 )
 def test_other_arguments_are_refused(argv):
-    reply = execute(argv)
+    reply = execute(argv, Path())
     assert reply["error"] == "usage"
     assert "caliper commit check <file>" in reply["hint"]
     assert "caliper pr check <number>" in reply["hint"]
@@ -175,7 +175,7 @@ def test_other_arguments_are_refused(argv):
 def test_a_message_that_is_not_utf8_is_still_judged(tmp_path):
     file = tmp_path / "COMMIT_EDITMSG"
     file.write_bytes(b"fix: caf\xe9\n")
-    assert execute(["message", str(file)])["ok"] is True
+    assert execute(["message", str(file)], tmp_path)["ok"] is True
 
 
 def test_a_crash_is_reported_as_internal(tmp_path, monkeypatch):
@@ -332,7 +332,7 @@ class World:
     def check(self, title: str | None = None) -> dict:
         if title is not None:
             self.gh.pr_title = title
-        return execute(["pr", "1"], self.gh, self.repo)
+        return execute(["pr", "1"], self.repo, self.gh)
 
 
 def new_world(root: Path) -> World:
@@ -522,7 +522,7 @@ def test_a_failed_read_of_github_is_command_failed(world):
         def title(self, n: int) -> str:
             raise CommandFailedError(["gh", "api", "repos/o/r/pulls/1"], "HTTP 502\n")
 
-    reply = execute(["pr", "1"], Down(world.repo), world.repo)
+    reply = execute(["pr", "1"], world.repo, Down(world.repo))
 
     assert reply["ok"] is False
     assert reply["error"] == "command_failed"
@@ -640,7 +640,7 @@ def test_a_manifest_that_is_not_text_cannot_be_read(released_world):
 
     released_world.set_version("chore: one", "0.1.0", description="other")
 
-    reply = execute(["pr", "1"], Binary(released_world.repo, pr_title="chore: one"), released_world.repo)
+    reply = execute(["pr", "1"], released_world.repo, Binary(released_world.repo, pr_title="chore: one"))
 
     assert reply["error"] == "version_unreadable"
 

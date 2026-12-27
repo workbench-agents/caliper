@@ -97,15 +97,15 @@ else
   fi
   complete || fail "$(sed 1d "$failed") It is not tried again for $RETRY_MINUTES minutes from then; to try sooner, delete $failed and start a session."
 fi
-base=$(dirname -- "$index")
 
-# The index, with each "@<path>" line replaced by that file in its folder. A path that leaves the folder or names no readable file is not loaded, and a line says so. Carriage returns and control characters
-# other than tab and newline are dropped, so the text is always valid JSON once escaped.
 body() {
   cat "$1"
   echo
 }
 
+# The index, with each "@<path>" line replaced by that file in its folder. A path that leaves the folder or names no
+# readable file is not loaded, and a line says so. Carriage returns and control characters other than tab and newline
+# are dropped, so the text is always valid JSON once escaped.
 expand() {
   body "$index" | while IFS= read -r line || [ -n "$line" ]; do
     line=$(printf '%s' "$line" | tr -d '\r')
@@ -114,7 +114,7 @@ expand() {
         path=$(printf '%s' "${line#@}" | sed 's/^[[:space:]]*//; s/[[:space:]]*$//')
         case /$path/ in
           */../*) echo "(caliper: $path, named in $index, leaves its folder and was not loaded.)" ;;
-          *) if [ -f "$base/$path" ] && [ -r "$base/$path" ]; then body "$base/$path"
+          *) if [ -f "$folder/$path" ] && [ -r "$folder/$path" ]; then body "$folder/$path"
              else echo "(caliper: $path, named in $index, could not be read and was not loaded.)"; fi ;;
         esac ;;
       *) printf '%s\n' "$line" ;;

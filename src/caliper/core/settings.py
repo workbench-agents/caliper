@@ -23,6 +23,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+from caliper.core.reply import RefusalError
+
 FILE = ".workbench.toml"
 SECTION = "caliper"
 SINCE = (0, 13, 0)  # the first version that reads FILE; the plugin's pin.sh has it too
@@ -72,18 +74,9 @@ def find_pin(text: str) -> tuple[re.Match[str] | None, re.Match[str] | None]:
     return header, VERSION_LINE.search(plain, header.end(), after.start() if after else len(plain))
 
 
-class SettingsError(Exception):
+class SettingsError(RefusalError):
     def __init__(self, *, message: str, hint: str, field: str | None = None) -> None:
-        super().__init__(message)
-        self.message = message
-        self.hint = hint
-        self.field = field
-
-    def envelope(self) -> dict[str, Any]:
-        reply: dict[str, Any] = {"ok": False, "error": ERROR, "message": self.message, "hint": self.hint}
-        if self.field is not None:
-            reply["field"] = self.field
-        return reply
+        super().__init__(ERROR, message, hint, field)
 
 
 @dataclass(frozen=True)
