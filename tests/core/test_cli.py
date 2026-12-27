@@ -169,7 +169,10 @@ def test_the_pinned_version_runs(monkeypatch: pytest.MonkeyPatch, repo: Path) ->
 
 
 @pytest.mark.parametrize(("old", "says"), [("0.12.1", "Run `caliper repo setup`"), ("0.13.0", "Run the pinned one")])
-def test_a_pin_that_cannot_read_the_shared_file_is_told_to_repin(repo: Path, old: str, says: str) -> None:
+def test_a_pin_that_cannot_read_the_shared_file_is_told_to_repin(
+    monkeypatch: pytest.MonkeyPatch, repo: Path, old: str, says: str
+) -> None:
+    monkeypatch.setattr(cli, "version", lambda: "99.0.0")  # so that neither pin is ever the running version
     pin(repo, old)
 
     result = execute(["issue", "next"], repo)
