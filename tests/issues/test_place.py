@@ -9,7 +9,7 @@ from caliper.issues import place
 from caliper.issues.issue import CommandFailedError
 from caliper.issues.phase import Phase
 from caliper.issues.place import GitHub, Placing, SubIssue, execute
-from tests.support import caliper, fake_gh
+from tests.support import author, caliper, fake_gh
 
 
 @dataclass
@@ -27,7 +27,7 @@ class FakeIssues(GitHub):
 
     def phases(self) -> list[Phase]:
         return [
-            Phase(n, f"I{n}", title, n not in self.closed, "NONE" if n in self.outsiders else "OWNER", ())
+            Phase(n, f"I{n}", title, n not in self.closed, author("NONE" if n in self.outsiders else "OWNER"), ())
             for n, title in self.phase_titles.items()
         ]
 
@@ -274,7 +274,8 @@ def named(number: int, repo: str = "octocat/repo", **more: Any) -> dict[str, Any
 
 def answers(subs: list[dict[str, Any] | None], parent: dict[str, Any] | None = None) -> dict[str, Any]:
     first = {
-        "number": 1, "id": "I1", "title": "Phase 1: First", "state": "OPEN", "authorAssociation": "OWNER",
+        "number": 1, "id": "I1", "title": "Phase 1: First", "state": "OPEN",
+        "authorAssociation": "OWNER", "author": {"login": "octocat"},
         "blockedBy": {"totalCount": 0, "nodes": []},
     }  # fmt: skip
     repo = {

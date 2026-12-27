@@ -1,7 +1,9 @@
 import json
 import os
+import re
 import shutil
 import subprocess
+import textwrap
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -11,6 +13,7 @@ import pytest
 from caliper.core import settings
 from caliper.issues import issue
 from caliper.issues.issue import (
+    Author,
     REVIEWED,
     PR,
     CommandFailedError,
@@ -24,7 +27,17 @@ from caliper.issues.issue import (
     execute,
     run_steps,
 )
-from tests.support import SETTINGS, FakeGitHub, FakePR, clear_git_variables, copy_repos, git
+from tests.support import (
+    FILES,
+    MAY_WRITE,
+    READ_ONLY,
+    SETTINGS,
+    FakeGitHub,
+    FakePR,
+    clear_git_variables,
+    copy_repos,
+    git,
+)
 
 
 @dataclass
@@ -543,17 +556,25 @@ OUTSIDER_CLAIMS = [
 ]
 
 
-@pytest.mark.parametrize("association", ["NONE", "CONTRIBUTOR", "FIRST_TIME_CONTRIBUTOR"])
+@pytest.mark.parametrize("who", ["NONE", "CONTRIBUTOR", "FIRST_TIME_CONTRIBUTOR", *READ_ONLY])
 @pytest.mark.parametrize("body", OUTSIDER_CLAIMS)
-def test_an_outsiders_claim_comment_is_not_a_claim(world: World, body: str, association: str) -> None:
+def test_an_outsiders_claim_comment_is_not_a_claim(world: World, body: str, who: str) -> None:
     plan(world, 30, "Phase 1: first", [7])
-    world.gh.add_comment(7, body, association)
+    world.gh.add_comment(7, body, who)
 
     assert world.run("list") == {"ok": True, "issues": []}
     assert world.run("status", "7")["claim"] is None
     assert world.run("next")["next"] == {"number": 7, "title": "issue 7", "from": "phase"}
     assert world.run("start", "7", "work")["ok"]
     assert world.run("status", "7")["claim"]["session"] == "s-1"
+
+
+@pytest.mark.parametrize("who", MAY_WRITE)
+def test_the_claim_of_a_member_or_collaborator_with_write_access_holds_the_issue(world: World, who: str) -> None:
+    world.gh.add_comment(7, issue.Claim("s-9", "2026-12-01T00:00:00Z").render(), who)
+
+    assert world.run("status", "7")["claim"]["session"] == "s-9"
+    assert world.run("start", "7", "work")["error"] == "claimed"
 
 
 @pytest.mark.parametrize("body", OUTSIDER_CLAIMS)
@@ -1447,12 +1468,25 @@ def test_next_with_only_an_outsiders_phase_has_no_phase(world: World) -> None:
     assert [s["issue"] for s in result["skipped"]] == [40]
 
 
-@pytest.mark.parametrize("association", ["OWNER", "COLLABORATOR", "MEMBER"])
-def test_a_phase_filed_by_someone_with_write_access_is_planned_from(world: World, association: str) -> None:
+@pytest.mark.parametrize("who", ["OWNER", *MAY_WRITE])
+def test_a_phase_filed_by_someone_with_write_access_is_planned_from(world: World, who: str) -> None:
     plan(world, 30, "Phase 1: first", [7])
-    world.gh.authors[30] = association
+    world.gh.authors[30] = who
 
     assert world.run("next")["next"]["number"] == 7
+
+
+@pytest.mark.parametrize("who", READ_ONLY)
+def test_what_a_member_or_collaborator_with_read_access_filed_is_an_outsiders(world: World, who: str) -> None:
+    plan(world, 30, "Phase 1: first", [7])
+    world.gh.authors[30] = who
+    world.gh.authors[7] = who
+
+    result = world.run("next")
+
+    assert result["phase"] is None
+    assert [(s["issue"], s["reason"]) for s in result["skipped"]] == [(30, "filed_by_outsider")]
+    assert [t["issue"] for t in result["triage"]] == [7]
 
 
 # list
@@ -2352,19 +2386,19 @@ def test_github_reads_and_writes_comments(monkeypatch: pytest.MonkeyPatch) -> No
     calls = recorded_gh(
         monkeypatch,
         {
-            "api --paginate": '{"author_association":"OWNER","body":"first\\nline","id":11}\n'
-            '{"author_association":"NONE","body":"x","id":12}\n'
+            "api --paginate": '{"author_association":"OWNER","body":"first\\nline","id":11,"login":"octocat"}\n'
+            '{"author_association":"NONE","body":"x","id":12,"login":null}\n'
         },
     )
     gh = GitHub(Path(), SETTINGS)
 
-    assert gh.comments(5) == [Comment(11, "first\nline", "OWNER"), Comment(12, "x", "NONE")]
+    assert gh.comments(5) == [Comment(11, "first\nline", OCTOCAT), Comment(12, "x", Author(None, "NONE"))]
     gh.add_comment(5, "hello")
     gh.edit_comment(12, "bye")
 
     assert calls[0] == [
         "gh", "api", "--paginate", "repos/{owner}/{repo}/issues/5/comments",
-        "--jq", ".[] | {id, body, author_association}",
+        "--jq", ".[] | {id, body, author_association, login: .user.login}",
     ]  # fmt: skip
     assert calls[1] == ["gh", "api", "-X", "POST", "repos/{owner}/{repo}/issues/5/comments", "-f", "body=hello"]
     assert calls[2] == ["gh", "api", "-X", "PATCH", "repos/{owner}/{repo}/issues/comments/12", "-f", "body=bye"]
@@ -2489,11 +2523,14 @@ def test_another_failure_of_gh_is_not_read_as_a_rate_limit(world: World, monkeyp
     assert execute(["next"], world.main, GitHub(world.main, SETTINGS))["error"] == "command_failed"
 
 
+OCTOCAT = Author("octocat", "OWNER")
+
+
 def plan_node(n: int, **more: Any) -> str:
     repo = {"nameWithOwner": "octocat/repo"}
     node = {
-        "number": n, "title": f"issue {n}", "authorAssociation": "OWNER", "repository": repo,
-        "labels": {"nodes": []}, "parent": None, "projectItems": {"nodes": []},
+        "number": n, "title": f"issue {n}", "authorAssociation": "OWNER", "author": {"login": "octocat"},
+        "repository": repo, "labels": {"nodes": []}, "parent": None, "projectItems": {"nodes": []},
     }  # fmt: skip
     return json.dumps(node | more, ensure_ascii=False)
 
@@ -2510,6 +2547,7 @@ def test_github_reads_what_next_plans_from_in_one_query(monkeypatch: pytest.Monk
         plan_node(
             61,
             authorAssociation="NONE",
+            author=None,
             parent={"number": 62, "repository": here},
             projectItems={
                 "nodes": [
@@ -2530,9 +2568,9 @@ def test_github_reads_what_next_plans_from_in_one_query(monkeypatch: pytest.Monk
     calls = recorded_gh(monkeypatch, {"api graphql": "\n".join(lines) + "\n"})
 
     assert GitHub(Path(), SETTINGS).issues_to_plan() == [
-        OpenIssue(Issue(62, "OPEN", "Phase 2: Bootstrap"), "OWNER", is_phase=True),
-        OpenIssue(Issue(61, "OPEN", "issue 61"), "NONE", parent=62, priority="P0"),
-        OpenIssue(Issue(60, "OPEN", "sixty\u2028one"), "OWNER"),
+        OpenIssue(Issue(62, "OPEN", "Phase 2: Bootstrap"), OCTOCAT, is_phase=True),
+        OpenIssue(Issue(61, "OPEN", "issue 61"), Author(None, "NONE"), parent=62, priority="P0"),
+        OpenIssue(Issue(60, "OPEN", "sixty\u2028one"), OCTOCAT),
     ]
     [call] = calls
     assert call[:4] == ["gh", "api", "graphql", "--paginate"]
@@ -2542,7 +2580,9 @@ def test_github_reads_what_next_plans_from_in_one_query(monkeypatch: pytest.Monk
 
 
 def issue_node(n: int, title: str, comments: list[tuple[int, str]], total: int | None = None) -> str:
-    nodes = [{"databaseId": i, "body": b, "authorAssociation": "OWNER"} for i, b in comments]
+    nodes = [
+        {"databaseId": i, "body": b, "authorAssociation": "OWNER", "author": {"login": "octocat"}} for i, b in comments
+    ]
     count = len(comments) if total is None else total
     return json.dumps({"number": n, "title": title, "comments": {"totalCount": count, "nodes": nodes}})
 
@@ -2552,7 +2592,7 @@ def test_github_reads_open_issues_with_their_comments_in_one_query(monkeypatch: 
     calls = recorded_gh(monkeypatch, {"api graphql": "\n".join(lines) + "\n"})
 
     assert GitHub(Path(), SETTINGS).open_issues_with_comments() == [
-        (Issue(51, "OPEN", "Bootstrap"), [Comment(301, "a claim", "OWNER"), Comment(302, "later", "OWNER")]),
+        (Issue(51, "OPEN", "Bootstrap"), [Comment(301, "a claim", OCTOCAT), Comment(302, "later", OCTOCAT)]),
         (Issue(52, "OPEN", "Other"), []),
     ]
     [call] = calls
@@ -2566,13 +2606,13 @@ def test_github_reads_all_comments_of_an_issue_with_more_than_one_page(monkeypat
         monkeypatch,
         {
             "api graphql": issue_node(51, "Long", [(399, "the last")], total=150) + "\n",
-            "api --paginate": '{"id": 301, "body": "a claim", "author_association": "OWNER"}\n'
-            '{"id": 399, "body": "the last", "author_association": "OWNER"}\n',
+            "api --paginate": '{"id": 301, "body": "a claim", "author_association": "OWNER", "login": "octocat"}\n'
+            '{"id": 399, "body": "the last", "author_association": "OWNER", "login": "octocat"}\n',
         },
     )
 
     assert GitHub(Path(), SETTINGS).open_issues_with_comments() == [
-        (Issue(51, "OPEN", "Long"), [Comment(301, "a claim", "OWNER"), Comment(399, "the last", "OWNER")])
+        (Issue(51, "OPEN", "Long"), [Comment(301, "a claim", OCTOCAT), Comment(399, "the last", OCTOCAT)])
     ]
     assert calls[1][:4] == ["gh", "api", "--paginate", "repos/{owner}/{repo}/issues/51/comments"]
 
@@ -2707,3 +2747,89 @@ def test_a_bad_argument_is_refused_before_the_settings_are_read(tmp_path: Path) 
 def test_the_label_workflow_removes_the_label_ready_adds() -> None:
     workflow = (Path(__file__).parents[2] / "src/caliper/files/workflows/pr-labels.yml").read_text()
     assert f"--remove-label {REVIEWED}" in workflow
+
+
+def test_a_failed_look_up_of_a_permission_stops_the_command(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    def fail(self: FakeGitHub, login: str) -> str:
+        raise CommandFailedError(["gh", "api"], "boom")
+
+    monkeypatch.setattr(FakeGitHub, "permission", fail)
+    world.gh.add_comment(7, issue.Claim("s-9", "2026-12-01T00:00:00Z").render(), "writer")
+
+    assert world.run("start", "7", "work")["error"] == "command_failed"
+    assert not world.worktree("7-work").exists()
+
+
+def test_a_members_permission_is_looked_up_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = recorded_gh(monkeypatch, {"api repos/{owner}/{repo}/collaborators/ann/permission": "write\n"})
+    gh = GitHub(Path(), SETTINGS)
+
+    assert [gh.is_writer(Author("ann", a)) for a in ("MEMBER", "COLLABORATOR", "OWNER")] == [True, True, True]
+    assert not gh.is_writer(Author("ann", "NONE"))
+    assert not gh.is_writer(Author(None, "MEMBER"))  # a deleted account
+    assert calls == [["gh", "api", "repos/{owner}/{repo}/collaborators/ann/permission", "--jq", ".permission"]]
+
+
+# the workflows that tell the repo's own people from outsiders, run as GitHub runs them: with bash -e
+
+
+def run_workflow(tmp: Path, name: str, author: str, association: str, permission: str | None) -> tuple[int, list[str]]:
+    """Run the workflow's one step against a gh that knows the author's permission, or fails to read it when None.
+
+    Returns its exit status and the gh calls that change something."""
+    workflow = (FILES / "workflows" / name).read_text()
+    [script] = re.findall(r"^        run: \|\n((?:          .*\n|\n)+)", workflow, re.MULTILINE)
+    log = tmp / "gh.log"
+    log.write_text("")
+    gh = tmp / "gh"
+    answer = "exit 1" if permission is None else f"echo {permission}"
+    gh.write_text(
+        f'#!/bin/sh\ncase "$*" in\n"api repos/o/r/collaborators/{author}/permission --jq .permission") {answer} ;;\n'
+        f'*) printf "%s\\n" "$1 $2 $3" >>"{log}" ;;\nesac\n'
+    )
+    gh.chmod(0o755)
+    env = {
+        "PATH": f"{tmp}{os.pathsep}{os.environ['PATH']}", "GH_REPO": "o/r", "NUMBER": "7", "LABELS": '["ask"]',
+        "AUTHOR": author, "ASSOCIATION": association,
+    }  # fmt: skip
+    proc = subprocess.run(["bash", "-e", "-c", textwrap.dedent(script)], env=env, capture_output=True, check=False)
+    return proc.returncode, log.read_text().splitlines()
+
+
+@pytest.mark.parametrize(
+    ("author", "association", "permission", "ours"),
+    [
+        ("ann", "OWNER", None, True),  # not looked up
+        ("ann", "MEMBER", "admin", True),
+        ("ann", "MEMBER", "write", True),
+        ("ann", "MEMBER", "read", False),
+        ("ann", "COLLABORATOR", "write", True),
+        ("ann", "COLLABORATOR", "read", False),
+    ],
+)
+def test_the_workflows_take_a_read_only_member_for_an_outsider(
+    tmp_path: Path, author: str, association: str, permission: str | None, ours: bool
+) -> None:
+    lock = run_workflow(tmp_path, "lock-own-threads.yml", author, association, permission)
+    assert lock == (0, ["api -X PUT"] if ours else [])
+    if association != "OWNER":  # the job's own condition leaves the owner out
+        forms = run_workflow(tmp_path, "outsider-forms.yml", author, association, permission)
+        assert forms == (0, [] if ours else ["issue edit 7", "issue close 7", "issue comment 7"])
+
+
+def test_the_outsider_forms_job_runs_for_everyone_but_the_owner() -> None:
+    # GitHub evaluates the job's condition, which no test here can: only that it leaves the rest to the script is held.
+    workflow = (FILES / "workflows" / "outsider-forms.yml").read_text()
+    [condition] = re.findall(r"^    if: >-\n((?:      .*\n)+)", workflow, re.MULTILINE)
+    assert re.findall(r"author_association.*", condition) == ["author_association != 'OWNER'"]
+
+
+def test_the_workflows_close_an_outsiders_form_and_lock_dependabots_pr(tmp_path: Path) -> None:
+    forms = run_workflow(tmp_path, "outsider-forms.yml", "ann", "NONE", None)
+    assert forms == (0, ["issue edit 7", "issue close 7", "issue comment 7"])
+    assert run_workflow(tmp_path, "lock-own-threads.yml", "dependabot[bot]", "NONE", None) == (0, ["api -X PUT"])
+
+
+@pytest.mark.parametrize("name", ["lock-own-threads.yml", "outsider-forms.yml"])
+def test_a_workflow_that_cannot_read_a_members_permission_fails_and_does_nothing(tmp_path: Path, name: str) -> None:
+    assert run_workflow(tmp_path, name, "ann", "MEMBER", None) == (1, [])

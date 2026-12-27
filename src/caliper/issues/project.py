@@ -30,7 +30,6 @@ from typing import Any
 
 from caliper.issues import issue
 from caliper.core import settings
-from caliper.issues.issue import WRITERS
 
 PHASE_LABEL = "phase"
 PHASE_TITLE = re.compile(r"Phase (\d+): ")
@@ -157,7 +156,7 @@ class Node:
 class PhaseIssue:
     number: int
     title: str
-    association: str
+    author: issue.Author
     subs: tuple[Node, ...] = field(default_factory=tuple)
 
 
@@ -214,7 +213,7 @@ PHASES_QUERY = f"""
 query($owner: String!, $name: String!, $endCursor: String) {{
   repository(owner: $owner, name: $name) {{
     issues(labels: ["{PHASE_LABEL}"], first: 100, after: $endCursor) {{
-      nodes {{ number title authorAssociation {SUBS} }}
+      nodes {{ number title authorAssociation author {{ login }} {SUBS} }}
       pageInfo {{ hasNextPage endCursor }}
     }}
   }}
@@ -254,7 +253,7 @@ mutation($project: ID!, $item: ID!, $after: ID) {
 """
 
 
-class GitHub:
+class GitHub(issue.Writers):
     def __init__(self, repo_dir: Path, repo: settings.RepoSettings) -> None:
         self.repo_dir = repo_dir
         self.owner = repo.owner
@@ -340,7 +339,7 @@ class GitHub:
         """Every issue labelled phase, open or closed, whoever filed it, with its tree of sub-issues."""
         nodes = self._pages(PHASES_QUERY, ".data.repository.issues.nodes[]", owner="{owner}", name="{repo}")
         return [
-            PhaseIssue(p["number"], p["title"], p["authorAssociation"], self._children(p["number"], p["subIssues"]))
+            PhaseIssue(p["number"], p["title"], issue.Author.of(p), self._children(p["number"], p["subIssues"]))
             for p in nodes
         ]
 
@@ -376,7 +375,7 @@ def build_order(phases: list[PhaseIssue], items: list[Item]) -> list[str]:
 
     by_number = {i.number: i for i in items if i.number is not None}
     planned: list[int] = []
-    for p in sorted((p for p in phases if p.association in WRITERS), key=rank):
+    for p in sorted(phases, key=rank):
         planned += [n for n in [p.number, *walk(p.subs)] if n not in planned]
     placed = [by_number[n] for n in planned if n in by_number]
     rest = sorted((i for i in by_number.values() if i.number not in set(planned)), key=lambda i: i.number or 0)
@@ -386,7 +385,7 @@ def build_order(phases: list[PhaseIssue], items: list[Item]) -> list[str]:
 
 def unplanned_missing(phases: list[PhaseIssue], items: list[Item]) -> list[int]:
     on = {i.number for i in items}
-    return [n for p in phases if p.association in WRITERS for n in [p.number, *walk(p.subs)] if n not in on]
+    return [n for p in phases for n in [p.number, *walk(p.subs)] if n not in on]
 
 
 def kept(current: list[str], target: list[str]) -> set[str]:
@@ -507,7 +506,7 @@ def sync(gh: GitHub, *, dry_run: bool, just_added: dict[int, str] | None = None)
     result["views_updated"] = updated
     result["other_views"] = [v.name for v in board.views if v.name not in {w.name for w in VIEWS}]
 
-    phases = gh.phases()
+    phases = [p for p in gh.phases() if gh.is_writer(p.author)]
     current = [i.id for i in board.items]
     listed = {i.number for i in board.items}
     items = [*board.items, *(Item(i, n, True) for n, i in (just_added or {}).items() if n not in listed)]
