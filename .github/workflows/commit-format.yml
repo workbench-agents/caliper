@@ -1,10 +1,10 @@
-# caliper 0.12.2 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# caliper 0.13.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
 # The required check of caliper's contract releases, E7 and E8, set in the ruleset protect-main: the PR title,
-# every commit of the PR made under the rule, that a feat or fix PR changes the project (`[release] paths`
-# in .caliper.toml), and that only a release PR (titled chore(release): <version>) changes the version in
-# `[release] version`, and only to that version.
+# every commit of the PR made under the rule, that a feat or fix PR changes the project (`[caliper.release] paths`
+# in .workbench.toml), and that only a release PR (titled chore(release): <version>) changes the version in
+# `[caliper.release] version`, and only to that version.
 # pull_request_target runs this file as it is on main, and the step runs main's copy of
-# caliper pr check, the release main's workflow pins, with main's .caliper.toml, so a PR cannot edit its own check. It never checks out or runs
+# caliper pr check, the release main's workflow pins, with main's .workbench.toml, so a PR cannot edit its own check. It never checks out or runs
 # the PR's code: the script reads the PR through the GitHub API, so its title, messages, file names and the
 # version file it reads at the two ends of the diff never reach a shell. `edited` reruns it on a new title, with no push.
 name: Commit format
@@ -32,7 +32,7 @@ jobs:
       - name: title, commits, feat or fix changes the project, version only in a release PR
         run: |
           reply=$RUNNER_TEMP/reply.json
-          uvx --from "git+https://github.com/workbench-agents/caliper@366bbc611534fdc33e5c0ecd8140291da5b7ceda" caliper pr check "$PR" >"$reply" && status=0 || status=$?
+          uvx --from "git+https://github.com/workbench-agents/caliper@a34b10a1ba1cfcb26016f999b3292268269b7d7e" caliper pr check "$PR" >"$reply" && status=0 || status=$?
           cat "$reply"
           [[ -s $reply ]] || { echo "::error::caliper pr check gave no reply (exit $status)"; exit 1; }
           # One annotation per problem. %, CR and LF are escaped as workflow commands require, so text

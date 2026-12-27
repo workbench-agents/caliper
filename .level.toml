@@ -1,3 +1,0 @@
-# The release of level this repo runs on; level repo setup writes it.
-[level]
-version = "0.3.1"
