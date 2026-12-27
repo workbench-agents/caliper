@@ -94,18 +94,18 @@ def test_when_the_commit_cannot_be_found_it_runs_the_tag(tmp_path: Path, uvx: Pa
 @pytest.mark.parametrize(
     "text",
     [
-        '[caliper]\r\nversion = "0.9.0"\r\n',  # CRLF
-        "[caliper]\nversion = '0.9.0'\n",  # a literal string
-        '[ caliper ]  # spaced\nversion="0.9.0"\n',
-        '["caliper"]\n\tversion = "0.9.0"  # quoted name, a tab\n',
-        '[caliper.gate]\nunset = [\n  "A",\n]\n\n[caliper]\nversion = "0.9.0"\n',  # after a multi-line array
+        '[caliper]\r\nversion = "1.9.0"\r\n',  # CRLF
+        "[caliper]\nversion = '1.9.0'\n",  # a literal string
+        '[ caliper ]  # spaced\nversion="1.9.0"\n',
+        '["caliper"]\n\tversion = "1.9.0"  # quoted name, a tab\n',
+        '[caliper.gate]\nunset = [\n  "A",\n]\n\n[caliper]\nversion = "1.9.0"\n',  # after a multi-line array
         # A header and a version inside another tool's multi-line string, and quotes in a comment, are neither.
-        '# """\n[level]\nnote = """\n[caliper]\nversion = "9.9.9"\n"""\n[caliper]\nversion = "0.9.0"\n',
-        "['caliper']\nversion = \"0.9.0\"\n",  # a literal name
+        '# """\n[level]\nnote = """\n[caliper]\nversion = "9.9.9"\n"""\n[caliper]\nversion = "1.9.0"\n',
+        "['caliper']\nversion = \"1.9.0\"\n",  # a literal name
         # Among the other tools' sections, and before and after a version key that is not the pin.
-        '[caliper.release]\nversion = "1.0.0"\n[level]\nversion = "2.0.0"\n[caliper]\nversion = "0.9.0"\n',
-        '[blueprint]\nversion = "3.0.0"\n[caliper]\nversion = "0.9.0"\n[caliper.release]\nversion = "1.0.0"\n',
-        '[caliper]\nversion = "0.9.0"\n[level]\nversion = "2.0.0"\n[blueprint]\nversion = "3.0.0"\n',
+        '[caliper.release]\nversion = "1.0.0"\n[level]\nversion = "2.0.0"\n[caliper]\nversion = "1.9.0"\n',
+        '[blueprint]\nversion = "3.0.0"\n[caliper]\nversion = "1.9.0"\n[caliper.release]\nversion = "1.0.0"\n',
+        '[caliper]\nversion = "1.9.0"\n[level]\nversion = "2.0.0"\n[blueprint]\nversion = "3.0.0"\n',
     ],
 )
 def test_it_reads_the_pin_however_the_table_is_written(tmp_path: Path, uvx: Path, text: str) -> None:
@@ -115,17 +115,17 @@ def test_it_reads_the_pin_however_the_table_is_written(tmp_path: Path, uvx: Path
 
     called(run(repo, uvx))
 
-    assert "refs/tags/caliper--v0.9.0" in (repo / "git.log").read_text()
+    assert "refs/tags/caliper--v1.9.0" in (repo / "git.log").read_text()
 
 
 def test_it_reads_the_pin_from_a_folder_below_the_root(tmp_path: Path, uvx: Path) -> None:
     repo = tmp_path / "repo"
     (repo / "a" / "b").mkdir(parents=True)
-    (repo / ".workbench.toml").write_text('[caliper]\nversion = "0.9.0"\n')
+    (repo / ".workbench.toml").write_text('[caliper]\nversion = "1.9.0"\n')
 
     called(run(repo / "a" / "b", uvx))
 
-    assert "refs/tags/caliper--v0.9.0" in (repo / "a" / "b" / "git.log").read_text()
+    assert "refs/tags/caliper--v1.9.0" in (repo / "a" / "b" / "git.log").read_text()
 
 
 @pytest.mark.parametrize(
@@ -147,10 +147,18 @@ def test_without_a_pin_it_runs_the_latest_release(tmp_path: Path, uvx: Path, tex
     assert "git+https://github.com/workbench-agents/caliper@release" in called(run(repo, uvx))
 
 
+def test_a_pin_from_before_the_shared_file_gives_way_to_the_latest(tmp_path: Path, uvx: Path) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / ".workbench.toml").write_text('[caliper]\nversion = "0.12.2"\n')
+
+    assert "git+https://github.com/workbench-agents/caliper@release" in called(run(repo, uvx))
+
+
 def test_the_old_settings_file_pins_nothing(tmp_path: Path, uvx: Path) -> None:
     repo = tmp_path / "repo"
     repo.mkdir()
-    (repo / ".caliper.toml").write_text('[caliper]\nversion = "0.9.0"\n')
+    (repo / ".caliper.toml").write_text('[caliper]\nversion = "1.9.0"\n')
 
     assert "git+https://github.com/workbench-agents/caliper@release" in called(run(repo, uvx))
 

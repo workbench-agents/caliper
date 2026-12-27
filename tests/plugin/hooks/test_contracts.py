@@ -297,12 +297,19 @@ def test_a_cache_with_a_missing_file_is_written_again(repo: Path, cached: tuple[
     assert "half" not in text
 
 
-def test_a_pin_too_old_to_give_its_contracts_says_so(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
-    caliper = Path(cached[1]["CALIPER"])
-    caliper.write_text('#!/bin/sh\nprintf \'{"ok": false, "error": "usage"} \\377\'\n', encoding="utf-8")
-    text = context(run(repo, env=cached[1]))
-    assert "1.2.3 is older than 0.13.0" in text
-    caliper.write_text("#!/bin/sh\nprintf 'bad \\377 byte'\n", encoding="utf-8")
+def test_a_pin_from_before_the_shared_file_says_so_whatever_the_cache_holds(
+    repo: Path, cached: tuple[Path, dict[str, str]]
+) -> None:
+    folder, env = cached
+    (repo / ".workbench.toml").write_text('[caliper]\nversion = "0.12.2"\n')
+    old = folder.with_name("caliper--v0.12.2")
+    old.mkdir(parents=True)
+    (old / "CONTRACTS.md").write_text("# old\n")
+    assert "pins caliper 0.12.2, which is older than 0.13.0" in context(run(repo, env=env))
+
+
+def test_a_reply_that_is_not_utf8_is_shown(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
+    Path(cached[1]["CALIPER"]).write_text("#!/bin/sh\nprintf 'bad \\377 byte'\n", encoding="utf-8")
     assert "It printed: bad  byte" in context(run(repo, env=cached[1]))
 
 

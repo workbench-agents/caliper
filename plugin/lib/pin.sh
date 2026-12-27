@@ -4,6 +4,7 @@
 # Before it, caliper's were in OLD_SETTINGS, which nothing reads any more.
 SETTINGS=.workbench.toml
 OLD_SETTINGS=.caliper.toml
+SINCE=0.13.0  # the first version that reads SETTINGS; an earlier one finds no settings here
 
 # The start of the awk programs below: passes over comments and the inside of multi-line strings, where a line that
 # looks like a header is not one.
@@ -28,6 +29,9 @@ read_pin() {
       if (match($0, /["\047][0-9]+\.[0-9]+\.[0-9]+["\047]/)) { print substr($0, RSTART + 1, RLENGTH - 2); exit }
     }'
 }
+
+# older <version> <version>: whether the first comes before the second.
+older() { [ "$1" != "$2" ] && [ "$(printf '%s\n%s\n' "$1" "$2" | sort -t . -k 1,1n -k 2,2n -k 3,3n | sed 1q)" = "$1" ]; }
 
 # caliper's folder in the user's cache.
 cache_dir() {

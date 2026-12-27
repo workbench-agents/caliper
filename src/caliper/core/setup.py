@@ -13,7 +13,6 @@ Run it again after installing another version, and commit what it changed.
 
 import json
 import os
-import re
 import subprocess
 import tomllib
 from dataclasses import dataclass
@@ -102,21 +101,15 @@ def changes(before: str, after: str) -> str:
     return f"{REPO_URL}/compare/caliper--v{older}...caliper--v{newer}"
 
 
-# The [caliper] header, the start of the next table, and a version line, as they are in the file's text.
-HEADER = re.compile(r"""^[ \t]*\[[ \t]*["']?caliper["']?[ \t]*\][ \t]*(?:#[^\r\n]*)?(?=\r?$)""", re.MULTILINE)
-TABLE = re.compile(r"^[ \t]*\[", re.MULTILINE)
-VERSION_LINE = re.compile(r"""^[ \t]*version[ \t]*=[ \t]*("[^"\r\n]*"|'[^'\r\n]*')""", re.MULTILINE)
-
-
 def with_pin(text: str, version: str) -> str:
     """The text of .workbench.toml with `[caliper] version` set. Other tools' sections share the file, so it changes
     only that value, or adds the line, or the section at the end, and keeps every other character. What it wrote is
     read back, and a file laid out in a way this does not follow, such as `caliper = {}`, is refused."""
     end = "\r\n" if "\r\n" in text else "\n"
     line = f'version = "{version}"'
-    if header := HEADER.search(text):
-        after = TABLE.search(text, header.end())
-        if found := VERSION_LINE.search(text, header.end(), after.start() if after else len(text)):
+    header, found = settings.find_pin(text)
+    if header:
+        if found:
             new = f'{text[: found.start(1)]}"{version}"{text[found.end(1) :]}'
         else:
             new = f"{text[: header.end()]}{end}{line}{text[header.end() :]}"

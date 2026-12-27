@@ -75,6 +75,8 @@ def test_a_file_that_is_not_toml_is_refused(tmp_path: Path) -> None:
         ('[caliper]\nowner = "octocat"\n' + GOOD, "caliper.owner"),
         ("[caliper]\nversion = 1\n" + GOOD, "caliper.version"),
         ('[caliper]\nversion = "latest"\n' + GOOD, "caliper.version"),
+        ('caliper.version = "1.2.3"\n' + GOOD, "caliper.version"),  # valid, but the plugin's shell cannot read these
+        ('[caliper]\n"version" = "1.2.3"\n' + GOOD, "caliper.version"),
         ("", "caliper"),
         ('[calliper.repo]\nowner = "octocat"\nproject = 7\n', "caliper"),  # a misspelled section is another tool's
         ('[repo]\nowner = "octocat"\nproject = 7\n', "caliper"),  # as .caliper.toml had it

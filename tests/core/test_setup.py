@@ -96,6 +96,7 @@ version = { file = "pyproject.toml", key = "project.version" }
 [blueprint]
 version = '0.0.2'
 """
+NOTE = 'note = """\n[caliper]\nversion = "9.9.9"\n"""\n'
 REPO_TABLE = '[caliper.repo]\nowner = "octocat"\nproject = 7\n'
 
 
@@ -114,6 +115,12 @@ REPO_TABLE = '[caliper.repo]\nowner = "octocat"\nproject = 7\n'
         ),
         # The section is there without a version.
         (f"[caliper]\n{REPO_TABLE}{OTHERS}", f'[caliper]\nversion = "1.2.3"\n{REPO_TABLE}{OTHERS}'),
+        # What looks like the section is inside a string.
+        (f"{NOTE}{OTHERS}{REPO_TABLE}", f"{NOTE}{OTHERS}{REPO_TABLE}\n{PIN_ADDED}"),
+        (
+            f'{NOTE}{OTHERS}{REPO_TABLE}[caliper]\nversion = "1.0.0"\n',
+            f'{NOTE}{OTHERS}{REPO_TABLE}[caliper]\nversion = "1.2.3"\n',
+        ),
         # There is none yet: it goes last.
         (f"{REPO_TABLE}{OTHERS}", f"{REPO_TABLE}{OTHERS}\n{PIN_ADDED}"),
         (f"{OTHERS}{REPO_TABLE}".rstrip("\n"), f"{OTHERS}{REPO_TABLE}\n{PIN_ADDED}"),
@@ -136,8 +143,6 @@ def test_only_the_pin_changes_in_a_file_other_tools_share(repo: Path, before: st
     [
         '[caliper]\n"version" = "1.0.0"\n' + REPO_TABLE + OTHERS,
         'caliper.version = "1.0.0"\n' + OTHERS + REPO_TABLE,
-        # The header it would find is inside a string.
-        'note = """\n[caliper]\nversion = "9.9.9"\n"""\n' + OTHERS + REPO_TABLE,
     ],
 )
 def test_a_file_whose_pin_it_cannot_place_is_refused_and_nothing_is_written(repo: Path, text: str) -> None:

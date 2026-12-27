@@ -64,6 +64,7 @@ failed_lately() {
 [ -n "$moved" ] || fail "this repo keeps its settings for caliper in $OLD_SETTINGS, which caliper no longer reads: they go in $SETTINGS at the repo's root, one file for the workbench's tools, as [caliper.repo], [caliper.release] and [caliper.gate]. If the repo's main branch has $SETTINGS already, bring it in. If not, the repo needs to move, in a PR of its own and when the user says so: write those tables from $OLD_SETTINGS, leave the old version out, delete $OLD_SETTINGS, and run caliper repo setup, which pins its own version in [caliper]. Before the move, only the version $OLD_SETTINGS pins runs here, for the move's own issue too: uvx --from git+https://github.com/workbench-agents/caliper@caliper--v<that version> caliper issue start <n> <slug>."
 pin=$(read_pin "$settings")
 [ -n "$pin" ] || fail "$SETTINGS pins no version of caliper that the plugin can read; caliper repo setup writes the pin."
+older "$pin" "$SINCE" && fail "$SETTINGS pins caliper $pin, which is older than $SINCE and does not read that file: run caliper repo setup, which pins a newer one, in a PR of its own."
 folder=$(cache_dir)/contracts/caliper--v$pin
 index=$folder/CONTRACTS.md
 failed=$folder.failed  # when the last try failed, in seconds since 1970, and from the second line why
@@ -76,9 +77,6 @@ else
     if complete; then
       rm -f "$failed"
     else
-      case $reply in
-        *'"error": "usage"'* | *'"error": "no_repo"'*) fail "caliper $pin is older than 0.13.0 and does not read $SETTINGS; move the repo to a newer caliper." ;;
-      esac
       did="did not write them into $folder"
       [ "$status" = 124 ] && did="$did within $FETCH_SECONDS seconds and was stopped, as on a network that hangs"
       why="at $(date -u +%Y-%m-%dT%H:%M:%SZ), caliper $pin $did. It printed: $(printf '%s' "${reply:-nothing}" | head -c 3000)."

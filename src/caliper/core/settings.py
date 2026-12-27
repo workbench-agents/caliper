@@ -35,6 +35,22 @@ LOGIN = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?")  # a GitHub acco
 INT_MAX = 2**31 - 1  # GraphQL's Int
 VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
 
+# The [caliper] header, the start of the next table, and a version line, as they are in the file's text.
+HEADER = re.compile(r"""^[ \t]*\[[ \t]*["']?caliper["']?[ \t]*\][ \t]*(?:#[^\r\n]*)?(?=\r?$)""", re.MULTILINE)
+TABLE = re.compile(r"^[ \t]*\[", re.MULTILINE)
+VERSION_LINE = re.compile(r"""^[ \t]*version[ \t]*=[ \t]*("[^"\r\n]*"|'[^'\r\n]*')""", re.MULTILINE)
+LONG_STRING = re.compile(r'"""(?s:.*?)"""|\'\'\'(?s:.*?)\'\'\'')
+
+
+def find_pin(text: str) -> tuple[re.Match[str] | None, re.Match[str] | None]:
+    """The [caliper] header and its version line, where the plugin's shell reads them. The inside of a multi-line string
+    is blanked first, at the same length, so a line in it that looks like a header is not one."""
+    plain = LONG_STRING.sub(lambda m: re.sub(r"[^\r\n]", " ", m[0]), text)
+    if (header := HEADER.search(plain)) is None:
+        return None, None
+    after = TABLE.search(plain, header.end())
+    return header, VERSION_LINE.search(plain, header.end(), after.start() if after else len(plain))
+
 
 class SettingsError(Exception):
     def __init__(self, *, message: str, hint: str, field: str | None = None) -> None:
@@ -167,6 +183,13 @@ def load(cwd: Path) -> Settings:
         )
     tables = {name: value for name, value in section.items() if name not in {"repo", "version"}}
     pin = parse_version(section["version"]) if "version" in section else None
+    _, line = find_pin(text)
+    if pin is not None and (line is None or line[1][1:-1] != pin):
+        raise SettingsError(
+            message=f"{path} sets [{SECTION}] version in a form the plugin cannot read.",
+            hint=f'Write [{SECTION}] on a line of its own, with version = "{pin}" on a line below it.',
+            field=f"{SECTION}.version",
+        )
     return Settings(repo=parse_repo(section["repo"]), pin=pin, tables=tables)
 
 

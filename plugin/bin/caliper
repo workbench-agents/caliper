@@ -29,6 +29,9 @@ while :; do
   dir=$(dirname -- "$dir")
 done
 
+# A version from before the shared file finds no settings here. The latest runs in its place, so repo setup can repin.
+[ -n "$pin" ] && older "$pin" "$SINCE" && pin=
+
 # A pinned release runs by the commit of its tag: uv fetches a tag again on every run, a commit only once, so after
 # the first run caliper works offline. The commit is looked up once per version and kept in the user's cache.
 # With no pin, the latest release runs, from the branch release, which uv fetches each time.
