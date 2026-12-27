@@ -25,6 +25,7 @@ from typing import Any
 
 FILE = ".workbench.toml"
 SECTION = "caliper"
+SINCE = (0, 13, 0)  # the first version that reads FILE; the plugin's pin.sh has it too
 OLD = ".caliper.toml"  # where the settings were before; never read, only named to a repo that has not moved
 OLD_RUN = "uvx --from git+https://github.com/workbench-agents/caliper@caliper--v<that version> caliper"
 EXAMPLE = "https://github.com/workbench-agents/caliper/blob/main/.workbench.example.toml"  # every table and key
@@ -41,7 +42,7 @@ TABLE = re.compile(r"^[ \t]*\[", re.MULTILINE)
 VERSION_LINE = re.compile(r"""^[ \t]*version[ \t]*=[ \t]*("[^"\r\n]*"|'[^'\r\n]*')""", re.MULTILINE)
 # What a header can be mistaken in: a string, a comment, or an array's brackets.
 TOKEN = re.compile(
-    r'''"""(?:\\.|[^\\])*?"""|\'{3}.*?\'{3}|"(?:\\.|[^"\\\r\n])*"|\'[^\'\r\n]*\'|#[^\r\n]*|[\[\]]''', re.DOTALL
+    r'''"""(?:\\.|[^\\])*?"{3,5}|\'{3}.*?\'{3,5}|"(?:\\.|[^"\\\r\n])*"|\'[^\'\r\n]*\'|#[^\r\n]*|[\[\]]''', re.DOTALL
 )
 
 

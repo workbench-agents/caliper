@@ -141,6 +141,12 @@ def pinned(root: Path) -> dict[str, Any] | None:
         return e.envelope()
     if pin is None or pin == version():
         return None
+    if tuple(int(n) for n in pin.split(".")) < settings.SINCE:
+        return refusal(
+            "version_mismatch",
+            f"{settings.FILE} pins caliper {pin}, which does not read that file; this is caliper {version()}.",
+            "Run `caliper repo setup`, which pins this version, in a PR of its own.",
+        )
     return refusal(
         "version_mismatch",
         f"{settings.FILE} pins caliper {pin}; this is caliper {version()}.",

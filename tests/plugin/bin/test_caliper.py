@@ -157,6 +157,16 @@ def test_a_pin_from_before_the_shared_file_gives_way_to_the_latest(tmp_path: Pat
     assert "git+https://github.com/workbench-agents/caliper@release" in called(run(repo, uvx))
 
 
+def test_the_first_version_that_reads_the_shared_file_runs(tmp_path: Path, uvx: Path) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (repo / ".workbench.toml").write_text('[caliper]\nversion = "0.13.0"\n')
+
+    called(run(repo, uvx))
+
+    assert "refs/tags/caliper--v0.13.0" in (repo / "git.log").read_text()
+
+
 def test_the_old_settings_file_pins_nothing(tmp_path: Path, uvx: Path) -> None:
     repo = tmp_path / "repo"
     repo.mkdir()
@@ -175,6 +185,9 @@ READ_ALIKE = {
     "quotes in a basic string": ('[other]\nx = "it\'\'\'s # \\" ["\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
     "the other quotes in a long string": ('[other]\nx = """\n\'\'\'\n"""\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
     "an escaped quote in a long string": ('[other]\nx = """a \\""" b"""\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
+    "a long string that ends in a quote": ('[other]\nx = ["""a"""", 1] # "[\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
+    "a literal one that ends in two": ("[other]\nx = ['''a''''', 1]\n[caliper]\nversion = \"9.9.9\"\n", "9.9.9"),
+    "a backslash after a long string": ('[other]\nx = ["""a""", \'c:\\\']\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
     "a header in a long string": ("[other]\nx = '''\n[caliper]\nversion = \"8.8.8\"\n'''\n", None),
     "a header in an array": ('[other]\nx = [\n["caliper"]\n]\nversion = "8.8.8"\n', None),
     "a header in an array, then one": ('[other]\nx = [ # [\n["caliper"],\n]\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),

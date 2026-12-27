@@ -168,6 +168,16 @@ def test_the_pinned_version_runs(monkeypatch: pytest.MonkeyPatch, repo: Path) ->
     assert calls == [["next"]]
 
 
+@pytest.mark.parametrize(("old", "says"), [("0.12.1", "Run `caliper repo setup`"), ("0.13.0", "Run the pinned one")])
+def test_a_pin_that_cannot_read_the_shared_file_is_told_to_repin(repo: Path, old: str, says: str) -> None:
+    pin(repo, old)
+
+    result = execute(["issue", "next"], repo)
+
+    assert result["error"] == "version_mismatch"
+    assert result["hint"].startswith(says)
+
+
 def test_another_version_is_refused_with_how_to_install_the_pinned_one(
     monkeypatch: pytest.MonkeyPatch, repo: Path
 ) -> None:

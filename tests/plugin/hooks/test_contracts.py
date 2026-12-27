@@ -308,6 +308,11 @@ def test_a_pin_from_before_the_shared_file_says_so_whatever_the_cache_holds(
     assert "pins caliper 0.12.2, which is older than 0.13.0" in context(run(repo, env=env))
 
 
+def test_the_first_version_that_reads_the_shared_file_loads(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
+    (repo / ".workbench.toml").write_text('[caliper]\nversion = "0.13.0"\n')
+    assert "## E1. Rule 1" in context(run(repo, env=cached[1]))
+
+
 def test_a_reply_that_is_not_utf8_is_shown(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
     Path(cached[1]["CALIPER"]).write_text("#!/bin/sh\nprintf 'bad \\377 byte'\n", encoding="utf-8")
     assert "It printed: bad  byte" in context(run(repo, env=cached[1]))

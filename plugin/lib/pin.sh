@@ -9,13 +9,15 @@ SINCE=0.13.0  # the first version that reads SETTINGS; an earlier one finds no s
 # The start of the awk programs below. It leaves of each line what is code: without comments, the inside of multi-line
 # strings, and the lines within an array, where what looks like a header is not one.
 SKIP='
-    function code(line,   out, c, q) {  # sets bare too: the code without its strings, to count brackets in
+    function code(line,   out, c, q, t) {  # sets bare too: the code without its strings, to count brackets in
       out = bare = ""
       while (line != "") {
         if (long != "") {
-          if (long == "\"\"\"") gsub(/\\./, "  ", line)
-          if (!(q = index(line, long))) break
-          line = substr(line, q + 3); long = ""
+          t = line
+          if (long == "\"\"\"") gsub(/\\./, "  ", t)
+          if (!(q = index(t, long))) break
+          for (q += 3; q < index(t, long) + 5 && substr(t, q, 1) == substr(long, 1, 1); q++) {}  # it may end in one or two
+          line = substr(line, q); long = ""
           continue
         }
         if (!match(line, /["\047#]/)) { out = out line; bare = bare line; break }
