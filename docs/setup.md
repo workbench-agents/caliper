@@ -5,6 +5,7 @@ The short way is the plugin and `/caliper:init`, as the [README](../README.md) s
 ## What the plugin does
 
 - It puts `caliper` on the agent's PATH. That `caliper` runs the release the repo pins in `.workbench.toml`, or the latest one before the first setup.
+- In a caliper repo, it loads the contracts of the pinned version into every session and subagent.
 - It adds two skills. `/caliper:init` sets a repo up. `/caliper:caliper` tells the agent how to work in one.
 - At the start of each session it checks what caliper needs, and shows a note only when something is missing:
   - uv, git and its identity, gh and its login;
@@ -47,21 +48,21 @@ uvx --from git+https://github.com/workbench-agents/caliper@caliper--v<version> c
 
 Update the plugin first: one older than 0.13.0 does not read `.workbench.toml`, so it loads no contracts and says nothing. A repo that still has `.caliper.toml` moves to `.workbench.toml` first, in the same PR: write its tables there as `[caliper.repo]`, `[caliper.release]` and `[caliper.gate]`, without the old version, and delete it. The rules that changed are not in your diff; `changes` in setup's reply links the comparison of the two versions, where they are under `src/caliper/files/contracts/`.
 
-The hooks and workflows run the pinned version through `uvx`, so each checkout runs its own pin.
+The hooks and workflows run the pinned version through `uvx`, so each checkout runs its own pin. caliper's own repo runs on a release too: a change to what caliper ships reaches its hooks and workflows when that release is pinned here.
 
-`.githooks/pytest` runs the tests in parallel in a repo that has pytest-xdist among its packages, with a process for each core whatever `-n` its `addopts` sets. A repo without it keeps running them one at a time. To change that:
+## Tests in parallel
+
+`.githooks/pytest` runs the tests in parallel in a repo that has pytest-xdist among its packages, with a process for each core whatever `-n` its `addopts` sets. A repo without it runs them one at a time. To change that:
 
 1. `uv add --dev pytest-xdist`. `.githooks/pytest` then runs a process for each core.
 2. Under `[tool.coverage.run]` in `pyproject.toml`, set `patch = ["subprocess"]` and `parallel = true`, or the lines the tests run in those processes are not counted.
 3. The tests of one file may now run in several processes at once, in any order. Tests that share something, such as a port or a fixed path, break; `addopts = "--dist loadfile"` under `[tool.pytest.ini_options]` keeps each file's tests in one process. If they still break, take pytest-xdist and that `--dist` line out again: without the package, pytest refuses the option.
 
-caliper's own repo runs on its last release too: a change to what caliper ships reaches its hooks and workflows when the next release is pinned here.
-
 ## Pieces
 
 | Piece | Commands | Rules |
 |---|---|---|
-| core | `caliper`, `caliper repo setup`, `caliper contract …`, `.workbench.toml` | E2 |
+| core | `caliper`, `caliper repo setup`, `caliper repo check`, `caliper contract …`, `.workbench.toml` | E2 |
 | issue flow | `caliper issue …`, `caliper project sync`, `caliper phase …`, the workflows issue-link, issue-recheck and pr-labels, the forms Ask, Chore and Phase, the PR template | E1, E3 to E5, E9, I2, I3 |
 | commits and release | `caliper commit check`, `caliper pr check`, `caliper release …`, the workflows commit-format and release | E7, E8 |
 | Python gate | `caliper gate …`, the hooks, the workflow tests | C4 |
