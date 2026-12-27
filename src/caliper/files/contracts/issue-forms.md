@@ -4,11 +4,11 @@ Read on demand, before filing or editing an issue; extends the contract `issues`
 
 ## I2. Every issue follows a form in `.github/ISSUE_TEMPLATE/`
 
-- Forms: Ask, Drift, Chore, Phase, Proposal, Bug report. Blank issues are disabled.
+- Forms: Ask, Chore, Phase, Proposal, Bug report. caliper ships no `config.yml`, so the web UI also offers a blank issue, unless the repo's own `.github/ISSUE_TEMPLATE/config.yml` sets `blank_issues_enabled: false`.
 - An issue says what is wanted and how to tell it is done.
 - An agent filing from the CLI bypasses the form, so its body uses the form's headings in order (`### Ask`, `### Done when`, `### Record`, …) and applies the form's label.
 - **Record:** caliper/issues D017
-- **Enforced by:** the forms in the web UI; nothing for CLI-filed issues.
+- **Enforced by:** the forms in the web UI; nothing for a blank issue or a CLI-filed one.
 
 ## I3. The build is planned as phases: parent issues with ordered sub-issues
 
