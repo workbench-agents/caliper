@@ -13,7 +13,7 @@ HOOK = Path(__file__).parents[3] / "plugin" / "hooks" / "requirements.sh"
 # happens to have (gh is in /usr/bin on GitHub's runners) never reaches the hook.
 SYSTEM_TOOLS = (
     "sh", "sed", "awk", "tr", "head", "tail", "sort", "uname", "dirname", "pwd", "find", "mkdir", "touch", "rm",
-    "sleep",
+    "sleep", "ps", "env",
 )  # fmt: skip
 
 GOOD = {
@@ -25,6 +25,7 @@ case "$*" in
     [ -z "$FAKE_NO_IDENT" ] && echo "Ada <ada@example.com> 0 +0000" || exit 128 ;;
   "ls-remote --tags https://github.com/workbench-agents/caliper caliper--v*")
     echo call >> "$HOME/ls-remote.log"
+    [ "$GIT_TERMINAL_PROMPT" = 0 ] || exit 128  # a git that may prompt would wait for an answer
     [ -n "$FAKE_OFFLINE" ] && exit 128
     [ -n "$FAKE_HANG" ] && exec sleep 30
     printf 'f00\trefs/tags/other--v9.9.9\n'
@@ -36,6 +37,7 @@ case "$*" in
   "auth token") [ -z "$FAKE_LOGGED_OUT" ] && echo tok || exit 1 ;;
   "api -i user")
     echo call >> "$HOME/gh-api.log"
+    [ -n "$FAKE_GH_HANG" ] && { sleep 30; exit 1; }
     printf 'HTTP/2.0 200 OK\\r\\nX-Oauth-Scopes: %s\\r\\n\\r\\n' "${FAKE_SCOPES-gist, project, repo}" ;;
 esac
 """,
@@ -69,7 +71,7 @@ def run(bin_dir: Path, cwd: Path, fakes: dict[str, str] | None = None, /, **env:
         capture_output=True,
         text=True,
         check=False,
-        timeout=10,
+        timeout=15,  # what hooks.json gives the hook
     )
     assert result.returncode == 0, result.stderr
     assert not result.stderr
@@ -288,6 +290,27 @@ def test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only(bin
     assert run(bin_dir, repo, FAKE_HANG="1") is None
     assert time.monotonic() - started < 8
     assert cached(bin_dir) == ["latest", "scope-ok"]  # as below, checked here so only one test waits
+
+
+def test_with_every_ask_hanging_the_hook_still_prints_its_other_notes(bin_dir: Path, repo: Path) -> None:
+    env = {"FAKE_HANG": "1", "FAKE_GH_HANG": "1", "FAKE_HOOKS": ""}  # run() gives the hook its 15 seconds
+
+    message = note(run(bin_dir, repo, None, **env))
+
+    assert "git config core.hooksPath .githooks" in message
+    assert "project scope" not in message  # no answer is not a missing scope
+    assert asks(bin_dir) == 0  # a network that hung once is not asked again in the same start
+
+
+def test_a_caliper_on_the_path_that_hangs_is_given_up_on_and_named(bin_dir: Path, repo: Path) -> None:
+    tool(bin_dir, "caliper", "#!/bin/sh\nsleep 30\nexit 1\n")
+
+    message = note(run(bin_dir, repo, None, FAKE_HOOKS="", FAKE_HANG="1", FAKE_GH_HANG="1"))
+
+    assert "git config core.hooksPath .githooks" in message
+    assert f"({bin_dir}/caliper) gave no answer in 4 seconds" in message
+    assert "unknown version" not in message
+    assert not (bin_dir.parent / "gh-api.log").exists()
 
 
 def test_outside_a_caliper_repo_the_newest_release_is_not_asked(bin_dir: Path, tmp_path: Path) -> None:
