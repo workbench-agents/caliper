@@ -1,5 +1,5 @@
-# caliper 0.12.1 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
-# Locks each issue and pull request that the repo's own people open, and each pull request Dependabot opens, so only collaborators comment on them.
+# caliper 0.12.2 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# Locks each issue and pull request that people with write access open, and each pull request Dependabot opens, so only collaborators comment on them.
 # An outsider's issue, a Proposal (CONTRIBUTING.md, issue workbench-agents/blueprint#136) or a Bug report (workbench-agents/blueprint#286), stays open to its thread. GitHub has no setting
 # that limits comments alone; a locked conversation takes comments from collaborators only.
 # Threads opened before this workflow are locked once, at the visibility flip (workbench-agents/blueprint#140).
@@ -29,6 +29,14 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
       NUMBER: ${{ github.event.issue.number || github.event.pull_request.number }}
+      AUTHOR: ${{ github.event.issue.user.login || github.event.pull_request.user.login }}
+      ASSOCIATION: ${{ github.event.issue.author_association || github.event.pull_request.author_association }}
     steps:
       - name: lock the conversation
-        run: gh api -X PUT "repos/$GH_REPO/issues/$NUMBER/lock" --silent
+        run: |
+          # On an organization's repo a member or a collaborator may have read access only: an outsider, whose thread stays open.
+          if [ "$ASSOCIATION" != OWNER ] && [ "$AUTHOR" != 'dependabot[bot]' ]; then
+            permission=$(gh api "repos/$GH_REPO/collaborators/$AUTHOR/permission" --jq .permission)  # a failed read fails the step
+            case $permission in admin | write) ;; *) exit 0 ;; esac  # maintain reads as write
+          fi
+          gh api -X PUT "repos/$GH_REPO/issues/$NUMBER/lock" --silent
