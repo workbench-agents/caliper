@@ -1,11 +1,11 @@
-# caliper 0.12.1 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# caliper 0.12.2 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
 # GitHub cannot limit an issue form to some people, so anyone can pick any form. An outsider comes in through Proposal
 # or Bug report, the two forms open to anyone (CONTRIBUTING.md, issues workbench-agents/blueprint#136, workbench-agents/blueprint#286); every other form is the
-# maintainer's, whichever forms a repo adds (workbench-agents/blueprint#343). When someone who is not a collaborator opens an issue through a
+# maintainer's, whichever forms a repo adds (workbench-agents/blueprint#343). When someone without write access opens an issue through a
 # form other than those two (it has labels, but neither of theirs), this explains why, labels it a proposal in place
 # of the labels it had, and closes it (issue workbench-agents/blueprint#295). An issue with no label, opened without a form, is left alone.
 # A repo needs the labels proposal and bug for its two open forms. Nothing from the issue reaches the shell: only
-# its number and labels.
+# its number, its labels and its author's login and association.
 name: Outsider forms
 
 on:
@@ -17,7 +17,7 @@ permissions: {}
 jobs:
   close:
     if: >-
-      !contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.issue.author_association)
+      github.event.issue.author_association != 'OWNER'
       && toJSON(github.event.issue.labels) != '[]'
       && !contains(github.event.issue.labels.*.name, 'proposal') && !contains(github.event.issue.labels.*.name, 'bug')
     runs-on: ubuntu-latest
@@ -29,9 +29,18 @@ jobs:
       GH_REPO: ${{ github.repository }}
       NUMBER: ${{ github.event.issue.number }}
       LABELS: ${{ toJSON(github.event.issue.labels.*.name) }}
+      AUTHOR: ${{ github.event.issue.user.login }}
+      ASSOCIATION: ${{ github.event.issue.author_association }}
     steps:
       - name: label as a proposal, close, comment
         run: |
+          # On an organization's repo a member or a collaborator may have read access only, as an outsider has.
+          case $ASSOCIATION in
+            MEMBER | COLLABORATOR)
+              permission=$(gh api "repos/$GH_REPO/collaborators/$AUTHOR/permission" --jq .permission)  # a failed read fails the step
+              case $permission in read | none) ;; *) exit 0 ;; esac  # triage reads as read
+              ;;
+          esac
           # Remove the labels it has, which its form set: removing one it does not have fails.
           remove=$(jq -r 'join(",")' <<<"$LABELS")
           gh issue edit "$NUMBER" --add-label proposal --remove-label "$remove"
