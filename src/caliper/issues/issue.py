@@ -28,6 +28,7 @@ from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
 from enum import StrEnum
+from functools import cached_property
 from pathlib import Path
 from typing import Any
 
@@ -144,9 +145,46 @@ class Issue:
 
 # Anyone may open an issue or comment on one (CONTRIBUTING.md), but only people with write access to the
 # repo file phases and leave claims: what others write is never read as either. GitHub gives each issue and
-# comment its author's association with the repo; these are the associations trusted, the same set as the
-# lock workflow's (.github/workflows/lock-own-threads.yml). MEMBER occurs only on a repo an organization owns.
-WRITERS = frozenset({"OWNER", "MEMBER", "COLLABORATOR"})
+# comment its author's association with the repo, which settles it for the owner and for an outsider. On a repo an
+# organization owns, though, MEMBER is any member of the organization and COLLABORATOR anyone invited, with read
+# access only among them, so their permission on the repo is looked up, as the workflows lock-own-threads.yml and
+# outsider-forms.yml do.
+MAY_WRITE = frozenset({"MEMBER", "COLLABORATOR"})
+WRITE = frozenset({"admin", "write"})  # what the permission reads for write, maintain, admin and custom roles on them
+
+
+@dataclass(frozen=True)
+class Author:
+    login: str | None  # None for a deleted account
+    association: str  # with the repo: OWNER, MEMBER, COLLABORATOR, NONE...
+
+    @classmethod
+    def of(cls, node: dict[str, Any]) -> "Author":
+        """The author of an issue or comment, as a GraphQL query gives it."""
+        return cls((node["author"] or {}).get("login"), node["authorAssociation"])
+
+
+class Writers:
+    """Tells who has write access to the repo; a base of each piece's GitHub."""
+
+    repo_dir: Path
+
+    @cached_property
+    def _permissions(self) -> dict[str, str]:
+        return {}
+
+    def permission(self, login: str) -> str:
+        path = f"repos/{{owner}}/{{repo}}/collaborators/{login}/permission"
+        return run(["gh", "api", path, "--jq", ".permission"], self.repo_dir).strip()
+
+    def is_writer(self, author: Author) -> bool:
+        if author.association == "OWNER":
+            return True
+        if author.association not in MAY_WRITE or author.login is None:
+            return False
+        if author.login not in self._permissions:  # each person is looked up once a command
+            self._permissions[author.login] = self.permission(author.login)
+        return self._permissions[author.login] in WRITE
 
 
 def unknown_owner(owner: str) -> settings.SettingsError:
@@ -162,13 +200,13 @@ def unknown_owner(owner: str) -> settings.SettingsError:
 class Comment:
     id: int
     body: str
-    association: str  # its author's association with the repo: OWNER, COLLABORATOR, NONE...
+    author: Author
 
 
 @dataclass(frozen=True)
 class OpenIssue:
     issue: Issue
-    association: str  # its author's association with the repo
+    author: Author
     is_phase: bool = False  # labelled phase, whoever filed it
     parent: int | None = None  # None too for a parent in another repo
     priority: str | None = None  # its Priority on the repo's project
@@ -178,7 +216,10 @@ OPEN_ISSUES = """
 query($owner: String!, $name: String!, $endCursor: String) {
   repository(owner: $owner, name: $name) {
     issues(states: OPEN, first: 100, after: $endCursor) {
-      nodes { number title comments(last: 100) { totalCount nodes { databaseId body authorAssociation } } }
+      nodes {
+        number title
+        comments(last: 100) { totalCount nodes { databaseId body authorAssociation author { login } } }
+      }
       pageInfo { hasNextPage endCursor }
     }
   }
@@ -208,7 +249,7 @@ query($owner: String!, $name: String!, $endCursor: String) {
   repository(owner: $owner, name: $name) {
     issues(states: OPEN, first: 100, after: $endCursor) {
       nodes {
-        number title authorAssociation
+        number title authorAssociation author { login }
         repository { nameWithOwner }
         labels(first: 100) { nodes { name } }
         parent { number repository { nameWithOwner } }
@@ -226,7 +267,7 @@ query($owner: String!, $name: String!, $endCursor: String) {
 """
 
 
-class GitHub:
+class GitHub(Writers):
     def __init__(self, repo_dir: Path, repo: settings.RepoSettings) -> None:
         self.repo_dir = repo_dir
         self.owner = repo.owner
@@ -320,10 +361,10 @@ class GitHub:
     def comments(self, n: int) -> list[Comment]:
         out = self._gh(
             "api", "--paginate", f"repos/{{owner}}/{{repo}}/issues/{n}/comments",
-            "--jq", ".[] | {id, body, author_association}",
+            "--jq", ".[] | {id, body, author_association, login: .user.login}",
         )  # fmt: skip
         return [
-            Comment(c["id"], c["body"], c["author_association"])
+            Comment(c["id"], c["body"], Author(c["login"], c["author_association"]))
             for line in out.splitlines()
             if line
             for c in [json.loads(line)]
@@ -351,7 +392,7 @@ class GitHub:
             if comments["totalCount"] > len(comments["nodes"]):
                 read = self.comments(node["number"])
             else:
-                read = [Comment(c["databaseId"], c["body"], c["authorAssociation"]) for c in comments["nodes"]]
+                read = [Comment(c["databaseId"], c["body"], Author.of(c)) for c in comments["nodes"]]
             found.append((Issue(node["number"], "OPEN", node["title"]), read))
         return found
 
@@ -375,7 +416,7 @@ class GitHub:
                 priority = (item["fieldValueByName"] or {}).get("name")
         return OpenIssue(
             Issue(node["number"], "OPEN", node["title"]),
-            node["authorAssociation"],
+            Author.of(node),
             is_phase=any(label["name"] == "phase" for label in node["labels"]["nodes"]),
             parent=parent["number"] if ours else None,
             priority=priority,
@@ -588,10 +629,10 @@ def held_refusal(n: int, holder: Claim, state: dict[str, Any]) -> RefusalError:
 
 def find_claim(gh: GitHub, n: int) -> tuple[int, Claim] | None:
     """The issue's latest claim comment, with its id."""
-    return claim_in(n, gh.comments(n))
+    return claim_in(gh, n, gh.comments(n))
 
 
-def claim_in(n: int, comments: list[Comment]) -> tuple[int, Claim] | None:
+def claim_in(gh: GitHub, n: int, comments: list[Comment]) -> tuple[int, Claim] | None:
     """The latest claim among issue n's comments, with its id.
 
     A comment by someone without write access is never a claim: an outsider can neither hold an issue
@@ -599,7 +640,7 @@ def claim_in(n: int, comments: list[Comment]) -> tuple[int, Claim] | None:
     """
     found = None
     for comment in comments:
-        if comment.association not in WRITERS or (m := CLAIM_RE.match(comment.body)) is None:
+        if (m := CLAIM_RE.match(comment.body)) is None or not gh.is_writer(comment.author):
             continue
         try:
             facts = json.loads(m.group(1))
@@ -1115,7 +1156,7 @@ def list_held(repo: Repo, gh: GitHub) -> dict[str, Any]:
     by_issue = repo.branches_by_issue()
     held_issues = []
     for i, comments in sorted(gh.open_issues_with_comments(), key=lambda found: found[0].number):
-        holder = held(claim_in(i.number, comments))
+        holder = held(claim_in(gh, i.number, comments))
         branches = by_issue.get(i.number, [])
         if holder is None and not branches:
             continue
@@ -1199,19 +1240,19 @@ class Plan:
     ancestors: dict[int, list[Issue]]  # each issue of ours that is no phase, with the open ones it is a piece of
 
 
-def open_phases(found: list[OpenIssue], skipped: list[dict[str, Any]]) -> list[Issue]:
+def open_phases(gh: GitHub, found: list[OpenIssue], skipped: list[dict[str, Any]]) -> list[Issue]:
     phases: dict[int, Issue] = {}  # by the <n> of their title
     for i in found:
         if not i.is_phase:
             continue
         p = i.issue
-        if i.association not in WRITERS:
+        if not gh.is_writer(i.author):
             # Anyone can file the Phase form; one filed by an outsider is reported, never planned from.
             skipped.append({
                 "issue": p.number,
                 "title": p.title,
                 "reason": "filed_by_outsider",
-                "author_association": i.association,
+                "author_association": i.author.association,
                 "hint": f"its author has no write access, so it is not a phase; if it is a proposal, "
                 f"gh issue edit {p.number} --remove-label phase",
             })  # fmt: skip
@@ -1232,8 +1273,8 @@ def open_phases(found: list[OpenIssue], skipped: list[dict[str, Any]]) -> list[I
     return [phases[n] for n in sorted(phases)]
 
 
-def plan_from(found: list[OpenIssue], skipped: list[dict[str, Any]]) -> Plan:
-    phases = open_phases(found, skipped)
+def plan_from(gh: GitHub, found: list[OpenIssue], skipped: list[dict[str, Any]]) -> Plan:
+    phases = open_phases(gh, found, skipped)
     by_number = {i.issue.number: i for i in found}
 
     def line(i: OpenIssue) -> list[OpenIssue]:
@@ -1250,11 +1291,12 @@ def plan_from(found: list[OpenIssue], skipped: list[dict[str, Any]]) -> Plan:
             continue
         above = line(i)[1:]
         # An outsider's issue is ours once someone with write access took it into an issue or a phase.
-        if i.association not in WRITERS and not any(a.association in WRITERS for a in above):
+        taken_in = any(gh.is_writer(a.author) for a in above)
+        if not taken_in and not gh.is_writer(i.author):
             triage.append(i.issue)
             continue
         work[i.issue.number] = i
-        if not any(a.association in WRITERS for a in above):
+        if not taken_in:
             unphased.append(i)
     # An outsider's issue, or a phase, that ours is under holds nothing up.
     ancestors = {n: [a.issue for a in line(i)[1:] if a.issue.number in work] for n, i in work.items()}
@@ -1316,7 +1358,7 @@ def first_phased(
 
 def next_issue(repo: Repo, gh: GitHub) -> dict[str, Any]:
     skipped: list[dict[str, Any]] = []
-    plan = plan_from(gh.issues_to_plan(), skipped)
+    plan = plan_from(gh, gh.issues_to_plan(), skipped)
     phase, source = None, "urgent"
     found = first_urgent(repo, gh, plan, skipped)
     if found is None:

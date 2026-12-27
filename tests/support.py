@@ -5,14 +5,13 @@ import stat
 import subprocess
 import sys
 from dataclasses import dataclass, field
-from itertools import starmap
 from pathlib import Path
 from typing import Any
 
 import pytest
 
 from caliper.core import settings
-from caliper.issues.issue import PR, REVIEWED, Comment, GitHub, Issue, OpenIssue
+from caliper.issues.issue import PR, REVIEWED, Author, Comment, GitHub, Issue, OpenIssue
 
 SETTINGS = settings.RepoSettings("octocat", 7)
 REPO = Path(__file__).parents[1]
@@ -60,6 +59,31 @@ def copy_repos(template: Path, to: Path) -> None:
                 path.write_text(path.read_text().replace(str(template), str(to)))
 
 
+# People whose association with an organization's repo does not say whether they may write, by their login, each with
+# their association and the permission GitHub gives.
+PEOPLE = {
+    "reader": ("MEMBER", "read"),
+    "writer": ("MEMBER", "write"),  # what GitHub gives for maintain too
+    "admin": ("MEMBER", "admin"),
+    "guest": ("COLLABORATOR", "read"),
+    "helper": ("COLLABORATOR", "write"),
+}
+READ_ONLY = [name for name, (_, permission) in PEOPLE.items() if permission == "read"]
+MAY_WRITE = [name for name in PEOPLE if name not in READ_ONLY]
+
+
+def author(who: str) -> Author:
+    """One of PEOPLE by login, or somebody of the association named, such as OWNER or NONE."""
+    return Author(who, PEOPLE[who][0]) if who in PEOPLE else Author("somebody", who)
+
+
+class KnownPeople:
+    """The permission of PEOPLE, for a fake GitHub; of anyone else it is never asked."""
+
+    def permission(self, login: str) -> str:
+        return PEOPLE[login][1]
+
+
 @dataclass
 class FakePR:
     number: int
@@ -74,7 +98,7 @@ class FakePR:
 
 
 @dataclass
-class FakeGitHub(GitHub):
+class FakeGitHub(KnownPeople, GitHub):
     """GitHub as issue.py sees it, backed by a local bare repo standing in for origin."""
 
     origin: Path
@@ -82,14 +106,14 @@ class FakeGitHub(GitHub):
     prs: list[FakePR] = field(default_factory=list)
     status: dict[int, str] = field(default_factory=dict)
     calls: list[str] = field(default_factory=list)
-    comments_by_issue: dict[int, list[list]] = field(default_factory=dict)  # [id, body, author association]
+    comments_by_issue: dict[int, list[list]] = field(default_factory=dict)  # [id, body, who wrote it]
     titles: dict[int, str] = field(default_factory=dict)
     subs: dict[int, list[int]] = field(default_factory=dict)  # each parent's sub-issues, in order
     blocked_by: dict[int, list[int]] = field(default_factory=dict)
     runs: dict[str, list[str]] = field(default_factory=dict)  # a head's labels runs, when not one finished run
     comment_reads: list[int] = field(default_factory=list)  # each issue whose comments were read on their own
     priorities: dict[int, str] = field(default_factory=dict)  # an issue's Priority on the project
-    authors: dict[int, str] = field(default_factory=dict)  # an issue's author association, when not OWNER
+    authors: dict[int, str] = field(default_factory=dict)  # who filed an issue, as author() takes it, when not OWNER
 
     def issue_state(self, n: int) -> tuple[str, str]:
         return self.issues[n]
@@ -139,12 +163,12 @@ class FakeGitHub(GitHub):
         return self.comments_of(n)
 
     def comments_of(self, n: int) -> list[Comment]:
-        return list(starmap(Comment, self.comments_by_issue.get(n, [])))
+        return [Comment(i, body, author(who)) for i, body, who in self.comments_by_issue.get(n, [])]
 
-    def add_comment(self, n: int, body: str, association: str = "OWNER") -> None:
+    def add_comment(self, n: int, body: str, who: str = "OWNER") -> None:
         """A comment, by default by the repo's owner, as gh run by the user leaves it."""
         all_ids = [c[0] for cs in self.comments_by_issue.values() for c in cs]
-        self.comments_by_issue.setdefault(n, []).append([max(all_ids, default=0) + 1, body, association])
+        self.comments_by_issue.setdefault(n, []).append([max(all_ids, default=0) + 1, body, who])
 
     def edit_comment(self, comment_id: int, body: str) -> None:
         c = next(c for cs in self.comments_by_issue.values() for c in cs if c[0] == comment_id)
@@ -165,7 +189,7 @@ class FakeGitHub(GitHub):
         return [
             OpenIssue(
                 self.issue(n),
-                self.authors.get(n, "OWNER"),
+                author(self.authors.get(n, "OWNER")),
                 is_phase=n in self.subs and n in self.titles,
                 parent=next((p for p, subs in self.subs.items() if n in subs), None),
                 priority=self.priorities.get(n),

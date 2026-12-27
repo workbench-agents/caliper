@@ -10,18 +10,18 @@ import pytest
 from caliper.issues import phase
 from caliper.issues.issue import CommandFailedError
 from caliper.issues.phase import GitHub, Phase, execute
-from tests.support import SETTINGS, caliper, fake_gh
+from tests.support import MAY_WRITE, READ_ONLY, SETTINGS, KnownPeople, author, caliper, fake_gh
 
 GOAL = {"goal": "It works.", "done_when": ["Every sub-issue is closed."]}
 
 
 @dataclass
-class FakePhases(GitHub):
+class FakePhases(KnownPeople, GitHub):
     """The repo's issues labelled phase, as GitHub has them, in memory."""
 
     titles: dict[int, str] = field(default_factory=dict)
     closed: set[int] = field(default_factory=set)
-    authors: dict[int, str] = field(default_factory=dict)  # an issue's author association, when not OWNER
+    authors: dict[int, str] = field(default_factory=dict)  # who filed an issue, as author() takes it, when not OWNER
     blocked_by: dict[int, list[int]] = field(default_factory=dict)
     bodies: dict[int, str] = field(default_factory=dict)
     calls: list[str] = field(default_factory=list)  # every write
@@ -35,9 +35,9 @@ class FakePhases(GitHub):
     def __post_init__(self) -> None:
         super().__init__(Path(), SETTINGS)
 
-    def add(self, number: int, title: str, *, closed: bool = False, association: str = "OWNER") -> None:
+    def add(self, number: int, title: str, *, closed: bool = False, who: str = "OWNER") -> None:
         self.titles[number] = title
-        self.authors[number] = association
+        self.authors[number] = who
         if closed:
             self.closed.add(number)
 
@@ -50,7 +50,7 @@ class FakePhases(GitHub):
                 f"I{n}",
                 title,
                 n not in self.closed,
-                self.authors[n],
+                author(self.authors[n]),
                 tuple(f"I{b}" for b in self.blocked_by.get(n, [])),
             )
             for n, title in self.titles.items()
@@ -232,7 +232,7 @@ def test_a_link_to_another_repos_issue_of_a_phases_number_is_not_taken_for_the_p
     real = gh.phases
 
     def with_a_foreign_link() -> list[Phase]:  # phase 3 is blocked by other/repo#1, and no longer by phase 2
-        return [Phase(p.number, p.id, p.title, p.is_open, p.association, ("X1",) if p.number == 3 else p.blockers)
+        return [Phase(p.number, p.id, p.title, p.is_open, p.author, ("X1",) if p.number == 3 else p.blockers)
                 for p in real()]  # fmt: skip
 
     gh.phases = with_a_foreign_link
@@ -493,15 +493,25 @@ def test_a_closed_phase_is_not_moved_and_the_refusal_names_the_open_ones() -> No
 # who counts
 
 
-def test_an_outsiders_phase_is_not_a_phase() -> None:
+@pytest.mark.parametrize("who", ["NONE", *READ_ONLY])
+def test_an_outsiders_phase_is_not_a_phase(who: str) -> None:
     gh = three()
-    gh.add(7, "Phase 1: Mine first", association="NONE")
+    gh.add(7, "Phase 1: Mine first", who=who)
 
     assert run(gh, "move", "7")["error"] == "not_a_phase"
     assert run(gh, "move", "3", "--before", "7")["error"] == "not_a_phase"
     run(gh, "new", "--before", "1", stdin={"name": "Zero", **GOAL})
     assert gh.titles[7] == "Phase 1: Mine first"  # never renamed, and no phase is linked to it
     assert all(7 not in blockers for blockers in gh.blocked_by.values())
+
+
+@pytest.mark.parametrize("who", MAY_WRITE)
+def test_a_phase_of_a_member_or_collaborator_with_write_access_is_a_phase(who: str) -> None:
+    gh = three()
+    gh.authors[3] = who
+
+    assert run(gh, "move", "3", "--before", "1")["ok"]
+    assert gh.titles[3] == "Phase 1: Third"
 
 
 def test_a_phase_with_a_title_of_another_form_is_refused() -> None:
@@ -655,7 +665,8 @@ def test_an_interrupt_is_reported(monkeypatch: pytest.MonkeyPatch) -> None:
 def node(number: int, title: str, blockers: list[int], **more: Any) -> dict[str, Any]:
     blocked_by = {"totalCount": len(blockers), "nodes": [{"id": f"I{b}"} for b in blockers]}
     return {
-        "number": number, "id": f"I{number}", "title": title, "state": "OPEN", "authorAssociation": "OWNER",
+        "number": number, "id": f"I{number}", "title": title, "state": "OPEN",
+        "authorAssociation": "OWNER", "author": {"login": "octocat"},
         "blockedBy": blocked_by, **more,
     }  # fmt: skip
 
