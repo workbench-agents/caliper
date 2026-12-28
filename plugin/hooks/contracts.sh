@@ -29,7 +29,7 @@ here=$(dirname -- "$0")
 dir=${CLAUDE_PROJECT_DIR:-$(pwd)}
 root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
 settings=$root/$SETTINGS
-has_section "$settings" || exit 0
+[ -f "$settings" ] && has_section caliper <"$settings" || exit 0
 
 # Says in the first slot that the contracts were not loaded, and why; the other slots say nothing. Only ASCII is kept:
 # a tool's output may not be UTF-8, or may be cut inside a character.
@@ -59,9 +59,9 @@ failed_lately() {
   [ "$since" -le "$now" ] && [ "$now" -lt $((since + RETRY_MINUTES * 60)) ]
 }
 
-pin=$(read_pin "$settings")
+pin=$(pin_of caliper <"$settings")
 [ -n "$pin" ] || fail "$SETTINGS pins no version of caliper that the plugin can read; caliper repo setup writes the pin."
-folder=$(cache_dir)/contracts/caliper--v$pin
+folder=$(cache_dir caliper)/contracts/caliper--v$pin
 index=$folder/CONTRACTS.md
 failed=$folder.failed  # when the last try failed, in seconds since 1970, and from the second line why
 if complete; then

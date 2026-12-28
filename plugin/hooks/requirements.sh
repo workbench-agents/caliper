@@ -19,7 +19,7 @@ cwd=$(sed -n 's/.*"cwd"[[:space:]]*:[[:space:]]*"\([^"\\]*\)".*/\1/p' | head -n 
 [ -n "$cwd" ] && [ -d "$cwd" ] || cwd=$(pwd)
 . "$(dirname -- "$0")/../lib/pin.sh"
 . "$(dirname -- "$0")/../lib/bounded.sh"
-cache=$(cache_dir)
+cache=$(cache_dir caliper)
 
 case $(uname -s) in
   Darwin | Linux) ;;
@@ -46,13 +46,13 @@ fi
 root=$cwd
 while [ ! -f "$root/$SETTINGS" ] && [ "$root" != / ]; do root=$(dirname -- "$root"); done
 uses=
-has_section "$root/$SETTINGS" && uses=yes
+[ -f "$root/$SETTINGS" ] && has_section caliper <"$root/$SETTINGS" && uses=yes
 if [ -n "$uses" ]; then
   if [ -n "$git" ] && [ "$(git -C "$root" config core.hooksPath)" != .githooks ]; then
     add "git does not run the repo's hooks, so commits go unchecked: run git config core.hooksPath .githooks in $root."
   fi
   # The pin, read as the plugin's caliper reads it.
-  pin=$(read_pin "$root/$SETTINGS")
+  pin=$(pin_of caliper <"$root/$SETTINGS")
   # A caliper ahead of the plugin's on the PATH runs whatever version it is: only one at another version than the
   # repo pins makes a command refuse.
   found=$(command -v caliper 2>/dev/null)

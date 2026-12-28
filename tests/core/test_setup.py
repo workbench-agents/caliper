@@ -105,22 +105,16 @@ REPO_TABLE = '[caliper.repo]\nowner = "octocat"\nproject = 7\n'
     [
         # The pin's value alone changes, wherever the section stands, with the rest of its line.
         (
-            f"[caliper]  # ours\nversion='1.0.0' # pin\n{REPO_TABLE}{OTHERS}",
-            f'[caliper]  # ours\nversion="1.2.3" # pin\n{REPO_TABLE}{OTHERS}',
+            f'[caliper]  # ours\nversion = "1.0.0" # pin\n{REPO_TABLE}{OTHERS}',
+            f'[caliper]  # ours\nversion = "1.2.3" # pin\n{REPO_TABLE}{OTHERS}',
         ),
-        (f'{OTHERS}{REPO_TABLE}["caliper"]\nversion = "1.0.0"', f'{OTHERS}{REPO_TABLE}["caliper"]\nversion = "1.2.3"'),
+        (f'{OTHERS}{REPO_TABLE}[caliper]\nversion = "1.0.0"', f'{OTHERS}{REPO_TABLE}[caliper]\nversion = "1.2.3"'),
         (
             f'{OTHERS}[caliper]\nversion = "1.0.0"\n[caliper.repo]\nowner = "o"\nproject = 1\n',
             f'{OTHERS}[caliper]\nversion = "1.2.3"\n[caliper.repo]\nowner = "o"\nproject = 1\n',
         ),
         # The section is there without a version.
         (f"[caliper]\n{REPO_TABLE}{OTHERS}", f'[caliper]\nversion = "1.2.3"\n{REPO_TABLE}{OTHERS}'),
-        # What looks like the section is inside a string.
-        (f"{NOTE}{OTHERS}{REPO_TABLE}", f"{NOTE}{OTHERS}{REPO_TABLE}\n{PIN_ADDED}"),
-        (
-            f'{NOTE}{OTHERS}{REPO_TABLE}[caliper]\nversion = "1.0.0"\n',
-            f'{NOTE}{OTHERS}{REPO_TABLE}[caliper]\nversion = "1.2.3"\n',
-        ),
         # There is none yet: it goes last.
         (f"{REPO_TABLE}{OTHERS}", f"{REPO_TABLE}{OTHERS}\n{PIN_ADDED}"),
         (f"{OTHERS}{REPO_TABLE}".rstrip("\n"), f"{OTHERS}{REPO_TABLE}\n{PIN_ADDED}"),
@@ -143,6 +137,10 @@ def test_only_the_pin_changes_in_a_file_other_tools_share(repo: Path, before: st
     [
         '[caliper]\n"version" = "1.0.0"\n' + REPO_TABLE + OTHERS,
         'caliper.version = "1.0.0"\n' + OTHERS + REPO_TABLE,
+        '["caliper"]\nversion = "1.0.0"\n' + REPO_TABLE + OTHERS,
+        # What looks like the section is inside a string, with and without a pin elsewhere.
+        NOTE + OTHERS + REPO_TABLE,
+        NOTE + OTHERS + REPO_TABLE + '[caliper]\nversion = "1.0.0"\n',
     ],
 )
 def test_a_file_whose_pin_it_cannot_place_is_refused_and_nothing_is_written(repo: Path, text: str) -> None:

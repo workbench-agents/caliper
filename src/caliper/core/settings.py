@@ -35,40 +35,19 @@ LOGIN = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?")  # a GitHub acco
 INT_MAX = 2**31 - 1  # GraphQL's Int
 VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
 
-# The [caliper] header, the start of the next table, and a version line, as they are in the file's text.
-HEADER = re.compile(r"""^[ \t]*\[[ \t]*["']?caliper["']?[ \t]*\][ \t]*(?:#[^\r\n]*)?(?=\r?$)""", re.MULTILINE)
+# The [caliper] header, the start of the next table, and the version line, in the one form the plugin's shell reads.
+HEADER = re.compile(r"^[ \t]*\[caliper\](?:[ \t][^\r\n]*)?(?=\r?$)", re.MULTILINE)
 TABLE = re.compile(r"^[ \t]*\[", re.MULTILINE)
-VERSION_LINE = re.compile(r"""^[ \t]*version[ \t]*=[ \t]*("[^"\r\n]*"|'[^'\r\n]*')""", re.MULTILINE)
-# What a header can be mistaken in: a string, a comment, or an array's brackets.
-TOKEN = re.compile(
-    r'''"""(?:\\.|[^\\])*?"{3,5}|\'{3}.*?\'{3,5}|"(?:\\.|[^"\\\r\n])*"|\'[^\'\r\n]*\'|#[^\r\n]*|[\[\]]''', re.DOTALL
-)
-
-
-def code_of(text: str) -> str:
-    """The text at the same length, with multi-line strings and what is within an array blanked: a line in them that
-    looks like a header is not one."""
-    out, depth = [], 0
-    at = 0
-    for m in TOKEN.finditer(text):
-        within = depth > 0
-        if m[0] == "[" and (within or text[text.rfind("\n", 0, m.start()) + 1 : m.start()].strip()):
-            depth += 1
-        elif m[0] == "]":
-            depth = max(0, depth - 1)
-        blank = within or m[0].startswith(('"""', "'''"))
-        out += [text[at : m.start()], re.sub(r"[^\r\n]", " ", m[0]) if blank else m[0]]
-        at = m.end()
-    return "".join([*out, text[at:]])
+VERSION_LINE = re.compile(r'^version = "([0-9]+\.[0-9]+\.[0-9]+)"', re.MULTILINE)
 
 
 def find_pin(text: str) -> tuple[re.Match[str] | None, re.Match[str] | None]:
-    """The [caliper] header and its version line, where the plugin's shell reads them."""
-    plain = code_of(text)
-    if (header := HEADER.search(plain)) is None:
+    """The [caliper] header and its version line, where the plugin's pin.sh reads them. Neither knows TOML, so a header
+    inside a string misleads both; what is read here is only trusted when tomllib reads the same."""
+    if (header := HEADER.search(text)) is None:
         return None, None
-    after = TABLE.search(plain, header.end())
-    return header, VERSION_LINE.search(plain, header.end(), after.start() if after else len(plain))
+    after = TABLE.search(text, header.end())
+    return header, VERSION_LINE.search(text, header.end(), after.start() if after else len(text))
 
 
 class SettingsError(RefusalError):
@@ -180,10 +159,10 @@ def load(cwd: Path) -> Settings:
     tables = {name: value for name, value in section.items() if name not in {"repo", "version"}}
     pin = parse_version(section["version"]) if "version" in section else None
     _, line = find_pin(text)
-    if pin is not None and (line is None or line[1][1:-1] != pin):
+    if pin is not None and (line is None or line[1] != pin):
         raise SettingsError(
             message=f"{path} sets [{SECTION}] version in a form the plugin cannot read.",
-            hint=f'Write [{SECTION}] on a line of its own, with version = "{pin}" on a line below it.',
+            hint=f'Write [{SECTION}] on a line of its own, and below it a line that starts version = "{pin}", just so.',
             field=f"{SECTION}.version",
         )
     return Settings(repo=parse_repo(section["repo"]), pin=pin, tables=tables)

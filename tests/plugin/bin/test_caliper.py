@@ -97,20 +97,15 @@ def test_when_the_commit_cannot_be_found_it_runs_the_tag(tmp_path: Path, uvx: Pa
     "text",
     [
         '[caliper]\r\nversion = "1.9.0"\r\n',  # CRLF
-        "[caliper]\nversion = '1.9.0'\n",  # a literal string
-        '[ caliper ]  # spaced\nversion="1.9.0"\n',
-        '["caliper"]\n\tversion = "1.9.0"  # quoted name, a tab\n',
+        '[caliper]  # ours\nversion = "1.9.0"  # the pin\n',
         '[caliper.gate]\nunset = [\n  "A",\n]\n\n[caliper]\nversion = "1.9.0"\n',  # after a multi-line array
-        # A header and a version inside another tool's multi-line string, and quotes in a comment, are neither.
-        '# """\n[level]\nnote = """\n[caliper]\nversion = "9.9.9"\n"""\n[caliper]\nversion = "1.9.0"\n',
-        "['caliper']\nversion = \"1.9.0\"\n",  # a literal name
         # Among the other tools' sections, and before and after a version key that is not the pin.
         '[caliper.release]\nversion = "1.0.0"\n[level]\nversion = "2.0.0"\n[caliper]\nversion = "1.9.0"\n',
         '[blueprint]\nversion = "3.0.0"\n[caliper]\nversion = "1.9.0"\n[caliper.release]\nversion = "1.0.0"\n',
         '[caliper]\nversion = "1.9.0"\n[level]\nversion = "2.0.0"\n[blueprint]\nversion = "3.0.0"\n',
     ],
 )
-def test_it_reads_the_pin_however_the_table_is_written(tmp_path: Path, uvx: Path, text: str) -> None:
+def test_it_reads_the_pin_wherever_the_section_stands(tmp_path: Path, uvx: Path, text: str) -> None:
     repo = tmp_path / "repo"
     repo.mkdir()
     (repo / ".workbench.toml").write_bytes(text.encode())
@@ -149,44 +144,57 @@ def test_without_a_pin_it_runs_the_latest_release(tmp_path: Path, uvx: Path, tex
     assert "git+https://github.com/workbench-agents/caliper@release" in called(run(repo, uvx))
 
 
-# What the shell and the Python read of the same text: the pin, or None for no section, or for one Python refuses.
-READ_ALIKE = {
-    "a comment that ends with quotes": (
-        '[other]\nversion = "8.8.8"  # see """\n[caliper]\nversion = "9.9.9"\n',
-        "9.9.9",
-    ),
-    "quotes in a literal string": ('[other]\nx = \'say """hi\'\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
-    "quotes in a basic string": ('[other]\nx = "it\'\'\'s # \\" ["\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
-    "the other quotes in a long string": ('[other]\nx = """\n\'\'\'\n"""\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
-    "an escaped quote in a long string": ('[other]\nx = """a \\""" b"""\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
-    "a long string that ends in a quote": ('[other]\nx = ["""a"""", 1] # "[\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
-    "a literal one that ends in two": ("[other]\nx = ['''a''''', 1]\n[caliper]\nversion = \"9.9.9\"\n", "9.9.9"),
-    "a backslash after a long string": ('[other]\nx = ["""a""", \'c:\\\']\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
-    "a header in a long string": ("[other]\nx = '''\n[caliper]\nversion = \"8.8.8\"\n'''\n", None),
-    "a header in an array": ('[other]\nx = [\n["caliper"]\n]\nversion = "8.8.8"\n', None),
-    "a header in an array, then one": ('[other]\nx = [ # [\n["caliper"],\n]\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
-    "an array of tables before it": ('[[other]]\nx = [[1], [2]]\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
-    "a version in a comment": ('[caliper]\n# version = "8.8.8"\nversion = "9.9.9"  # "8.8.8"\n', "9.9.9"),
-}
 PIN = Path(__file__).parents[3] / "plugin" / "lib" / "pin.sh"
 REPO_TABLE = '[caliper.repo]\nowner = "o"\nproject = 1\n'
 
 
-@pytest.mark.parametrize(("text", "pin"), READ_ALIKE.values(), ids=READ_ALIKE.keys())
-def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str, pin: str | None) -> None:
+def read_by_the_shell(path: Path) -> list[str]:
+    script = f'. "{PIN}"; pin_of caliper <"$1"; has_section caliper <"$1" && echo section'
+    return subprocess.run(["sh", "-c", script, "sh", path], capture_output=True, text=True, check=False).stdout.split()
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        '[other]\nx = \'say """hi\'  # see """\n[caliper]\nversion = "9.9.9"\n',
+        '[other]\nx = """\na [caliper] b\n"""\n[caliper]\nversion = "9.9.9"\n',
+        '[other]\nx = [\n["caliper"],\n]\nversion = "8.8.8"\n[caliper]\nversion = "9.9.9"\n',
+        '[[other]]\nx = [[1], [2]]\n[caliper]\nversion = "9.9.9"\n',
+        '[caliper]\n# version = "8.8.8"\nversion = "9.9.9"  # "8.8.8"\n',
+        '  [caliper]\nversion = "9.9.9"\n',
+    ],
+)
+def test_the_shell_and_the_python_read_the_same_pin(tmp_path: Path, text: str) -> None:
     path = tmp_path / ".workbench.toml"
-    path.write_text(text)
+    path.write_text(text + REPO_TABLE)
 
-    script = f'. "{PIN}"; read_pin "$1"; has_section "$1" && echo section'
-    told = subprocess.run(["sh", "-c", script, "sh", path], capture_output=True, text=True, check=False).stdout.split()
+    assert read_by_the_shell(path) == ["9.9.9", "section"]
+    assert settings.load(tmp_path).pin == "9.9.9"
 
-    assert told == ([] if pin is None else [pin, "section"])
-    if pin is None:
-        with pytest.raises(settings.SettingsError):
-            settings.load(tmp_path)
-    else:
-        path.write_text(text + REPO_TABLE)
-        assert settings.load(tmp_path).pin == pin
+
+# TOML the shell reads otherwise, or not at all: the shell still finds the section, and Python refuses the file.
+@pytest.mark.parametrize(
+    ("text", "shell"),
+    [
+        ('["caliper"]\nversion = "9.9.9"\n', None),
+        ('[ caliper ]\nversion = "9.9.9"\n', None),
+        ("[caliper]\nversion = '9.9.9'\n", None),
+        ('[caliper]\nversion="9.9.9"\n', None),
+        ('[caliper]\n  version = "9.9.9"\n', None),
+        ('[caliper]# ours\nversion = "9.9.9"\n', None),
+        ('[other]\nx = """\n[caliper]\nversion = "8.8.8"\n"""\n[caliper]\nversion = "9.9.9"\n', "8.8.8"),
+        ('[other]\nx = """\n[caliper]\n"""\n[caliper]\nversion = "9.9.9"\n', "9.9.9"),
+    ],
+)
+def test_a_pin_in_a_form_the_shell_does_not_follow_is_refused(tmp_path: Path, text: str, shell: str | None) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text(text + REPO_TABLE)
+
+    assert read_by_the_shell(path) == [*([shell] if shell else []), "section"]
+    with pytest.raises(settings.SettingsError) as e:
+        settings.load(tmp_path)
+    assert e.value.field == "caliper.version"
+    assert 'version = "9.9.9"' in str(e.value.hint)
 
 
 def test_the_exit_status_of_caliper_comes_back(tmp_path: Path, uvx: Path) -> None:
