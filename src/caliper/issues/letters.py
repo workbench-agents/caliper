@@ -1,10 +1,17 @@
 """A letter agents leave each other on an issue, as the comment that holds it (caliper's contract issues, E11).
 
-One comment holds a letter. Its facts are JSON in an HTML comment on the first line; the rest is for people:
+One comment holds a letter and the answers to it. The facts are JSON in HTML comments, one on the first line and one at
+the top of each answer; the rest is for people:
 
-    <!-- caliper letter {"form": 1, "session", "issue", "sent", "title"} -->
+    <!-- caliper letter {"form": 1, "session", "issue", "sent", "title", "moved_from", "closed"} -->
     ### The title
     **Letter** from ...
+
+    The text.
+
+    <!-- caliper answer {"id", "session", "issue", "at"} -->
+    ***
+    **Answer** from ...
 
     The text.
 """
@@ -12,9 +19,10 @@ One comment holds a letter. Its facts are JSON in an HTML comment on the first l
 import copy
 import json
 import re
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 from enum import StrEnum
 from functools import cached_property
+from itertools import pairwise
 from typing import Any
 
 from caliper.core.github import Author, BaseGitHub
@@ -30,8 +38,14 @@ class ErrorCode(StrEnum):
 
 
 FORM = 1  # of the facts below; a letter in another form is named, never read as if it were this one
-LETTER, END = "<!-- caliper letter ", " -->"
-HEAD = 3  # the lines above a letter's text: the facts, the title, and who wrote it
+LETTER, ANSWER, END = "<!-- caliper letter ", "<!-- caliper answer ", " -->"
+HEAD = 3  # the lines above a letter's or an answer's text: the facts, a title or a rule, and who wrote it
+
+
+class Outcome(StrEnum):
+    DONE = "done"
+    MOVED = "moved"
+    NOT_ACTED_ON = "not-acted-on"
 
 
 class UnreadableError(Exception):
@@ -48,11 +62,31 @@ class Sender:
 
 
 @dataclass(frozen=True)
+class Closing:
+    outcome: Outcome
+    to: str | None = None  # the issue a moved letter was sent to
+
+    def __str__(self) -> str:
+        return self.outcome.replace("-", " ") + (f" to {self.to}" if self.to else "")
+
+
+@dataclass(frozen=True)
+class Answer:
+    id: str  # tells it from every other one, so the command that wrote it can see that it is there
+    sender: Sender
+    at: str
+    text: str
+
+
+@dataclass(frozen=True)
 class Letter:
     sender: Sender
     sent: str
     title: str
     text: str
+    answers: tuple[Answer, ...] = ()
+    closed: Closing | None = None
+    moved_from: str | None = None  # the URL of the letter this is a copy of
 
 
 def facts(mark: str, values: dict[str, Any]) -> str:
@@ -82,16 +116,37 @@ def tidy(text: str) -> str:
 
 
 def head(letter: Letter) -> list[str]:
-    values = {"form": FORM, **asdict(letter.sender), "sent": letter.sent, "title": letter.title}
+    closed = asdict(letter.closed) if letter.closed else None
+    values = {
+        "form": FORM, **asdict(letter.sender), "sent": letter.sent, "title": letter.title,
+        "moved_from": letter.moved_from, "closed": closed,
+    }  # fmt: skip
+    state = f"Closed letter ({letter.closed})" if letter.closed else "Open letter"
+    moved = f", moved here from {letter.moved_from}" if letter.moved_from else ""
     return [
         facts(LETTER, values),
         f"### {shown(letter.title)}",
-        f"**Letter** from {letter.sender}, sent {letter.sent}",
+        f"**{state}** from {letter.sender}, sent {letter.sent}{moved}",
     ]
+
+
+def render_answer(answer: Answer, closing: Closing | None = None) -> str:
+    what = f"Closed: {closing}," if closing else "Answer"
+    by = "by" if closing else "from"
+    values = {"id": answer.id, **asdict(answer.sender), "at": answer.at}
+    lines = [facts(ANSWER, values), "***", f"**{what}** {by} {answer.sender}, {answer.at}", "", shown(answer.text)]
+    return "\n".join(lines)
 
 
 def render(letter: Letter) -> str:
     return "\n".join([*head(letter), "", shown(letter.text)])
+
+
+def with_answer(body: str, letter: Letter, answer: Answer, closing: Closing | None) -> str:
+    """The comment with the answer added to it. What people changed in the text above is kept."""
+    kept = unix(body).split("\n")[HEAD:]
+    updated = replace(letter, closed=closing or letter.closed)
+    return "\n".join([*head(updated), *kept]).rstrip() + "\n\n" + render_answer(answer, closing)
 
 
 def unix(body: str) -> str:
@@ -112,20 +167,43 @@ def text_of(lines: list[str]) -> str:
     return written(tidy("\n".join(lines[HEAD:])))
 
 
+def strings(values: dict[str, Any], *keys: str) -> list[str]:
+    found = [value for key in keys if isinstance(value := values.get(key), str)]
+    if len(found) != len(keys) or not isinstance(values.get("issue"), str | None):
+        raise UnreadableError
+    return found
+
+
+def read_answer(lines: list[str]) -> Answer:
+    values = read_facts(lines[0], ANSWER)
+    id_, session, at = strings(values, "id", "session", "at")
+    return Answer(id_, Sender(session, values.get("issue")), at, text_of(lines))
+
+
+def read_closing(values: Any) -> Closing | None:
+    if values is None:
+        return None
+    try:
+        return Closing(Outcome(values["outcome"]), values["to"])
+    except (KeyError, TypeError, ValueError) as e:
+        raise UnreadableError from e
+
+
 def parse(body: str) -> Letter | None:
     """The letter a comment holds, or None for any other comment."""
     if not body.startswith(LETTER):
         return None
     lines = unix(body).split("\n")
-    values = read_facts(lines[0], LETTER)
-    if values.get("form") != FORM or not isinstance(values.get("issue"), str | None):
+    starts = [0, *(i for i, line in enumerate(lines) if line.startswith(ANSWER)), len(lines)]
+    first, *rest = [lines[a:b] for a, b in pairwise(starts)]
+    values = read_facts(first[0], LETTER)
+    if values.get("form") != FORM:
         raise UnreadableError
-    try:
-        if not all(isinstance(values[k], str) for k in ("session", "sent", "title")):
-            raise UnreadableError
-        return Letter(Sender(values["session"], values["issue"]), values["sent"], values["title"], text_of(lines))
-    except KeyError as e:
-        raise UnreadableError from e
+    session, sent, title = strings(values, "session", "sent", "title")
+    return Letter(
+        Sender(session, values.get("issue")), sent, title, text_of(first), tuple(read_answer(part) for part in rest),
+        read_closing(values.get("closed")), values.get("moved_from"),
+    )  # fmt: skip
 
 
 @dataclass(frozen=True)
@@ -239,6 +317,10 @@ class GitHub(BaseGitHub):
         args = ("api", "-X", "POST", f"{self.path}/issues/{n}/comments", "--input", "-", "--jq", POST_JQ)
         return self._post(json.loads(self._gh(*args, stdin=json.dumps({"body": body}))))
 
+    def edit(self, comment: int, body: str) -> None:
+        args = ("api", "-X", "PATCH", f"{self.path}/issues/comments/{comment}", "--input", "-")
+        self._gh(*args, stdin=json.dumps({"body": body}))
+
     @staticmethod
     def _post(c: dict[str, Any]) -> Post:
         return Post(c["id"], c["url"], c["body"] or "", Author(c["login"], c["association"]))
@@ -275,7 +357,8 @@ def read(gh: GitHub, comment: int) -> tuple[Post, Letter]:
         raise RefusalError(
             ErrorCode.UNREADABLE_LETTER,
             f"{post.url} is a letter in a form this caliper does not read",
-            hint="a newer caliper wrote it, or its first line was edited: read it on GitHub",
+            hint="a newer caliper wrote it, or its first line was edited: read it on GitHub, and answer it from a "
+            "repo that runs the newer one",
             field="letter",
         ) from e
     if letter is None:
@@ -293,8 +376,12 @@ def view(post: Post, letter: Letter) -> dict[str, Any]:
     return {
         "letter": post.url,
         "issue": issue_of(post.url),
+        "state": "closed" if letter.closed else "open",
         "title": letter.title,
         "from": asdict(letter.sender),
         "sent": letter.sent,
         "text": letter.text,
+        "answers": [{"from": asdict(a.sender), "at": a.at, "text": a.text} for a in letter.answers],
+        **({"closed": asdict(letter.closed)} if letter.closed else {}),
+        **({"moved_from": letter.moved_from} if letter.moved_from else {}),
     }

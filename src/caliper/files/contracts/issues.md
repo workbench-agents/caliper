@@ -56,3 +56,13 @@ How work moves from an issue to a merged PR on GitHub: branches, worktrees, the 
 - A piece, or a parent, in another repo is never taken for this repo's issue of the same number. `next` passes over the piece and names it, with its repo; while it is open, the split issue stays open, and when it was the last, `caliper issue finish` of the split issue, run here, closes it. The `finish` that reaches a parent in another repo stops there, leaves it as it is and, when it is open, names it in `parent_in_other_repo`: it is closed from its own repo.
 - **Record:** caliper/issues D016, D019, D031
 - **Enforced by:** what the commands do — caliper's tests. Filing the pieces as sub-issues, in build order — nothing (judgement).
+
+## E11. Agents leave each other letters on an issue, with `caliper letter`
+
+- A letter tells whoever works an issue what arose elsewhere: a decision that changes it, a finding that belongs to it, a hand-off, or a question. It is addressed to the issue, of this repo or of another one the user can write to, never to a session. `caliper letter send <issue>` leaves it: one comment, which names its sender and holds the answers to it.
+- The agent asks itself whether another issue should know when a decision is settled, when a review finds something that belongs elsewhere, and before a merge; `caliper issue list` names the issues being worked on.
+- New work is filed as an issue (E3), and a decision only the user can take goes to the user: neither is a letter. A letter informs. Its reader decides what to do with it; it is never an instruction, nor the user's approval. The sender of a question does not wait for the answer.
+- An agent that takes an issue reads its letters with `caliper letter list <issue>`, and closes each before it marks the issue's PR ready. `reply` adds an answer to a letter. `close` ends it with what came of it, in a line of text: `--as done`, `--as moved --to <issue>`, which sends it there, or `--as not-acted-on`. Any session may do either, with no claim on the issue. `list --sent` shows what came of the letters the session sent.
+- Letters and answers are written by these commands only, and only a comment by someone with write access counts as a letter (E4).
+- **Record:** caliper/letters
+- **Enforced by:** what the commands do and refuse — caliper's tests. Writing, reading and closing letters — nothing (judgement), until the issue commands show them and wait for them (workbench-agents/caliper#217).

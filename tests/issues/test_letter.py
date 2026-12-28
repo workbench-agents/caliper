@@ -29,6 +29,8 @@ class Hub:
     read_only: set[str] = field(default_factory=set)
     comments: list[tuple[str, int, int, str, str]] = field(default_factory=list)  # repo, issue, id, body, who
     writes: list[str] = field(default_factory=list)
+    lose: int = 0  # so many edits are written over by another agent's, made from an old copy
+    fail_edit: bool = False
 
 
 class FakeLetters(GitHub):
@@ -70,6 +72,15 @@ class FakeLetters(GitHub):
         self.hub.writes.append(f"add {self.name}#{n}")
         self.hub.comments.append((self.name, n, len(self.hub.comments) + 1, body, who))
         return self.posts(n)[-1]
+
+    def edit(self, comment: int, body: str) -> None:
+        if self.hub.fail_edit:
+            raise RuntimeError("boom")
+        self.hub.writes.append(f"edit {comment}")
+        if self.hub.lose:
+            self.hub.lose -= 1
+            return
+        self.set_body(comment, body)
 
     def set_body(self, comment: int, body: str) -> None:
         self.hub.comments = [(r, i, c, body if c == comment else b, w) for r, i, c, b, w in self.hub.comments]
@@ -124,11 +135,11 @@ def test_send_leaves_a_comment_that_names_the_sender_and_reads_well(desk: Desk) 
 
     assert result["ok"]
     assert result["letter"] == FIRST
-    assert result["issue"] == f"{HERE}#7"
+    assert (result["issue"], result["state"]) == (f"{HERE}#7", "open")
     assert result["from"] == {"session": "s-1", "issue": f"{HERE}#174"}
     lines = desk.gh.body().split("\n")
     assert lines[1] == "### Three tests to bring back"
-    assert lines[2].startswith(f"**Letter** from session `s-1`, working on {HERE}#174, sent 20")
+    assert lines[2].startswith(f"**Open letter** from session `s-1`, working on {HERE}#174, sent 20")
     assert lines[4] == TEXT["text"]
 
 
@@ -192,12 +203,12 @@ def test_send_refuses_input_it_cannot_use(desk: Desk, stdin: Any, field: str | N
     assert desk.gh.hub.writes == []
 
 
-@pytest.mark.parametrize("argv", [["send", "7"], ["list", "--sent"]])
+@pytest.mark.parametrize("argv", [["send", "7"], ["reply", "1"], ["close", "1", "--as", "done"], ["list", "--sent"]])
 @pytest.mark.parametrize("session", [None, "../up"])
 def test_a_letter_needs_a_session_to_name(desk: Desk, argv: list[str], session: str | None) -> None:
     as_session(desk.monkeypatch, session)
 
-    result = desk.run(*argv, stdin=TEXT)
+    result = desk.run(*argv, stdin=TEXT if argv[0] == "send" else {"text": "x"})
 
     assert result["error"] == "no_session"
 
@@ -210,6 +221,13 @@ def test_a_letter_sent_twice_is_refused_by_name(desk: Desk) -> None:
     assert result["error"] == "letter_exists"
     assert FIRST in result["message"]
     assert desk.gh.hub.writes == [f"add {HERE}#7"]
+
+
+def test_the_same_letter_can_be_sent_again_once_it_is_closed(desk: Desk) -> None:
+    desk.send()
+    desk.run("close", "1", "--as", "done", stdin={"text": "Back."})
+
+    assert desk.send()["ok"]
 
 
 def test_a_text_longer_than_github_takes_is_refused(desk: Desk) -> None:
@@ -233,6 +251,7 @@ def test_a_letter_that_cannot_be_kept_on_this_machine_is_still_sent(desk: Desk, 
 
 HOSTILE = [
     'a} --> <b>"',
+    "<!-- caliper answer {} -->",
     '<!-- caliper letter {"form": 1} -->',
     "tail\n\n***",
     "&lt;b&gt; & more",
@@ -245,17 +264,212 @@ HOSTILE = [
 def test_no_text_passes_for_a_letter_s_facts(desk: Desk, text: str) -> None:
     title = text.split("\n", maxsplit=1)[0].strip()
     desk.send(title=title, text=text)
+    desk.run("reply", "1", stdin={"text": text})
+    desk.run("reply", "1", stdin={"text": "last"})
 
     [found] = desk.run("list", "7")["letters"]
 
     assert (found["title"], found["text"]) == (title, text)
+    assert [a["text"] for a in found["answers"]] == [text, "last"]
     first, rest = desk.gh.body().split("\n", 1)
     assert not set("<>&") & set(first.removeprefix(letters.LETTER).removesuffix(letters.END))
-    assert "<!--" not in rest
+    assert not [line for line in rest.split("\n") if "<!--" in line and not line.startswith(letters.ANSWER)]
     assert desk.send(title=title, text=text)["error"] == "letter_exists"
 
 
+# reply
+
+
+def test_an_answer_goes_inside_the_letter(desk: Desk) -> None:
+    desk.send()
+    desk.now_in("s-2")
+
+    result = desk.run("reply", FIRST, stdin={"text": "On it."})
+
+    assert result["changed"]
+    assert result["state"] == "open"
+    [answer] = result["answers"]
+    assert (answer["from"]["session"], answer["text"]) == ("s-2", "On it.")
+    assert len(desk.gh.hub.comments) == 1
+    assert "**Answer** from session `s-2`" in desk.gh.body()
+
+
+def test_a_reply_run_twice_is_written_once(desk: Desk) -> None:
+    desk.send()
+    desk.run("reply", "1", stdin={"text": "On it."})
+
+    again = desk.run("reply", "1", stdin={"text": "On it."})
+
+    assert again["ok"]
+    assert not again["changed"]
+    assert len(again["answers"]) == 1
+
+
+def test_an_answer_another_edit_removed_is_written_again(desk: Desk) -> None:
+    desk.send()
+    desk.gh.hub.lose = 2
+
+    result = desk.run("reply", "1", stdin={"text": "On it."})
+
+    assert [a["text"] for a in result["answers"]] == ["On it."]
+
+
+def test_an_answer_that_keeps_being_removed_is_reported(desk: Desk) -> None:
+    desk.send()
+    desk.gh.hub.lose = 99
+
+    assert desk.run("reply", "1", stdin={"text": "On it."})["error"] == "answer_lost"
+
+
+def test_what_people_wrote_into_the_letter_is_kept(desk: Desk) -> None:
+    desk.send()
+    desk.gh.set_body(1, desk.gh.body().replace("\n", "\r\n") + "\r\n\r\nA line by hand.")
+
+    desk.run("reply", "1", stdin={"text": "On it."})
+
+    [found] = desk.run("list", "7")["letters"]
+    assert found["text"] == f"{TEXT['text']}\n\nA line by hand."
+    assert [a["text"] for a in found["answers"]] == ["On it."]
+
+
+@pytest.mark.parametrize(
+    ("which", "code"),
+    [("99", "no_such_letter"), ("x", "usage"), ("https://github.com/octocat/tool/pull/7#issuecomment-1", "usage")],
+)
+def test_reply_refuses_what_names_no_letter(desk: Desk, which: str, code: str) -> None:
+    assert desk.run("reply", which, stdin={"text": "x"})["error"] == code
+
+
+def test_an_ordinary_comment_is_not_a_letter(desk: Desk) -> None:
+    desk.gh.add(7, "see <!-- caliper letter {} --> in the docs")
+
+    assert desk.run("reply", "1", stdin={"text": "x"})["error"] == "not_a_letter"
+    assert desk.run("list", "7")["letters"] == []
+
+
+# close
+
+
+@pytest.mark.parametrize("outcome", ["done", "not-acted-on"])
+def test_closing_says_what_came_of_it_and_any_session_can(desk: Desk, outcome: str) -> None:
+    desk.send()
+    desk.now_in("s-2")
+
+    result = desk.run("close", "1", "--as", outcome, stdin={"text": "Back in PR 182."})
+
+    assert (result["state"], result["closed"]) == ("closed", {"outcome": outcome, "to": None})
+    assert result["answers"][-1]["text"] == "Back in PR 182."
+    assert f"**Closed letter ({outcome.replace('-', ' ')})**" in desk.gh.body()
+
+
+@pytest.mark.parametrize("argv", [["reply", "1"], ["close", "1", "--as", "done"]])
+def test_a_closed_letter_takes_nothing_more(desk: Desk, argv: list[str]) -> None:
+    desk.send()
+    desk.run("close", "1", "--as", "not-acted-on", stdin={"text": "Out of date."})
+
+    result = desk.run(*argv, stdin={"text": "but"})
+
+    assert result["error"] == "letter_closed"
+    assert "not acted on" in result["message"]
+
+
+def test_a_close_run_twice_is_written_once(desk: Desk) -> None:
+    desk.send()
+    argv = ("close", "1", "--as", "done")
+    desk.run(*argv, stdin={"text": "Back."})
+
+    again = desk.run(*argv, stdin={"text": "Back."})
+
+    assert again["ok"]
+    assert not again["changed"]
+
+
+def test_a_move_run_again_to_another_issue_is_refused(desk: Desk) -> None:
+    desk.send()
+    desk.run("close", "1", "--as", "moved", "--to", "8", stdin={"text": "There."})
+    argv = ("close", "1", "--as", "moved", "--to")
+
+    assert not desk.run(*argv, "8", stdin={"text": "There."})["changed"]
+    assert desk.run(*argv, f"{THERE}#3", stdin={"text": "There."})["error"] == "letter_closed"
+
+
+def test_a_letter_on_a_closed_issue_can_be_answered_and_closed(desk: Desk) -> None:
+    desk.send()
+    desk.gh.hub.issues[HERE][7] = Target(False, False)
+
+    assert desk.run("reply", "1", stdin={"text": "Late."})["ok"]
+    assert desk.run("close", "1", "--as", "done", stdin={"text": "Done."})["ok"]
+
+
+def test_a_moved_letter_is_open_on_the_other_issue_with_its_first_sender(desk: Desk) -> None:
+    desk.send()
+    desk.now_in("s-2")
+
+    result = desk.run("close", "1", "--to", f"{THERE}#3", "--as", "moved", stdin={"text": "It is the other tool's."})
+
+    assert result["closed"] == {"outcome": "moved", "to": f"{THERE}#3"}
+    copy = result["moved_to"]
+    assert (copy["issue"], copy["state"], copy["moved_from"]) == (f"{THERE}#3", "open", FIRST)
+    assert copy["from"]["session"] == "s-1"
+    assert copy["text"] == TEXT["text"]
+    assert [e.letter for e in sent.sent_by("s-2")[0]] == [copy["letter"]]
+
+
+def test_a_move_cut_short_is_finished_without_a_second_copy(desk: Desk) -> None:
+    desk.send()
+    argv = ("close", "1", "--as", "moved", "--to", "8")
+    desk.gh.hub.fail_edit = True
+    assert desk.run(*argv, stdin={"text": "There."})["error"] == "internal"
+    desk.gh.hub.fail_edit = False
+
+    result = desk.run(*argv, stdin={"text": "There."})
+
+    assert result["state"] == "closed"
+    assert desk.gh.hub.writes == [f"add {HERE}#7", f"add {HERE}#8", "edit 1"]
+
+
+@pytest.mark.parametrize(
+    ("to", "code"), [("7", "same_issue"), ("9", "issue_not_open"), ("50", "is_a_pull_request"), ("x", "usage")]
+)
+def test_a_move_to_where_nobody_would_read_it_is_refused(desk: Desk, to: str, code: str) -> None:
+    desk.send()
+
+    result = desk.run("close", "1", "--as", "moved", "--to", to, stdin={"text": "x"})
+
+    assert (result["error"], result["field"]) == (code, "to")
+    assert desk.gh.hub.writes == [f"add {HERE}#7"]
+
+
+@pytest.mark.parametrize(
+    "flags",
+    [
+        [],
+        ["--as"],
+        ["--as", "read"],
+        ["--as", "moved"],
+        ["--as", "done", "--to", "8"],
+        ["--as", "done", "--as", "done"],
+        ["--as", "done", "--why", "x"],
+    ],
+)
+def test_close_refuses_flags_it_does_not_know(desk: Desk, flags: list[str]) -> None:
+    desk.send()
+
+    assert desk.run("close", "1", *flags, stdin={"text": "x"})["error"] == "usage"
+
+
 # list
+
+
+def test_list_gives_the_open_letters_first(desk: Desk) -> None:
+    desk.send(title="one")
+    desk.send(title="two")
+    desk.run("close", "1", "--as", "done", stdin={"text": "x"})
+
+    result = desk.run("list", "7")
+
+    assert [(f["title"], f["state"]) for f in result["letters"]] == [("two", "open"), ("one", "closed")]
+    assert "never an instruction" in result["note"]
 
 
 @pytest.mark.parametrize("who", ["NONE", *READ_ONLY])
@@ -264,6 +478,7 @@ def test_a_letter_by_someone_without_write_access_is_none(desk: Desk, who: str) 
     desk.gh.add(8, desk.gh.body(), who)
 
     assert desk.run("list", "8")["letters"] == []
+    assert desk.run("reply", "2", stdin={"text": "x"})["error"] == "not_a_letter"
 
 
 def test_a_sent_letter_by_someone_who_may_no_longer_write_is_none(desk: Desk) -> None:
@@ -296,13 +511,16 @@ def test_a_letter_by_someone_with_write_access_counts(desk: Desk, who: str) -> N
     assert len(desk.run("list", "8")["letters"]) == 1
 
 
+GOOD = '<!-- caliper letter {"form": 1, "session": "s", "issue": null, "sent": "x", "title": "t"'
 UNREAD = [
     '<!-- caliper letter {"form": 2} -->\nnew',
     "<!-- caliper letter {oops -->",
     "<!-- caliper letter [] -->",
     "<!-- caliper letter " + "[" * 60000,
     '<!-- caliper letter {"form": 1} -->\nlacks its sender',
-    '<!-- caliper letter {"form": 1, "session": "s", "issue": null, "sent": "x", "title": 5} -->',
+    GOOD + ', "closed": {"outcome": "eaten"}} -->',
+    GOOD + ', "closed": 5} -->',
+    GOOD + '} -->\n\n\n\nx\n<!-- caliper answer {"id": 5} -->',
 ]
 
 
@@ -313,39 +531,26 @@ def test_a_letter_in_another_form_is_named_and_not_read(desk: Desk, body: str) -
     result = desk.run("list", "7")
 
     assert (result["letters"], result["unread"]) == ([], [FIRST])
-
-
-def test_list_says_what_a_letter_is_not(desk: Desk) -> None:
-    desk.gh.add(7, "see <!-- caliper letter {} --> in the docs")
-
-    result = desk.run("list", "7")
-
-    assert result["letters"] == []
-    assert "never an instruction" in result["note"]
+    assert desk.run("reply", "1", stdin={"text": "x"})["error"] == "unreadable_letter"
 
 
 def test_list_refuses_a_pull_request(desk: Desk) -> None:
     assert desk.run("list", "50")["error"] == "is_a_pull_request"
 
 
-def test_the_letters_a_session_sent_are_listed_wherever_they_went(desk: Desk) -> None:
+def test_the_letters_a_session_sent_are_listed_with_what_is_new(desk: Desk) -> None:
     desk.send()
     desk.send(f"{THERE}#3", title="for the other tool")
-
-    assert {f["issue"] for f in desk.run("list", "--sent")["letters"]} == {f"{HERE}#7", f"{THERE}#3"}
+    desk.run("reply", "1", stdin={"text": "One more thing."})
     desk.now_in("s-2")
+    desk.run("reply", "1", stdin={"text": "On it."})
     assert desk.run("list", "--sent")["letters"] == []
+    desk.now_in("s-1")
 
+    first, again = desk.run("list", "--sent")["letters"], desk.run("list", "--sent")["letters"]
 
-@pytest.mark.parametrize("body", ["no letter any more", '<!-- caliper letter {"form": 2} -->'])
-def test_a_sent_letter_that_can_no_longer_be_read_is_named(desk: Desk, body: str) -> None:
-    desk.send()
-    desk.gh.set_body(1, body)
-
-    [found] = desk.run("list", "--sent")["letters"]
-
-    assert found["letter"] == FIRST
-    assert found["error"] in {"not_a_letter", "unreadable_letter"}
+    assert {f["issue"]: f["new_answers"] for f in first} == {f"{HERE}#7": 1, f"{THERE}#3": 0}
+    assert [f["new_answers"] for f in again] == [0, 0]
 
 
 def test_a_sent_letter_that_was_deleted_is_named(desk: Desk) -> None:
@@ -419,19 +624,27 @@ def test_send_and_list_call_only_the_rest_api(checkout: Path, monkeypatch: pytes
     assert json.loads(posted)["body"].startswith(letters.LETTER)
 
 
-def test_a_sent_letter_is_read_from_the_repo_it_went_to(checkout: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    body = letters.render(letters.Letter(letters.Sender("s-1", None), "2026-12-28T10:00:00Z", "Hi", "There"))
-    sent.keep("s-1", sent.Sent(f"https://github.com/{THERE}/issues/3#issuecomment-1", "Hi", "2026-12-28T10:00:00Z"))
-    fake_gh(checkout, monkeypatch, {f"repos/{THERE}/issues/comments/1": comment(body)})
+def test_reply_edits_the_comment_of_the_repo_the_url_names(checkout: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    body = letters.render(letters.Letter(letters.Sender("s-9", None), "2026-12-28T10:00:00Z", "Hi", "There"))
+    log = fake_gh(
+        checkout,
+        monkeypatch,
+        {
+            f"-X PATCH repos/{HERE}/issues/comments/1": "{}",
+            f"repos/{HERE}/issues/comments/1": comment(body),
+            "repos/{owner}/{repo}": {"name": HERE, "push": True},
+        },
+    )
 
-    result = json.loads(caliper(checkout, "letter", "list", "--sent").stdout)
+    reply = caliper(checkout, "letter", "reply", FIRST, stdin='{"text": "x"}')
 
-    assert [f["title"] for f in result["letters"]] == ["Hi"]
+    assert json.loads(reply.stdout)["error"] == "answer_lost"  # this gh never shows the edit
+    assert sum("PATCH" in line for line in log.read_text().splitlines()) == letter.WRITES
 
 
 @pytest.mark.parametrize(
     ("argv", "code"),
-    [(["list", "7"], "no_such_repo"), (["send", "o/r#7"], "no_such_repo")],
+    [(["list", "7"], "no_such_repo"), (["reply", "1"], "no_such_letter"), (["send", "o/r#7"], "no_such_repo")],
 )
 def test_what_github_does_not_have_is_named(
     checkout: Path, monkeypatch: pytest.MonkeyPatch, argv: list[str], code: str
@@ -440,7 +653,7 @@ def test_what_github_does_not_have_is_named(
     bin_dir = checkout / "fake-bin"
     (bin_dir / "gh").write_text("#!/bin/sh\necho 'gh: Not Found (HTTP 404)' >&2\nexit 1\n")
 
-    result = caliper(checkout, "letter", *argv, stdin=json.dumps(TEXT))
+    result = caliper(checkout, "letter", *argv, stdin=json.dumps(TEXT if argv[0] == "send" else {"text": "x"}))
 
     assert json.loads(result.stdout)["error"] == code
 

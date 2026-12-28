@@ -1,13 +1,13 @@
 """The letters each session sent, kept on this machine (caliper's contract issues, E11).
 
 A file for each letter, under the session's folder, so that two commands of one session never write the same file at
-once.
+once. It says how many of the letter's answers the session was shown.
 """
 
 import json
 import os
 import tempfile
-from dataclasses import asdict, dataclass, fields
+from dataclasses import asdict, dataclass, fields, replace
 from pathlib import Path
 
 
@@ -16,6 +16,7 @@ class Sent:
     letter: str  # its URL
     title: str
     sent: str
+    shown: int = 0
 
 
 def folder(session: str) -> Path:
@@ -52,3 +53,8 @@ def sent_by(session: str) -> tuple[list[Sent], list[str]]:
     found = {path: read(path) for path in sorted(folder(session).glob("*.json"))}
     entries = [entry for entry in found.values() if entry is not None]
     return sorted(entries, key=lambda e: e.sent), [str(path) for path, entry in found.items() if entry is None]
+
+
+def mark_shown(session: str, entry: Sent, answers: int) -> None:
+    if answers != entry.shown:
+        keep(session, replace(entry, shown=answers))
