@@ -252,7 +252,27 @@ def test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_m
     assert "caliper issue start <n> <slug>" in context
     assert "uvx --from git+https://github.com/workbench-agents/caliper@caliper--v0.10.0 caliper repo setup" in context
     assert "chore: runs on caliper 0.10.0" in context
-    assert "https://github.com/workbench-agents/caliper/releases/tag/caliper--v0.10.0" in context
+
+
+def test_the_agent_is_told_to_read_the_notes_of_each_release_past_the_pin_before_the_move(
+    bin_dir: Path, repo: Path
+) -> None:
+    reply = run(bin_dir, repo, None, FAKE_TAGS="0.10.0 0.1.0 0.2.1 0.2.0 0.3.0")
+
+    assert reply is not None
+    context = reply["hookSpecificOutput"]["additionalContext"]
+    assert "each release the repo moves past, in this order: 0.2.1, 0.3.0, 0.10.0. " in context
+    assert "gh release view caliper--v<version> --repo workbench-agents/caliper" in context
+    assert 'A section "Upgrading" says what the repo must change by hand' in context
+    assert context.index("gh release view") < context.index("caliper repo setup")
+
+
+@pytest.mark.parametrize(("tags", "past"), [("1.0.0", "1.0.0"), ("0.1.9 0.2.0 0.2.10 1.0.0", "0.2.10, 1.0.0")])
+def test_the_releases_past_the_pin_are_compared_as_numbers(bin_dir: Path, repo: Path, tags: str, past: str) -> None:
+    reply = run(bin_dir, repo, None, FAKE_TAGS=tags)
+
+    assert reply is not None
+    assert f"in this order: {past}. " in reply["hookSpecificOutput"]["additionalContext"]
 
 
 @pytest.mark.parametrize("tags", ["", "0.1.0 0.2.0", "0.1.9"])
@@ -274,8 +294,7 @@ def test_offline_it_says_nothing_and_asks_again_only_the_next_day(bin_dir: Path,
 
 def test_a_failed_ask_keeps_the_version_known_before_it(bin_dir: Path, repo: Path) -> None:
     run(bin_dir, repo, FAKE_TAGS="0.3.0")
-    latest = bin_dir.parent / ".cache" / "caliper" / "latest"
-    os.utime(latest, (0, 0))
+    os.utime(bin_dir.parent / ".cache" / "caliper" / "releases", (0, 0))
 
     assert "caliper: 0.3.0 is out" in note(run(bin_dir, repo, FAKE_OFFLINE="1"))
     assert "caliper: 0.3.0 is out" in note(run(bin_dir, repo, FAKE_OFFLINE="1"))
@@ -291,7 +310,7 @@ def test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only(bin
 
     assert run(bin_dir, repo, FAKE_HANG="1") is None
     assert time.monotonic() - started < 8
-    assert cached(bin_dir) == ["latest", "scope-ok"]  # as below, checked here so only one test waits
+    assert cached(bin_dir) == ["releases", "scope-ok"]  # as below, checked here so only one test waits
 
 
 def test_with_every_ask_hanging_the_hook_still_prints_its_other_notes(bin_dir: Path, repo: Path) -> None:
@@ -336,7 +355,7 @@ def test_a_problem_and_a_newer_release_make_one_note(bin_dir: Path, repo: Path) 
 def test_the_ask_leaves_only_its_answer_in_the_cache(bin_dir: Path, repo: Path, env: dict[str, str]) -> None:
     run(bin_dir, repo, None, **env)
 
-    assert cached(bin_dir) == ["latest", "scope-ok"]
+    assert cached(bin_dir) == ["releases", "scope-ok"]
 
 
 @pytest.mark.parametrize("tags", ["1..", "..", "1.2", "v1.2.3"])
@@ -347,7 +366,7 @@ def test_a_tag_that_is_not_a_version_is_passed_over(bin_dir: Path, repo: Path, t
 def test_a_cached_line_that_is_not_a_version_is_not_shown(bin_dir: Path, repo: Path) -> None:
     cache = bin_dir.parent / ".cache" / "caliper"
     cache.mkdir(parents=True)
-    (cache / "latest").write_text('9.9.9" evil\n')
+    (cache / "releases").write_text('9.9.9" evil\n')
 
     assert run(bin_dir, repo) is None
     assert asks(bin_dir) == 0

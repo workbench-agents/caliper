@@ -82,25 +82,30 @@ if [ -n "$uses" ]; then
   fi
 fi
 
-# The newest release, from the tags of caliper's repo: git, not the GitHub API, so it spends no API budget. Asked at
-# most once a day, failed or not, so a slow or missing network never holds the session; a failed ask keeps the version
-# cached before it.
+# The releases, from the tags of caliper's repo, one a line, the newest last: git, not the GitHub API, so it spends no API budget. Asked at
+# most once a day, failed or not, so a slow or missing network never holds the session; a failed ask keeps the
+# releases cached before it.
 if [ -n "$uses" ] && [ -n "$git" ] && [ -n "$pin" ]; then
-  if [ -z "$hung" ] && [ -z "$(find "$cache/latest" -mtime -1 2>/dev/null)" ] && mkdir -p "$cache" 2>/dev/null && [ -w "$cache" ]; then
+  if [ -z "$hung" ] && [ -z "$(find "$cache/releases" -mtime -1 2>/dev/null)" ] && mkdir -p "$cache" 2>/dev/null && [ -w "$cache" ]; then
     tags=$(bounded "$ASK_SECONDS" env GIT_TERMINAL_PROMPT=0 GIT_SSH_COMMAND='ssh -oBatchMode=yes' \
       git ls-remote --tags "$SOURCE_URL" 'caliper--v*' 2>/dev/null) || tags=
-    newest=$(printf '%s\n' "$tags" | sed -n 's|.*refs/tags/caliper--v\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)$|\1|p' |
-      sort -t . -k 1,1n -k 2,2n -k 3,3n | tail -n 1)
+    found=$(printf '%s\n' "$tags" | sed -n 's|.*refs/tags/caliper--v\([0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)$|\1|p' |
+      sort -t . -k 1,1n -k 2,2n -k 3,3n)
     # A write that fails is let be (a file the user cannot write): touch, not a redirection on ':', whose failure
     # would end the shell. A folder that cannot be written is never asked from, so it cannot ask every session.
-    if [ -n "$newest" ]; then
-      { printf '%s\n' "$newest" >"$cache/latest"; } 2>/dev/null
+    if [ -n "$found" ]; then
+      { printf '%s\n' "$found" >"$cache/releases"; } 2>/dev/null
     else
-      { touch "$cache/latest"; } 2>/dev/null
+      { touch "$cache/releases"; } 2>/dev/null
     fi
   fi
-  latest=$(head -n 1 "$cache/latest" 2>/dev/null | sed -n '/^[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*$/p')
-  if [ -n "$latest" ] && older "$pin" "$latest"; then
+  # Those newer than the pin, oldest first: the repo moves past each of them.
+  newer=$(sed -n '/^[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*$/p' "$cache/releases" 2>/dev/null | awk -v pin="$pin" -F . '
+    BEGIN { split(pin, p, ".") }
+    $1 + 0 > p[1] + 0 || $1 + 0 == p[1] + 0 && ($2 + 0 > p[2] + 0 || $2 + 0 == p[2] + 0 && $3 + 0 > p[3] + 0)')
+  if [ -n "$newer" ]; then
+    latest=$(printf '%s\n' "$newer" | tail -n 1)
+    between=$(printf '%s\n' "$newer" | awk 'NR > 1 { printf ", " } { printf "%s", $0 }')
     update="$latest is out, and this repo pins $pin: ask Claude to move the repo to it, in a PR of its own."
   fi
 fi
@@ -122,9 +127,10 @@ if [ -n "$update" ]; then
 }caliper: $update
 The user was shown this note when the session started. Moving to $latest rewrites the files caliper wrote into the repo and changes the contracts the plugin loads into its sessions, so when is the user's to decide: tell them once, where it fits, and do not set aside the task this session was started for, nor start the move unasked. When they say to move, that covers the issue, the commit, the push and the PR below; in the repo's main checkout:
 1. File a chore issue for it, as the repo's contracts say, and start it: caliper issue start <n> <slug>.
-2. In its worktree: uvx --from git+$SOURCE_URL@caliper--v$latest caliper repo setup
-3. Read git diff. Most files change only their first line, which names the caliper that wrote them, and the commit caliper runs at; read past those to the rest. The contracts are not in the diff: read what changed in them, under src/caliper/files/contracts, at $SOURCE_URL/compare/caliper--v$pin...caliper--v$latest (setup's reply names it as changes), and the release notes ($SOURCE_URL/releases/tag/caliper--v$latest). Tell the user what the new version changes in the rules.
-4. Commit it all as chore: runs on caliper $latest, push, and open its PR as the repo's contracts say. Quote each changed rule in the PR's body, with the link: the user approves the rules' wording there."
+2. Before you run anything of the new version, read the notes of each release the repo moves past, in this order: $between. For each: gh release view caliper--v<version> --repo ${SOURCE_URL#https://github.com/}. A section \"Upgrading\" says what the repo must change by hand for that release: do all of them, oldest first, in this PR.
+3. In its worktree: uvx --from git+$SOURCE_URL@caliper--v$latest caliper repo setup
+4. Read git diff. Most files change only their first line, which names the caliper that wrote them, and the commit caliper runs at; read past those to the rest. The contracts are not in the diff: read what changed in them, under src/caliper/files/contracts, at $SOURCE_URL/compare/caliper--v$pin...caliper--v$latest (setup's reply names it as changes). Tell the user what the new version changes in the rules.
+5. Commit it all as chore: runs on caliper $latest, push, and open its PR as the repo's contracts say. Quote each changed rule in the PR's body, with the link: the user approves the rules' wording there."
 fi
 printf '{"systemMessage": "%s", "hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": "%s"}}\n' \
   "$(json "$message")" "$(json "$context")"

@@ -40,7 +40,7 @@ The repo must be a git repo with a GitHub remote, a GitHub Project of the accoun
 
 ## Move to another version
 
-Run that version's setup, in a PR of its own, and commit what it changed:
+Read the [notes](https://github.com/workbench-agents/caliper/releases) of each release after the one you pin: a section "Upgrading" says what to change by hand. Then run the new version's setup, in a PR of its own, and commit what it changed:
 
 ```
 uvx --from git+https://github.com/workbench-agents/caliper@caliper--v<version> caliper repo setup
