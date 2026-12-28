@@ -56,9 +56,9 @@
     {
       "file": "tests/test_cli.py",
       "start": 51,
-      "end": 87,
-      "name": "a command goes to its piece",
-      "fingerprint": "a8e9f7fd13729aec"
+      "end": 88,
+      "name": "test_a_command_goes_to_its_piece",
+      "fingerprint": "8aa3837a085cffcc"
     }
   ],
   "references": {}

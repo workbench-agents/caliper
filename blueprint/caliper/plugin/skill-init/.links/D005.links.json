@@ -69,8 +69,8 @@
       "file": "plugin/skills/init/SKILL.md",
       "start": 56,
       "end": 60,
-      "name": "8 in order: labels, merges, Actions policy",
-      "fingerprint": "dcb810ae0ff90245"
+      "name": "8 in order: labels, merges (squash and its title), Actions policy",
+      "fingerprint": "0ae0d78101c76867"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
