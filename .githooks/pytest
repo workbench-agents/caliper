@@ -1,5 +1,5 @@
 #!/bin/sh
-# caliper 0.14.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# caliper 0.14.1 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
 # The tests, as the check `tests` runs them in CI (caliper's contract gate, C4); run it by hand the same way.
 # Not a hook: git never runs a file of this name.
 # The tests run under coverage (issue workbench-agents/blueprint#81): the total must reach fail_under in pyproject.toml, and no source file may
@@ -12,8 +12,7 @@ reply=$(caliper gate unset) || {
   exit 1
 }
 for name in $(printf '%s\n' "$reply" | sed -n 's/^ *"\([A-Za-z_][A-Za-z0-9_]*\)",\{0,1\}$/\1/p'); do unset "$name"; done
-report=$(mktemp)
-trap 'rm -rf "$XDG_CONFIG_HOME" "$report"' EXIT
+report="$caliper_scratch/coverage.json"
 uv run --locked coverage erase
 # In parallel, a process for each core, in a repo that has pytest-xdist; one test at a time in a repo that does not.
 # -I: a module of the repo's own named xdist is not taken for it.
