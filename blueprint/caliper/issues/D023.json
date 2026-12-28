@@ -1,7 +1,7 @@
 {
   "id": "D023.01",
   "title": "Status, priority and size live on the Project",
-  "statement": "The Project [repo] names holds each issue's Status, Priority (P0, P1, P2) and Size (XS to XL); the issue holds the ask. PRs are not added to the Project.",
-  "why": "The issue is the frozen ask, so these facts have one home, and the board can be filtered for urgent or small work (E3, blueprint#149).",
+  "statement": "The Project [repo] names holds each issue's Status, Priority (P0, P1, P2) and Size (XS to XL); the issue holds the ask. A phase and a release's issue get no Priority or Size (delegated, U4). PRs are not added to the Project.",
+  "why": "The issue is the frozen ask, so these facts have one home, and the board can be filtered for urgent or small work (E3, blueprint#149). A phase's place is its number and its size its issues'; a release is made at once: nothing would read them (#131).",
   "topic": "data"
 }
