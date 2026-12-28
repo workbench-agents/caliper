@@ -123,6 +123,10 @@ def repo_of(url: str) -> str:
 
 def linked_issue(node: dict[str, Any], beside: str) -> Issue:
     """An issue gh gives as linked to the one at the URL `beside`. gh names its repo in its URL alone."""
+    if not node["url"]:
+        # Its state is not known either: taken for closed, it would let its parent be closed.
+        msg = f"an issue linked to {beside} cannot be read with this gh login"
+        raise RuntimeError(msg)
     repo = repo_of(node["url"])
     return Issue(node["number"], node["state"], node["title"], repo if repo != repo_of(beside) else None)
 
@@ -140,9 +144,17 @@ class GitHub(BaseGitHub):
     def open_prs_linked(self, n: int) -> list[int]:
         prs = self._json(
             "pr", "list", "--state", "open", "--limit", "200",
-            "--json", "number,closingIssuesReferences",
+            "--json", "number,url,closingIssuesReferences",
         )  # fmt: skip
-        return [pr["number"] for pr in prs if any(ref["number"] == n for ref in pr["closingIssuesReferences"])]
+        # A PR may close an issue of another repo, whose number is another issue's here.
+        return [
+            pr["number"]
+            for pr in prs
+            if any(
+                ref["number"] == n and repo_of(ref["url"]) == repo_of(pr["url"])
+                for ref in pr["closingIssuesReferences"]
+            )
+        ]
 
     def prs_of_branch(self, branch: str) -> list[PR]:
         prs = self._json(

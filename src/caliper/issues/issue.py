@@ -437,10 +437,13 @@ class FinishContext(Context):
 def sub_issues_are_closed(c: FinishContext) -> None:
     c.subs = c.gh.sub_issues(c.n)
     if still := [s for s in c.subs if s.state == "OPEN"]:
+        elsewhere = any(s.repo is not None for s in still)  # a finish there never closes an issue here
         raise RefusalError(
             ErrorCode.OPEN_SUB_ISSUES,
             f"issue #{c.n} has open sub-issues {numbers(still)}",
-            hint="finish them; the finish of the last one closes this issue too",
+            hint=f"finish each in its own repo, then rerun caliper issue finish {c.n} here if it is still open"
+            if elsewhere
+            else "finish them; the finish of the last one closes this issue too",
         )
 
 

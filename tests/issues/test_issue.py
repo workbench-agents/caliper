@@ -604,7 +604,9 @@ def test_finish_leaves_the_parent_open_while_a_piece_in_another_repo_is(world: W
     assert result["ok"], result
     assert "parents" not in result
     assert world.gh.issues[7] == ("OPEN", "")
-    assert "other/repo#8" in world.run("finish", "7")["message"]
+    refused = world.run("finish", "7")
+    assert "other/repo#8" in refused["message"]
+    assert "then rerun caliper issue finish 7 here" in refused["hint"]
 
 
 def test_the_close_reason_of_a_piece_in_another_repo_is_read_there(world: World) -> None:

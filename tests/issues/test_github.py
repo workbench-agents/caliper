@@ -53,8 +53,11 @@ LABEL = [
 ]  # fmt: skip
 
 
-def ref(n: int) -> str:
-    return f'{{"id": "I_{n}", "number": {n}, "repository": {{"name": "blueprint"}}, "url": "u"}}'
+def ref(n: int, repo: str = "octocat/repo") -> str:
+    return f'{{"id": "I_{n}", "number": {n}, "url": "{url(n, repo)}"}}'
+
+
+PULL = "https://github.com/octocat/repo/pull"
 
 
 def test_github_reads_issue_and_pr_state(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -63,9 +66,9 @@ def test_github_reads_issue_and_pr_state(monkeypatch: pytest.MonkeyPatch) -> Non
         {
             "issue view": '{"state": "OPEN", "stateReason": ""}',
             "pr list": f"""[
-              {{"number": 27, "closingIssuesReferences": [{ref(10)}]}},
-              {{"number": 26, "closingIssuesReferences": [{ref(24)}, {ref(10)}]}},
-              {{"number": 25, "closingIssuesReferences": []}}
+              {{"number": 27, "url": "{PULL}/27", "closingIssuesReferences": [{ref(10)}]}},
+              {{"number": 26, "url": "{PULL}/26", "closingIssuesReferences": [{ref(24)}, {ref(10)}]}},
+              {{"number": 25, "url": "{PULL}/25", "closingIssuesReferences": [{ref(24, "octocat/other")}]}}
             ]""",
         },
     )
@@ -355,6 +358,14 @@ def test_github_reads_blockers(monkeypatch: pytest.MonkeyPatch) -> None:
 
     assert GitHub(Path(), SETTINGS).blockers(47) == [Issue(46, "OPEN", "Record core 2")]
     assert calls[0] == ["gh", "issue", "view", "47", "--json", "blockedBy,url"]
+
+
+def test_github_refuses_a_linked_issue_it_cannot_read(monkeypatch: pytest.MonkeyPatch) -> None:
+    hidden = '{"id": "", "number": 0, "state": "", "title": "", "url": ""}'
+    recorded_gh(monkeypatch, {"issue view": blocked_by(hidden, 1)})
+
+    with pytest.raises(RuntimeError, match="cannot be read with this gh login"):
+        GitHub(Path(), SETTINGS).blockers(47)
 
 
 def test_github_refuses_a_list_gh_cut_short(monkeypatch: pytest.MonkeyPatch) -> None:
