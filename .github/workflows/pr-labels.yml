@@ -1,4 +1,4 @@
-# caliper 0.13.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# caliper 0.13.1 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
 # Keeps the mechanical PR labels in step with the PR (caliper's contract issues, E5).
 name: PR labels
 
@@ -27,11 +27,6 @@ jobs:
       - name: new commits remove pr:reviewed
         if: github.event.action != 'opened' && contains(github.event.pull_request.labels.*.name, 'pr:reviewed')
         run: gh pr edit "$PR" --remove-label pr:reviewed
-
-      # The label's name before caliper 0.8.0: a PR labelled before a repo moved past it loses it on new commits.
-      - name: new commits remove pr:ai-reviewed
-        if: github.event.action != 'opened' && contains(github.event.pull_request.labels.*.name, 'pr:ai-reviewed')
-        run: gh pr edit "$PR" --remove-label pr:ai-reviewed
 
       - name: pr:contract-change follows whether a contract is edited
         run: |
