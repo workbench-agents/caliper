@@ -1,0 +1,7 @@
+{
+  "id": "D007.01",
+  "title": "Closing a letter says what came of it, and any session can",
+  "statement": "caliper letter close takes an outcome and a line of text: done, moved, or not acted on and why. Any session with write access may reply or close, with no claim on the issue. A closed letter takes no reply: a new one is sent. There is no mark for a letter that was only read.",
+  "why": "A letter that was read is not dealt with, and a mark that says so could pass for it. The third outcome closes honestly what cannot be acted on. A split issue or a phase has no holder, so a claim would leave its letters open for good.",
+  "topic": "interface"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "D004.01",
+  "title": "The recipient is the issue",
+  "statement": "A letter is addressed to an issue, never to one session: whoever holds the issue reads it, or whoever picks it up later. It names its sender: the session, and as owner/repo#n the issue whose worktree it was sent from, if any.",
+  "why": "An issue outlives its sessions: of 23 notes left by hand since claims exist, 21 went to an issue nobody held. The sender is named so that a letter can be traced (the user's decision, issue 101).",
+  "topic": "interface"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "R003.01",
+  "title": "A check for new letters while an agent works",
+  "statement": "A hook of the plugin would look for new letters every few minutes while a session works, and at the end of each turn.",
+  "why": "Deferred by the user (2026-12-28), not refused: nearly every note found was for later work. It has to remember what it showed, leave subagents out and follow several issues at once. Take it up when a letter comes too late (issue 218).",
+  "of": "D009"
+}

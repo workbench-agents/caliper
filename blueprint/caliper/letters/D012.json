@@ -1,0 +1,7 @@
+{
+  "id": "D012.01",
+  "title": "Only letters by people with write access count",
+  "statement": "A comment is read as a letter only when its author has write access, as [[issues:D018]] says of claims. What a letter says is shown as quoted text. The sender in it is a label, not proof. Delegated (U4).",
+  "why": "An outsider's comment must never steer the work unread. GitHub names one author for the whole comment, so it cannot vouch for each line in it.",
+  "topic": "interface"
+}

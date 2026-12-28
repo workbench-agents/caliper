@@ -1,0 +1,13 @@
+{
+  "name": "Letters between agents",
+  "short_name": "letters",
+  "types": [
+    "code"
+  ],
+  "schema_version": 1,
+  "next_number": {
+    "D": 18,
+    "C": 1,
+    "R": 4
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "D005.01",
+  "title": "One comment per letter, with its conversation inside",
+  "statement": "A letter is one comment on the issue: a title, a body, whether it is open or closed, and below it each answer, with who wrote it and when. caliper letter reply adds an answer to that comment.",
+  "why": "GitHub does not thread an issue's comments, so an answer inside the letter is the only one that stands beside it, and it reads as a chat (the user's idea, issue 101).",
+  "topic": "interface"
+}

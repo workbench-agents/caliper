@@ -1,0 +1,8 @@
+{
+  "id": "D013.01",
+  "title": "An answer lost to a simultaneous edit is accepted",
+  "statement": "reply and close read the letter again just before they write and just after, and write again when their answer or the closing is missing. Two agents who write within about a second can still lose one.",
+  "why": "GitHub documents no way to refuse an edit made from an old copy. Few agents write to one letter, and the user accepted the risk (issue 101).",
+  "topic": "interface",
+  "section": "failure"
+}
