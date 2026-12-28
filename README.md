@@ -12,63 +12,37 @@
 
 </div>
 
+caliper is a Claude Code plugin that gives your agent a fixed path from an issue to a release. The agent runs one command for each stage, and the repo's hooks and checks hold it to the path.
+
 ## Try it
 
-1. **Install the plugin.** Paste into Claude Code:
+1. **Install the plugin.** Paste into [Claude Code](https://code.claude.com/docs/en/overview):
 
    ```
    /plugin marketplace add workbench-agents/workbench
    /plugin install caliper@workbench
    ```
 
-2. **Set up your repo.** Open it in Claude Code and run:
-
-   ```
-   /caliper:init
-   ```
-
-   It walks you through every step, the GitHub settings included, and asks before it changes anything there.
+2. **Set up your repo.** Open it in Claude Code and run `/caliper:init`. It walks you through every step, and asks before it changes your GitHub settings.
 
 3. **Ask for work.** "Start the next issue."
 
-You now have:
+## What you get
 
-- **A board** with a build order, and a Status, Priority and Size for each issue.
-- **Issue forms and a PR template**, so every ask reads the same.
-- **Git hooks**: ruff, ty and the commit message, checked on every commit.
-- **CI on every PR**: tests, coverage, the issue link and the commit format.
-- **A protected `main`**: only a squash-merged PR that passes the checks gets in.
-- **A release workflow**: merge the release PR, get the tag and the GitHub release.
-- **Rules for your agent**, loaded into every session by the plugin, with no copy in your repo.
+- **A board** that says what to build next.
+- **One branch for each issue.** A Claude Code session claims the issue it starts, so two agents don't take the same one.
+- **Checks**: lint and types on every commit, tests and coverage on every PR.
+- **A protected `main`**: only a PR that passes the checks gets in.
+- **Releases**: merge the release PR, and the tag and the GitHub release are made.
+- **[Rules for your agent](src/caliper/files/contracts/)**, loaded into every session by the plugin, with no copy in your repo.
 
-Needs macOS or Linux, [uv](https://docs.astral.sh/uv/), git and the GitHub CLI. The repo is a Python project on GitHub, owned by a user or an organization, with its board a GitHub Project of the same owner.
-
-## The loop
-
-| You run | You get |
-|---|---|
-| `caliper issue next` | The next issue: a P0 first, then the phases in order, then what is in none. |
-| `caliper issue start 12 fix-login` | A branch, a worktree, and the issue In Progress, claimed by your session. |
-| `caliper issue ready 12` | The PR marked reviewed and ready to merge, and the issue In Review. |
-| `caliper issue finish 12` | The branch and worktree removed, and the issue closed. |
-| `caliper release prepare` | A release PR, its version computed from the commits on `main`. |
-
-`caliper` alone lists every command.
-
-## Why it works
-
-- **No step is skipped.** A sequence of steps is one command, so none is forgotten.
-- **Built for an agent.** Every command replies with one JSON object. A refusal carries a hint that says what to do instead.
-- **One issue, one session.** A session claims the issue it starts. A second one is refused, and told who holds it.
-- **One gate, everywhere.** ruff, ty, pytest and coverage run on the same config on your laptop and in CI.
-- **Pinned by version.** A repo runs the caliper release it pins. A change reaches it when you move the pin.
-- **Rules with reasons.** Each rule says what it claims and what enforces it, and names the design records that hold its reasons.
+Needs macOS or Linux, [uv](https://docs.astral.sh/uv/), git and the GitHub CLI. Your repo must be a Python project on GitHub.
 
 ## More
 
-- [Setup by hand, without Claude Code, and moving to a new version](docs/setup.md)
-- [Every setting of caliper's in `.workbench.toml`](.workbench.example.toml)
-- [Blueprint](https://github.com/workbench-agents/blueprint), a design-record system, runs on caliper and is in the same marketplace, [workbench](https://github.com/workbench-agents/workbench).
+- [The commands, setup by hand, and moving to a new version](docs/setup.md)
+- [Every setting in `.workbench.toml`](.workbench.example.toml), the file that sets caliper up in your repo
+- The other workbench tools: [Blueprint](https://github.com/workbench-agents/blueprint) for design records, [level](https://github.com/workbench-agents/level) for how the agent works with you.
 - Proposals and bug reports are welcome as issues, pull requests are not: [CONTRIBUTING.md](CONTRIBUTING.md). Report a vulnerability privately: [SECURITY.md](SECURITY.md).
 
 caliper is young. It has one user, its author, and no backward compatibility yet.

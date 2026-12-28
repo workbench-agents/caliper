@@ -2,6 +2,18 @@
 
 The short way is the plugin and `/caliper:init`, as the [README](../README.md) says. This page holds the rest.
 
+## The commands
+
+| You run | You get |
+|---|---|
+| `caliper issue next` | The next issue: a P0 first, then the phases in order, then what is in none. |
+| `caliper issue start 12 fix-login` | A branch, a worktree, and the issue In Progress, claimed by your session. |
+| `caliper issue ready 12` | The PR marked reviewed and ready to merge, and the issue In Review. |
+| `caliper issue finish 12` | The branch and worktree removed, and the issue closed. |
+| `caliper release prepare` | A release PR, its version computed from the commits on `main`. |
+
+`caliper` alone lists every command. Each replies with one JSON object, and a refusal carries a hint that says what to do instead.
+
 ## What the plugin does
 
 - It puts `caliper` on the agent's PATH. That `caliper` runs the release the repo pins in `.workbench.toml`, or the latest one before the first setup.
