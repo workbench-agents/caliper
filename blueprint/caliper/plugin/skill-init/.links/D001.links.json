@@ -1,7 +1,78 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 8,
+      "end": 8,
+      "name": "one step at a time, with the user",
+      "fingerprint": "7455f4b3fc4aae6f"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 10,
+      "end": 10,
+      "name": "step: what caliper needs",
+      "fingerprint": "d457ed880b6ff0bb"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 17,
+      "end": 17,
+      "name": "step: uv project with the gate's tools",
+      "fingerprint": "2b66f8af539933f2"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 26,
+      "end": 26,
+      "name": "step: a GitHub Project",
+      "fingerprint": "39f91034cf1b70f1"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 30,
+      "end": 30,
+      "name": "step: .workbench.toml",
+      "fingerprint": "ad9a4b7d118d2c80"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 38,
+      "end": 38,
+      "name": "step: caliper repo setup",
+      "fingerprint": "6f0da6ba07929825"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 42,
+      "end": 44,
+      "name": "step: check the plugin loads the contracts",
+      "fingerprint": "6e814b23a697934c"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 48,
+      "end": 50,
+      "name": "step: first commit and push of main",
+      "fingerprint": "1130f2864c959506"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 54,
+      "end": 54,
+      "name": "step: the GitHub settings",
+      "fingerprint": "3d21df758e3ebea7"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 85,
+      "end": 87,
+      "name": "step: the first issue",
+      "fingerprint": "6ba5c7e3c3cf30f4"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

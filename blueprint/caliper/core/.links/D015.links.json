@@ -1,7 +1,65 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 53,
+      "end": 55,
+      "name": "SettingsError: code bad_settings with field",
+      "fingerprint": "632f3f0326aacc69"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 80,
+      "end": 93,
+      "name": "check_keys: unknown key, missing key",
+      "fingerprint": "70f459312cc493a8"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 96,
+      "end": 112,
+      "name": "parse_repo: wrong type of owner, project",
+      "fingerprint": "0f94950ffad4a8c8"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 145,
+      "end": 158,
+      "name": "unknown table or name in [caliper], missing [caliper.repo]",
+      "fingerprint": "4c7cb4a5a7912171"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 177,
+      "end": 194,
+      "name": "a value where a table goes; a bad version",
+      "fingerprint": "39fc73d36e944ce4"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 101,
+      "end": 106,
+      "name": "a piece's bad setting names caliper.release.<key>",
+      "fingerprint": "6c91a066ac3f75a1"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_settings.py",
+      "start": 71,
+      "end": 103,
+      "name": "test_a_bad_setting_is_refused_naming_its_key",
+      "fingerprint": "291de0e74e24ef6d"
+    },
+    {
+      "file": "tests/core/test_settings.py",
+      "start": 132,
+      "end": 142,
+      "name": "test_the_refusal_is_an_envelope_with_the_key",
+      "fingerprint": "e6185e85bbae98c8"
+    }
+  ],
   "references": {}
 }

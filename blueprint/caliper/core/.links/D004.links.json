@@ -1,7 +1,58 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 106,
+      "end": 120,
+      "name": "the hook loads every contract the index imports, with no setting",
+      "fingerprint": "b87de70675b9b533"
+    },
+    {
+      "file": "src/caliper/core/contract.py",
+      "start": 25,
+      "end": 26,
+      "name": "the index is read as shipped, not generated",
+      "fingerprint": "1cf8de40cb83a9b8"
+    },
+    {
+      "file": "src/caliper/core/contract.py",
+      "start": 56,
+      "end": 56,
+      "name": "contract write copies the index as it is",
+      "fingerprint": "0ba7fbdbab2a620c"
+    },
+    {
+      "file": "src/caliper/files/CONTRACTS.md",
+      "start": 5,
+      "end": 14,
+      "name": "the shipped index: which load in every session, which on demand",
+      "fingerprint": "8bd79b7668a4448e"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_contract.py",
+      "start": 17,
+      "end": 29,
+      "name": "the index written is the shipped one",
+      "fingerprint": "d9b979af2891f893"
+    },
+    {
+      "file": "tests/core/test_contract.py",
+      "start": 109,
+      "end": 112,
+      "name": "the index imports each contract or says to read it on demand",
+      "fingerprint": "71e3e8cba91bda9e"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 72,
+      "end": 82,
+      "name": "the hook loads what the index imports",
+      "fingerprint": "9fb48f50d8e359ff"
+    }
+  ],
   "references": {}
 }

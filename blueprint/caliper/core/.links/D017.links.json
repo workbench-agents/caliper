@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/core/github.py",
+      "start": 79,
+      "end": 82,
+      "name": "GitHub takes the Project's owner and number from the settings",
+      "fingerprint": "879d83b82f90fe97"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 96,
+      "end": 112,
+      "name": "owner and project read from [caliper.repo]",
+      "fingerprint": "0f94950ffad4a8c8"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_settings.py",
+      "start": 23,
+      "end": 24,
+      "name": "owner and project come from the file",
+      "fingerprint": "a24fb08c2e503b0f"
+    },
+    {
+      "file": "tests/core/test_settings.py",
+      "start": 48,
+      "end": 54,
+      "name": "the owner is the one the nearest file states",
+      "fingerprint": "0344bfa212fdcb6c"
+    }
+  ],
   "references": {}
 }

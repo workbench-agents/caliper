@@ -1,7 +1,7 @@
 {
   "id": "D017.01",
   "title": "The Project's owner is stated, not read from the remote",
-  "statement": "[repo] owner names the account the GitHub Project belongs to, and [repo] project its number; caliper does not read them from the git remote.",
+  "statement": "[caliper.repo] owner names the account the GitHub Project belongs to, and [caliper.repo] project its number; caliper does not read them from the git remote.",
   "why": "A Project can belong to another account than the repo (blueprint#338).",
   "topic": "data"
 }

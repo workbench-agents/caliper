@@ -1,7 +1,86 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/cli.py",
+      "start": 40,
+      "end": 59,
+      "name": "the commands caliper issue, letter, project and phase",
+      "fingerprint": "c75cd5344aa3b335"
+    },
+    {
+      "file": "src/caliper/files/ISSUE_TEMPLATE/ask.yml",
+      "start": 1,
+      "end": 1,
+      "name": "the issue forms: Ask",
+      "fingerprint": "a8a799a8031a62e3"
+    },
+    {
+      "file": "src/caliper/files/ISSUE_TEMPLATE/chore.yml",
+      "start": 1,
+      "end": 1,
+      "name": "the issue forms: Chore",
+      "fingerprint": "550856f8958e1706"
+    },
+    {
+      "file": "src/caliper/files/ISSUE_TEMPLATE/phase.yml",
+      "start": 1,
+      "end": 1,
+      "name": "the issue forms: Phase",
+      "fingerprint": "7f82a07a61124a06"
+    },
+    {
+      "file": "src/caliper/files/workflows/issue-link.yml",
+      "start": 8,
+      "end": 11,
+      "name": "the check issue-link",
+      "fingerprint": "6515a42120d4aa89"
+    },
+    {
+      "file": "src/caliper/files/workflows/issue-link.yml",
+      "start": 36,
+      "end": 45,
+      "name": "every change starts from an issue",
+      "fingerprint": "1078f7c3cd88a870"
+    },
+    {
+      "file": "src/caliper/files/workflows/pr-labels.yml",
+      "start": 1,
+      "end": 6,
+      "name": "the check pr-labels",
+      "fingerprint": "f17807990cfe9dee"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 228,
+      "end": 232,
+      "name": "worked on its own branch and worktree",
+      "fingerprint": "4e95e52452071edd"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 371,
+      "end": 381,
+      "name": "lands through a reviewed PR: ready labels it reviewed",
+      "fingerprint": "1e1f09938105b750"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 47,
+      "end": 60,
+      "name": "start makes the issue's branch and worktree",
+      "fingerprint": "c998740648d9d5a1"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 1130,
+      "end": 1148,
+      "name": "issue-link passes only a PR linked to its issue",
+      "fingerprint": "1246d7d8d86046bb"
+    }
+  ],
   "references": {}
 }

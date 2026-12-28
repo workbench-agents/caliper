@@ -1,7 +1,93 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 156,
+      "end": 161,
+      "name": "write access to the letter's repo",
+      "fingerprint": "d7c1101306d92fc2"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 223,
+      "end": 229,
+      "name": "a closed letter: send a new one",
+      "fingerprint": "412dcad8de723032"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 256,
+      "end": 266,
+      "name": "reply: write access, no claim, a closed letter refused",
+      "fingerprint": "9cf4cddcf22d1aa4"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 277,
+      "end": 299,
+      "name": "close: a line of text, write access, no claim",
+      "fingerprint": "95991075c9b17177"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 337,
+      "end": 351,
+      "name": "close takes --as an outcome, --to only for moved",
+      "fingerprint": "2fe6a2b4a35152b0"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 46,
+      "end": 49,
+      "name": "the three outcomes, and no mark for read",
+      "fingerprint": "7bc43e7c7217f234"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 236,
+      "end": 240,
+      "name": "a new letter once it is closed",
+      "fingerprint": "079ce656b081e1eb"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 370,
+      "end": 377,
+      "name": "no write access, no reply or close",
+      "fingerprint": "229c2fac762c9117"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 409,
+      "end": 418,
+      "name": "done or not acted on, by another session",
+      "fingerprint": "e48fc1b92502105d"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 421,
+      "end": 429,
+      "name": "a closed letter takes no reply",
+      "fingerprint": "f8884c0e43e37be7"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 461,
+      "end": 472,
+      "name": "moved",
+      "fingerprint": "05d2e54793bc5736"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 500,
+      "end": 515,
+      "name": "no --as read, --to only for moved",
+      "fingerprint": "393ba795a17f3bc5"
+    }
+  ],
   "references": {}
 }

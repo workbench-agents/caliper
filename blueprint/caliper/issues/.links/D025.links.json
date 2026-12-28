@@ -1,7 +1,65 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 190,
+      "end": 196,
+      "name": "label made with --force; label and draft writes safe to repeat",
+      "fingerprint": "0b1cb2d763f27061"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 99,
+      "end": 107,
+      "name": "every check runs before the first write",
+      "fingerprint": "e36af5c74670a547"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 350,
+      "end": 368,
+      "name": "the writes: label, ready or draft, status",
+      "fingerprint": "745c098891eb1318"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 372,
+      "end": 390,
+      "name": "ready and draft: checks, then writes",
+      "fingerprint": "06ccd4971ce0119f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 794,
+      "end": 799,
+      "name": "ready twice leaves the PR as the first did",
+      "fingerprint": "a0bc281b211c55f4"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 802,
+      "end": 811,
+      "name": "a second draft is harmless",
+      "fingerprint": "3a3f2de5499266b9"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 850,
+      "end": 868,
+      "name": "a refused ready writes nothing",
+      "fingerprint": "b59d7ebe18b8c61a"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 923,
+      "end": 937,
+      "name": "a rerun finishes a ready that failed halfway",
+      "fingerprint": "b4e64ab539456140"
+    }
+  ],
   "references": {}
 }

@@ -1,7 +1,7 @@
 {
   "id": "D003.01",
   "title": "Every commit and PR title is a Conventional Commit",
-  "statement": "<type>(<scope>)!: <subject>, the type one of feat, fix, refactor, docs, test, ci, chore, the scope optional and lowercase, ! a breaking change; a merge commit is exempt. The commit-msg hook and the required check commit-format refuse anything else.",
+  "statement": "<type>(<scope>)!: <subject>, the type one of feat, fix, refactor, docs, test, ci, chore, the scope optional and lowercase, ! a breaking change; a merge commit is exempt, and in a PR a commit whose own tree lacks the commit-msg hook. That hook and the required check commit-format refuse the rest.",
   "why": "The release reads the titles on main; a title in free text is read as nothing changed (E7, blueprint#77).",
   "topic": "interface"
 }

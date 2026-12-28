@@ -1,7 +1,65 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/cli.py",
+      "start": 33,
+      "end": 37,
+      "name": "the router, beside the pieces, imports them all",
+      "fingerprint": "8dc7acce1c51fbab"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 99,
+      "end": 112,
+      "name": "the router sends caliper <noun> <verb> to its piece",
+      "fingerprint": "df3e85de0c5bd5ee"
+    },
+    {
+      "file": "src/caliper/core/github.py",
+      "start": 76,
+      "end": 117,
+      "name": "what the pieces share: the GitHub client",
+      "fingerprint": "cf1d59f9c777c6b6"
+    },
+    {
+      "file": "src/caliper/core/reply.py",
+      "start": 9,
+      "end": 55,
+      "name": "what the pieces share: the refusal and running a command",
+      "fingerprint": "847fc1f3d4f57d74"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 115,
+      "end": 174,
+      "name": "core finds and reads [caliper] in .workbench.toml",
+      "fingerprint": "6187338c64b258e3"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 208,
+      "end": 226,
+      "name": "core writes the files a repo holds (repo setup)",
+      "fingerprint": "ab110c19514803eb"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 254,
+      "end": 276,
+      "name": "core checks the files a repo holds (repo check)",
+      "fingerprint": "728efb3883b1785b"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/test_cli.py",
+      "start": 51,
+      "end": 87,
+      "name": "a command goes to its piece",
+      "fingerprint": "a8e9f7fd13729aec"
+    }
+  ],
   "references": {}
 }

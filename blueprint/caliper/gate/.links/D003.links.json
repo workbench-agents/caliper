@@ -1,7 +1,29 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/files/githooks/pre-commit",
+      "start": 4,
+      "end": 15,
+      "name": "pre-commit: ruff format --check, ruff check, ty check, caliper repo check",
+      "fingerprint": "992c387a24baaf03"
+    },
+    {
+      "file": "src/caliper/files/githooks/pytest",
+      "start": 2,
+      "end": 3,
+      "name": "pytest is not a hook; run by hand or in CI",
+      "fingerprint": "281bceeac54e8a08"
+    },
+    {
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 31,
+      "end": 31,
+      "name": "CI runs .githooks/pytest",
+      "fingerprint": "39df4242c100a5c7"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

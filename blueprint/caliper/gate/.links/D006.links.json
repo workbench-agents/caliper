@@ -1,7 +1,86 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 22,
+      "end": 22,
+      "name": "a repo sets source, patch subprocess and fail_under",
+      "fingerprint": "158924eddd77c4bb"
+    },
+    {
+      "file": "pyproject.toml",
+      "start": 35,
+      "end": 38,
+      "name": "source lines, subprocesses measured",
+      "fingerprint": "72ab4023ddfff34a"
+    },
+    {
+      "file": "pyproject.toml",
+      "start": 40,
+      "end": 41,
+      "name": "fail_under",
+      "fingerprint": "86826859e474f7ca"
+    },
+    {
+      "file": "src/caliper/files/githooks/pytest",
+      "start": 23,
+      "end": 24,
+      "name": "coverage run, combined across processes",
+      "fingerprint": "5ca8409cc35bcdcd"
+    },
+    {
+      "file": "src/caliper/files/githooks/pytest",
+      "start": 26,
+      "end": 27,
+      "name": "the total must reach fail_under",
+      "fingerprint": "7a1a1e84c4f2784f"
+    },
+    {
+      "file": "src/caliper/files/githooks/pytest",
+      "start": 29,
+      "end": 31,
+      "name": "caliper gate uncovered fails the run",
+      "fingerprint": "3a496f688d0fdd61"
+    },
+    {
+      "file": "src/caliper/gate/uncovered.py",
+      "start": 44,
+      "end": 52,
+      "name": "a file with statements and none run",
+      "fingerprint": "924877ab01999d7b"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 22,
+      "end": 23,
+      "name": "every file ran passes",
+      "fingerprint": "bd6dc73c4cb8a539"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 26,
+      "end": 27,
+      "name": "a file without statements passes",
+      "fingerprint": "f0c017d917993218"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 30,
+      "end": 35,
+      "name": "each file at 0% is named",
+      "fingerprint": "b1841bcb30b205cf"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 62,
+      "end": 76,
+      "name": "exit 1 on a refusal",
+      "fingerprint": "dc50070a16353052"
+    }
+  ],
   "references": {}
 }

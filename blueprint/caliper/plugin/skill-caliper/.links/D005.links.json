@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 10,
+      "end": 10,
+      "name": "fix what is missing first; a newer release moved to only on the user's word",
+      "fingerprint": "138a14d3df03f26c"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

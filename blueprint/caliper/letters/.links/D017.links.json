@@ -1,7 +1,116 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 156,
+      "end": 161,
+      "name": "writable: reply, close and list need write access there",
+      "fingerprint": "d7c1101306d92fc2"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 184,
+      "end": 185,
+      "name": "addressee: send and move need write access there",
+      "fingerprint": "9013ca7df596c310"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 227,
+      "end": 227,
+      "name": "ISSUE: an issue of another repo as <owner>/<repo>#<n>",
+      "fingerprint": "db43f3e727a9bd23"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 263,
+      "end": 276,
+      "name": "of and path: the calls go to the repo named",
+      "fingerprint": "316f093a7f86682f"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 286,
+      "end": 287,
+      "name": "permission: write access looked up on that repo",
+      "fingerprint": "f31fce4a586adcd3"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 322,
+      "end": 328,
+      "name": "add and edit: a comment is all that is written",
+      "fingerprint": "a61d5a2e6b954b33"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 343,
+      "end": 355,
+      "name": "letters_on: a letter in another form is kept as unread",
+      "fingerprint": "059f2224df727287"
+    },
+    {
+      "file": "src/caliper/issues/mail.py",
+      "start": 36,
+      "end": 37,
+      "name": "report: unread letters named in the reply",
+      "fingerprint": "7d6e3cdbb96c9db1"
+    },
+    {
+      "file": "src/caliper/issues/mail.py",
+      "start": 71,
+      "end": 78,
+      "name": "refuse_open: only readable open letters stop a command",
+      "fingerprint": "4437e108026f18b6"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 162,
+      "end": 167,
+      "name": "a letter goes to another repo, as one comment there",
+      "fingerprint": "e942c68963c45d89"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 187,
+      "end": 191,
+      "name": "send refuses a repo the login may not write to",
+      "fingerprint": "bbf2b1ab59b17e10"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 370,
+      "end": 377,
+      "name": "reply and close refuse a repo the login may not write to",
+      "fingerprint": "229c2fac762c9117"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 584,
+      "end": 591,
+      "name": "a letter in another form is named as unread",
+      "fingerprint": "7b875aa5d9af2956"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 756,
+      "end": 769,
+      "name": "a permission is looked up in the letter's own repo",
+      "fingerprint": "74090a3e0ef6a4ff"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 106,
+      "end": 113,
+      "name": "an unreadable letter is named and stops nothing",
+      "fingerprint": "e8488224cfda5907"
+    }
+  ],
+  "references": {
+    "issues:D031": "D031.01"
+  }
 }

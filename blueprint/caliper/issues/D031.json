@@ -1,7 +1,7 @@
 {
   "id": "D031.01",
   "title": "An issue of another repo is named, never looked up here",
-  "statement": "A linked issue in another repo is told by its URL and named <owner>/<repo>#<n>. next passes over it; open, it still blocks and keeps its parent open. finish stops at a parent there and names it. Only why a piece was closed is read there. Delegated (U4).",
+  "statement": "A linked issue in another repo is told by its URL and named <owner>/<repo>#<n>. next passes over it; open, it still blocks and keeps its parent open. finish stops at a parent there and names it. Of an issue there, only why a piece was closed is read. Delegated (U4).",
   "why": "Its number is another issue here: next could return an unrelated issue, and finish close one and remove its branch (#181). Acting in the other repo would take its checkout and settings.",
   "of": "D016"
 }

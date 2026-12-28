@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/cli.py",
+      "start": 115,
+      "end": 139,
+      "name": "the first folder upward with .workbench.toml; no_repo; nested_repo",
+      "fingerprint": "599cfd60f1f6bd44"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 165,
+      "end": 167,
+      "name": "a refusal runs no command",
+      "fingerprint": "b19b7ce24a243c83"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/test_cli.py",
+      "start": 118,
+      "end": 124,
+      "name": "a command runs from any folder of the repo",
+      "fingerprint": "fde58d3fbca21282"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 127,
+      "end": 135,
+      "name": "no .workbench.toml: no_repo",
+      "fingerprint": "cb55b49dbe69422a"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 138,
+      "end": 148,
+      "name": "a git repo inside: nested_repo",
+      "fingerprint": "cd8c1e60ac47e420"
+    }
+  ],
   "references": {}
 }

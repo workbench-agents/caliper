@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/files/workflows/issue-link.yml",
+      "start": 9,
+      "end": 11,
+      "name": "runs on pull_request_target, the copy on main",
+      "fingerprint": "2ca67c8ba704a915"
+    },
+    {
+      "file": "src/caliper/files/workflows/issue-link.yml",
+      "start": 28,
+      "end": 31,
+      "name": "one step, no checkout",
+      "fingerprint": "8a4ec0fbb7ddfd8a"
+    },
+    {
+      "file": "src/caliper/files/workflows/issue-link.yml",
+      "start": 32,
+      "end": 35,
+      "name": "a Dependabot PR from a dependabot/ branch passes",
+      "fingerprint": "6ff57faebb2aac7c"
+    },
+    {
+      "file": "src/caliper/files/workflows/issue-link.yml",
+      "start": 39,
+      "end": 45,
+      "name": "only calls the API",
+      "fingerprint": "0c817d5f4089471f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 1130,
+      "end": 1148,
+      "name": "the step runs against gh alone",
+      "fingerprint": "1246d7d8d86046bb"
+    }
+  ],
   "references": {}
 }

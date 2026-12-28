@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 3,
+      "end": 3,
+      "name": "trigger: starting with caliper, or setup incomplete",
+      "fingerprint": "2cea12d654954ca7"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

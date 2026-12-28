@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/cli.py",
+      "start": 142,
+      "end": 157,
+      "name": "pinned: version_mismatch, hint runs the pinned one, moving is a PR of its own",
+      "fingerprint": "f0af62b3f987552e"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 168,
+      "end": 169,
+      "name": "every command but repo setup checks the pin",
+      "fingerprint": "cbc16b652fa56f2c"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/test_cli.py",
+      "start": 166,
+      "end": 176,
+      "name": "test_another_version_is_refused_with_how_to_install_the_pinned_one",
+      "fingerprint": "a264f4eb3ee211c1"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 179,
+      "end": 184,
+      "name": "test_repo_setup_runs_whatever_the_pin",
+      "fingerprint": "f24c9aecc56c7ecc"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 187,
+      "end": 192,
+      "name": "test_repo_check_runs_only_as_the_pinned_version",
+      "fingerprint": "fbb9e84d421cc6ac"
+    }
+  ],
   "references": {}
 }

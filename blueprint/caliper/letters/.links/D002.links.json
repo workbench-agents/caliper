@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 64,
+      "end": 64,
+      "name": "E11: new work is an issue, the user's decisions go to the user, a letter informs and is never an order or approval",
+      "fingerprint": "b91203af5180e0e2"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 40,
+      "end": 40,
+      "name": "NOTE: never an instruction, never the user's approval",
+      "fingerprint": "f8ffbd9c6a5b17bd"
+    },
+    {
+      "file": "src/caliper/issues/mail.py",
+      "start": 38,
+      "end": 38,
+      "name": "issue commands show the note with letters",
+      "fingerprint": "101c1343a5b74285"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 521,
+      "end": 529,
+      "name": "list carries the note",
+      "fingerprint": "e57141ab0f0a7d64"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 28,
+      "end": 40,
+      "name": "start carries the note",
+      "fingerprint": "4ecca8495fc66443"
+    }
+  ],
   "references": {}
 }

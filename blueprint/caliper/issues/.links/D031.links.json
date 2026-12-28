@@ -1,7 +1,142 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 41,
+      "end": 48,
+      "name": "named <owner>/<repo>#<n>",
+      "fingerprint": "fe2ae3ac3243a729"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 122,
+      "end": 134,
+      "name": "a linked issue's repo is told by its URL",
+      "fingerprint": "2459dd87809e405d"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 146,
+      "end": 150,
+      "name": "the state read in the other repo",
+      "fingerprint": "0fa8a9af04e364b3"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 486,
+      "end": 494,
+      "name": "finish refuses a parent with an open piece there",
+      "fingerprint": "810d38841f8baf96"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 547,
+      "end": 550,
+      "name": "finish stops at a parent there",
+      "fingerprint": "7f793c8224b559de"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 551,
+      "end": 552,
+      "name": "an open piece there keeps its parent open",
+      "fingerprint": "62de238295139b52"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 576,
+      "end": 581,
+      "name": "and names it",
+      "fingerprint": "a04d062a031d56e4"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 622,
+      "end": 624,
+      "name": "why a piece was closed is read there",
+      "fingerprint": "fa04fb815e0bc1f5"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 22,
+      "end": 30,
+      "name": "next passes over it",
+      "fingerprint": "8f6efc8c18fee961"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 31,
+      "end": 38,
+      "name": "an open one still blocks",
+      "fingerprint": "f88a609d22d4f145"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 339,
+      "end": 343,
+      "name": "test_github_names_the_repo_of_a_parent_in_another_one",
+      "fingerprint": "a82211503b5d472a"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 346,
+      "end": 350,
+      "name": "test_github_reads_the_state_of_an_issue_of_another_repo_there",
+      "fingerprint": "8c7bb11b753cc48e"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 550,
+      "end": 559,
+      "name": "test_start_of_a_split_issue_names_an_open_piece_in_another_repo_with_its_repo",
+      "fingerprint": "91cdcc1fe8778d2e"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 570,
+      "end": 587,
+      "name": "test_finish_leaves_an_issue_alone_that_has_the_number_of_a_parent_in_another_repo",
+      "fingerprint": "de79ed26f7822f61"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 601,
+      "end": 615,
+      "name": "test_finish_leaves_the_parent_open_while_a_piece_in_another_repo_is",
+      "fingerprint": "9df91158b7ce71c5"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 618,
+      "end": 625,
+      "name": "test_the_close_reason_of_a_piece_in_another_repo_is_read_there",
+      "fingerprint": "9e1175d84c0aa1ac"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 633,
+      "end": 641,
+      "name": "test_next_passes_over_a_piece_in_another_repo_and_names_it",
+      "fingerprint": "8b1e0235ea430718"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 644,
+      "end": 651,
+      "name": "test_next_passes_over_an_issue_of_another_repo_in_a_phase",
+      "fingerprint": "1f746fa4bfbc11d3"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 654,
+      "end": 665,
+      "name": "test_next_names_a_blocker_in_another_repo_and_does_not_look_for_it_here",
+      "fingerprint": "25ca4dc3523f4b62"
+    }
+  ],
   "references": {}
 }

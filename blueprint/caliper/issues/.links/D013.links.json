@@ -1,7 +1,79 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 190,
+      "end": 196,
+      "name": "set_reviewed and set_draft",
+      "fingerprint": "0b1cb2d763f27061"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 322,
+      "end": 347,
+      "name": "labels_run_is_finished: refuses until that push's run has finished",
+      "fingerprint": "0cd09089f75232f4"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 372,
+      "end": 381,
+      "name": "READY: label, mark ready, In Review, after the labels run",
+      "fingerprint": "49faa606d9c6a554"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 383,
+      "end": 390,
+      "name": "DRAFT: draft, remove label, In Progress",
+      "fingerprint": "6c01cdd42c5b0c86"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 665,
+      "end": 670,
+      "name": "caliper issue ready <n> | draft <n>",
+      "fingerprint": "6216741dae7dd063"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 22,
+      "end": 47,
+      "name": "test_github_marks_a_pr_reviewed_and_ready",
+      "fingerprint": "2d6271516aabfad1"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 784,
+      "end": 791,
+      "name": "test_ready_labels_the_pr_marks_it_ready_and_moves_the_issue_to_in_review",
+      "fingerprint": "4d2ebfec00717397"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 802,
+      "end": 812,
+      "name": "test_draft_undoes_ready",
+      "fingerprint": "4756f5f937df6ee8"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 850,
+      "end": 868,
+      "name": "test_ready_refuses_while_the_labels_run_on_the_head_is_unfinished",
+      "fingerprint": "b59d7ebe18b8c61a"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 871,
+      "end": 882,
+      "name": "test_ready_refuses_until_a_push_has_reached_the_pr",
+      "fingerprint": "d6653dd188eb06cb"
+    }
+  ],
   "references": {}
 }

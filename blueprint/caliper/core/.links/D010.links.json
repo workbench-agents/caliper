@@ -1,7 +1,72 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 45,
+      "end": 52,
+      "name": "resolve: the tag to its commit",
+      "fingerprint": "5e71bacd0c20c2b2"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 192,
+      "end": 198,
+      "name": "no tag for the version: no_release",
+      "fingerprint": "1d2e08f366588ddf"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 200,
+      "end": 204,
+      "name": "the commit is the source written into the files",
+      "fingerprint": "f8cafd4ab8ece54f"
+    },
+    {
+      "file": "src/caliper/files/githooks/isolate.sh",
+      "start": 17,
+      "end": 17,
+      "name": "hooks run uvx --from the commit",
+      "fingerprint": "20751b14b1fcc9d7"
+    },
+    {
+      "file": "src/caliper/files/workflows/commit-format.yml",
+      "start": 34,
+      "end": 34,
+      "name": "commit-format runs uvx --from the commit",
+      "fingerprint": "4fbf5bc1faff6240"
+    },
+    {
+      "file": "src/caliper/files/workflows/release.yml",
+      "start": 60,
+      "end": 60,
+      "name": "release runs uvx --from the commit",
+      "fingerprint": "bfbca56f86131f67"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 67,
+      "end": 74,
+      "name": "test_the_placeholders_are_filled_from_the_version_and_the_settings",
+      "fingerprint": "c05c5004a03656da"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 316,
+      "end": 323,
+      "name": "test_a_version_without_a_tag_is_refused_before_it_writes",
+      "fingerprint": "ea7c4e961f1158ae"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 326,
+      "end": 335,
+      "name": "test_resolve_reads_the_commit_of_the_versions_tag",
+      "fingerprint": "7ed21b2040525aaa"
+    }
+  ],
   "references": {}
 }

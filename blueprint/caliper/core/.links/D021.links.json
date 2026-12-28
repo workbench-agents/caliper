@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 95,
+      "end": 99,
+      "name": "changes: the GitHub comparison of the two tags",
+      "fingerprint": "72e923cb82f0c866"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 222,
+      "end": 226,
+      "name": "a move from another pin replies with changes",
+      "fingerprint": "2d6b6b9c788aec93"
+    },
+    {
+      "file": "src/caliper/files/contracts/setup.md",
+      "start": 13,
+      "end": 13,
+      "name": "the agent reads the changed rules there and quotes them with the link in the PR body",
+      "fingerprint": "6c82b1b939e3869b"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 386,
+      "end": 389,
+      "name": "the older version comes first",
+      "fingerprint": "f8f6f097e7e7b6c1"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 392,
+      "end": 400,
+      "name": "only a move from another pin replies with changes",
+      "fingerprint": "3e42f0ec435ca6cd"
+    }
+  ],
   "references": {}
 }

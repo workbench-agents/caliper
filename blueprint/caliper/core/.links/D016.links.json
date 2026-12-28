@@ -1,7 +1,107 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/cli.py",
+      "start": 123,
+      "end": 139,
+      "name": "the file sits at the repo's root",
+      "fingerprint": "5f30acd5b1484686"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 28,
+      "end": 29,
+      "name": "the file .workbench.toml and caliper's section [caliper]",
+      "fingerprint": "61b3daf387384bdf"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 32,
+      "end": 32,
+      "name": "a table per piece that needs settings: repo, release, gate",
+      "fingerprint": "0073a1f6bb60ea95"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 70,
+      "end": 77,
+      "name": "a piece's table handed to the piece that asks for it",
+      "fingerprint": "aac4dbf6a18d5832"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 96,
+      "end": 112,
+      "name": "[caliper.repo] owner and project, required with no default",
+      "fingerprint": "0f94950ffad4a8c8"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 139,
+      "end": 159,
+      "name": "reads only [caliper]: version, the known tables, [caliper.repo] required",
+      "fingerprint": "72fcbe01e2a8b5d0"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 102,
+      "end": 130,
+      "name": "writes only its own pin, keeps the other tools' sections",
+      "fingerprint": "7f3bc87ee20f8afb"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_settings.py",
+      "start": 23,
+      "end": 24,
+      "name": "the repo table is read",
+      "fingerprint": "a24fb08c2e503b0f"
+    },
+    {
+      "file": "tests/core/test_settings.py",
+      "start": 27,
+      "end": 30,
+      "name": "a piece's table is handed over",
+      "fingerprint": "a0f5afcbf99b54f8"
+    },
+    {
+      "file": "tests/core/test_settings.py",
+      "start": 33,
+      "end": 38,
+      "name": "a missing piece's table is refused",
+      "fingerprint": "9fad24650328ea56"
+    },
+    {
+      "file": "tests/core/test_settings.py",
+      "start": 71,
+      "end": 103,
+      "name": "unknown tables and keys, missing owner or project refused",
+      "fingerprint": "291de0e74e24ef6d"
+    },
+    {
+      "file": "tests/core/test_settings.py",
+      "start": 149,
+      "end": 156,
+      "name": "other tools' sections are ignored",
+      "fingerprint": "b7b10813d807b253"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 104,
+      "end": 133,
+      "name": "only the pin changes in a file other tools share",
+      "fingerprint": "93b6d272d59d9998"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 138,
+      "end": 147,
+      "name": "a repo nested below the file is refused",
+      "fingerprint": "3dbf398d3df379b7"
+    }
+  ],
   "references": {}
 }

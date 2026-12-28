@@ -1,7 +1,100 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 12,
+      "end": 12,
+      "name": "the hook's 15 s",
+      "fingerprint": "a89ac8c2c48bfe1d"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 10,
+      "end": 11,
+      "name": "4 s for each ask; hung once set",
+      "fingerprint": "59136c0fc1c164a1"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 62,
+      "end": 66,
+      "name": "a caliper on the PATH: bounded, and named when stopped",
+      "fingerprint": "dc501eebcb51fc85"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 74,
+      "end": 76,
+      "name": "scope check: bounded, skipped after a stop",
+      "fingerprint": "c9858fe9cc320998"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 89,
+      "end": 91,
+      "name": "release lookup: bounded, skipped after a stop",
+      "fingerprint": "518fae8d4c44f64d"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 113,
+      "end": 113,
+      "name": "exit 0 when all is well",
+      "fingerprint": "023bc2d1ffe847a3"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 137,
+      "end": 137,
+      "name": "exit 0 after the note",
+      "fingerprint": "28d3b9e880a77975"
+    },
+    {
+      "file": "plugin/lib/bounded.sh",
+      "start": 8,
+      "end": 42,
+      "name": "bounded/stop: stopped with all it started",
+      "fingerprint": "a129206eb089d149"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 308,
+      "end": 313,
+      "name": "a hanging network holds the session seconds only",
+      "fingerprint": "7e4b880fbd4d6784"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 316,
+      "end": 323,
+      "name": "every ask hanging: other notes still printed, no ask after a stop",
+      "fingerprint": "5b6ef61d74c0327f"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 326,
+      "end": 334,
+      "name": "a hanging caliper is stopped and named",
+      "fingerprint": "4252a5f23084625d"
+    },
+    {
+      "file": "tests/plugin/lib/test_bounded.py",
+      "start": 22,
+      "end": 27,
+      "name": "a command that ends keeps output and status",
+      "fingerprint": "c2b8d810e4e8e8a9"
+    },
+    {
+      "file": "tests/plugin/lib/test_bounded.py",
+      "start": 30,
+      "end": 40,
+      "name": "a hanging command is stopped with all it started",
+      "fingerprint": "cb245e4a5ff967f1"
+    }
+  ],
   "references": {}
 }

@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 81,
+      "end": 96,
+      "name": "one query: the issue's projectItems and the Status field",
+      "fingerprint": "a567184da3b3162d"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 207,
+      "end": 233,
+      "name": "set_status reads only that query, never the board",
+      "fingerprint": "92c81aaadbacc0f4"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 129,
+      "end": 146,
+      "name": "one read of the issue's own items, then the edit",
+      "fingerprint": "112585d8d51db1a6"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 170,
+      "end": 173,
+      "name": "the Status field read through the project's owner",
+      "fingerprint": "e76c571388269378"
+    }
+  ],
   "references": {}
 }

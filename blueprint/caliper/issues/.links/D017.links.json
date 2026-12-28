@@ -1,7 +1,121 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 31,
+      "end": 36,
+      "name": "setup ships the forms and the PR template",
+      "fingerprint": "18b4a8df68c683ea"
+    },
+    {
+      "file": "src/caliper/files/ISSUE_TEMPLATE/ask.yml",
+      "start": 1,
+      "end": 3,
+      "name": "form Ask, label ask",
+      "fingerprint": "901859dd0c710b95"
+    },
+    {
+      "file": "src/caliper/files/ISSUE_TEMPLATE/bug.yml",
+      "start": 1,
+      "end": 3,
+      "name": "form Bug report, label bug",
+      "fingerprint": "1b6f5ae07c8160bc"
+    },
+    {
+      "file": "src/caliper/files/ISSUE_TEMPLATE/chore.yml",
+      "start": 1,
+      "end": 3,
+      "name": "form Chore, label chore",
+      "fingerprint": "0dd38ad3c79fb10f"
+    },
+    {
+      "file": "src/caliper/files/ISSUE_TEMPLATE/phase.yml",
+      "start": 1,
+      "end": 4,
+      "name": "form Phase, label phase",
+      "fingerprint": "cf8de592e2448a5c"
+    },
+    {
+      "file": "src/caliper/files/ISSUE_TEMPLATE/proposal.yml",
+      "start": 1,
+      "end": 3,
+      "name": "form Proposal, label proposal",
+      "fingerprint": "86f2cc63182adc25"
+    },
+    {
+      "file": "src/caliper/files/contracts/issue-forms.md",
+      "start": 7,
+      "end": 7,
+      "name": "the five forms; no config.yml shipped",
+      "fingerprint": "044627cd3539d551"
+    },
+    {
+      "file": "src/caliper/files/contracts/issue-forms.md",
+      "start": 9,
+      "end": 9,
+      "name": "a CLI-filed issue uses its form's headings and label",
+      "fingerprint": "92487d22222cfa9c"
+    },
+    {
+      "file": "src/caliper/files/github/pull_request_template.md",
+      "start": 1,
+      "end": 3,
+      "name": "the PR template",
+      "fingerprint": "8d65a513223844b5"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 135,
+      "end": 135,
+      "name": "phase new files with the label phase",
+      "fingerprint": "6c17ab2b969475e2"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 328,
+      "end": 328,
+      "name": "phase new uses the Phase form's headings",
+      "fingerprint": "9b23870d05227dea"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 450,
+      "end": 453,
+      "name": "release prepare files with the label chore",
+      "fingerprint": "94825475901d9be5"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 674,
+      "end": 678,
+      "name": "release prepare uses the Chore form's heading",
+      "fingerprint": "d7220bef3b05e88c"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 42,
+      "end": 56,
+      "name": "test_what_it_writes_covers_each_piece",
+      "fingerprint": "ff2178b085bd4d40"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 127,
+      "end": 142,
+      "name": "test_the_first_phase_is_number_one_with_the_forms_headings",
+      "fingerprint": "64b150664cf8cb7a"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 879,
+      "end": 922,
+      "name": "test_the_first_release_with_a_level_files_the_issue_starts_it_and_opens_the_draft_pr",
+      "fingerprint": "54799a94d495b61e"
+    }
+  ],
   "references": {}
 }

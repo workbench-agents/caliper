@@ -1,7 +1,7 @@
 {
   "id": "D003.01",
   "title": "A PR merges only from its issue's branch, one open PR per issue",
-  "statement": "The check issue-link, required on main, passes a PR only from branch <n>-<slug>, linked to open issue n, with no other open PR linked to it. issue-recheck reruns it when a PR or the issue closes or reopens.",
+  "statement": "The check issue-link, required on main, passes a PR only from branch <n>-<slug>, linked to open issue n, with no other open PR linked to it. issue-recheck reruns it when a PR closes, or the issue closes or reopens.",
   "why": "Issue-first and one PR per issue are checked, not remembered; two PRs for one issue split its review and race to close it (E1, blueprint PR 12).",
   "topic": "interface"
 }

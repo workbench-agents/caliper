@@ -1,7 +1,79 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 63,
+      "end": 66,
+      "name": "the plugin's hook loads the pinned version's contracts from the cache",
+      "fingerprint": "b59799d4c6621cdd"
+    },
+    {
+      "file": "src/caliper/core/contract.py",
+      "start": 18,
+      "end": 26,
+      "name": "the contracts and the index are read from caliper's package",
+      "fingerprint": "71460c3785fa8ba6"
+    },
+    {
+      "file": "src/caliper/core/contract.py",
+      "start": 82,
+      "end": 88,
+      "name": "caliper contract show prints one contract",
+      "fingerprint": "19d44d4ad6cce0a8"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 31,
+      "end": 36,
+      "name": "repo setup writes no contracts into the repo: they are not among its places",
+      "fingerprint": "18b4a8df68c683ea"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 102,
+      "end": 130,
+      "name": "the repo names its version in .workbench.toml: [caliper] version",
+      "fingerprint": "7f3bc87ee20f8afb"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_contract.py",
+      "start": 17,
+      "end": 29,
+      "name": "the index and contracts written are those of the package",
+      "fingerprint": "d9b979af2891f893"
+    },
+    {
+      "file": "tests/core/test_contract.py",
+      "start": 90,
+      "end": 94,
+      "name": "contract show replies with a contract's text",
+      "fingerprint": "f4006fa1a24fdcb7"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 77,
+      "end": 84,
+      "name": "setup pins its version in .workbench.toml",
+      "fingerprint": "2e98a74e20b9fe34"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 358,
+      "end": 361,
+      "name": "setup writes no contracts folder at the root",
+      "fingerprint": "964c27fecfbc4fc5"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 151,
+      "end": 158,
+      "name": "the pinned contracts load from the cache, with no copy in the repo",
+      "fingerprint": "f0e32280cb9e1662"
+    }
+  ],
   "references": {}
 }

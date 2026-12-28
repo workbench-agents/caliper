@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/files/githooks/pytest",
+      "start": 18,
+      "end": 23,
+      "name": "-n auto when xdist imports, else one at a time",
+      "fingerprint": "19290d04bdbd66d6"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/gate/test_gate.py",
+      "start": 147,
+      "end": 151,
+      "name": "parallel with pytest-xdist",
+      "fingerprint": "14bfebe776e28c4a"
+    },
+    {
+      "file": "tests/gate/test_gate.py",
+      "start": 154,
+      "end": 159,
+      "name": "one at a time without it",
+      "fingerprint": "e14a4030e42a9237"
+    }
+  ],
   "references": {}
 }

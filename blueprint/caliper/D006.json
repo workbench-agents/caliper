@@ -1,7 +1,7 @@
 {
   "id": "D006.01",
   "title": "Which piece does what",
-  "statement": "core: the settings, the files a repo holds, and what the pieces share. The router stands beside them. issues: issues, branches, worktrees, claims and the board. releases: commit form and releases. gate: the Python checks. plugin: how caliper reaches Claude Code.",
+  "statement": "core: the settings, the files a repo holds, and what the pieces share. The router stands beside them. issues: issues, branches, worktrees, claims, letters and the board. releases: commit form and releases. gate: the Python checks. plugin: how caliper reaches Claude Code.",
   "why": "Each piece holds the rules its own code enforces, so a rule and its check land in one PR (blueprint#337).",
   "topic": "components",
   "section": "responsibilities"

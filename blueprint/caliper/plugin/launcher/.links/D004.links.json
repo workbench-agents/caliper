@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 102,
+      "end": 110,
+      "name": "behind the newest caliper--v* tag: the user's one line",
+      "fingerprint": "8a6f67b45aedc8fe"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 128,
+      "end": 133,
+      "name": "the agent's steps, only on the user's yes, keeping the task",
+      "fingerprint": "2036e89bebe9f9c3"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 244,
+      "end": 254,
+      "name": "a repo behind is told; the agent is told how to move",
+      "fingerprint": "c684467e738ef419"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 270,
+      "end": 275,
+      "name": "releases compared as numbers",
+      "fingerprint": "e08e081c70910e52"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 278,
+      "end": 280,
+      "name": "at or ahead of the newest is not told",
+      "fingerprint": "67d06cd22336d71b"
+    }
+  ],
   "references": {}
 }

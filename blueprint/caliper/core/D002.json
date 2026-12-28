@@ -1,7 +1,7 @@
 {
   "id": "D002.01",
-  "title": "caliper names no place for a repo's own rules",
-  "statement": "repo setup and repo check write, check and remove only the files caliper ships; a repo keeps its own rules wherever it likes, in CLAUDE.md or .claude/rules/ among others. caliper and blueprint keep theirs in .claude/rules/.",
+  "title": "caliper requires no place for a repo's own rules",
+  "statement": "repo setup and repo check write, check and remove only the files caliper ships; setup also writes the pin in .workbench.toml. A repo keeps its own rules wherever it likes, in CLAUDE.md or .claude/rules/ among others. caliper and blueprint keep theirs in .claude/rules/.",
   "why": "Each repo handles its own rules as it likes, and a tool that owns only its own folder never has to know about another's, such as level's (the user's decision, #38, #56).",
   "topic": "data"
 }

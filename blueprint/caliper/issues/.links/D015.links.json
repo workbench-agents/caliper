@@ -1,7 +1,128 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 42,
+      "end": 62,
+      "name": "the Status, Priority and Size fields with their options",
+      "fingerprint": "0b60ed6593e733ae"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 74,
+      "end": 86,
+      "name": "the views",
+      "fingerprint": "a2e427997c747aad"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 335,
+      "end": 349,
+      "name": "the order of the items",
+      "fingerprint": "731ae7f8cd86dab8"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 357,
+      "end": 378,
+      "name": "only the items out of order move",
+      "fingerprint": "061b59e30cc09a10"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 381,
+      "end": 387,
+      "name": "options set only when they differ",
+      "fingerprint": "0ea1d39856d87871"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 415,
+      "end": 428,
+      "name": "fields created or set only when they differ",
+      "fingerprint": "2034897a91f54039"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 435,
+      "end": 446,
+      "name": "views created or updated only when they differ",
+      "fingerprint": "06817807c5edec35"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 447,
+      "end": 448,
+      "name": "a grouping the API cannot set is a manual step",
+      "fingerprint": "1c549af186f39063"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 453,
+      "end": 460,
+      "name": "items moved into build order",
+      "fingerprint": "9f704cddc2b91d80"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 205,
+      "end": 217,
+      "name": "test_items_go_in_build_order",
+      "fingerprint": "0d43df7a0de6c2b3"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 292,
+      "end": 299,
+      "name": "test_only_the_items_out_of_order_move",
+      "fingerprint": "7fe38e9573ad9a98"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 302,
+      "end": 316,
+      "name": "test_a_repeated_sync_changes_nothing",
+      "fingerprint": "8915eea10a3a42bc"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 393,
+      "end": 402,
+      "name": "test_a_missing_status_is_added_in_its_place_and_the_others_keep_their_ids",
+      "fingerprint": "d1ff3277fce28058"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 437,
+      "end": 446,
+      "name": "test_missing_views_are_created_with_their_filter",
+      "fingerprint": "5de0cc5073e4e9fc"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 449,
+      "end": 459,
+      "name": "test_a_view_that_differs_is_updated",
+      "fingerprint": "35d588a2526f5c4c"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 474,
+      "end": 480,
+      "name": "test_a_grouping_the_api_cannot_set_is_a_manual_step_until_it_is_set",
+      "fingerprint": "b194942e3533a4f2"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 727,
+      "end": 739,
+      "name": "test_a_missing_select_field_is_created_with_its_options",
+      "fingerprint": "589742abe93db58b"
+    }
+  ],
   "references": {}
 }

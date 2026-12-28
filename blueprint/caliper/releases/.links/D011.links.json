@@ -1,7 +1,51 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/files/workflows/release.yml",
+      "start": 76,
+      "end": 82,
+      "name": "the notes go on the GitHub release",
+      "fingerprint": "edaa30877bc31bcd"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 218,
+      "end": 233,
+      "name": "the notes are built from the titles on main since the previous tag",
+      "fingerprint": "ec1ecf47b9ef2477"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 379,
+      "end": 381,
+      "name": "publish builds the notes from the titles since the previous release",
+      "fingerprint": "55fac032e54ed92b"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 142,
+      "end": 165,
+      "name": "a first release's notes list every title",
+      "fingerprint": "0fbb116b2a08e7e6"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 168,
+      "end": 191,
+      "name": "the next release's notes list the titles since the previous tag",
+      "fingerprint": "0ca988e04dda0221"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 286,
+      "end": 301,
+      "name": "the notes group the titles by type",
+      "fingerprint": "55128486c839521d"
+    }
+  ],
   "references": {}
 }

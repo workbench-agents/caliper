@@ -1,7 +1,107 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/bin/caliper",
+      "start": 32,
+      "end": 49,
+      "name": "a pinned release runs from its tag, an unpinned run from the branch release; never main",
+      "fingerprint": "923e7a46e718a662"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 40,
+      "end": 42,
+      "name": "uv tool install and uvx take a version's tag",
+      "fingerprint": "fe094b5e8b42c354"
+    },
+    {
+      "file": "src/caliper/files/workflows/release.yml",
+      "start": 78,
+      "end": 82,
+      "name": "the GitHub release takes those flags, failing closed without them",
+      "fingerprint": "fc4e7644acb9f50b"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 406,
+      "end": 429,
+      "name": "the version changes only in a release PR",
+      "fingerprint": "c931733993f26091"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 366,
+      "end": 370,
+      "name": "release moves only when the version changes",
+      "fingerprint": "5ab8bdf451d7f3a8"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 385,
+      "end": 388,
+      "name": "publish moves the branch release with the tag",
+      "fingerprint": "0e48737968044824"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 404,
+      "end": 409,
+      "name": "before 1.0.0: --prerelease --latest=false",
+      "fingerprint": "c28e64cc85becb87"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 60,
+      "end": 72,
+      "name": "a pinned release runs by its tag's commit",
+      "fingerprint": "4b960f63d93bfb4f"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 85,
+      "end": 93,
+      "name": "when the commit cannot be found it runs the tag",
+      "fingerprint": "d254585eed53cdc7"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 128,
+      "end": 144,
+      "name": "without a pin it runs the branch release",
+      "fingerprint": "060abbf842afeb7b"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 555,
+      "end": 562,
+      "name": "a release PR may change the version",
+      "fingerprint": "bf829175237ebcbe"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 564,
+      "end": 581,
+      "name": "a version change outside a release PR fails",
+      "fingerprint": "d56474ff18998a1d"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 267,
+      "end": 283,
+      "name": "before 1.0.0 a pre-release, never Latest; from 1.0.0 neither flag",
+      "fingerprint": "b74d040c25dc4728"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 308,
+      "end": 317,
+      "name": "no version change: release is not moved",
+      "fingerprint": "cfcab15549dbc0a6"
+    }
+  ],
   "references": {}
 }

@@ -1,7 +1,93 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 141,
+      "end": 142,
+      "name": "refuse on the issue's own letters",
+      "fingerprint": "b4f86671498a45e7"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 372,
+      "end": 381,
+      "name": "ready checks the letters",
+      "fingerprint": "49faa606d9c6a554"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 553,
+      "end": 555,
+      "name": "a parent with an open letter is left open",
+      "fingerprint": "1544f24e01bc736d"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 574,
+      "end": 575,
+      "name": "finish names that parent",
+      "fingerprint": "a33175fbd170c120"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 586,
+      "end": 594,
+      "name": "finish checks the letters",
+      "fingerprint": "4622f17f861779a0"
+    },
+    {
+      "file": "src/caliper/issues/mail.py",
+      "start": 51,
+      "end": 54,
+      "name": "only letters on the issue, open ones",
+      "fingerprint": "4ce75bd59560b2d1"
+    },
+    {
+      "file": "src/caliper/issues/mail.py",
+      "start": 67,
+      "end": 78,
+      "name": "refusal names each open letter",
+      "fingerprint": "4a0c5b5c41a38b34"
+    },
+    {
+      "file": "src/caliper/issues/mail.py",
+      "start": 81,
+      "end": 88,
+      "name": "finish on the parent does the rest",
+      "fingerprint": "8d87afcffcaadf3b"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 80,
+      "end": 91,
+      "name": "ready refuses an open letter",
+      "fingerprint": "7b9ab71d57e15b8c"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 94,
+      "end": 103,
+      "name": "a parent's letter does not stop ready",
+      "fingerprint": "d73a1db3ed59a5fa"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 119,
+      "end": 129,
+      "name": "finish refuses an open letter",
+      "fingerprint": "bdaaeb74fa745bec"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 132,
+      "end": 149,
+      "name": "the parent stays open, finish on it closes it",
+      "fingerprint": "22a77d8a9fe067e5"
+    }
+  ],
   "references": {}
 }

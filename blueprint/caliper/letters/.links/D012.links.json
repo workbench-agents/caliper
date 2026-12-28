@@ -1,7 +1,74 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/core/github.py",
+      "start": 109,
+      "end": 116,
+      "name": "write access, as for claims",
+      "fingerprint": "32602ad14e83fbde"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 40,
+      "end": 40,
+      "name": "shown as information, never an instruction",
+      "fingerprint": "f8ffbd9c6a5b17bd"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 343,
+      "end": 355,
+      "name": "only a writer's comment is a letter",
+      "fingerprint": "059f2224df727287"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 358,
+      "end": 376,
+      "name": "a letter read by URL needs a writer too",
+      "fingerprint": "f6bac704ee7bc7bd"
+    },
+    {
+      "file": "src/caliper/issues/mail.py",
+      "start": 30,
+      "end": 38,
+      "name": "issue commands show it with the note",
+      "fingerprint": "02ed1fbf06df213f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 521,
+      "end": 529,
+      "name": "shown with the note",
+      "fingerprint": "e57141ab0f0a7d64"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 532,
+      "end": 538,
+      "name": "no write access, no letter",
+      "fingerprint": "68114593ca8aa644"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 541,
+      "end": 547,
+      "name": "a sent letter by one who may no longer write",
+      "fingerprint": "d80f071484fdf912"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 563,
+      "end": 568,
+      "name": "write access, a letter",
+      "fingerprint": "4e569be38f9af6c7"
+    }
+  ],
+  "references": {
+    "issues:D018": "D018.01"
+  }
 }

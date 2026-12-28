@@ -1,7 +1,43 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 3,
+      "end": 3,
+      "name": "description: to set up a repo, use the skill init",
+      "fingerprint": "89b869d684ffe564"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 8,
+      "end": 8,
+      "name": "the rules are the contracts the plugin loads",
+      "fingerprint": "53c0ef86e3451065"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 10,
+      "end": 10,
+      "name": "details in the reply and hint; no arguments lists the commands",
+      "fingerprint": "138a14d3df03f26c"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 14,
+      "end": 23,
+      "name": "the commands and when to run them",
+      "fingerprint": "72cc172a7add93f6"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 33,
+      "end": 33,
+      "name": "setting up a repo is the skill init's",
+      "fingerprint": "36776df54b629454"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

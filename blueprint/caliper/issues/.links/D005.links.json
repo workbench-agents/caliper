@@ -1,7 +1,107 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 198,
+      "end": 199,
+      "name": "linked branch: gh issue develop",
+      "fingerprint": "1b884c3c4daacdcb"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 184,
+      "end": 200,
+      "name": "what closed or merged PRs left",
+      "fingerprint": "2f7bf5f402189846"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 217,
+      "end": 219,
+      "name": "removes what closed or merged PRs left",
+      "fingerprint": "542ad346d1a70996"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 228,
+      "end": 232,
+      "name": "creates the linked branch and its worktree",
+      "fingerprint": "4e95e52452071edd"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 245,
+      "end": 246,
+      "name": "leaves a claim",
+      "fingerprint": "22217a433232a445"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 249,
+      "end": 251,
+      "name": "points git at .githooks/",
+      "fingerprint": "ff9ae04ad6b765cd"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 254,
+      "end": 256,
+      "name": "moves the issue to In Progress",
+      "fingerprint": "ee6d13eca3adffef"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 259,
+      "end": 272,
+      "name": "the order: removal before the worktree",
+      "fingerprint": "9b06062b40dad633"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 275,
+      "end": 286,
+      "name": "start <n> <slug>: branch <n>-<slug>",
+      "fingerprint": "ba25434ec5bd12b9"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
+      "start": 39,
+      "end": 44,
+      "name": "worktree at ../<repo>-worktrees/<repo>-<n>-<slug>",
+      "fingerprint": "5d8213f53af20838"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_claims.py",
+      "start": 28,
+      "end": 34,
+      "name": "start leaves a claim",
+      "fingerprint": "dbb8e725833bbebd"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 47,
+      "end": 60,
+      "name": "branch, worktree path and In Progress",
+      "fingerprint": "c998740648d9d5a1"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 63,
+      "end": 66,
+      "name": "git points at .githooks",
+      "fingerprint": "c427491717847969"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 93,
+      "end": 108,
+      "name": "a closed PR's branch and worktree are removed first",
+      "fingerprint": "905935c45f87d1e7"
+    }
+  ],
   "references": {}
 }

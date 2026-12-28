@@ -1,7 +1,114 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 72,
+      "end": 89,
+      "name": "an issue with sub-issues is refused",
+      "fingerprint": "c73cde17b8406eea"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 262,
+      "end": 263,
+      "name": "start refuses a split issue",
+      "fingerprint": "4337ec1025c383c9"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 442,
+      "end": 443,
+      "name": "claim refuses a split issue",
+      "fingerprint": "0ead8eebb5c8ad35"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 484,
+      "end": 494,
+      "name": "finish refuses open sub-issues",
+      "fingerprint": "74efdaf1c7b2a8c5"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 541,
+      "end": 557,
+      "name": "the last open sub-issue's finish goes on up",
+      "fingerprint": "beb7df7072e75be9"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 560,
+      "end": 571,
+      "name": "closes the parent and removes its branch and worktree",
+      "fingerprint": "533f87b2239b6888"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 622,
+      "end": 624,
+      "name": "completed if a sub-issue was",
+      "fingerprint": "fa04fb815e0bc1f5"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 447,
+      "end": 457,
+      "name": "test_start_refuses_an_issue_with_open_sub_issues",
+      "fingerprint": "625f137bb495ce59"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 460,
+      "end": 468,
+      "name": "test_start_refuses_an_issue_whose_sub_issues_are_all_closed",
+      "fingerprint": "f1a22e6eb61dba32"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 471,
+      "end": 478,
+      "name": "test_claim_refuses_an_issue_with_sub_issues",
+      "fingerprint": "c26f8021959b90a6"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 481,
+      "end": 503,
+      "name": "test_finish_of_the_last_sub_issue_closes_the_parent_and_removes_its_branch",
+      "fingerprint": "e6dbf915704f49d0"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 506,
+      "end": 516,
+      "name": "test_finish_leaves_the_parent_open_while_another_sub_issue_is",
+      "fingerprint": "eaf062b6b1e09719"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 519,
+      "end": 527,
+      "name": "test_finish_closes_the_phase_with_its_last_sub_issue",
+      "fingerprint": "b7761510c1a044aa"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 653,
+      "end": 661,
+      "name": "test_finish_refuses_an_issue_with_open_sub_issues",
+      "fingerprint": "a1f306f872182cb0"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 758,
+      "end": 767,
+      "name": "test_a_parent_whose_sub_issues_were_all_dropped_is_not_planned",
+      "fingerprint": "4fa9c93f83652a40"
+    }
+  ],
   "references": {}
 }

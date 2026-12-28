@@ -1,7 +1,107 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 99,
+      "end": 107,
+      "name": "every check runs before the first deletion",
+      "fingerprint": "e36af5c74670a547"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 184,
+      "end": 200,
+      "name": "start checks each stale branch before removing",
+      "fingerprint": "2f7bf5f402189846"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 586,
+      "end": 594,
+      "name": "finish checks its and its parents' branches first",
+      "fingerprint": "4622f17f861779a0"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 597,
+      "end": 619,
+      "name": "finish: a branch without a PR only for a split issue",
+      "fingerprint": "df4f8da4dacd43db"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
+      "start": 115,
+      "end": 122,
+      "name": "the branch must match the head its PR recorded",
+      "fingerprint": "35ad2526a2578f06"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
+      "start": 123,
+      "end": 150,
+      "name": "the worktree to remove must be clean",
+      "fingerprint": "023e3a31150cf54d"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
+      "start": 154,
+      "end": 163,
+      "name": "a split parent's removed head is named",
+      "fingerprint": "20fef8fa05ddc881"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 437,
+      "end": 444,
+      "name": "test_finish_checks_every_branch_before_deleting_any",
+      "fingerprint": "f9a47b96691e9e6a"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 481,
+      "end": 503,
+      "name": "test_finish_of_the_last_sub_issue_closes_the_parent_and_removes_its_branch",
+      "fingerprint": "e6dbf915704f49d0"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 628,
+      "end": 639,
+      "name": "test_finish_checks_the_parent_before_deleting_anything",
+      "fingerprint": "f9a2f2ade1feccf4"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "start": 23,
+      "end": 33,
+      "name": "test_start_refuses_branch_moved_since_its_pr_closed",
+      "fingerprint": "77f27fee39da2182"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "start": 71,
+      "end": 80,
+      "name": "test_finish_refuses_locked_worktree_before_deleting",
+      "fingerprint": "cc2a3821343cf495"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "start": 108,
+      "end": 116,
+      "name": "test_start_refuses_dirty_worktree_of_closed_pr_before_deleting",
+      "fingerprint": "5bbbcf5c958d8a5c"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "start": 168,
+      "end": 181,
+      "name": "test_the_head_reported_for_a_split_issue_is_the_local_one",
+      "fingerprint": "0a7f01c4f7b86287"
+    }
+  ],
   "references": {}
 }

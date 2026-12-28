@@ -1,7 +1,65 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/cli.py",
+      "start": 60,
+      "end": 62,
+      "name": "the commands commit check, pr check, release prepare and publish",
+      "fingerprint": "0861355132e8534e"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 104,
+      "end": 108,
+      "name": "commit and pr go to commits, release to release",
+      "fingerprint": "472a39047e4f8326"
+    },
+    {
+      "file": "src/caliper/files/workflows/commit-format.yml",
+      "start": 31,
+      "end": 41,
+      "name": "commit-format runs caliper pr check",
+      "fingerprint": "cc789b5ba0577d48"
+    },
+    {
+      "file": "src/caliper/files/workflows/release.yml",
+      "start": 57,
+      "end": 82,
+      "name": "release.yml runs caliper release publish and creates the release",
+      "fingerprint": "bc291140939edf5d"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 230,
+      "end": 233,
+      "name": "a release reads the titles on main",
+      "fingerprint": "563ab5d3e68e9971"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 378,
+      "end": 389,
+      "name": "test_a_pr_whose_title_and_commits_are_conventional_passes",
+      "fingerprint": "34b96642cb755b10"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 142,
+      "end": 165,
+      "name": "test_a_first_release_tags_the_commit_creates_release_and_lists_every_title",
+      "fingerprint": "0fbb116b2a08e7e6"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 51,
+      "end": 87,
+      "name": "test_a_command_goes_to_its_piece",
+      "fingerprint": "a8e9f7fd13729aec"
+    }
+  ],
   "references": {}
 }

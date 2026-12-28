@@ -1,7 +1,142 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 139,
+      "end": 144,
+      "name": "a new phase's item id",
+      "fingerprint": "8425aa58dae5fbbf"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 210,
+      "end": 230,
+      "name": "numbers kept, dealt in the new order, none alike meanwhile",
+      "fingerprint": "f5073e2296469a23"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 233,
+      "end": 257,
+      "name": "each chained to the one before; only what differs",
+      "fingerprint": "99f33ed3a695b5c4"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 279,
+      "end": 282,
+      "name": "last, or before the named one",
+      "fingerprint": "716364d295c6f838"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 285,
+      "end": 328,
+      "name": "phase new reads the phase as JSON on stdin",
+      "fingerprint": "7d058e79e204d377"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 331,
+      "end": 365,
+      "name": "phase new files it and puts it in its place",
+      "fingerprint": "977545b65b45268c"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 368,
+      "end": 374,
+      "name": "phase move moves one",
+      "fingerprint": "a27629906244429c"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 409,
+      "end": 421,
+      "name": "the board is synced",
+      "fingerprint": "a5cccafab4053001"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 453,
+      "end": 457,
+      "name": "an item just added placed by its id",
+      "fingerprint": "272a65bbbdb34190"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 127,
+      "end": 142,
+      "name": "phase new from JSON, with the form's headings",
+      "fingerprint": "64b150664cf8cb7a"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 145,
+      "end": 152,
+      "name": "a new phase goes last, chained",
+      "fingerprint": "91ee796332ca9f55"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 155,
+      "end": 179,
+      "name": "before another: renumbered, none alike, chain relinked",
+      "fingerprint": "4b6111289b6b8cf2"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 341,
+      "end": 349,
+      "name": "a phase moves before another",
+      "fingerprint": "e2fdd43daff30378"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 352,
+      "end": 357,
+      "name": "a phase moves last",
+      "fingerprint": "22ceecc94eba373e"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 360,
+      "end": 366,
+      "name": "a move to where it is changes nothing",
+      "fingerprint": "a456cdf2cee76a9e"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 379,
+      "end": 408,
+      "name": "a run cut short never leaves two alike",
+      "fingerprint": "9a12ed0e131e431f"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 568,
+      "end": 578,
+      "name": "the board is synced by project sync",
+      "fingerprint": "9e1e0e004aa64bdd"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 581,
+      "end": 592,
+      "name": "the sync is told of the new phase's item",
+      "fingerprint": "20b73f6f124982c3"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 335,
+      "end": 347,
+      "name": "an item just added is placed before the project lists it",
+      "fingerprint": "e9f4438f8eaf0736"
+    }
+  ],
   "references": {}
 }

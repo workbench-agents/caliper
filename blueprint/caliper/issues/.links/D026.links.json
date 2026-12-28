@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 44,
+      "end": 44,
+      "name": "how a PR is reviewed is the repo's way of working",
+      "fingerprint": "d23bd1429f7f1ad5"
+    },
+    {
+      "file": "src/caliper/files/workflows/pr-labels.yml",
+      "start": 6,
+      "end": 6,
+      "name": "runs on reopened and synchronize",
+      "fingerprint": "edff88ee5e180b2a"
+    },
+    {
+      "file": "src/caliper/files/workflows/pr-labels.yml",
+      "start": 26,
+      "end": 28,
+      "name": "new commits remove pr:reviewed",
+      "fingerprint": "a154fece6ac748ed"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 20,
+      "end": 21,
+      "name": "the label pr:reviewed and its description: current commits reviewed",
+      "fingerprint": "b5bb706ce5d17962"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 22,
+      "end": 47,
+      "name": "test_github_marks_a_pr_reviewed_and_ready (name and description)",
+      "fingerprint": "2d6271516aabfad1"
+    }
+  ],
   "references": {}
 }

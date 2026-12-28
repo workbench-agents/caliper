@@ -1,7 +1,135 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/files/contracts/releases.md",
+      "start": 16,
+      "end": 16,
+      "name": "prepare computes the step; the agent runs it only on request",
+      "fingerprint": "e9a6ab06f10f5c4e"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 381,
+      "end": 384,
+      "name": "a release PR is titled chore(release): <version>",
+      "fingerprint": "028db5e71454c16f"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 406,
+      "end": 429,
+      "name": "commit-format refuses a version change outside a release PR",
+      "fingerprint": "c931733993f26091"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 474,
+      "end": 496,
+      "name": "step: fix patch, feat minor, ! minor before 1.0.0 and major after; bump",
+      "fingerprint": "87ea9ca3dc7415fc"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 592,
+      "end": 597,
+      "name": "titles since the last tag, or --level; a first release has no computed step",
+      "fingerprint": "b36fdbdb91a6dd2d"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 609,
+      "end": 622,
+      "name": "with no step, prepare asks for --level",
+      "fingerprint": "3d3b1f34a2fab1d9"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 789,
+      "end": 794,
+      "name": "prepare refuses inside a workflow: the user's machine only",
+      "fingerprint": "1526b415ed9ed115"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 813,
+      "end": 819,
+      "name": "files the release's issue and opens its PR",
+      "fingerprint": "f14f798bd2d1967f"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 836,
+      "end": 843,
+      "name": "prepare with or without --level",
+      "fingerprint": "d17d2fb0147b4301"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 555,
+      "end": 561,
+      "name": "test_a_release_pr_that_changes_the_version_to_the_one_its_title_names_passes",
+      "fingerprint": "63c04670d2a6a3d8"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 564,
+      "end": 580,
+      "name": "test_a_version_change_outside_a_release_pr_fails",
+      "fingerprint": "3bc68b5df861d9b6"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 583,
+      "end": 590,
+      "name": "test_a_release_pr_that_changes_the_version_to_another_one_fails",
+      "fingerprint": "fcaaa6bd410bd82c"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 866,
+      "end": 876,
+      "name": "test_the_first_release_needs_a_level_and_the_hint_says_so",
+      "fingerprint": "0e3e24d5227083c0"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 879,
+      "end": 922,
+      "name": "test_the_first_release_with_a_level_files_the_issue_starts_it_and_opens_the_draft_pr",
+      "fingerprint": "54799a94d495b61e"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 925,
+      "end": 945,
+      "name": "test_the_step_before_1_0_0",
+      "fingerprint": "5144a4ba77e29a52"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 948,
+      "end": 964,
+      "name": "test_the_step_from_1_0_0",
+      "fingerprint": "fa684c6ae9fb2280"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 967,
+      "end": 981,
+      "name": "test_the_level_overrides_the_step_the_titles_give",
+      "fingerprint": "0c992912dc72ed00"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1319,
+      "end": 1326,
+      "name": "test_a_run_in_a_github_workflow_is_refused",
+      "fingerprint": "be9097cbf1be7cc9"
+    }
+  ],
   "references": {}
 }

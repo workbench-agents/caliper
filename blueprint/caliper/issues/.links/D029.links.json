@@ -1,7 +1,100 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/place.py",
+      "start": 73,
+      "end": 79,
+      "name": "made a sub-issue of the phase, out of the one it was in",
+      "fingerprint": "0eff7f35655fa824"
+    },
+    {
+      "file": "src/caliper/issues/place.py",
+      "start": 144,
+      "end": 148,
+      "name": "an open phase, an open issue",
+      "fingerprint": "c7f9500778f9813d"
+    },
+    {
+      "file": "src/caliper/issues/place.py",
+      "start": 149,
+      "end": 160,
+      "name": "a phase is refused",
+      "fingerprint": "a097533a70833c43"
+    },
+    {
+      "file": "src/caliper/issues/place.py",
+      "start": 161,
+      "end": 168,
+      "name": "a piece of a split issue is refused",
+      "fingerprint": "5a5ac0bd7c51ba95"
+    },
+    {
+      "file": "src/caliper/issues/place.py",
+      "start": 169,
+      "end": 183,
+      "name": "last, or before a named sub-issue",
+      "fingerprint": "4c411be29c0f39a9"
+    },
+    {
+      "file": "src/caliper/issues/place.py",
+      "start": 184,
+      "end": 193,
+      "name": "only what differs changes",
+      "fingerprint": "de35d95fe4d1ae16"
+    },
+    {
+      "file": "src/caliper/issues/place.py",
+      "start": 225,
+      "end": 225,
+      "name": "the board is synced",
+      "fingerprint": "46c1821ec18506b1"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_place.py",
+      "start": 85,
+      "end": 100,
+      "name": "an issue goes last; the board is synced",
+      "fingerprint": "e88ca8bc61595930"
+    },
+    {
+      "file": "tests/issues/test_place.py",
+      "start": 103,
+      "end": 110,
+      "name": "before the one named",
+      "fingerprint": "fbc332fc4757dba1"
+    },
+    {
+      "file": "tests/issues/test_place.py",
+      "start": 120,
+      "end": 126,
+      "name": "it leaves the phase it was in",
+      "fingerprint": "2a2f9a0967497a77"
+    },
+    {
+      "file": "tests/issues/test_place.py",
+      "start": 146,
+      "end": 151,
+      "name": "an issue in its place is left there",
+      "fingerprint": "454ebeeb16c2ca75"
+    },
+    {
+      "file": "tests/issues/test_place.py",
+      "start": 193,
+      "end": 203,
+      "name": "a rerun does what is left",
+      "fingerprint": "21fb5c730fb2063d"
+    },
+    {
+      "file": "tests/issues/test_place.py",
+      "start": 209,
+      "end": 235,
+      "name": "a phase, a piece, a closed issue or phase refused",
+      "fingerprint": "fcc0555885ef7633"
+    }
+  ],
   "references": {}
 }

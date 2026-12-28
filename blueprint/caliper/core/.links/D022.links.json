@@ -1,7 +1,72 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/lib/pin.sh",
+      "start": 8,
+      "end": 15,
+      "name": "the shell reads only [caliper] on its line and version = \"x.y.z\" below it",
+      "fingerprint": "a6e0eb04ec8be222"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 38,
+      "end": 50,
+      "name": "the same form, found where the shell finds it",
+      "fingerprint": "7d000896f1582cd6"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 160,
+      "end": 173,
+      "name": "caliper refuses a pin the shell would not read the same",
+      "fingerprint": "92de1fcc6b5df067"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 106,
+      "end": 117,
+      "name": "the form repo setup writes",
+      "fingerprint": "56fc055d4454c856"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 77,
+      "end": 83,
+      "name": "repo setup writes [caliper] and version below it",
+      "fingerprint": "83f1657e3c7f9f39"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 136,
+      "end": 155,
+      "name": "a file whose pin cannot be placed is refused",
+      "fingerprint": "0c977d9a0a3694aa"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 156,
+      "end": 172,
+      "name": "the shell and Python read the same pin",
+      "fingerprint": "7bfade73e8602e93"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 176,
+      "end": 197,
+      "name": "a form the shell does not follow is refused",
+      "fingerprint": "750f3f405df78f9a"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 200,
+      "end": 206,
+      "name": "a pin only the shell reads is refused",
+      "fingerprint": "2c35a1e393550ece"
+    }
+  ],
   "references": {}
 }

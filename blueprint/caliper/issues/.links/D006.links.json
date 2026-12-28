@@ -1,7 +1,128 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 454,
+      "end": 467,
+      "name": "first fast-forwards main when it is checked out",
+      "fingerprint": "7619b644380ec62f"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 497,
+      "end": 503,
+      "name": "removes the issue's branches",
+      "fingerprint": "c467c7d181e41386"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 510,
+      "end": 534,
+      "name": "closes the issue with the right reason",
+      "fingerprint": "2158ce8caecc60d1"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 537,
+      "end": 538,
+      "name": "marks the claim finished",
+      "fingerprint": "586800edaa9a2c94"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 586,
+      "end": 594,
+      "name": "the steps of finish",
+      "fingerprint": "4622f17f861779a0"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 597,
+      "end": 619,
+      "name": "the issue's branches, checked for removal",
+      "fingerprint": "df4f8da4dacd43db"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 627,
+      "end": 629,
+      "name": "a finished claim",
+      "fingerprint": "320fb1faabe45715"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 671,
+      "end": 674,
+      "name": "finish <n> [--not-planned]",
+      "fingerprint": "8c11b1a391a3d9fc"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
+      "start": 152,
+      "end": 176,
+      "name": "removes worktree, local and remote branch",
+      "fingerprint": "95d81c2e150fe80e"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
+      "start": 178,
+      "end": 187,
+      "name": "a remote branch GitHub deleted counts as removed",
+      "fingerprint": "e9f549a8528f0e17"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 237,
+      "end": 247,
+      "name": "the claim is marked finished",
+      "fingerprint": "939b38df3f354a0e"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 339,
+      "end": 358,
+      "name": "removes everything, closes, fast-forwards main",
+      "fingerprint": "b59629032f1840c7"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 376,
+      "end": 384,
+      "name": "--not-planned rewrites a merge's close",
+      "fingerprint": "8d2dc7c8aa751907"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 387,
+      "end": 395,
+      "name": "a reason set by hand is kept",
+      "fingerprint": "e53ab74730ee4b59"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 411,
+      "end": 420,
+      "name": "--not-planned closes an open issue",
+      "fingerprint": "5c8bb0e106ee3b86"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 770,
+      "end": 778,
+      "name": "main not checked out is left",
+      "fingerprint": "c7f0914e34beab51"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "start": 137,
+      "end": 165,
+      "name": "a remote branch GitHub deleted counts as gone",
+      "fingerprint": "ec92a24590321c6b"
+    }
+  ],
   "references": {}
 }
