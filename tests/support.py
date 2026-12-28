@@ -119,9 +119,15 @@ class FakeGitHub(KnownPeople, GitHub):
     runs: dict[str, list[str]] = field(default_factory=dict)  # a head's labels runs, when not one finished run
     comment_reads: list[int] = field(default_factory=list)  # each issue whose comments were read on their own
     priorities: dict[int, str] = field(default_factory=dict)  # an issue's Priority on the project
+    # Issues of other repos, by a key of the test's own: the links above name them by it.
+    foreign: dict[int, Issue] = field(default_factory=dict)
+    foreign_reasons: dict[str, str] = field(default_factory=dict)  # why one was closed, by <owner>/<repo>#<n>
     authors: dict[int, str] = field(default_factory=dict)  # who filed an issue, as author() takes it, when not OWNER
 
-    def issue_state(self, n: int) -> tuple[str, str]:
+    def issue_state(self, n: int, repo: str | None = None) -> tuple[str, str]:
+        if repo is not None:
+            i = next(i for i in self.foreign.values() if (i.number, i.repo) == (n, repo))
+            return i.state, self.foreign_reasons.get(i.name, "")
         return self.issues[n]
 
     def open_prs_linked(self, n: int) -> list[int]:
@@ -188,6 +194,8 @@ class FakeGitHub(KnownPeople, GitHub):
         return [c.body for c in self.comments(n)]
 
     def issue(self, n: int) -> Issue:
+        if n in self.foreign:
+            return self.foreign[n]
         return Issue(n, self.issues[n][0], self.titles.get(n, f"issue {n}"))
 
     def issues_to_plan(self) -> list[OpenIssue]:
@@ -197,7 +205,7 @@ class FakeGitHub(KnownPeople, GitHub):
                 self.issue(n),
                 author(self.authors.get(n, "OWNER")),
                 is_phase=n in self.subs and n in self.titles,
-                parent=next((p for p, subs in self.subs.items() if n in subs), None),
+                parent=next((p for p, subs in self.subs.items() if n in subs and p not in self.foreign), None),
                 priority=self.priorities.get(n),
             )
             for n, (state, _) in self.issues.items()

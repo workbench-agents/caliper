@@ -532,6 +532,93 @@ def test_finish_leaves_a_phase_with_another_open_sub_issue(world: World) -> None
     assert world.gh.issues[30] == ("OPEN", "")
 
 
+THEIRS = 900  # the key in world.gh.foreign of another repo's issue 8, the number an open issue of this repo has too
+
+
+def another_repos_8(world: World, state: str = "OPEN", reason: str = "") -> None:
+    assert world.gh.issues[8] == ("OPEN", "")
+    world.gh.foreign[THEIRS] = Issue(8, state, "theirs", "other/repo")
+    world.gh.foreign_reasons["other/repo#8"] = reason
+
+
+def test_start_of_a_split_issue_names_an_open_piece_in_another_repo_with_its_repo(world: World) -> None:
+    another_repos_8(world)
+    split(world, 7, [71])
+    world.gh.issues[71] = ("CLOSED", "COMPLETED")
+    world.gh.subs[7].append(THEIRS)
+
+    result = world.run("start", "7", "work")
+
+    assert (result["error"], result["hint"]) == ("open_sub_issues", "start other/repo#8 in other/repo")
+    assert "other/repo#8 still open" in result["message"]
+
+
+def test_start_of_a_split_issue_points_to_its_first_open_piece_of_this_repo(world: World) -> None:
+    another_repos_8(world)
+    world.gh.issues[71] = ("OPEN", "")
+    world.gh.subs[7] = [THEIRS, 71]
+
+    assert world.run("start", "7", "work")["hint"] == "caliper issue start 71 <slug>"
+
+
+def test_finish_leaves_an_issue_alone_that_has_the_number_of_a_parent_in_another_repo(world: World) -> None:
+    another_repos_8(world)
+    assert world.run("start", "8", "ours")["ok"]
+    world.merge(world.open_pr(started(world)))
+    world.gh.subs[THEIRS] = [7]
+
+    result = world.run("finish", "7")
+
+    assert result["ok"], result
+    assert "parents" not in result
+    assert result["parent_in_other_repo"] == {
+        "issue": "other/repo#8",
+        "title": "theirs",
+        "hint": "once its sub-issues are all closed, close it from other/repo: caliper issue finish 8",
+    }
+    assert world.gh.issues[8] == ("OPEN", "")
+    assert world.worktree("8-ours").exists()
+    assert world.run("status", "8")["claim"]["yours"]
+
+
+def test_finish_does_not_name_a_closed_parent_in_another_repo(world: World) -> None:
+    another_repos_8(world, "CLOSED")
+    world.merge(world.open_pr(started(world)))
+    world.gh.subs[THEIRS] = [7]
+
+    result = world.run("finish", "7")
+
+    assert result["ok"], result
+    assert not {"parents", "parent_in_other_repo"} & set(result)
+
+
+def test_finish_leaves_the_parent_open_while_a_piece_in_another_repo_is(world: World) -> None:
+    # The open one has the number of the piece finished, so numbers alone would take the two for one.
+    another_repos_8(world)
+    split(world, 7, [8])
+    world.gh.subs[7].append(THEIRS)
+    piece_merged(world, 8)
+
+    result = world.run("finish", "8")
+
+    assert result["ok"], result
+    assert "parents" not in result
+    assert world.gh.issues[7] == ("OPEN", "")
+    refused = world.run("finish", "7")
+    assert "other/repo#8" in refused["message"]
+    assert "then rerun caliper issue finish 7 here" in refused["hint"]
+
+
+def test_the_close_reason_of_a_piece_in_another_repo_is_read_there(world: World) -> None:
+    another_repos_8(world, "CLOSED", "COMPLETED")
+    world.gh.subs[7] = [THEIRS]
+
+    result = world.run("finish", "7")
+
+    assert (result["state"], result["state_reason"]) == ("CLOSED", "COMPLETED")
+    assert world.gh.issues[8] == ("OPEN", "")
+
+
 def test_finish_checks_the_parent_before_deleting_anything(world: World) -> None:
     started(world)
     (world.worktree("7-work") / "scratch").write_text("unsaved")

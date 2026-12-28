@@ -53,8 +53,11 @@ LABEL = [
 ]  # fmt: skip
 
 
-def ref(n: int) -> str:
-    return f'{{"id": "I_{n}", "number": {n}, "repository": {{"name": "blueprint"}}, "url": "u"}}'
+def ref(n: int, repo: str = "octocat/repo") -> str:
+    return f'{{"id": "I_{n}", "number": {n}, "url": "{url(n, repo)}"}}'
+
+
+PULL = "https://github.com/octocat/repo/pull"
 
 
 def test_github_reads_issue_and_pr_state(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -63,9 +66,9 @@ def test_github_reads_issue_and_pr_state(monkeypatch: pytest.MonkeyPatch) -> Non
         {
             "issue view": '{"state": "OPEN", "stateReason": ""}',
             "pr list": f"""[
-              {{"number": 27, "closingIssuesReferences": [{ref(10)}]}},
-              {{"number": 26, "closingIssuesReferences": [{ref(24)}, {ref(10)}]}},
-              {{"number": 25, "closingIssuesReferences": []}}
+              {{"number": 27, "url": "{PULL}/27", "closingIssuesReferences": [{ref(10)}]}},
+              {{"number": 26, "url": "{PULL}/26", "closingIssuesReferences": [{ref(24)}, {ref(10)}]}},
+              {{"number": 25, "url": "{PULL}/25", "closingIssuesReferences": [{ref(24, "octocat/other")}]}}
             ]""",
         },
     )
@@ -287,8 +290,16 @@ def test_a_comment_holding_a_line_separator_is_read_whole(monkeypatch: pytest.Mo
     assert GitHub(Path(), SETTINGS).comments(51) == [Comment(301, "one\u0085two\u2028three", OCTOCAT)]
 
 
-def node(n: int, state: str, title: str) -> str:
-    return f'{{"id": "I_{n}", "number": {n}, "state": "{state}", "title": "{title}", "url": "u"}}'
+def url(n: int, repo: str = "octocat/repo") -> str:
+    return f"https://github.com/{repo}/issues/{n}"
+
+
+def node(n: int, state: str, title: str, repo: str = "octocat/repo") -> str:
+    return f'{{"id": "I_{n}", "number": {n}, "state": "{state}", "title": "{title}", "url": "{url(n, repo)}"}}'
+
+
+def blocked_by(blocker: str, total: int) -> str:
+    return f'{{"blockedBy": {{"nodes": [{blocker}], "totalCount": {total}}}, "url": "{url(47)}"}}'
 
 
 def test_github_reads_sub_issues_in_order(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -296,27 +307,45 @@ def test_github_reads_sub_issues_in_order(monkeypatch: pytest.MonkeyPatch) -> No
         monkeypatch,
         {
             "issue view": f"""{{"subIssues": {{"nodes": [
-                {node(45, "CLOSED", "Record core 1")}, {node(46, "OPEN", "Record core 2")}
-            ], "totalCount": 2}}}}"""
+                {node(45, "CLOSED", "Record core 1")}, {node(46, "OPEN", "Record core 2")},
+                {node(45, "OPEN", "Theirs", "octocat/other")}
+            ], "totalCount": 3}}, "url": "{url(61)}"}}"""
         },
     )
 
     assert GitHub(Path(), SETTINGS).sub_issues(61) == [
         Issue(45, "CLOSED", "Record core 1"),
         Issue(46, "OPEN", "Record core 2"),
+        Issue(45, "OPEN", "Theirs", "octocat/other"),
     ]
-    assert calls[0] == ["gh", "issue", "view", "61", "--json", "subIssues"]
+    assert calls[0] == ["gh", "issue", "view", "61", "--json", "subIssues,url"]
 
 
 def test_github_reads_the_parent(monkeypatch: pytest.MonkeyPatch) -> None:
-    calls = recorded_gh(monkeypatch, {"issue view": f'{{"parent": {node(61, "OPEN", "Phase 1: Record core")}}}'})
+    calls = recorded_gh(
+        monkeypatch, {"issue view": f'{{"parent": {node(61, "OPEN", "Phase 1: Record core")}, "url": "{url(47)}"}}'}
+    )
 
     assert GitHub(Path(), SETTINGS).parent(47) == Issue(61, "OPEN", "Phase 1: Record core")
-    assert calls[0] == ["gh", "issue", "view", "47", "--json", "parent"]
+    assert calls[0] == ["gh", "issue", "view", "47", "--json", "parent,url"]
+
+
+def test_github_names_the_repo_of_a_parent_in_another_one(monkeypatch: pytest.MonkeyPatch) -> None:
+    parent = node(61, "OPEN", "Theirs", "other/repo")
+    recorded_gh(monkeypatch, {"issue view": f'{{"parent": {parent}, "url": "{url(47)}"}}'})
+
+    assert GitHub(Path(), SETTINGS).parent(47) == Issue(61, "OPEN", "Theirs", "other/repo")
+
+
+def test_github_reads_the_state_of_an_issue_of_another_repo_there(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = recorded_gh(monkeypatch, {"issue view": '{"state": "CLOSED", "stateReason": "COMPLETED"}'})
+
+    assert GitHub(Path(), SETTINGS).issue_state(61, "other/repo") == ("CLOSED", "COMPLETED")
+    assert calls == [["gh", "issue", "view", "61", "--repo", "other/repo", "--json", "state,stateReason"]]
 
 
 def test_github_reads_no_parent(monkeypatch: pytest.MonkeyPatch) -> None:
-    recorded_gh(monkeypatch, {"issue view": '{"parent": null}'})
+    recorded_gh(monkeypatch, {"issue view": f'{{"parent": null, "url": "{url(47)}"}}'})
 
     assert GitHub(Path(), SETTINGS).parent(47) is None
 
@@ -324,17 +353,25 @@ def test_github_reads_no_parent(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_github_reads_blockers(monkeypatch: pytest.MonkeyPatch) -> None:
     calls = recorded_gh(
         monkeypatch,
-        {"issue view": f"""{{"blockedBy": {{"nodes": [{node(46, "OPEN", "Record core 2")}], "totalCount": 1}}}}"""},
+        {"issue view": blocked_by(node(46, "OPEN", "Record core 2"), 1)},
     )
 
     assert GitHub(Path(), SETTINGS).blockers(47) == [Issue(46, "OPEN", "Record core 2")]
-    assert calls[0] == ["gh", "issue", "view", "47", "--json", "blockedBy"]
+    assert calls[0] == ["gh", "issue", "view", "47", "--json", "blockedBy,url"]
+
+
+def test_github_refuses_a_linked_issue_it_cannot_read(monkeypatch: pytest.MonkeyPatch) -> None:
+    hidden = '{"id": "", "number": 0, "state": "", "title": "", "url": ""}'
+    recorded_gh(monkeypatch, {"issue view": blocked_by(hidden, 1)})
+
+    with pytest.raises(RuntimeError, match="cannot be read with this gh login"):
+        GitHub(Path(), SETTINGS).blockers(47)
 
 
 def test_github_refuses_a_list_gh_cut_short(monkeypatch: pytest.MonkeyPatch) -> None:
     recorded_gh(
         monkeypatch,
-        {"issue view": f"""{{"blockedBy": {{"nodes": [{node(46, "OPEN", "x")}], "totalCount": 51}}}}"""},
+        {"issue view": blocked_by(node(46, "OPEN", "x"), 51)},
     )
 
     with pytest.raises(RuntimeError, match="51 blockedBy, more than gh returned"):

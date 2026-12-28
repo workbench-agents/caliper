@@ -1,5 +1,6 @@
 import pytest
 
+from caliper.issues.github import Issue
 from tests.support import (
     MAY_WRITE,
     READ_ONLY,
@@ -616,3 +617,60 @@ def test_what_a_member_or_collaborator_with_read_access_filed_is_an_outsiders(wo
     assert result["phase"] is None
     assert [(s["issue"], s["reason"]) for s in result["skipped"]] == [(30, "filed_by_outsider")]
     assert [t["issue"] for t in result["triage"]] == [7]
+
+
+THEIRS = 900  # the key in world.gh.foreign of another repo's issue 8, the number an open issue of this repo has too
+
+
+def another_repos_8(world: World) -> None:
+    assert world.gh.issues[8] == ("OPEN", "")
+    world.gh.foreign[THEIRS] = Issue(8, "OPEN", "theirs", "other/repo")
+
+
+SKIPPED = {"issue": "other/repo#8", "title": "theirs", "reason": "other_repo", "hint": "it is worked in other/repo"}
+
+
+def test_next_passes_over_a_piece_in_another_repo_and_names_it(world: World) -> None:
+    another_repos_8(world)
+    plan(world, 30, "Phase 1: first", [7, 71])
+    world.gh.subs[7] = [THEIRS]
+
+    result = world.run("next")
+
+    assert result["next"]["number"] == 71
+    assert result["skipped"] == [SKIPPED]
+
+
+def test_next_passes_over_an_issue_of_another_repo_in_a_phase(world: World) -> None:
+    another_repos_8(world)
+    plan(world, 30, "Phase 1: first", [71])
+    world.gh.subs[30] = [THEIRS, 71]
+
+    result = world.run("next")
+
+    assert (result["next"]["number"], result["skipped"]) == (71, [SKIPPED])
+
+
+def test_next_names_a_blocker_in_another_repo_and_does_not_look_for_it_here(world: World) -> None:
+    another_repos_8(world)
+    plan(world, 30, "Phase 1: first", [7])
+    world.gh.blocked_by[7] = [THEIRS]
+
+    result = world.run("next")
+
+    assert result["skipped"] == [
+        {"issue": 7, "title": "issue 7", "reason": "blocked", "blockers": ["other/repo#8"]},
+    ]
+    # Issue 8 of this repo comes in its own turn, not as what blocks the phase.
+    assert result["next"] == {"number": 8, "title": "issue 8", "from": "unphased"}
+
+
+def test_a_blocker_with_a_parent_in_another_repo_is_not_taken_for_a_piece_of_an_issue_here(world: World) -> None:
+    # Issue 12 is under another repo's 8, and issue 8 of this repo is in the phase that 12 blocks.
+    another_repos_8(world)
+    plan(world, 30, "Phase 1: first", [8])
+    world.gh.issues[12] = ("OPEN", "")
+    world.gh.subs[THEIRS] = [12]
+    world.gh.blocked_by[8] = [12]
+
+    assert world.run("next")["next"] == {"number": 12, "title": "issue 12", "from": "phase"}
