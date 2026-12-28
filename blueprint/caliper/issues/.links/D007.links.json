@@ -1,7 +1,86 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/claims.py",
+      "start": 35,
+      "end": 50,
+      "name": "the claim comment: start time and session id",
+      "fingerprint": "f10b941473eb4503"
+    },
+    {
+      "file": "src/caliper/issues/claims.py",
+      "start": 53,
+      "end": 58,
+      "name": "the time, and CLAUDE_CODE_SESSION_ID",
+      "fingerprint": "0678753de2741114"
+    },
+    {
+      "file": "src/caliper/issues/claims.py",
+      "start": 187,
+      "end": 210,
+      "name": "names the holder and how to take it over",
+      "fingerprint": "a57aa1cb5ddb4900"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 151,
+      "end": 155,
+      "name": "refuses an issue another session holds",
+      "fingerprint": "5a334bd340e9ebc1"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 158,
+      "end": 165,
+      "name": "refuses outside a session: no_session",
+      "fingerprint": "42a76855a614b843"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 235,
+      "end": 246,
+      "name": "start posts one claim comment",
+      "fingerprint": "7a77e53773f0808a"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 259,
+      "end": 272,
+      "name": "the checks of start",
+      "fingerprint": "9b06062b40dad633"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_claims.py",
+      "start": 28,
+      "end": 34,
+      "name": "the comment names the session and the time",
+      "fingerprint": "dbb8e725833bbebd"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 118,
+      "end": 126,
+      "name": "no_session",
+      "fingerprint": "166cf58ed51ce42d"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 129,
+      "end": 141,
+      "name": "refuses a held issue, naming the holder",
+      "fingerprint": "e67e08fe9ed62252"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 262,
+      "end": 282,
+      "name": "how to take over, by the holder's state",
+      "fingerprint": "0f299d488ece5d06"
+    }
+  ],
   "references": {}
 }

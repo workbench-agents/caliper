@@ -1,7 +1,72 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 235,
+      "end": 242,
+      "name": "write_claim: the claim names the running session",
+      "fingerprint": "56ba9f7fd2358c01"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 415,
+      "end": 424,
+      "name": "an active holder only with --force; dormant or gone taken over",
+      "fingerprint": "150c1e8f418e47db"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 427,
+      "end": 436,
+      "name": "move_claim: moves the claim, warns that an active holder still runs",
+      "fingerprint": "188ed7f0066cffe3"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 439,
+      "end": 445,
+      "name": "CLAIM steps: no step touches the branch or worktree",
+      "fingerprint": "3a0a2b24fe9722ca"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 658,
+      "end": 660,
+      "name": "caliper issue claim <n> [--force]",
+      "fingerprint": "3248d66916b36c99"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 159,
+      "end": 170,
+      "name": "test_claim_moves_the_claim_to_this_session (branch kept)",
+      "fingerprint": "47485d42f6335665"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 285,
+      "end": 296,
+      "name": "test_claim_takes_over_a_holder_that_does_not_run",
+      "fingerprint": "9fe3765f2694c1af"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 299,
+      "end": 309,
+      "name": "test_claim_refuses_an_active_holder_without_force",
+      "fingerprint": "a4de91ffa46955c9"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 312,
+      "end": 326,
+      "name": "test_claim_with_force_takes_over_an_active_holder_and_warns",
+      "fingerprint": "a595bf2e0701e5a0"
+    }
+  ],
   "references": {}
 }

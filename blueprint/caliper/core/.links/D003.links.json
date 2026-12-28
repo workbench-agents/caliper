@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 31,
+      "end": 36,
+      "name": "agent-contracts/ is not among the places setup touches",
+      "fingerprint": "18b4a8df68c683ea"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 229,
+      "end": 236,
+      "name": "setup removes files only from its own places",
+      "fingerprint": "32bf2e1a5aa4b282"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 403,
+      "end": 420,
+      "name": "a marked file in agent-contracts/ is neither removed nor moved",
+      "fingerprint": "20ab1b11a4fcb4da"
+    }
+  ],
   "references": {}
 }

@@ -1,7 +1,51 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "README.md",
+      "start": 9,
+      "end": 9,
+      "name": "the README's Tests badge on main",
+      "fingerprint": "0358f5a872e0126d"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 69,
+      "end": 69,
+      "name": "protect-main requires tests on PRs",
+      "fingerprint": "574f669ef1baba0f"
+    },
+    {
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 12,
+      "end": 15,
+      "name": "on each PR and each push to main",
+      "fingerprint": "2c0e0549d6301cba"
+    },
+    {
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 30,
+      "end": 31,
+      "name": "runs pre-commit and pytest",
+      "fingerprint": "7a2c0925e60ecf34"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 302,
+      "end": 318,
+      "name": "a failed run on main holds back the release",
+      "fingerprint": "05477bb49f253fa4"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 334,
+      "end": 349,
+      "name": "failed tests stop the release",
+      "fingerprint": "40edc4ca6509c72b"
+    }
+  ],
   "references": {}
 }

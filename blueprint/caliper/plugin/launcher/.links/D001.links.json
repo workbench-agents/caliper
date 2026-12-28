@@ -1,7 +1,72 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/bin/caliper",
+      "start": 20,
+      "end": 30,
+      "name": "reads the pin of the first .workbench.toml up",
+      "fingerprint": "ffc845b28fef3f31"
+    },
+    {
+      "file": "plugin/bin/caliper",
+      "start": 35,
+      "end": 49,
+      "name": "commit of the tag, looked up once and cached; tag name on a miss",
+      "fingerprint": "cbfe38f1d2e06d9d"
+    },
+    {
+      "file": "plugin/bin/caliper",
+      "start": 52,
+      "end": 52,
+      "name": "runs the release through uvx",
+      "fingerprint": "ec1903f80a9d3af9"
+    },
+    {
+      "file": "plugin/lib/pin.sh",
+      "start": 11,
+      "end": 15,
+      "name": "pin_of: the [caliper] version",
+      "fingerprint": "bfe242a5eeb46dac"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 60,
+      "end": 71,
+      "name": "runs the pinned release by its commit",
+      "fingerprint": "0c9c9c2076897a65"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 74,
+      "end": 82,
+      "name": "commit looked up once per version",
+      "fingerprint": "01e13e8cb3556a21"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 85,
+      "end": 93,
+      "name": "tag name when no commit is found",
+      "fingerprint": "d254585eed53cdc7"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 96,
+      "end": 115,
+      "name": "reads the pin wherever the section stands",
+      "fingerprint": "6b9928e40b995d1c"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 118,
+      "end": 125,
+      "name": "reads the pin from a folder below the root",
+      "fingerprint": "54dffe41c727188b"
+    }
+  ],
   "references": {}
 }

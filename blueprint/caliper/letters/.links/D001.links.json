@@ -1,7 +1,65 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/cli.py",
+      "start": 101,
+      "end": 101,
+      "name": "caliper letter routes to letter.execute",
+      "fingerprint": "f2f404751432efaf"
+    },
+    {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 62,
+      "end": 62,
+      "name": "E11: a letter tells whoever works an issue what arose elsewhere, its four kinds",
+      "fingerprint": "8f38f667643176a6"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 206,
+      "end": 220,
+      "name": "send: a letter is left on an issue",
+      "fingerprint": "77f508d318c08118"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 302,
+      "end": 314,
+      "name": "list_on: the letters on an issue are read",
+      "fingerprint": "c3668b4c331ae1d7"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 361,
+      "end": 378,
+      "name": "dispatch: caliper letter writes and reads letters",
+      "fingerprint": "9a24ce3da2dc2923"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 143,
+      "end": 153,
+      "name": "send leaves a letter on the issue",
+      "fingerprint": "6c4c6254562ad1f8"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 665,
+      "end": 686,
+      "name": "caliper letter send and list through the process",
+      "fingerprint": "8221cfb74e6b5c14"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 28,
+      "end": 40,
+      "name": "whoever starts the issue is shown its letter",
+      "fingerprint": "4ecca8495fc66443"
+    }
+  ],
   "references": {}
 }

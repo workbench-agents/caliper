@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/bin/caliper",
+      "start": 9,
+      "end": 16,
+      "name": "refuse(): the envelope; uv missing",
+      "fingerprint": "207cea341708b7d4"
+    },
+    {
+      "file": "plugin/bin/caliper",
+      "start": 52,
+      "end": 56,
+      "name": "no reply from caliper: the envelope",
+      "fingerprint": "746d94cdec2720a0"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 223,
+      "end": 229,
+      "name": "without uv: the envelope",
+      "fingerprint": "23f5158cabbc503a"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 232,
+      "end": 242,
+      "name": "no reply from uvx: the envelope",
+      "fingerprint": "d21bceacbfe6b95c"
+    }
+  ],
   "references": {}
 }

@@ -1,7 +1,79 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": ".python-version",
+      "start": 1,
+      "end": 1,
+      "name": "the oldest Python, as requires-python",
+      "fingerprint": "7b55f8e67b5623c4"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 22,
+      "end": 22,
+      "name": "a repo's settings in pyproject.toml alone, Python in .python-version",
+      "fingerprint": "158924eddd77c4bb"
+    },
+    {
+      "file": "pyproject.toml",
+      "start": 26,
+      "end": 28,
+      "name": "required-version sets the uv",
+      "fingerprint": "0b10d2daad8b8585"
+    },
+    {
+      "file": "pyproject.toml",
+      "start": 30,
+      "end": 31,
+      "name": "pytest config",
+      "fingerprint": "0f792d73d83e29f0"
+    },
+    {
+      "file": "pyproject.toml",
+      "start": 35,
+      "end": 43,
+      "name": "coverage config",
+      "fingerprint": "2d97f0d930cf1042"
+    },
+    {
+      "file": "pyproject.toml",
+      "start": 47,
+      "end": 87,
+      "name": "ruff and ty config",
+      "fingerprint": "d80e666bbe9e30eb"
+    },
+    {
+      "file": "src/caliper/gate/gate.py",
+      "start": 22,
+      "end": 23,
+      "name": "[caliper.gate] in .workbench.toml",
+      "fingerprint": "c1b7dec7c19b18e3"
+    },
+    {
+      "file": "src/caliper/gate/gate.py",
+      "start": 29,
+      "end": 40,
+      "name": "unset: the variables to clear",
+      "fingerprint": "484c383401c96331"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/gate/test_gate.py",
+      "start": 82,
+      "end": 85,
+      "name": "the repo's own and the example tables are valid",
+      "fingerprint": "56d85eaeaf36ebd4"
+    },
+    {
+      "file": "tests/gate/test_gate.py",
+      "start": 138,
+      "end": 144,
+      "name": "the named variables are not seen by the tests",
+      "fingerprint": "5344df7c1194a3e9"
+    }
+  ],
   "references": {}
 }

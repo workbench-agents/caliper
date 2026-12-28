@@ -1,7 +1,114 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 130,
+      "end": 138,
+      "name": "read once and shown",
+      "fingerprint": "bdc5ec22266ffa85"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 203,
+      "end": 214,
+      "name": "start keeps a closed-unmerged branch; hint: claim or close",
+      "fingerprint": "27e02f6b0b107589"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 259,
+      "end": 286,
+      "name": "start shows them",
+      "fingerprint": "c74e7d38998778b4"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 372,
+      "end": 381,
+      "name": "ready shows them",
+      "fingerprint": "49faa606d9c6a554"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 439,
+      "end": 445,
+      "name": "claim shows them",
+      "fingerprint": "3a0a2b24fe9722ca"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 586,
+      "end": 594,
+      "name": "finish shows them",
+      "fingerprint": "4622f17f861779a0"
+    },
+    {
+      "file": "src/caliper/issues/mail.py",
+      "start": 30,
+      "end": 38,
+      "name": "the open letters in the reply",
+      "fingerprint": "02ed1fbf06df213f"
+    },
+    {
+      "file": "src/caliper/issues/mail.py",
+      "start": 57,
+      "end": 64,
+      "name": "letters of the issue and its parents in this repo",
+      "fingerprint": "e0470eea975953ea"
+    },
+    {
+      "file": "src/caliper/issues/status.py",
+      "start": 32,
+      "end": 41,
+      "name": "status shows them",
+      "fingerprint": "05f9765c36865116"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 28,
+      "end": 40,
+      "name": "start: issue, parent and phase",
+      "fingerprint": "4ecca8495fc66443"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 43,
+      "end": 49,
+      "name": "a parent in another repo is left out",
+      "fingerprint": "d972d0948339f0e2"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 52,
+      "end": 61,
+      "name": "status and claim",
+      "fingerprint": "677763b4c6452d84"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 94,
+      "end": 103,
+      "name": "ready",
+      "fingerprint": "d73a1db3ed59a5fa"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 132,
+      "end": 149,
+      "name": "finish",
+      "fingerprint": "22a77d8a9fe067e5"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 165,
+      "end": 184,
+      "name": "start refuses to remove the branch",
+      "fingerprint": "e5ecd7a99d68204a"
+    }
+  ],
   "references": {}
 }

@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/files/CONTRACTS.md",
+      "start": 12,
+      "end": 13,
+      "name": "setup is read on demand, not loaded",
+      "fingerprint": "f13aec6eb985bd0b"
+    },
+    {
+      "file": "src/caliper/files/contracts/core.md",
+      "start": 14,
+      "end": 14,
+      "name": "E2 says when to read setup",
+      "fingerprint": "6910d0209275a6a5"
+    },
+    {
+      "file": "src/caliper/files/contracts/setup.md",
+      "start": 1,
+      "end": 3,
+      "name": "setup: what repo setup writes, the settings, moving versions; read on demand",
+      "fingerprint": "660c7ba66074c9d0"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_contract.py",
+      "start": 109,
+      "end": 112,
+      "name": "a contract is either loaded or read on demand",
+      "fingerprint": "71e3e8cba91bda9e"
+    }
+  ],
   "references": {}
 }

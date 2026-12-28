@@ -1,7 +1,58 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/files/workflows/release.yml",
+      "start": 15,
+      "end": 15,
+      "name": "path filter filled from version.file",
+      "fingerprint": "ae2920fb6c44677d"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 84,
+      "end": 98,
+      "name": "ReleaseSettings: name, paths, version",
+      "fingerprint": "77c34638b7099eb8"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 120,
+      "end": 155,
+      "name": "parse_release and load_release read [caliper.release]",
+      "fingerprint": "52a02411d5f29778"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 666,
+      "end": 672,
+      "name": "test_the_example_files_release_table_is_valid",
+      "fingerprint": "0faa0fe677eed29b"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 685,
+      "end": 734,
+      "name": "test_a_bad_release_table_is_refused_naming_its_key",
+      "fingerprint": "3d4b81b75cad6bbf"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 737,
+      "end": 743,
+      "name": "test_the_paths_decide_what_a_feat_must_change",
+      "fingerprint": "9150e7098a753ec7"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1437,
+      "end": 1448,
+      "name": "test_publish_reads_a_toml_version_and_tags_with_the_name",
+      "fingerprint": "cbc01f730ef95553"
+    }
+  ],
   "references": {}
 }

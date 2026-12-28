@@ -1,7 +1,99 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 8,
+      "end": 8,
+      "name": "in order; rulesets last",
+      "fingerprint": "7455f4b3fc4aae6f"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 10,
+      "end": 10,
+      "name": "1 requirements",
+      "fingerprint": "d457ed880b6ff0bb"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 17,
+      "end": 17,
+      "name": "2 uv project",
+      "fingerprint": "2b66f8af539933f2"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 23,
+      "end": 23,
+      "name": "2 a first test",
+      "fingerprint": "f2d36933f41f701c"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 26,
+      "end": 26,
+      "name": "3 GitHub Project",
+      "fingerprint": "39f91034cf1b70f1"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 30,
+      "end": 32,
+      "name": "4 .workbench.toml without the pin",
+      "fingerprint": "49ac531e7a64389a"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 38,
+      "end": 38,
+      "name": "5 repo setup",
+      "fingerprint": "6f0da6ba07929825"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 42,
+      "end": 42,
+      "name": "6 contracts load",
+      "fingerprint": "60e539a0c81b335d"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 48,
+      "end": 52,
+      "name": "7 first commit, push of main, project sync",
+      "fingerprint": "ccb8467e0d08ea49"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 56,
+      "end": 60,
+      "name": "8 in order: labels, merges, Actions policy",
+      "fingerprint": "dcb810ae0ff90245"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 69,
+      "end": 69,
+      "name": "8 ruleset protect-main, last",
+      "fingerprint": "574f669ef1baba0f"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 83,
+      "end": 83,
+      "name": "8 ruleset protect-release-tags",
+      "fingerprint": "deb7fd3f06f047fc"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 85,
+      "end": 85,
+      "name": "9 first issue",
+      "fingerprint": "d8a3e616320fc8c5"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

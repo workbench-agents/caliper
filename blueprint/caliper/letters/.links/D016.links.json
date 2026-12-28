@@ -1,7 +1,60 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
-  "references": {}
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 177,
+      "end": 183,
+      "name": "addressee: a closed issue is refused",
+      "fingerprint": "f6bd2a99e704c99a"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 189,
+      "end": 203,
+      "name": "deliver and remember: the copy joins the mover's sent letters",
+      "fingerprint": "6d6715396b62f5d9"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 269,
+      "end": 274,
+      "name": "move: a rerun finds the copy by its link back; else sends it with its first sender",
+      "fingerprint": "85d0a8bb48a2a931"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 292,
+      "end": 298,
+      "name": "close as moved: send the copy, then close the first one",
+      "fingerprint": "24dde8a147b306a6"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 461,
+      "end": 472,
+      "name": "the copy is open there, with its first sender, link back, in the mover's sent list",
+      "fingerprint": "05d2e54793bc5736"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 475,
+      "end": 485,
+      "name": "a move cut short is finished without a second copy",
+      "fingerprint": "cdeea5cd4ac12cc6"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 488,
+      "end": 497,
+      "name": "a move to a closed issue is refused",
+      "fingerprint": "143a045338d0b3b4"
+    }
+  ],
+  "references": {
+    "letters:D011": "D011.01"
+  }
 }

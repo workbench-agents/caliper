@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/cli.py",
+      "start": 39,
+      "end": 66,
+      "name": "every noun and verb",
+      "fingerprint": "7e6c58758b121306"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 73,
+      "end": 84,
+      "name": "the list, and the usage refusal that carries it",
+      "fingerprint": "8816ba5aa4aa3cb0"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 162,
+      "end": 174,
+      "name": "no arguments: the list and the version; an unknown command: refused with it",
+      "fingerprint": "ee42e91f41799fb4"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/test_cli.py",
+      "start": 41,
+      "end": 48,
+      "name": "no arguments lists every command and the version",
+      "fingerprint": "68258330fac34db2"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 90,
+      "end": 115,
+      "name": "an unknown command is refused with the list",
+      "fingerprint": "9a244748cca70c4a"
+    }
+  ],
   "references": {}
 }

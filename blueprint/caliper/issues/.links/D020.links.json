@@ -1,7 +1,72 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/core/github.py",
+      "start": 23,
+      "end": 24,
+      "name": "gh's text read as a rate limit, secondary or not",
+      "fingerprint": "b7e4027813ba262f"
+    },
+    {
+      "file": "src/caliper/core/github.py",
+      "start": 27,
+      "end": 51,
+      "name": "rate_limited: refusal whose hint says when to rerun, no retry",
+      "fingerprint": "d2b5fa21390e77b4"
+    },
+    {
+      "file": "src/caliper/core/github.py",
+      "start": 137,
+      "end": 139,
+      "name": "a failed gh command is checked for a rate limit",
+      "fingerprint": "534ce74088e9448d"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 706,
+      "end": 707,
+      "name": "caliper issue replies through failure",
+      "fingerprint": "308e5dc75c5de722"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 430,
+      "end": 438,
+      "name": "caliper phase and issue place reply through failure",
+      "fingerprint": "d4a2966236d7a4c9"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 486,
+      "end": 487,
+      "name": "caliper project replies through failure",
+      "fingerprint": "c26c1a5888f4f337"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_github.py",
+      "start": 58,
+      "end": 77,
+      "name": "issue command: rate_limited, rerun after reset or in a minute",
+      "fingerprint": "175418c8fbc168c8"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 766,
+      "end": 775,
+      "name": "phase move: rate_limited, rerun in a minute",
+      "fingerprint": "88841b059639f9a2"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 616,
+      "end": 633,
+      "name": "project sync: rate_limited with when to rerun",
+      "fingerprint": "7efc1ef51e5fa0d8"
+    }
+  ],
   "references": {}
 }

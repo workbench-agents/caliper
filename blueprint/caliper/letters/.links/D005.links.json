@@ -1,7 +1,65 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 189,
+      "end": 192,
+      "name": "deliver: one comment per letter",
+      "fingerprint": "57be06a9bd7f8990"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 232,
+      "end": 248,
+      "name": "write_answer: reply edits that comment",
+      "fingerprint": "65f599918b8f8a4d"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 119,
+      "end": 131,
+      "name": "head: title, open or closed, sender and time",
+      "fingerprint": "b32acc564ddfed1d"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 134,
+      "end": 143,
+      "name": "render_answer and render: an answer with who and when, below the body",
+      "fingerprint": "17b285b60eff5550"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 146,
+      "end": 150,
+      "name": "with_answer: the answer added inside the same comment",
+      "fingerprint": "bec2a86c24ae720a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 143,
+      "end": 153,
+      "name": "one comment with title, state, sender, time and body",
+      "fingerprint": "6c4c6254562ad1f8"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 293,
+      "end": 304,
+      "name": "an answer goes inside the letter, one comment",
+      "fingerprint": "5d56161ba6ab0c26"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 409,
+      "end": 418,
+      "name": "closed state shown in the comment",
+      "fingerprint": "e48fc1b92502105d"
+    }
+  ],
   "references": {}
 }

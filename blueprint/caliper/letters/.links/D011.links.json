@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 156,
+      "end": 161,
+      "name": "reply and close look only at write access, not the issue",
+      "fingerprint": "d7c1101306d92fc2"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 177,
+      "end": 183,
+      "name": "send refuses a closed issue; write to an open one or file one",
+      "fingerprint": "f6bd2a99e704c99a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 170,
+      "end": 184,
+      "name": "a closed issue is refused",
+      "fingerprint": "65b11e0347277c65"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 453,
+      "end": 458,
+      "name": "a letter there can be answered and closed",
+      "fingerprint": "63d8b13af23a8800"
+    }
+  ],
   "references": {}
 }

@@ -1,7 +1,51 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/cli.py",
+      "start": 40,
+      "end": 59,
+      "name": "issues, claims, letters and the board: the commands",
+      "fingerprint": "c75cd5344aa3b335"
+    },
+    {
+      "file": "src/caliper/files/CONTRACTS.md",
+      "start": 3,
+      "end": 3,
+      "name": "how the agent works with the user is left to the repo's rules or level",
+      "fingerprint": "90ec171ac0fc4e97"
+    },
+    {
+      "file": "src/caliper/files/workflows/pr-labels.yml",
+      "start": 1,
+      "end": 6,
+      "name": "PR labels",
+      "fingerprint": "f17807990cfe9dee"
+    },
+    {
+      "file": "src/caliper/issues/claims.py",
+      "start": 35,
+      "end": 50,
+      "name": "claims",
+      "fingerprint": "f10b941473eb4503"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
+      "start": 87,
+      "end": 108,
+      "name": "branches and worktrees",
+      "fingerprint": "8df0664a217bd974"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/test_cli.py",
+      "start": 41,
+      "end": 48,
+      "name": "every command is listed",
+      "fingerprint": "68258330fac34db2"
+    }
+  ],
   "references": {}
 }

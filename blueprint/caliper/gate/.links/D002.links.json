@@ -1,7 +1,29 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/files/githooks/pre-commit",
+      "start": 4,
+      "end": 9,
+      "name": "Python tools: ruff and ty",
+      "fingerprint": "8b22f86e1041a97f"
+    },
+    {
+      "file": "src/caliper/files/githooks/pytest",
+      "start": 23,
+      "end": 24,
+      "name": "Python tools: pytest under coverage",
+      "fingerprint": "5ca8409cc35bcdcd"
+    },
+    {
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 21,
+      "end": 22,
+      "name": "CI on ubuntu-latest only",
+      "fingerprint": "bc199563a8073b72"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

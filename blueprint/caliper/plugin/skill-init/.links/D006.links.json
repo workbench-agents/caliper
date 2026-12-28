@@ -1,7 +1,50 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 60,
+      "end": 67,
+      "name": "allow pull_request_target for the three checks only, on a public repo",
+      "fingerprint": "90a232a60b519283"
+    },
+    {
+      "file": "src/caliper/files/workflows/commit-format.yml",
+      "start": 5,
+      "end": 12,
+      "name": "commit-format: pull_request_target, never runs PR code",
+      "fingerprint": "1432a594d8fb6ad0"
+    },
+    {
+      "file": "src/caliper/files/workflows/commit-format.yml",
+      "start": 24,
+      "end": 27,
+      "name": "commit-format: checks out the base branch only",
+      "fingerprint": "d721caf4dc6ccb35"
+    },
+    {
+      "file": "src/caliper/files/workflows/issue-link.yml",
+      "start": 5,
+      "end": 11,
+      "name": "issue-link: pull_request_target, never checks out the PR",
+      "fingerprint": "3cb8fc36c7895566"
+    },
+    {
+      "file": "src/caliper/files/workflows/issue-recheck.yml",
+      "start": 6,
+      "end": 10,
+      "name": "issue-recheck: pull_request_target",
+      "fingerprint": "0f30a3d90f02f601"
+    },
+    {
+      "file": "src/caliper/files/workflows/issue-recheck.yml",
+      "start": 29,
+      "end": 31,
+      "name": "issue-recheck: no checkout, API only",
+      "fingerprint": "c062f2f73e46ad3b"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

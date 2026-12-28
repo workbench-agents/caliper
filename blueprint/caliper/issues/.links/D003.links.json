@@ -1,7 +1,51 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 79,
+      "end": 80,
+      "name": "issue-link required on main by protect-main",
+      "fingerprint": "83445666286f519d"
+    },
+    {
+      "file": "src/caliper/files/workflows/issue-link.yml",
+      "start": 36,
+      "end": 45,
+      "name": "branch <n>-<slug>, linked to open issue n, no other open PR",
+      "fingerprint": "1078f7c3cd88a870"
+    },
+    {
+      "file": "src/caliper/files/workflows/issue-recheck.yml",
+      "start": 6,
+      "end": 10,
+      "name": "issue-recheck runs when a PR closes or the issue closes or reopens",
+      "fingerprint": "0f30a3d90f02f601"
+    },
+    {
+      "file": "src/caliper/files/workflows/issue-recheck.yml",
+      "start": 30,
+      "end": 52,
+      "name": "reruns issue-link on the issue's open PRs",
+      "fingerprint": "06ea35407a25412b"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 1130,
+      "end": 1148,
+      "name": "issue-link refuses an unlinked PR and a second open PR",
+      "fingerprint": "1246d7d8d86046bb"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 1151,
+      "end": 1160,
+      "name": "issue-recheck reruns the open PRs of the issues involved",
+      "fingerprint": "f54aaac1187f1cf7"
+    }
+  ],
   "references": {}
 }

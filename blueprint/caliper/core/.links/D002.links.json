@@ -1,7 +1,79 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "CLAUDE.md",
+      "start": 11,
+      "end": 11,
+      "name": "caliper keeps its own rules in .claude/rules/",
+      "fingerprint": "aedd21241f879b2c"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 31,
+      "end": 36,
+      "name": "the only places setup writes and checks: those of the shipped files",
+      "fingerprint": "18b4a8df68c683ea"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 216,
+      "end": 224,
+      "name": "setup writes the shipped files, removes stale ones, and writes the pin",
+      "fingerprint": "335f4282e3bf933a"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 229,
+      "end": 236,
+      "name": "only marked, tracked files in caliper's places are removed",
+      "fingerprint": "32bf2e1a5aa4b282"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 254,
+      "end": 276,
+      "name": "repo check compares only the shipped files",
+      "fingerprint": "728efb3883b1785b"
+    },
+    {
+      "file": "src/caliper/files/workflows/pr-labels.yml",
+      "start": 30,
+      "end": 38,
+      "name": "only edits in .claude/rules/ get pr:contract-change",
+      "fingerprint": "8db846385949e4b8"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 77,
+      "end": 84,
+      "name": "setup writes the pin in .workbench.toml",
+      "fingerprint": "2e98a74e20b9fe34"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 288,
+      "end": 293,
+      "name": "check leaves the repo's own files alone",
+      "fingerprint": "c47632ef196f0a20"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 338,
+      "end": 355,
+      "name": "setup removes only a marked, tracked file it no longer ships",
+      "fingerprint": "7497a433765883fe"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 403,
+      "end": 420,
+      "name": "the repo's own rules are never touched, wherever it keeps them",
+      "fingerprint": "20ab1b11a4fcb4da"
+    }
+  ],
   "references": {}
 }

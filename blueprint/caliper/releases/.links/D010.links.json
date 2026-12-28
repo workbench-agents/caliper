@@ -1,7 +1,51 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 307,
+      "end": 318,
+      "name": "failed tests: nothing tagged; hint: rerun if the cause is outside the code, else fix main and skip the version with chore(release): <next version>",
+      "fingerprint": "6cad5a88757a66a3"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 372,
+      "end": 373,
+      "name": "the tests are waited for before anything is tagged",
+      "fingerprint": "dd7d6273e3e174ed"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 581,
+      "end": 584,
+      "name": "prepare's hint for a merged, unpublished version gives the same two ways out",
+      "fingerprint": "33fdde73c2601021"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 334,
+      "end": 349,
+      "name": "failed tests: nothing tagged, hint says rerun",
+      "fingerprint": "40edc4ca6509c72b"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 384,
+      "end": 397,
+      "name": "a rerun after the tests pass releases",
+      "fingerprint": "91b82438b2051f4c"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1234,
+      "end": 1245,
+      "name": "prepare refuses a merged, unpublished version and points at release.yml",
+      "fingerprint": "56e68b7ab39b5f89"
+    }
+  ],
   "references": {}
 }

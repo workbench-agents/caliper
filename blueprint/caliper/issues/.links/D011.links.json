@@ -1,7 +1,114 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 39,
+      "end": 57,
+      "name": "pick: steps into a split issue",
+      "fingerprint": "eef0039ece87a580"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 143,
+      "end": 143,
+      "name": "outside any phase: by Priority, then number",
+      "fingerprint": "bea86b935c0966da"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 153,
+      "end": 171,
+      "name": "first_free: blockers next, one level deep",
+      "fingerprint": "cd8df205a77e86c4"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 174,
+      "end": 177,
+      "name": "first_urgent: the first free P0",
+      "fingerprint": "f8670be1ae8eddac"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 180,
+      "end": 196,
+      "name": "first_phased: the lowest phase with an open sub-issue only",
+      "fingerprint": "0f9b925c9bd9d8db"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 199,
+      "end": 226,
+      "name": "next_issue: P0, then the phase, then outside any phase; lists skipped",
+      "fingerprint": "201c0a47f942f781"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 29,
+      "end": 44,
+      "name": "test_next_is_the_first_open_sub_issue_of_the_lowest_open_phase",
+      "fingerprint": "164abd1f62d53c46"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 59,
+      "end": 73,
+      "name": "test_next_skips_an_issue_another_session_holds_and_writes_nothing",
+      "fingerprint": "ae02a2eaa6437b93"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 112,
+      "end": 122,
+      "name": "test_next_never_names_an_issue_of_a_later_phase",
+      "fingerprint": "5a3b832ac53ef575"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 125,
+      "end": 134,
+      "name": "test_when_every_sub_issue_is_blocked_their_blockers_from_outside_the_phase_come_first",
+      "fingerprint": "809f32a97072bdec"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 137,
+      "end": 147,
+      "name": "test_a_blockers_own_blockers_are_not_followed",
+      "fingerprint": "0561b4138c2753bb"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 178,
+      "end": 188,
+      "name": "test_with_no_phase_next_is_the_first_issue_by_priority_then_number",
+      "fingerprint": "cea008aeff44649e"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 261,
+      "end": 269,
+      "name": "test_a_p0_comes_before_the_phases_wherever_it_is",
+      "fingerprint": "e23804de59214a09"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 299,
+      "end": 305,
+      "name": "test_what_blocks_a_p0_is_urgent_too",
+      "fingerprint": "69657b67808bef1b"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 454,
+      "end": 463,
+      "name": "test_next_steps_into_a_split_issue_whoever_holds_the_parent",
+      "fingerprint": "4f554db15c4d0f74"
+    }
+  ],
   "references": {}
 }

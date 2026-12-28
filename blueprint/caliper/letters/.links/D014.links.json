@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 63,
+      "end": 63,
+      "name": "E11: the three moments an agent asks whether another issue should know",
+      "fingerprint": "328d30d081cd2de5"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

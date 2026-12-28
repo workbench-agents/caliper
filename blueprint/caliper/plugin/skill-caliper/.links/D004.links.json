@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 10,
+      "end": 10,
+      "name": "every command prints one JSON object; follow the hint",
+      "fingerprint": "138a14d3df03f26c"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

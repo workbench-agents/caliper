@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/files/githooks/isolate.sh",
+      "start": 9,
+      "end": 9,
+      "name": "one folder made and its removal set on one line; the only rm",
+      "fingerprint": "d8fe765cf876b9b9"
+    },
+    {
+      "file": "src/caliper/files/githooks/isolate.sh",
+      "start": 11,
+      "end": 12,
+      "name": "the config home goes in it",
+      "fingerprint": "42c02be9ddbad1d5"
+    },
+    {
+      "file": "src/caliper/files/githooks/pytest",
+      "start": 14,
+      "end": 14,
+      "name": "the coverage report goes in it",
+      "fingerprint": "02fc1138b78dad3d"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/gate/test_gate.py",
+      "start": 177,
+      "end": 184,
+      "name": "its config home is removed, the user's kept",
+      "fingerprint": "ce4fa420f91f8e1d"
+    },
+    {
+      "file": "tests/gate/test_gate.py",
+      "start": 187,
+      "end": 201,
+      "name": "the user's config survives any line of isolate.sh gone",
+      "fingerprint": "0b16069f89fc9c77"
+    }
+  ],
   "references": {}
 }

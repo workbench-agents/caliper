@@ -1,7 +1,93 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/cli.py",
+      "start": 168,
+      "end": 169,
+      "name": "both obey the pin",
+      "fingerprint": "cbc16b652fa56f2c"
+    },
+    {
+      "file": "src/caliper/core/contract.py",
+      "start": 29,
+      "end": 40,
+      "name": "filled beside its place and renamed in",
+      "fingerprint": "bbd0a315b56560ff"
+    },
+    {
+      "file": "src/caliper/core/contract.py",
+      "start": 50,
+      "end": 79,
+      "name": "write: leaves a complete folder, refills one not as shipped, refuses one with others",
+      "fingerprint": "90ba10682d26aced"
+    },
+    {
+      "file": "src/caliper/core/contract.py",
+      "start": 82,
+      "end": 88,
+      "name": "show replies with one contract's text",
+      "fingerprint": "19d44d4ad6cce0a8"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_contract.py",
+      "start": 17,
+      "end": 28,
+      "name": "a new folder is filled whole, unmarked, nothing temporary left",
+      "fingerprint": "5bb8c54ed107851d"
+    },
+    {
+      "file": "tests/core/test_contract.py",
+      "start": 31,
+      "end": 40,
+      "name": "a complete folder is left, an incomplete one refilled",
+      "fingerprint": "5e2238eaf296af3e"
+    },
+    {
+      "file": "tests/core/test_contract.py",
+      "start": 43,
+      "end": 53,
+      "name": "a file not as shipped is repaired",
+      "fingerprint": "600c9669c4b4a1c8"
+    },
+    {
+      "file": "tests/core/test_contract.py",
+      "start": 56,
+      "end": 61,
+      "name": "a folder with other files is refused",
+      "fingerprint": "ba06b671655b224b"
+    },
+    {
+      "file": "tests/core/test_contract.py",
+      "start": 70,
+      "end": 81,
+      "name": "the loser of a race leaves the winner's folder",
+      "fingerprint": "129cfbe5ad159482"
+    },
+    {
+      "file": "tests/core/test_contract.py",
+      "start": 84,
+      "end": 87,
+      "name": "a file where the folder goes is refused",
+      "fingerprint": "8b19f61700f9f67f"
+    },
+    {
+      "file": "tests/core/test_contract.py",
+      "start": 90,
+      "end": 94,
+      "name": "show replies with the text",
+      "fingerprint": "f4006fa1a24fdcb7"
+    },
+    {
+      "file": "tests/core/test_contract.py",
+      "start": 115,
+      "end": 125,
+      "name": "write and show obey the pin",
+      "fingerprint": "957cdb75f6154f04"
+    }
+  ],
   "references": {}
 }

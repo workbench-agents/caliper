@@ -1,7 +1,93 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 67,
+      "end": 67,
+      "name": "E11: letters and answers are written by these commands only",
+      "fingerprint": "e3c0a89abb4bbede"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 206,
+      "end": 220,
+      "name": "send: the agent gives title and text; sender and time set by the command",
+      "fingerprint": "77f508d318c08118"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 256,
+      "end": 266,
+      "name": "reply: the agent gives text; sender, time and edit by the command",
+      "fingerprint": "9cf4cddcf22d1aa4"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 277,
+      "end": 299,
+      "name": "close: the agent gives text; the command closes and edits",
+      "fingerprint": "95991075c9b17177"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 309,
+      "end": 309,
+      "name": "list: open letters first",
+      "fingerprint": "dd27014c6828281d"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 317,
+      "end": 334,
+      "name": "list --sent: the letters this session sent",
+      "fingerprint": "9ee87a0c7dda1cbb"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 119,
+      "end": 150,
+      "name": "the structure the command writes",
+      "fingerprint": "064bc2f1c4b5a07a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 143,
+      "end": 153,
+      "name": "send writes the structure, sender and time",
+      "fingerprint": "6c4c6254562ad1f8"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 194,
+      "end": 213,
+      "name": "send takes exactly a title and a text",
+      "fingerprint": "c910921caa4b25b6"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 293,
+      "end": 304,
+      "name": "reply edits the letter",
+      "fingerprint": "5d56161ba6ab0c26"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 521,
+      "end": 529,
+      "name": "list gives the open letters first",
+      "fingerprint": "e57141ab0f0a7d64"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 598,
+      "end": 615,
+      "name": "list --sent gives the session's letters",
+      "fingerprint": "6b67894318cce158"
+    }
+  ],
   "references": {}
 }

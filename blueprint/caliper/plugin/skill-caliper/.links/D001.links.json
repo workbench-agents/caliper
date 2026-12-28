@@ -1,7 +1,43 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 3,
+      "end": 3,
+      "name": "description: issue flow, board, release, new version, all through caliper",
+      "fingerprint": "89b869d684ffe564"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 8,
+      "end": 8,
+      "name": "the pinned contracts are loaded: follow them; issue-forms before filing",
+      "fingerprint": "53c0ef86e3451065"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 12,
+      "end": 25,
+      "name": "how to work the issue flow",
+      "fingerprint": "56eefe15e58292de"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 29,
+      "end": 29,
+      "name": "a release, only when the user asks",
+      "fingerprint": "b4292525793a169e"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 37,
+      "end": 41,
+      "name": "moving to another version",
+      "fingerprint": "08d37f9fc773d738"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

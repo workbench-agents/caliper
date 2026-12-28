@@ -1,7 +1,65 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 74,
+      "end": 81,
+      "name": "scope asked once a day unless missing; no answer counts",
+      "fingerprint": "7c725dbec0e9cb87"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 89,
+      "end": 100,
+      "name": "releases asked once a day, failed ask keeps the last; never from an unwritable folder",
+      "fingerprint": "f84f3745d0d6454b"
+    },
+    {
+      "file": "plugin/lib/pin.sh",
+      "start": 30,
+      "end": 35,
+      "name": "cache_dir: the user's cache folder",
+      "fingerprint": "f696540b2f95c06d"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 145,
+      "end": 154,
+      "name": "good scope once a day, bad one each time",
+      "fingerprint": "d046d4dc88a40539"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 283,
+      "end": 286,
+      "name": "newest release asked at most once a day",
+      "fingerprint": "bc2b14302b153522"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 289,
+      "end": 292,
+      "name": "offline: asked again only the next day",
+      "fingerprint": "0fdd26968c728054"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 295,
+      "end": 301,
+      "name": "a failed ask keeps the version known before it",
+      "fingerprint": "80f9ed5b69f5521e"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 375,
+      "end": 386,
+      "name": "an unwritable cache folder is never asked from",
+      "fingerprint": "4045b2e32eed1739"
+    }
+  ],
   "references": {}
 }

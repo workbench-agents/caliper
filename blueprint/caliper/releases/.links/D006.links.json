@@ -1,7 +1,37 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/files/contracts/releases.md",
+      "start": 8,
+      "end": 8,
+      "name": "undo by a new Conventional commit, never Revert",
+      "fingerprint": "520227f0a3a00bf2"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 62,
+      "end": 62,
+      "name": "the form a subject must match",
+      "fingerprint": "47284efc571a17da"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 218,
+      "end": 224,
+      "name": "a subject not in the form, Revert included, is refused",
+      "fingerprint": "9990e919b309f56b"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 98,
+      "end": 121,
+      "name": "test_free_text_is_refused_with_the_form (Revert case)",
+      "fingerprint": "b4f753f3a8b2da8c"
+    }
+  ],
   "references": {}
 }

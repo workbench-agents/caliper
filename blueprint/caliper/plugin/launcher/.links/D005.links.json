@@ -1,7 +1,30 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 116,
+      "end": 136,
+      "name": "systemMessage to the user, additionalContext to Claude; the release note's own heading",
+      "fingerprint": "a3ab38890fa2b022"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 89,
+      "end": 94,
+      "name": "note(): each user line is also in the context",
+      "fingerprint": "d6f5513f2631b9e3"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 342,
+      "end": 351,
+      "name": "a problem and a newer release, each with its heading",
+      "fingerprint": "4a5d18dc2840108b"
+    }
+  ],
   "references": {}
 }

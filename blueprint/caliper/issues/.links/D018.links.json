@@ -1,7 +1,142 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/core/github.py",
+      "start": 60,
+      "end": 62,
+      "name": "member or collaborator with write or more",
+      "fingerprint": "6c8f57ef20c27579"
+    },
+    {
+      "file": "src/caliper/core/github.py",
+      "start": 109,
+      "end": 116,
+      "name": "owner, or a looked-up permission of write or more",
+      "fingerprint": "32602ad14e83fbde"
+    },
+    {
+      "file": "src/caliper/files/workflows/outsider-forms.yml",
+      "start": 18,
+      "end": 21,
+      "name": "a non-owner's issue on an author-only form",
+      "fingerprint": "010394ad0c81bc63"
+    },
+    {
+      "file": "src/caliper/files/workflows/outsider-forms.yml",
+      "start": 37,
+      "end": 46,
+      "name": "without write access: labelled a proposal and closed",
+      "fingerprint": "ac79088d878c7711"
+    },
+    {
+      "file": "src/caliper/issues/claims.py",
+      "start": 226,
+      "end": 227,
+      "name": "a claim counts only from a writer",
+      "fingerprint": "faadacd5fb09ca73"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 185,
+      "end": 185,
+      "name": "a phase counts only from a writer (phase commands)",
+      "fingerprint": "a1906ec100e725d1"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 96,
+      "end": 111,
+      "name": "next passes over an outsider's phase",
+      "fingerprint": "1c6bd53785e55f44"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 128,
+      "end": 139,
+      "name": "an outsider's issue is triage until a writer takes it in",
+      "fingerprint": "5ae43019b8656501"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 453,
+      "end": 453,
+      "name": "a phase counts only from a writer (board)",
+      "fingerprint": "a1906ec100e725d1"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_github.py",
+      "start": 96,
+      "end": 103,
+      "name": "test_a_members_permission_is_looked_up_once",
+      "fingerprint": "cfae78952f788a15"
+    },
+    {
+      "file": "tests/core/test_github.py",
+      "start": 132,
+      "end": 150,
+      "name": "test_the_workflows_take_a_read_only_member_for_an_outsider",
+      "fingerprint": "7ae765b65cdf6b8b"
+    },
+    {
+      "file": "tests/core/test_github.py",
+      "start": 160,
+      "end": 163,
+      "name": "test_the_workflows_close_an_outsiders_form_and_lock_dependabots_pr",
+      "fingerprint": "45d56417b46abf6c"
+    },
+    {
+      "file": "tests/issues/test_claims.py",
+      "start": 85,
+      "end": 95,
+      "name": "test_an_outsiders_claim_comment_is_not_a_claim",
+      "fingerprint": "6143cf05c73d4657"
+    },
+    {
+      "file": "tests/issues/test_claims.py",
+      "start": 98,
+      "end": 103,
+      "name": "test_the_claim_of_a_member_or_collaborator_with_write_access_holds_the_issue",
+      "fingerprint": "298657ae545effc3"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 497,
+      "end": 506,
+      "name": "test_an_outsiders_phase_is_not_a_phase",
+      "fingerprint": "2d38dcf74ed13ab6"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 395,
+      "end": 406,
+      "name": "test_an_outsiders_issue_is_listed_for_triage_and_never_named",
+      "fingerprint": "032c85c26da1b83e"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 409,
+      "end": 415,
+      "name": "test_an_outsiders_issue_placed_in_a_phase_is_taken_in",
+      "fingerprint": "5c3118c3eee0ed62"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 609,
+      "end": 619,
+      "name": "test_what_a_member_or_collaborator_with_read_access_filed_is_an_outsiders",
+      "fingerprint": "b288bf5057c37294"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 256,
+      "end": 265,
+      "name": "test_an_outsiders_phase_is_not_a_phase",
+      "fingerprint": "f54dfc450c26def1"
+    }
+  ],
   "references": {}
 }

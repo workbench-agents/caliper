@@ -1,7 +1,65 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 62,
+      "end": 62,
+      "name": "E11: addressed to the issue, never to a session; names its sender",
+      "fingerprint": "8f38f667643176a6"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 128,
+      "end": 132,
+      "name": "me: the sender is the session and the issue of its worktree's branch",
+      "fingerprint": "77cdb98f5f924200"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 362,
+      "end": 364,
+      "name": "send takes an issue, no session",
+      "fingerprint": "f9153c12c27c59bd"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 56,
+      "end": 62,
+      "name": "Sender: session, and owner/repo#n if any",
+      "fingerprint": "c74fa80bc9de5e9e"
+    },
+    {
+      "file": "src/caliper/issues/mail.py",
+      "start": 51,
+      "end": 54,
+      "name": "on: the issue's open letters, whoever sent them, shown to whoever runs the issue command",
+      "fingerprint": "4ce75bd59560b2d1"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 143,
+      "end": 153,
+      "name": "sender named with session and owner/repo#174",
+      "fingerprint": "6c4c6254562ad1f8"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 156,
+      "end": 159,
+      "name": "sent from no issue's worktree: session only",
+      "fingerprint": "0e42316514103373"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 28,
+      "end": 40,
+      "name": "another session's letter is shown to whoever starts the issue",
+      "fingerprint": "4ecca8495fc66443"
+    }
+  ],
   "references": {}
 }

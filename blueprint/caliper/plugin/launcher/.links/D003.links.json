@@ -1,7 +1,121 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 6,
+      "end": 13,
+      "name": "runs on startup, resume, clear and fork",
+      "fingerprint": "cf0be1c36ef2584d"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 24,
+      "end": 43,
+      "name": "checks the OS, uv, git and its identity, gh and its login",
+      "fingerprint": "5777a372121d8720"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 45,
+      "end": 53,
+      "name": "in a caliper repo: the hooks path",
+      "fingerprint": "6f5d3b7d36447061"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 56,
+      "end": 71,
+      "name": "a caliper on the PATH at another version",
+      "fingerprint": "62cf56cfc7f8c863"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 72,
+      "end": 82,
+      "name": "the token's project scope",
+      "fingerprint": "bddf97d05bfdbc0f"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 113,
+      "end": 122,
+      "name": "one note, only when something is wrong",
+      "fingerprint": "4ad902ba7b0d51a9"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 97,
+      "end": 98,
+      "name": "all well says nothing",
+      "fingerprint": "bf534f1cdefb8321"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 101,
+      "end": 104,
+      "name": "outside a caliper repo no repo checks",
+      "fingerprint": "4bcd899279739679"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 107,
+      "end": 115,
+      "name": "a missing tool is named with its fix",
+      "fingerprint": "15d02292638dfa28"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 118,
+      "end": 126,
+      "name": "gh login and git identity",
+      "fingerprint": "90d7babceb45c5b8"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 129,
+      "end": 137,
+      "name": "hooks path and project scope in a caliper repo",
+      "fingerprint": "b51ef756a950e17e"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 162,
+      "end": 168,
+      "name": "a caliper on the PATH at another version",
+      "fingerprint": "d8f2192188ca78cb"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 177,
+      "end": 181,
+      "name": "the plugin's own caliper passes",
+      "fingerprint": "ba77ff7b0210ba6b"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 184,
+      "end": 188,
+      "name": "another OS is named",
+      "fingerprint": "5470cfb9641ca3e3"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 198,
+      "end": 202,
+      "name": "several problems make one note",
+      "fingerprint": "37fed3aea2832060"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 214,
+      "end": 221,
+      "name": "registered on startup|resume|clear|fork",
+      "fingerprint": "0b2fbd2db1ba7d9c"
+    }
+  ],
   "references": {}
 }

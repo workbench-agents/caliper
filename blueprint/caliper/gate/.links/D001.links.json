@@ -1,7 +1,72 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 69,
+      "end": 69,
+      "name": "protect-main requires the check tests",
+      "fingerprint": "574f669ef1baba0f"
+    },
+    {
+      "file": "src/caliper/files/githooks/pre-commit",
+      "start": 4,
+      "end": 9,
+      "name": "locally: ruff format, ruff check, ty on each commit",
+      "fingerprint": "8b22f86e1041a97f"
+    },
+    {
+      "file": "src/caliper/files/githooks/pytest",
+      "start": 23,
+      "end": 27,
+      "name": "pytest under coverage, total checked",
+      "fingerprint": "32c8169b6df7865b"
+    },
+    {
+      "file": "src/caliper/files/githooks/pytest",
+      "start": 29,
+      "end": 31,
+      "name": "caliper gate uncovered on the report",
+      "fingerprint": "3a496f688d0fdd61"
+    },
+    {
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 30,
+      "end": 31,
+      "name": "in CI: the check tests runs the same hooks",
+      "fingerprint": "7a2c0925e60ecf34"
+    },
+    {
+      "file": "src/caliper/gate/uncovered.py",
+      "start": 55,
+      "end": 66,
+      "name": "caliper gate uncovered",
+      "fingerprint": "12fbfe4fabb2d9fe"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 42,
+      "end": 56,
+      "name": "the hooks and tests.yml are written into the repo",
+      "fingerprint": "ff2178b085bd4d40"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 30,
+      "end": 35,
+      "name": "uncovered names each file at 0%",
+      "fingerprint": "b1841bcb30b205cf"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 62,
+      "end": 76,
+      "name": "caliper gate uncovered exits 1 on a refusal",
+      "fingerprint": "dc50070a16353052"
+    }
+  ],
   "references": {}
 }

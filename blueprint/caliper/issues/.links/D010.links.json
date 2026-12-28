@@ -1,7 +1,86 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 67,
+      "end": 79,
+      "name": "OPEN_ISSUES: every open issue's comments in one query",
+      "fingerprint": "b3cc99a6f088e89f"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 248,
+      "end": 259,
+      "name": "open_issues_with_comments: one paginated GraphQL query",
+      "fingerprint": "56e4ead5bcdedc44"
+    },
+    {
+      "file": "src/caliper/issues/status.py",
+      "start": 12,
+      "end": 16,
+      "name": "claim_report: the held claim with its holder's state",
+      "fingerprint": "dd91e51b84787d0a"
+    },
+    {
+      "file": "src/caliper/issues/status.py",
+      "start": 19,
+      "end": 29,
+      "name": "branches_report: branches, worktrees and PRs looked up live",
+      "fingerprint": "f658c8c2cc7b1043"
+    },
+    {
+      "file": "src/caliper/issues/status.py",
+      "start": 32,
+      "end": 41,
+      "name": "status <n>",
+      "fingerprint": "05f9765c36865116"
+    },
+    {
+      "file": "src/caliper/issues/status.py",
+      "start": 44,
+      "end": 59,
+      "name": "list: every open issue with a claim or a branch",
+      "fingerprint": "3c100f5a58fd47e4"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 256,
+      "end": 267,
+      "name": "test_github_reads_open_issues_with_their_comments_in_one_query",
+      "fingerprint": "2cc97a8e085aed57"
+    },
+    {
+      "file": "tests/issues/test_status.py",
+      "start": 19,
+      "end": 44,
+      "name": "test_status_reports_the_claim_and_each_branch_as_it_is_now",
+      "fingerprint": "c06b42c167d35453"
+    },
+    {
+      "file": "tests/issues/test_status.py",
+      "start": 63,
+      "end": 115,
+      "name": "test_list_reports_each_open_issue_with_a_claim_or_a_branch",
+      "fingerprint": "8b78b35383a82145"
+    },
+    {
+      "file": "tests/issues/test_status.py",
+      "start": 118,
+      "end": 126,
+      "name": "test_list_reads_every_claim_in_one_call",
+      "fingerprint": "ae66763f776e7e9e"
+    },
+    {
+      "file": "tests/issues/test_status.py",
+      "start": 129,
+      "end": 139,
+      "name": "test_list_gives_the_state_of_each_holder",
+      "fingerprint": "ece22635baf28e9c"
+    }
+  ],
   "references": {}
 }

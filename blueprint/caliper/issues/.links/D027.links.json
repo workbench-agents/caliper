@@ -1,7 +1,51 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 24,
+      "end": 24,
+      "name": ".venv/ is ignored",
+      "fingerprint": "bf64f74112901b90"
+    },
+    {
+      "file": "src/caliper/files/githooks/isolate.sh",
+      "start": 3,
+      "end": 3,
+      "name": "the hooks run at the worktree's root",
+      "fingerprint": "4b030a61409348be"
+    },
+    {
+      "file": "src/caliper/files/githooks/pre-commit",
+      "start": 5,
+      "end": 5,
+      "name": "the pre-commit hook's uv run creates the .venv",
+      "fingerprint": "5518723a75beb4bc"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
+      "start": 145,
+      "end": 150,
+      "name": "an ignored .venv does not make the worktree dirty",
+      "fingerprint": "08c6b0c967b7f866"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
+      "start": 165,
+      "end": 168,
+      "name": "finish removes the worktree with its .venv",
+      "fingerprint": "f5cc62574f37850f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 361,
+      "end": 373,
+      "name": "finish removes a worktree with its ignored .venv",
+      "fingerprint": "4f97daeb4686c8f8"
+    }
+  ],
   "references": {}
 }

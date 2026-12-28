@@ -1,7 +1,93 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 85,
+      "end": 92,
+      "name": "render: fills in version and settings, adds the mark",
+      "fingerprint": "a8d1ddc667864f90"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 102,
+      "end": 130,
+      "name": "with_pin: only the pin changes in .workbench.toml",
+      "fingerprint": "7f3bc87ee20f8afb"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 133,
+      "end": 148,
+      "name": "write: a missing or marked file is written, an unmarked one kept",
+      "fingerprint": "077f72c01fa24a56"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 216,
+      "end": 224,
+      "name": "writes each shipped file, removes stale ones, pins, points git at .githooks/",
+      "fingerprint": "335f4282e3bf933a"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 229,
+      "end": 236,
+      "name": "stale: marked, tracked, no longer shipped",
+      "fingerprint": "32bf2e1a5aa4b282"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 33,
+      "end": 39,
+      "name": "test_it_writes_every_shipped_file_with_the_mark",
+      "fingerprint": "8a591d2b0c9a6aeb"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 67,
+      "end": 74,
+      "name": "test_the_placeholders_are_filled_from_the_version_and_the_settings",
+      "fingerprint": "c05c5004a03656da"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 77,
+      "end": 84,
+      "name": "test_it_pins_its_version_and_points_git_at_the_hooks",
+      "fingerprint": "2e98a74e20b9fe34"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 104,
+      "end": 133,
+      "name": "test_only_the_pin_changes_in_a_file_other_tools_share",
+      "fingerprint": "93b6d272d59d9998"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 174,
+      "end": 181,
+      "name": "test_another_version_updates_the_marked_files_and_the_pin",
+      "fingerprint": "dc2690fb213eaa51"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 184,
+      "end": 192,
+      "name": "test_a_file_without_the_mark_is_the_repos_own_and_is_kept",
+      "fingerprint": "5fa05180d023ddee"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 338,
+      "end": 355,
+      "name": "test_setup_removes_a_marked_file_this_version_no_longer_ships",
+      "fingerprint": "7497a433765883fe"
+    }
+  ],
   "references": {}
 }

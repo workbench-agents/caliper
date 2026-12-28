@@ -1,7 +1,22 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 50,
+      "end": 50,
+      "name": "never skip a hook with --no-verify",
+      "fingerprint": "518a4f51629a823d"
+    },
+    {
+      "file": "src/caliper/files/contracts/gate.md",
+      "start": 10,
+      "end": 11,
+      "name": "pragma no cover with a reason; never --no-verify",
+      "fingerprint": "a25925da36fd1700"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

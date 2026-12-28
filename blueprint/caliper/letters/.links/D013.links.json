@@ -1,7 +1,72 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 62,
+      "end": 62,
+      "name": "WRITES: how often an answer is written before it is given up",
+      "fingerprint": "23c8aa10425bc281"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 232,
+      "end": 248,
+      "name": "write_answer: read before each write and after, write again while the answer is missing",
+      "fingerprint": "65f599918b8f8a4d"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 146,
+      "end": 150,
+      "name": "with_answer: the closing goes in the same edit as the answer",
+      "fingerprint": "bec2a86c24ae720a"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 326,
+      "end": 328,
+      "name": "edit: replaces the comment with no version check, so a simultaneous edit can still win",
+      "fingerprint": "933ddded17805c71"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 322,
+      "end": 328,
+      "name": "an answer another edit removed is written again",
+      "fingerprint": "99989a77a9d3b2c0"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 331,
+      "end": 335,
+      "name": "an answer removed every time is reported as lost",
+      "fingerprint": "3c186657bcff1254"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 338,
+      "end": 343,
+      "name": "an answer read back too early is not written twice",
+      "fingerprint": "d21100c15b27b2ff"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 346,
+      "end": 356,
+      "name": "a letter closed meanwhile is not reopened",
+      "fingerprint": "6caa7b9b69b2d384"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 689,
+      "end": 704,
+      "name": "the edit is tried WRITES times through gh",
+      "fingerprint": "358ed308ffe3cf80"
+    }
+  ],
   "references": {}
 }

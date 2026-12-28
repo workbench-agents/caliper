@@ -1,7 +1,79 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": ".workbench.example.toml",
+      "start": 1,
+      "end": 37,
+      "name": "every table and key of caliper's, with what it means",
+      "fingerprint": "d297ac1d112bc46d"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 30,
+      "end": 30,
+      "name": "the example's URL",
+      "fingerprint": "f60432be887b0d18"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 70,
+      "end": 77,
+      "name": "a missing table's refusal gives the URL",
+      "fingerprint": "aac4dbf6a18d5832"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 139,
+      "end": 144,
+      "name": "a missing [caliper] refusal gives the URL",
+      "fingerprint": "9dc7e88c9e4e6655"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 30,
+      "end": 37,
+      "name": "repo setup writes only these folders, not the example",
+      "fingerprint": "fd6d5790720b89fa"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_settings.py",
+      "start": 33,
+      "end": 38,
+      "name": "a refusal gives the example's URL",
+      "fingerprint": "9fad24650328ea56"
+    },
+    {
+      "file": "tests/core/test_settings.py",
+      "start": 159,
+      "end": 165,
+      "name": "the example is valid and has every table",
+      "fingerprint": "9db4943e0c5786a9"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 358,
+      "end": 361,
+      "name": "repo setup writes nothing at the root",
+      "fingerprint": "964c27fecfbc4fc5"
+    },
+    {
+      "file": "tests/gate/test_gate.py",
+      "start": 82,
+      "end": 85,
+      "name": "the example's gate key is valid",
+      "fingerprint": "56d85eaeaf36ebd4"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 666,
+      "end": 672,
+      "name": "the example's release keys are complete and valid",
+      "fingerprint": "0faa0fe677eed29b"
+    }
+  ],
   "references": {}
 }

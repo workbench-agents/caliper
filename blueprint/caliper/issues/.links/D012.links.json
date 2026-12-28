@@ -1,7 +1,114 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 23,
+      "end": 24,
+      "name": "the label phase and the title Phase <n>: <name>",
+      "fingerprint": "6b34b9141f48db67"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 278,
+      "end": 278,
+      "name": "is_phase: labelled phase",
+      "fingerprint": "971a12c17bf7c79f"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 163,
+      "end": 179,
+      "name": "by_ordinal: a phase must be titled Phase <n>: <name>",
+      "fingerprint": "74448fba1ab59ddd"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 242,
+      "end": 251,
+      "name": "arrange: each phase blocked by the one before",
+      "fingerprint": "79819bef6fac25d3"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 94,
+      "end": 112,
+      "name": "open_phases: only those filed by someone with write access",
+      "fingerprint": "94a5c473b38e7098"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 184,
+      "end": 187,
+      "name": "a phase's work: its open sub-issues, in order",
+      "fingerprint": "e4804e4249c45e4d"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 207,
+      "end": 211,
+      "name": "issues outside any phase come last",
+      "fingerprint": "d7b3dcd79bff0576"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 217,
+      "end": 217,
+      "name": "unphased listed in every reply",
+      "fingerprint": "a843cafcc973e1b1"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 145,
+      "end": 152,
+      "name": "test_a_new_phase_goes_last_blocked_by_the_one_before",
+      "fingerprint": "91ee796332ca9f55"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 155,
+      "end": 179,
+      "name": "test_a_new_phase_before_another_renumbers_the_ones_after_and_relinks_the_chain",
+      "fingerprint": "4b6111289b6b8cf2"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 29,
+      "end": 44,
+      "name": "test_next_is_the_first_open_sub_issue_of_the_lowest_open_phase",
+      "fingerprint": "164abd1f62d53c46"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 191,
+      "end": 198,
+      "name": "test_a_free_issue_of_a_phase_comes_before_one_outside_of_a_higher_priority",
+      "fingerprint": "f03373a64f16357e"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 201,
+      "end": 210,
+      "name": "test_when_nothing_in_the_phase_is_free_an_issue_outside_is_named",
+      "fingerprint": "04e183e8da67b88b"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 556,
+      "end": 565,
+      "name": "test_next_refuses_a_phase_titled_otherwise",
+      "fingerprint": "209418d2cd136ac8"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 574,
+      "end": 588,
+      "name": "test_next_passes_over_a_phase_an_outsider_filed_and_reports_it",
+      "fingerprint": "3386c37a18e75292"
+    }
+  ],
   "references": {}
 }

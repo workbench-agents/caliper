@@ -1,7 +1,44 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 92,
+      "end": 97,
+      "name": "the cache keeps every release",
+      "fingerprint": "217377240d038e7b"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 102,
+      "end": 108,
+      "name": "every release past the pin, oldest first",
+      "fingerprint": "f9aaacf617f0caff"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 130,
+      "end": 131,
+      "name": "read each release's notes and Upgrading before the setup",
+      "fingerprint": "232801dbc3b7cb21"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 257,
+      "end": 267,
+      "name": "read the notes of each release past the pin before the move",
+      "fingerprint": "7ed7537d3af39d3a"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 270,
+      "end": 275,
+      "name": "releases past the pin compared as numbers",
+      "fingerprint": "e08e081c70910e52"
+    }
+  ],
   "references": {}
 }

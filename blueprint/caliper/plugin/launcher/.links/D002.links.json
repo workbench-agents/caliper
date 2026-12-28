@@ -1,7 +1,23 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
-  "proofs": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/bin/caliper",
+      "start": 35,
+      "end": 36,
+      "name": "no pin: the branch release",
+      "fingerprint": "93e9d4b35f129646"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 128,
+      "end": 144,
+      "name": "without a pin it runs the latest release",
+      "fingerprint": "060abbf842afeb7b"
+    }
+  ],
   "references": {}
 }
