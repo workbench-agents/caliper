@@ -40,15 +40,23 @@ def swap_in(folder: Path, texts: dict[str, str]) -> None:
         new.rename(folder)
 
 
+def holds(path: Path, text: str) -> bool:
+    try:
+        return path.read_bytes() == text.encode("utf-8")
+    except OSError:  # it is missing, or cannot be read
+        return False
+
+
 def write(folder: Path, version: str) -> dict[str, Any]:
-    """Writes the index and the contracts into a folder that is not there yet, or that lacks some of them. It is
-    filled beside its place and renamed into it, so a hook that reads it meanwhile sees all of it or none; the first
-    run wins and the others find it there. A folder with other files in it is not caliper's, and is refused."""
+    """Writes the index and the contracts into a folder that is not there yet, or whose files are not all as shipped,
+    as when one was emptied. It is filled beside its place and renamed into it, so a hook that reads it meanwhile sees
+    all of it or none; the first run wins and the others find it there. A folder with other files in it is not
+    caliper's, and is refused."""
     reply = {"ok": True, "version": version, "folder": str(folder)}
     texts = {INDEX: index(), **{f"contracts/{name}.md": text for name, text in contracts().items()}}
 
     def complete() -> bool:
-        return all((folder / name).is_file() for name in texts)
+        return all(holds(folder / name, text) for name, text in texts.items())
 
     if complete():
         return {**reply, "written": False}

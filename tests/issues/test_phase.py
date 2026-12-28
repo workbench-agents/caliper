@@ -8,7 +8,8 @@ from typing import Any
 import pytest
 
 from caliper.issues import phase
-from caliper.issues.issue import CommandFailedError
+from caliper.core import github
+from caliper.core.reply import CommandFailedError
 from caliper.issues.phase import GitHub, Phase, execute
 from tests.support import MAY_WRITE, READ_ONLY, SETTINGS, KnownPeople, author, caliper, fake_gh
 
@@ -452,7 +453,7 @@ def test_a_rate_limit_on_the_way_says_when_to_rerun_and_what_finishes_it(monkeyp
     gh = three()
     gh.fails_after = 1
     monkeypatch.setattr(
-        phase.issue, "rate_limited", lambda *_: {"ok": False, "error": "rate_limited", "message": "m", "hint": "wait"}
+        github, "rate_limited", lambda *_: {"ok": False, "error": "rate_limited", "message": "m", "hint": "wait"}
     )
 
     result = run(gh, "move", "1")

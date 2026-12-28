@@ -1,5 +1,5 @@
 {
-  "name": "Core: the CLI, settings and repo setup",
+  "name": "Core: settings, repo setup and what the pieces share",
   "short_name": "core",
   "types": [
     "code"

@@ -3,7 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from caliper.core import cli, setup
+from caliper import cli
+from caliper.core import setup
 from caliper.core.setup import MARK, execute
 from tests.support import RELEASE, git, write_settings
 

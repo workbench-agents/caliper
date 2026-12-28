@@ -26,7 +26,8 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Any
 
-from caliper.issues import issue
+from caliper.core.github import Author, BaseGitHub, failure, unknown_owner
+from caliper.issues.github import PHASE_LABEL, PHASE_TITLE
 from caliper.core import settings
 from caliper.core.reply import RefusalError
 
@@ -141,7 +142,7 @@ class Node:
 class PhaseIssue:
     number: int
     title: str
-    author: issue.Author
+    author: Author
     subs: tuple[Node, ...] = ()
 
 
@@ -197,7 +198,7 @@ SUBS = "subIssues(first: 100) { totalCount nodes { number repository { nameWithO
 PHASES_QUERY = f"""
 query($owner: String!, $name: String!, $endCursor: String) {{
   repository(owner: $owner, name: $name) {{
-    issues(labels: ["{issue.PHASE_LABEL}"], first: 100, after: $endCursor) {{
+    issues(labels: ["{PHASE_LABEL}"], first: 100, after: $endCursor) {{
       nodes {{ number title authorAssociation author {{ login }} {SUBS} }}
       pageInfo {{ hasNextPage endCursor }}
     }}
@@ -238,7 +239,7 @@ mutation($project: ID!, $item: ID!, $after: ID) {
 """
 
 
-class GitHub(issue.BaseGitHub):
+class GitHub(BaseGitHub):
     def __init__(self, repo_dir: Path, repo: settings.RepoSettings) -> None:
         super().__init__(repo_dir, repo)
         self._name: str | None = None
@@ -251,7 +252,7 @@ class GitHub(issue.BaseGitHub):
     def board(self) -> Board:
         owner = self._graphql(PROJECT_QUERY, {"owner": self.owner, "number": self.project})["repositoryOwner"]
         if owner is None:
-            raise issue.unknown_owner(self.owner)
+            raise unknown_owner(self.owner)
         p = owner["projectV2"]
         fields = [f for f in p["fields"]["nodes"] if f]
         views = [
@@ -304,7 +305,7 @@ class GitHub(issue.BaseGitHub):
     def phases(self) -> list[PhaseIssue]:
         """Every issue labelled phase, open or closed, whoever filed it, with its tree of sub-issues."""
         return [
-            PhaseIssue(p["number"], p["title"], issue.Author.of(p), self._children(p["number"], p["subIssues"]))
+            PhaseIssue(p["number"], p["title"], Author.of(p), self._children(p["number"], p["subIssues"]))
             for p in self._issues(PHASES_QUERY)
         ]
 
@@ -335,7 +336,7 @@ def build_order(phases: list[PhaseIssue], items: list[Item]) -> list[str]:
     """The item ids in build order (I3)."""
 
     def rank(p: PhaseIssue) -> tuple[int, int]:
-        m = issue.PHASE_TITLE.fullmatch(p.title)
+        m = PHASE_TITLE.fullmatch(p.title)
         return (int(m.group(1)) if m else sys.maxsize, p.number)
 
     by_number = {i.number: i for i in items if i.number is not None}
@@ -483,4 +484,4 @@ def execute(
     try:
         return {"ok": True, **dispatch(argv, cwd, gh, added)}
     except (Exception, KeyboardInterrupt) as e:
-        return issue.failure(e, cwd)
+        return failure(e, cwd)

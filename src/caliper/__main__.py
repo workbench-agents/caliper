@@ -1,5 +1,5 @@
 import sys
 
-from caliper.core.cli import main
+from caliper.cli import main
 
 sys.exit(main())

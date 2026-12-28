@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from caliper.core import cli, contract
+from caliper import cli
+from caliper.core import contract
 from caliper.core.contract import execute
 from tests.support import git, write_settings
 
@@ -39,6 +40,19 @@ def test_write_leaves_a_complete_folder_and_repairs_one_that_is_not(tmp_path: Pa
     assert [p.name for p in tmp_path.iterdir()] == ["there"]
 
 
+@pytest.mark.parametrize("name", ["CONTRACTS.md", "contracts/core.md"])
+@pytest.mark.parametrize("damage", ["", "# half"])
+def test_write_repairs_a_file_that_is_not_as_shipped(tmp_path: Path, name: str, damage: str) -> None:
+    execute(["write", "there"], tmp_path, "1.2.3")
+    file = tmp_path / "there" / name
+    shipped_text = file.read_text()
+    file.write_text(damage)
+
+    assert execute(["write", "there"], tmp_path, "1.2.3")["written"] is True
+    assert file.read_text() == shipped_text
+    assert [p.name for p in tmp_path.iterdir()] == ["there"]
+
+
 def test_write_refuses_a_folder_of_other_files(tmp_path: Path) -> None:
     (tmp_path / "docs").mkdir()
     (tmp_path / "docs" / "mine.md").write_text("mine")
@@ -58,13 +72,12 @@ def test_write_that_loses_the_race_leaves_the_winners_folder(tmp_path: Path, mon
 
     def rename(self: Path, _target: Path) -> Path:
         shutil.copytree(self, folder)
-        (folder / "CONTRACTS.md").write_text("the winner's")
         raise OSError("not empty")
 
     monkeypatch.setattr(Path, "rename", rename)
 
     assert execute(["write", str(folder)], tmp_path, "1.2.3")["written"] is False
-    assert (folder / "CONTRACTS.md").read_text() == "the winner's"
+    assert (folder / "CONTRACTS.md").read_text() == contract.index()
     assert [p.name for p in tmp_path.iterdir()] == ["there"]
 
 

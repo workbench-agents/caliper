@@ -1,7 +1,7 @@
 {
   "id": "D005.01",
-  "title": "core is the way into caliper",
-  "statement": "core routes caliper <noun> <verb> to the pieces, finds and reads [caliper] in .workbench.toml, and writes and checks the files a repo holds (repo setup, repo check).",
-  "why": "Every piece needs the router, the settings and the pin; one piece owns them, so the others stay apart (blueprint#337).",
+  "title": "core is what every piece builds on",
+  "statement": "core finds and reads [caliper] in .workbench.toml, writes and checks the files a repo holds (repo setup, repo check), and holds what the pieces share. The router, which sends caliper <noun> <verb> to its piece, stands beside the pieces and imports them all; no piece imports it.",
+  "why": "Every piece needs the settings, the pin and the refusal; one piece owns them, so the others stay apart (blueprint#337). A router in core would tie core to every piece.",
   "topic": "purpose"
 }
