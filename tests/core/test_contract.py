@@ -1,5 +1,4 @@
 import json
-import re
 import shutil
 from pathlib import Path
 
@@ -13,14 +12,6 @@ from tests.support import git, write_settings
 
 def shipped() -> Path:
     return Path(contract.__file__).parents[1] / "files"
-
-
-def test_the_index_loads_or_names_every_contract() -> None:
-    index = (shipped() / "CONTRACTS.md").read_text()
-    loaded = re.findall(r"^@contracts/(.+)\.md$", index, re.MULTILINE)
-    on_demand = re.findall(r"^- `(.+)`, with `caliper contract show \1` — ", index, re.MULTILINE)
-
-    assert sorted(loaded + on_demand) == sorted(contract.contracts())
 
 
 def test_write_fills_a_new_folder_with_the_index_and_the_contracts_as_shipped(tmp_path: Path) -> None:

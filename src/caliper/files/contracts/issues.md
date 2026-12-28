@@ -37,7 +37,7 @@ How work moves from an issue to a merged PR on GitHub: branches, worktrees, the 
 - A `caliper issue`, `caliper project` or `caliper phase` command that GitHub turns down for its rate limit refuses with `rate_limited`, and its hint says when to rerun: when the spent budget resets, or in a minute for a secondary limit. It does not retry. Moving an issue on the board reads only that issue's items, never the whole board.
 - **Record:** caliper/issues D005–D010, D018–D022, D024, D027
 - **Departs from:** worktrees beside the main checkout — here grouped under `../<repo>-worktrees/`; a progress file kept in the worktree — the issue and PR track progress; asking before anything is pushed or deleted on GitHub — `start` and `finish` delete the remote branches of closed or merged PRs; worktrees that share the main checkout's `.venv` through a symlink — here each worktree has its own.
-- **Enforced by:** what the commands do and refuse, above all that nothing is deleted unless every branch matches the head its merged or closed PR recorded and every worktree to remove is clean — caliper's tests; the branch of an issue with sub-issues needs no PR (E9). Using the commands, and running `claim` only with the user's go-ahead — nothing (judgement).
+- **Enforced by:** what the commands and the two workflows do and refuse, above all that nothing is deleted unless every branch matches the head its merged or closed PR recorded and every worktree to remove is clean — caliper's tests; the branch of an issue with sub-issues needs no PR (E9). Using the commands, running `claim` only with the user's go-ahead, and giving each worktree its own `.venv` — nothing (judgement).
 
 ## E5. A PR shows its progress: draft until reviewed, then labelled
 
