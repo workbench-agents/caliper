@@ -11,7 +11,7 @@ import pytest
 
 from caliper.gate import gate
 from caliper.gate.gate import execute
-from tests.support import EXAMPLE, FILES, caliper_on_path
+from tests.support import EXAMPLE, FILES, caliper_on_path, user_home
 
 REPO = Path(__file__).parents[2]
 REPO_TABLE = '[caliper.repo]\nowner = "octocat"\nproject = 7\n'
@@ -93,6 +93,7 @@ case "$*" in
   *"coverage json"*) eval "report=\\${{$#}}"; echo '{{"files": {{}}}}' > "$report" ;;
   *"import xdist"*) [ ! -e no-xdist ] || exit 1 ;;
   *"-m pytest"*) echo "$*" > pytest-args.txt
+    echo "$XDG_CONFIG_HOME" > config-home.txt
     env | grep -E '^(MY_LIVE|MY_OTHER|KEPT|PYTEST_(ADDOPTS|DISABLE_PLUGIN_AUTOLOAD|XDIST_AUTO_NUM_WORKERS))=' \\
       > seen.txt ;;
 esac
@@ -120,6 +121,7 @@ def hooked(tmp_path: Path) -> Path:
 def run_hook(repo: Path) -> subprocess.CompletedProcess[str]:
     env = {
         **os.environ,
+        **user_home(repo.parent),
         "PATH": f"{repo.parent / 'bin'}{os.pathsep}{os.environ['PATH']}",
         "MY_LIVE": "1",
         "MY_OTHER": "1",
@@ -163,3 +165,35 @@ def test_the_hook_stops_before_the_tests_on_a_bad_table(hooked: Path) -> None:
     assert result.returncode == 1
     assert json.loads(result.stderr)["field"] == "caliper.gate.unset"
     assert not (hooked / "seen.txt").exists()
+
+
+# What the hooks delete when they end (#220): only the folder isolate.sh made.
+
+ISOLATE = (FILES / "githooks" / "isolate.sh").read_text().splitlines()
+
+
+def test_the_hook_removes_its_config_home_and_keeps_the_users(hooked: Path) -> None:
+    write(hooked, "unset = []\n")
+
+    assert run_hook(hooked).returncode == 0
+    config_home = Path((hooked / "config-home.txt").read_text().strip())
+    assert config_home != hooked.parent / "home" / ".config"
+    assert not config_home.exists()
+    assert (hooked.parent / "home" / ".config" / "kept").exists()
+
+
+@pytest.mark.parametrize(
+    "dropped",
+    [
+        pytest.param([line for line in ISOLATE if "XDG" in line], id="every line that names XDG"),
+        *(pytest.param([line], id=line[:40]) for line in ISOLATE if not line.startswith("#")),
+    ],
+)
+def test_the_hook_keeps_the_users_config_whatever_line_of_isolate_is_gone(hooked: Path, dropped: list[str]) -> None:
+    write(hooked, "unset = []\n")
+    kept = [line for line in ISOLATE if line not in dropped]
+    (hooked / ".githooks" / "isolate.sh").write_text("\n".join(kept) + "\n")
+
+    run_hook(hooked)
+
+    assert (hooked.parent / "home" / ".config" / "kept").exists()

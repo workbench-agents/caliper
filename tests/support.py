@@ -401,3 +401,12 @@ def caliper_on_path(folder: Path) -> str:
     )
     uvx.chmod(uvx.stat().st_mode | stat.S_IEXEC)
     return f"{folder}{os.pathsep}{os.environ['PATH']}"
+
+
+def user_home(folder: Path) -> dict[str, str]:
+    """The variables of a user whose home is in `folder`, with a config folder that holds a file. A test that runs a
+    hook sets them, so a fault in its cleanup never reaches the config of whoever runs the tests."""
+    config = folder / "home" / ".config"
+    config.mkdir(parents=True)
+    (config / "kept").touch()
+    return {"HOME": str(config.parent), "XDG_CONFIG_HOME": str(config)}
