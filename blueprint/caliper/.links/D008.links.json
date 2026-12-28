@@ -1,0 +1,65 @@
+{
+  "state": "implemented",
+  "wording": "2fcfa48ea8478927",
+  "anchors": [
+    {
+      "file": "plugin/bin/caliper",
+      "start": 35,
+      "end": 49,
+      "name": "the launcher runs the commit of the pin's tag: installed from its tag caliper--v<version>",
+      "fingerprint": "cbfe38f1d2e06d9d"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 37,
+      "end": 37,
+      "name": "the skill: in a PR of its own: moving to another version is a PR of its own",
+      "fingerprint": "715e6eca98bc391e"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 142,
+      "end": 157,
+      "name": "a command refuses another version than the pin: [caliper] version in .workbench.toml pins the release a repo uses",
+      "fingerprint": "f0af62b3f987552e"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 40,
+      "end": 42,
+      "name": "a version's source is its tag: installed from its tag caliper--v<version>",
+      "fingerprint": "fe094b5e8b42c354"
+    },
+    {
+      "file": "src/caliper/files/contracts/setup.md",
+      "start": 13,
+      "end": 13,
+      "name": "E10: a move is committed in one PR: moving to another version is a PR of its own",
+      "fingerprint": "6c82b1b939e3869b"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 60,
+      "end": 71,
+      "name": "the launcher runs the pinned release by its tag's commit: installed from its tag caliper--v<version>",
+      "fingerprint": "0c9c9c2076897a65"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 164,
+      "end": 169,
+      "name": "the pinned version runs: [caliper] version in .workbench.toml pins the release a repo uses",
+      "fingerprint": "cfead256aa2c3016"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 172,
+      "end": 182,
+      "name": "another version is refused: [caliper] version in .workbench.toml pins the release a repo uses",
+      "fingerprint": "a264f4eb3ee211c1"
+    }
+  ],
+  "references": {}
+}

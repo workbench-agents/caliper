@@ -1,0 +1,30 @@
+{
+  "state": "implemented",
+  "wording": "8e1d294f9351f490",
+  "anchors": [
+    {
+      "file": "plugin/.claude-plugin/plugin.json",
+      "start": 1,
+      "end": 5,
+      "name": "the manifest, with no version: plugin.json sets no version",
+      "fingerprint": "162980a93048c705"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 384,
+      "end": 388,
+      "name": "publish pushes the tag and the branch release together: the branch release moves only when caliper releases",
+      "fingerprint": "99e27016eb279083"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 168,
+      "end": 191,
+      "name": "a release fast-forwards release: the branch release moves only when caliper releases",
+      "fingerprint": "0ca988e04dda0221"
+    }
+  ],
+  "references": {}
+}

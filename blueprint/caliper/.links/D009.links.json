@@ -1,0 +1,93 @@
+{
+  "state": "implemented",
+  "wording": "bd6b73b0b9983314",
+  "anchors": [
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 63,
+      "end": 66,
+      "name": "the hook loads the pinned contracts from the cache: the contracts are not written: the plugin loads them",
+      "fingerprint": "b59799d4c6621cdd"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 31,
+      "end": 36,
+      "name": "the places of the shipped files: hooks, workflows, issue forms and the PR template ship in caliper; the places of the shipped files: the contracts are not written: the plugin loads them",
+      "fingerprint": "18b4a8df68c683ea"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 85,
+      "end": 92,
+      "name": "render puts the mark first, or after a shebang: repo setup writes them with a mark at the top, after a shebang",
+      "fingerprint": "a8d1ddc667864f90"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 133,
+      "end": 148,
+      "name": "write rewrites a marked file: each version rewrites a marked file",
+      "fingerprint": "077f72c01fa24a56"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 136,
+      "end": 138,
+      "name": "an unmarked file is kept: a file without the mark is the repo's own",
+      "fingerprint": "e7c3a7fd917e4c4f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 33,
+      "end": 39,
+      "name": "every shipped file is written with the mark: repo setup writes them with a mark at the top, after a shebang",
+      "fingerprint": "8a591d2b0c9a6aeb"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 42,
+      "end": 56,
+      "name": "setup writes a file of each piece: hooks, workflows, issue forms and the PR template ship in caliper",
+      "fingerprint": "ff2178b085bd4d40"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 59,
+      "end": 64,
+      "name": "a hook keeps its shebang first: repo setup writes them with a mark at the top, after a shebang",
+      "fingerprint": "a4ada990ec33f4e2"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 174,
+      "end": 182,
+      "name": "another version updates the marked files: each version rewrites a marked file",
+      "fingerprint": "11d7951da28d387f"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 184,
+      "end": 192,
+      "name": "a file without the mark is kept: a file without the mark is the repo's own",
+      "fingerprint": "5fa05180d023ddee"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 358,
+      "end": 362,
+      "name": "no file is written at the root: the contracts are not written: the plugin loads them",
+      "fingerprint": "d530f70cb2853b4a"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 151,
+      "end": 158,
+      "name": "the pinned contracts load from the cache: the contracts are not written: the plugin loads them",
+      "fingerprint": "f0e32280cb9e1662"
+    }
+  ],
+  "references": {}
+}

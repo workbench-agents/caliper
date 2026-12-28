@@ -1,0 +1,22 @@
+{
+  "state": "implemented",
+  "wording": "3258e2898b1cf9d0",
+  "anchors": [
+    {
+      "file": "tests/support.py",
+      "start": 109,
+      "end": 230,
+      "name": "FakeGitHub, backed by a local bare origin: against a temporary git repo and a fake GitHub",
+      "fingerprint": "6e0ca06ee8952834"
+    },
+    {
+      "file": "tests/support.py",
+      "start": 271,
+      "end": 320,
+      "name": "World: runs a command against the main checkout: each command, its refusals and cleanup paths, is tested through the command",
+      "fingerprint": "8496a7238c9508d9"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

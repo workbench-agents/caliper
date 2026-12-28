@@ -1,0 +1,79 @@
+{
+  "state": "implemented",
+  "wording": "9af3b0bf5a1cc547",
+  "anchors": [
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 19,
+      "end": 19,
+      "name": "a part's budget: in five slots of under 9,500 characters, cut at a rule's boundary",
+      "fingerprint": "1266d86360ed55c3"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 63,
+      "end": 66,
+      "name": "the pinned version's folder and index: the pinned version's index and the files it imports are loaded",
+      "fingerprint": "b59799d4c6621cdd"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 106,
+      "end": 120,
+      "name": "each @ line replaced by its file: the pinned version's index and the files it imports are loaded",
+      "fingerprint": "b87de70675b9b533"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 122,
+      "end": 149,
+      "name": "the text cut into parts at rules, one per slot: in five slots of under 9,500 characters, cut at a rule's boundary",
+      "fingerprint": "f6bee7206e953440"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 16,
+      "end": 70,
+      "name": "the five contracts slots on SessionStart: a SessionStart hook on startup, resume, clear, compact and fork loads the contracts",
+      "fingerprint": "c6f8623d441eba00"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 72,
+      "end": 127,
+      "name": "the five contracts slots on SubagentStart: a SubagentStart hook loads them too",
+      "fingerprint": "8ed5aac8b16d1e70"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 72,
+      "end": 82,
+      "name": "the contracts load whole, for a subagent: a SubagentStart hook loads them too; the contracts load whole: the pinned version's index and the files it imports are loaded",
+      "fingerprint": "9fb48f50d8e359ff"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 85,
+      "end": 90,
+      "name": "large contracts are cut at rules under the cap: in five slots of under 9,500 characters, cut at a rule's boundary",
+      "fingerprint": "035a0353af393294"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 117,
+      "end": 122,
+      "name": "every slot runs for sessions and subagents: a SessionStart hook on startup, resume, clear, compact and fork loads the contracts; every slot runs for sessions and subagents: a SubagentStart hook loads them too",
+      "fingerprint": "7be92bb579ab0491"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 358,
+      "end": 364,
+      "name": "the shipped contracts fit the slots: in five slots of under 9,500 characters, cut at a rule's boundary",
+      "fingerprint": "79abc9f8c26f74ed"
+    }
+  ],
+  "references": {}
+}

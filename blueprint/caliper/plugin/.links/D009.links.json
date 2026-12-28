@@ -1,0 +1,44 @@
+{
+  "state": "implemented",
+  "wording": "92862fda4dc8d06c",
+  "anchors": [
+    {
+      "file": "pyproject.toml",
+      "start": 10,
+      "end": 11,
+      "name": "the caliper script: the commands still run through uvx",
+      "fingerprint": "6c2decce9d12403e"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 150,
+      "end": 157,
+      "name": "the hint: run the pinned one with uvx: the commands still run through uvx",
+      "fingerprint": "e76494c970335007"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 31,
+      "end": 36,
+      "name": "the places of the shipped files, the contracts not among them: without the plugin the contracts are not loaded and bind nothing",
+      "fingerprint": "18b4a8df68c683ea"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 358,
+      "end": 362,
+      "name": "no file is written at the root: without the plugin the contracts are not loaded and bind nothing",
+      "fingerprint": "d530f70cb2853b4a"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 172,
+      "end": 182,
+      "name": "another version is refused with how to run the pinned one: the commands still run through uvx",
+      "fingerprint": "a264f4eb3ee211c1"
+    }
+  ],
+  "references": {}
+}

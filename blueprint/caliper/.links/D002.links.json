@@ -1,0 +1,15 @@
+{
+  "state": "implemented",
+  "wording": "7e3a74d28ba44b8c",
+  "anchors": [
+    {
+      "file": "src/caliper/files/CONTRACTS.md",
+      "start": 3,
+      "end": 3,
+      "name": "the index: rules of the repo's tooling; how the agent works with the user is not caliper's: the contracts describe what caliper's commands, hooks, checks, workflows and forms do; the index: rules of the repo's tooling; how the agent works with the user is not caliper's: rules of taste are not caliper's: they go to level",
+      "fingerprint": "90ec171ac0fc4e97"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}
