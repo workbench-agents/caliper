@@ -3,6 +3,7 @@
 from dataclasses import asdict
 from typing import Any
 
+from caliper.issues import mail
 from caliper.issues.claims import Claim, claim_in, find_claim, held, liveness, this_session
 from caliper.issues.github import GitHub
 from caliper.issues.worktrees import Repo
@@ -36,6 +37,7 @@ def status(repo: Repo, gh: GitHub, n: int) -> dict[str, Any]:
         "state_reason": state_reason,
         "claim": claim_report(held(find_claim(gh, n))),
         "branches": branches_report(repo, gh, repo.issue_branches(n)),
+        **mail.around(gh, n).report(),
     }
 
 

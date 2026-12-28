@@ -6,6 +6,7 @@ import subprocess
 import sys
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from functools import cached_property
 from pathlib import Path
 from typing import Any
 
@@ -14,7 +15,9 @@ import pytest
 from caliper.core import settings
 from caliper.core import github as core_github
 from caliper.core.github import Author
+from caliper.core.reply import CommandFailedError, RefusalError
 from caliper.issues.github import PR, REVIEWED, Comment, GitHub, Issue, OpenIssue
+from caliper.issues import letter, letters
 from caliper.issues.issue import execute
 
 SETTINGS = settings.RepoSettings("octocat", 7)
@@ -117,12 +120,17 @@ class FakeGitHub(KnownPeople, GitHub):
     subs: dict[int, list[int]] = field(default_factory=dict)  # each parent's sub-issues, in order
     blocked_by: dict[int, list[int]] = field(default_factory=dict)
     runs: dict[str, list[str]] = field(default_factory=dict)  # a head's labels runs, when not one finished run
+    mail_fails: dict[int, str] = field(default_factory=dict)  # what gh says when it fails to read a letter, by its id
     comment_reads: list[int] = field(default_factory=list)  # each issue whose comments were read on their own
     priorities: dict[int, str] = field(default_factory=dict)  # an issue's Priority on the project
     # Issues of other repos, by a key of the test's own: the links above name them by it.
     foreign: dict[int, Issue] = field(default_factory=dict)
     foreign_reasons: dict[str, str] = field(default_factory=dict)  # why one was closed, by <owner>/<repo>#<n>
     authors: dict[int, str] = field(default_factory=dict)  # who filed an issue, as author() takes it, when not OWNER
+
+    @cached_property
+    def mail(self) -> letters.GitHub:
+        return FakeMail(self)
 
     def issue_state(self, n: int, repo: str | None = None) -> tuple[str, str]:
         if repo is not None:
@@ -222,6 +230,44 @@ class FakeGitHub(KnownPeople, GitHub):
         return [self.issue(b) for b in self.blocked_by.get(n, [])]
 
 
+class FakeMail(letters.GitHub):
+    """The letters among the comments of a FakeGitHub."""
+
+    def __init__(self, hub: FakeGitHub) -> None:
+        super().__init__(Path(), SETTINGS)
+        self.hub = hub
+
+    def permission(self, login: str) -> str:
+        return PEOPLE[login][1]
+
+    @cached_property
+    def about(self) -> letters.RepoFacts:
+        return letters.RepoFacts("octocat/blueprint", True)
+
+    def target(self, n: int) -> letters.Target:
+        return letters.Target(self.hub.issues[n][0] == "OPEN", False)
+
+    def posts(self, n: int) -> list[letters.Post]:
+        root = f"https://github.com/octocat/blueprint/issues/{n}#issuecomment-"
+        return [letters.Post(c.id, f"{root}{c.id}", c.body, c.author) for c in self.hub.comments_of(n)]
+
+    def post(self, comment: int) -> letters.Post:
+        if comment in self.hub.mail_fails:
+            raise CommandFailedError(["gh", "api"], self.hub.mail_fails[comment])
+        for n in self.hub.comments_by_issue:
+            for post in self.posts(n):
+                if post.id == comment:
+                    return post
+        raise RefusalError(letters.ErrorCode.NO_SUCH_LETTER, f"no comment {comment}")
+
+    def add(self, n: int, body: str) -> letters.Post:
+        self.hub.add_comment(n, body)
+        return self.posts(n)[-1]
+
+    def edit(self, comment: int, body: str) -> None:
+        self.hub.edit_comment(comment, body)
+
+
 @dataclass
 class World:
     main: Path
@@ -231,6 +277,9 @@ class World:
 
     def run(self, *argv: str) -> dict:
         return execute(list(argv), self.main, self.gh)
+
+    def letter(self, *argv: str, **text: str) -> dict:
+        return letter.execute(list(argv), self.main, self.gh.mail, json.dumps(text))
 
     def worktree(self, branch: str) -> Path:
         return self.main.parent / "blueprint-worktrees" / f"blueprint-{branch}"

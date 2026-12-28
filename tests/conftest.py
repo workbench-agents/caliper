@@ -47,6 +47,7 @@ def repos(template: Path) -> Path:
 @pytest.fixture
 def world(repos: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> World:
     monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "s-1")
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
     copy_repos(repos, tmp_path)
     origin, main = tmp_path / "origin.git", tmp_path / "blueprint"
     gh = FakeGitHub(origin=origin, issues={7: ("OPEN", ""), 8: ("OPEN", "")})

@@ -17,6 +17,7 @@ class Sent:
     title: str
     sent: str
     shown: int = 0
+    closed: bool = False  # and the session was shown so
 
 
 def folder(session: str) -> Path:
@@ -55,6 +56,7 @@ def sent_by(session: str) -> tuple[list[Sent], list[str]]:
     return sorted(entries, key=lambda e: e.sent), [str(path) for path, entry in found.items() if entry is None]
 
 
-def mark_shown(session: str, entry: Sent, answers: int) -> None:
-    if answers != entry.shown:
-        keep(session, replace(entry, shown=answers))
+def mark_shown(session: str, entry: Sent, answers: int, *, closed: bool) -> None:
+    seen = replace(entry, shown=answers, closed=closed)
+    if seen != entry:
+        keep(session, seen)

@@ -4,10 +4,13 @@ import json
 import re
 from dataclasses import dataclass
 from enum import StrEnum
+from functools import cached_property
 from typing import Any
 
+from caliper.core import settings
 from caliper.core.reply import RefusalError, json_lines
 from caliper.core.github import Author, BaseGitHub, unknown_owner
+from caliper.issues import letters
 
 
 class ErrorCode(StrEnum):
@@ -132,6 +135,11 @@ def linked_issue(node: dict[str, Any], beside: str) -> Issue:
 
 
 class GitHub(BaseGitHub):
+    @cached_property
+    def mail(self) -> letters.GitHub:
+        """The letters on the repo's issues."""
+        return letters.GitHub(self.repo_dir, settings.RepoSettings(self.owner, self.project))
+
     def _json(self, *args: str) -> Any:
         return json.loads(self._gh(*args))
 
