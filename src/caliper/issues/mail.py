@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import Any
 
+from caliper.core.github import RATE_LIMIT
 from caliper.core.reply import CommandFailedError, RefusalError
 from caliper.issues import letters, sent
 from caliper.issues.github import GitHub, Issue
@@ -90,34 +91,43 @@ def held_up(parent: Issue, mail: Mail) -> dict[str, Any]:
 NO_LETTER = (letters.ErrorCode.NO_SUCH_LETTER, letters.ErrorCode.NOT_A_LETTER)  # and never one again
 
 
-def news(mail: letters.GitHub, session: str) -> list[dict[str, Any]]:
-    """What came of the letters the session sent since it was last shown them, each once. It costs a call to GitHub for
-    each that is still open; when one fails, the rest wait for the next command."""
-    found = []
+def news(mail: letters.GitHub, session: str) -> tuple[list[dict[str, Any]], list[str]]:
+    """What came of the letters the session sent since it was last shown them, each once, and what went wrong with a
+    letter: it hides no other. It costs a call to GitHub for each that is still open."""
+    found, wrong = [], []
     for entry in sent.sent_by(session)[0]:
-        place = letters.POST.fullmatch(entry.letter)
-        if entry.closed or place is None:
+        if entry.closed:
             continue
         try:
-            post, letter = letters.read(mail.of(place[1]), int(place[3]))
-        except CommandFailedError:
-            break
-        except RefusalError as e:
-            if e.code in NO_LETTER:  # deleted, or its author may no longer write
-                found.append({"letter": entry.letter, "title": entry.title, "state": "gone"})
-                mark(session, entry, entry.shown, closed=True)
+            new = news_of(mail, session, entry)
+        except Exception as e:
+            wrong.append(f"{entry.letter}: {e}")
+            if isinstance(e, CommandFailedError) and RATE_LIMIT.search(e.stderr):
+                break  # every other read would fail too
             continue
-        whole = letters.view(post, letter)
-        new = [a for a in whole["answers"][entry.shown :] if a["from"]["session"] != session]
-        if new:
-            found.append(
-                {
-                    **{k: whole[k] for k in ("letter", "issue", "title", "state", "closed") if k in whole},
-                    "new_answers": new,
-                }
-            )
-        mark(session, entry, len(letter.answers), closed=letter.closed is not None)
-    return found
+        if new is not None:
+            found.append(new)
+    return found, wrong
+
+
+def news_of(mail: letters.GitHub, session: str, entry: sent.Sent) -> dict[str, Any] | None:
+    if (place := letters.POST.fullmatch(entry.letter)) is None:
+        return None
+    there = mail.of(place[1])
+    try:
+        post, letter = letters.read(there, int(place[3]))
+    except RefusalError as e:
+        if e.code not in NO_LETTER:
+            raise
+        _ = there.about  # refused when it is the repo that this login does not see
+        mark(session, entry, entry.shown, closed=True)
+        return {"letter": entry.letter, "title": entry.title, "state": "gone"}
+    whole = letters.view(post, letter)
+    new = [a for a in whole["answers"][entry.shown :] if a["from"]["session"] != session]
+    mark(session, entry, len(letter.answers), closed=letter.closed is not None)
+    if not new:
+        return None
+    return {**{k: whole[k] for k in ("letter", "issue", "title", "state", "closed") if k in whole}, "new_answers": new}
 
 
 def mark(session: str, entry: sent.Sent, answers: int, *, closed: bool) -> None:

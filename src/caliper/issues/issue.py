@@ -683,10 +683,13 @@ def answers(gh: GitHub) -> dict[str, Any]:
     if session is None or not SESSION_ID.fullmatch(session):
         return {}
     try:
-        found = mail.news(gh.mail, session)
+        found, wrong = mail.news(gh.mail, session)
     except Exception as e:
-        return {"sent_letters_error": f"{type(e).__name__}: {e}"}
-    return {"sent_letters": found, "sent_letters_note": letters.NOTE} if found else {}
+        found, wrong = [], [f"{type(e).__name__}: {e}"]
+    return {
+        **({"sent_letters": found, "sent_letters_note": letters.NOTE} if found else {}),
+        **({"sent_letters_errors": wrong} if wrong else {}),
+    }
 
 
 def execute(argv: list[str], cwd: Path, gh: GitHub | None = None) -> dict[str, Any]:

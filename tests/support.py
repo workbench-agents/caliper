@@ -15,7 +15,7 @@ import pytest
 from caliper.core import settings
 from caliper.core import github as core_github
 from caliper.core.github import Author
-from caliper.core.reply import CommandFailedError
+from caliper.core.reply import CommandFailedError, RefusalError
 from caliper.issues.github import PR, REVIEWED, Comment, GitHub, Issue, OpenIssue
 from caliper.issues import letter, letters
 from caliper.issues.issue import execute
@@ -120,7 +120,7 @@ class FakeGitHub(KnownPeople, GitHub):
     subs: dict[int, list[int]] = field(default_factory=dict)  # each parent's sub-issues, in order
     blocked_by: dict[int, list[int]] = field(default_factory=dict)
     runs: dict[str, list[str]] = field(default_factory=dict)  # a head's labels runs, when not one finished run
-    mail_fails: bool = False  # whether gh fails when it reads one letter
+    mail_fails: dict[int, str] = field(default_factory=dict)  # what gh says when it fails to read a letter, by its id
     comment_reads: list[int] = field(default_factory=list)  # each issue whose comments were read on their own
     priorities: dict[int, str] = field(default_factory=dict)  # an issue's Priority on the project
     # Issues of other repos, by a key of the test's own: the links above name them by it.
@@ -252,9 +252,13 @@ class FakeMail(letters.GitHub):
         return [letters.Post(c.id, f"{root}{c.id}", c.body, c.author) for c in self.hub.comments_of(n)]
 
     def post(self, comment: int) -> letters.Post:
-        if self.hub.mail_fails:
-            raise CommandFailedError(["gh", "api"], "boom")
-        return next(p for n in self.hub.comments_by_issue for p in self.posts(n) if p.id == comment)
+        if comment in self.hub.mail_fails:
+            raise CommandFailedError(["gh", "api"], self.hub.mail_fails[comment])
+        for n in self.hub.comments_by_issue:
+            for post in self.posts(n):
+                if post.id == comment:
+                    return post
+        raise RefusalError(letters.ErrorCode.NO_SUCH_LETTER, f"no comment {comment}")
 
     def add(self, n: int, body: str) -> letters.Post:
         self.hub.add_comment(n, body)

@@ -1,9 +1,10 @@
 import pytest
 
 from caliper.core import settings
+from caliper.core.reply import RefusalError
 from caliper.issues import issue, letters, sent
 from caliper.issues.github import Issue
-from tests.support import World, as_session, git, piece_merged, plan, split, started, write_settings
+from tests.support import FakeMail, World, as_session, git, piece_merged, plan, split, started, write_settings
 
 # Every test in this file is kept off the real git config and Claude Code folder.
 pytestmark = pytest.mark.usefixtures("isolated_git", "isolated_claude")
@@ -238,7 +239,7 @@ def test_nothing_in_the_sent_letters_makes_a_finished_command_fail(world: World)
 
     assert result["ok"]
     assert result["state"] == "CLOSED"
-    assert "TypeError" in result["sent_letters_error"]
+    assert "8#issuecomment-1" in result["sent_letters_errors"][0]
 
 
 def test_finish_from_the_worktree_it_removes_still_answers_ok(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -259,14 +260,46 @@ def test_an_answer_that_cannot_be_read_now_is_shown_later(world: World, monkeypa
     as_session(monkeypatch, "s-2")
     world.letter("reply", url, text="The first.")
     as_session(monkeypatch, "s-1")
-    world.gh.mail_fails = True
+    world.gh.mail_fails = {1: "HTTP 502"}
 
     result = world.run("start", "7", "work")
 
     assert result["ok"]
     assert "sent_letters" not in result
-    world.gh.mail_fails = False
+    assert "HTTP 502" in result["sent_letters_errors"][0]
+    world.gh.mail_fails.clear()
     assert len(world.run("status", "7")["sent_letters"]) == 1
+
+
+@pytest.mark.parametrize(("said", "shown"), [("HTTP 403", 1), ("API rate limit exceeded", 0)])
+def test_a_letter_that_cannot_be_read_hides_no_other(
+    world: World, monkeypatch: pytest.MonkeyPatch, said: str, shown: int
+) -> None:
+    world.letter("send", "8", title="First", text="Which form?")
+    second = world.letter("send", "8", title="Second", text="And this?")["letter"]
+    as_session(monkeypatch, "s-2")
+    world.letter("reply", second, text="That one.")
+    as_session(monkeypatch, "s-1")
+    world.gh.mail_fails = {1: said}
+
+    result = world.run("status", "7")
+
+    assert len(result.get("sent_letters", [])) == shown  # at the rate limit nothing more is asked for
+    assert len(result["sent_letters_errors"]) == 1
+    world.gh.mail_fails.clear()
+    assert len(world.run("status", "7").get("sent_letters", [])) == 1 - shown
+
+
+def test_a_letter_in_a_repo_this_login_does_not_see_is_not_gone(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    world.letter("send", "8", title="One question", text="Which form?")
+    comments = world.gh.comments_by_issue.pop(8)
+    unseen = property(lambda _: (_ for _ in ()).throw(RefusalError(letters.ErrorCode.NO_SUCH_REPO, "no such repo")))
+    with monkeypatch.context() as patched:
+        patched.setattr(FakeMail, "about", unseen)
+        assert "no such repo" in world.run("status", "7")["sent_letters_errors"][0]
+    world.gh.comments_by_issue[8] = comments
+
+    assert not sent.sent_by("s-1")[0][0].closed
 
 
 def test_a_refused_command_leaves_the_answers_for_the_next(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
