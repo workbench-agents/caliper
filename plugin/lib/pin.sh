@@ -14,10 +14,13 @@ pin_of() {
     inside && /^version = "[0-9]+\.[0-9]+\.[0-9]+"/ { split($0, part, "\""); print part[2]; exit }'
 }
 
-# has_section <tool>: whether the settings on standard input have the tool's section, or a table beneath it, in any
-# form, so that one pin_of cannot read is told to the user rather than taken for a repo without the tool.
+# has_section <tool>: whether the settings on standard input have a header of the tool's section, or of a table beneath
+# it, however it is spaced or quoted, so that one pin_of cannot read is told to the user rather than taken for a repo
+# without the tool.
 has_section() {
-  tr -d '\r' | awk -v header="^[ \t]*[[][ \t]*[\"']?$1[\"']?[ \t]*[].]" '$0 ~ header { found = 1; exit } END { exit !found }'
+  tr -d '\r' | awk -v header="^[ \t]*[[][ \t]*[\"']?$1[\"']?[ \t]*([.]|[]][ \t]*(#.*)?$)" '
+    $0 ~ header { found = 1; exit }
+    END { exit !found }'
 }
 
 # older <version> <version>: whether the first comes before the second.
