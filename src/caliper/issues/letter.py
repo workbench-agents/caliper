@@ -92,7 +92,7 @@ def parse_input(text: str | None, keys: tuple[str, ...]) -> dict[str, str]:
             raise RefusalError(ErrorCode.BAD_INPUT, f"{key} is empty, or no text", hint=hint, field=key)
         if CONTROL.search(value.replace("\r\n", "\n")):
             raise RefusalError(ErrorCode.BAD_INPUT, f"{key} holds a control character", field=key)
-    clean = {k: letters.unix(v).strip() for k, v in data.items()}
+    clean = {k: v.strip() if k == "title" else letters.tidy(v) for k, v in data.items()}
     if len(title := clean.get("title", "")) > TITLE_MAX or "\n" in title:
         raise RefusalError(ErrorCode.BAD_INPUT, f"a title is one line of at most {TITLE_MAX} characters", field="title")
     return clean
@@ -113,7 +113,7 @@ def me(gh: GitHub, cwd: Path) -> Sender:
     """This session, and the issue whose worktree it runs in."""
     branch = run(["git", "branch", "--show-current"], cwd).strip()
     m = ISSUE_BRANCH.fullmatch(branch)
-    return Sender(session(), f"{gh.of(None).about().name}#{m[1]}" if m else None)
+    return Sender(session(), f"{gh.of(None).about.name}#{m[1]}" if m else None)
 
 
 def fits(body: str) -> str:
@@ -127,10 +127,19 @@ def fits(body: str) -> str:
     return body
 
 
+def no_write_access(repo: str, field: str = "issue") -> RefusalError:
+    return RefusalError(
+        ErrorCode.NO_WRITE_ACCESS,
+        f"this gh login may not write to {repo}, so it can neither leave a letter there nor tell which comments are",
+        hint="use a login that may, or ask the user",
+        field=field,
+    )
+
+
 def addressee(gh: GitHub, place: Place, field: str) -> tuple[GitHub, str]:
     """Where a letter to the issue goes, and the issue's full name; refused where nobody would read it."""
     there = gh.of(place.repo)
-    about = there.about()
+    about = there.about
     name = f"{about.name}#{place.number}"
     target = there.target(place.number)
     if target.is_pull_request:
@@ -148,11 +157,7 @@ def addressee(gh: GitHub, place: Place, field: str) -> tuple[GitHub, str]:
             field=field,
         )
     if not about.may_write:
-        raise RefusalError(
-            ErrorCode.NO_WRITE_ACCESS,
-            f"this gh login may not write to {about.name}, so its comments there are not letters",
-            field=field,
-        )
+        raise no_write_access(about.name, field)
     return there, name
 
 
@@ -179,6 +184,7 @@ def send(gh: GitHub, place: Place, text: str | None, cwd: Path) -> dict[str, Any
     for post, other in letters.letters_on(there, place.number).letters:
         same = (other.sender.session, other.title, other.text) == (sender.session, given["title"], given["text"])
         if same:
+            remember(sender.session, post, other)  # a run cut short may have left it out
             raise RefusalError(
                 ErrorCode.LETTER_EXISTS,
                 f"this session already sent {name} this letter: {post.url}",
@@ -189,6 +195,8 @@ def send(gh: GitHub, place: Place, text: str | None, cwd: Path) -> dict[str, Any
 
 def list_on(gh: GitHub, place: Place) -> dict[str, Any]:
     there = gh.of(place.repo)
+    if not there.about.may_write:  # GitHub tells only such a login who else may write, and so what is a letter
+        raise no_write_access(there.about.name)
     if there.target(place.number).is_pull_request:
         raise RefusalError(
             ErrorCode.IS_A_PULL_REQUEST, f"#{place.number} is a pull request; letters are left on issues", field="issue"
@@ -203,15 +211,16 @@ def list_on(gh: GitHub, place: Place) -> dict[str, Any]:
 
 def list_sent(gh: GitHub) -> dict[str, Any]:
     found = []
-    for entry in sent.sent_by(session()):
-        place = parse_letter(entry.letter)
+    entries, unread = sent.sent_by(session())
+    for entry in entries:
         try:
+            place = parse_letter(entry.letter)
             post, letter = letters.read(gh.of(place.repo), place.number)
         except RefusalError as e:  # deleted, or in a form this version does not read
             found.append({"letter": entry.letter, "title": entry.title, "error": e.code, "message": e.message})
             continue
         found.append(letters.view(post, letter))
-    return {"letters": found, "note": NOTE}
+    return {"letters": found, **({"unread": unread} if unread else {}), "note": NOTE}
 
 
 def dispatch(argv: list[str], cwd: Path, gh: GitHub | None, stdin: str | None) -> dict[str, Any]:

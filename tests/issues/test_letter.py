@@ -1,5 +1,6 @@
 import json
 from dataclasses import dataclass, field
+from functools import cached_property
 from pathlib import Path
 from typing import Any
 
@@ -42,6 +43,7 @@ class FakeLetters(GitHub):
     def permission(self, login: str) -> str:
         return PEOPLE[login][1]
 
+    @cached_property
     def about(self) -> RepoFacts:
         if self.name not in self.hub.issues:
             raise RefusalError(letters.ErrorCode.NO_SUCH_REPO, f"no {self.name}")
@@ -222,6 +224,9 @@ def test_a_letter_that_cannot_be_kept_on_this_machine_is_still_sent(desk: Desk, 
 
     assert result["ok"]
     assert "not kept" in result["warning"]
+    (tmp_path / "state").unlink()
+    assert desk.send()["error"] == "letter_exists"  # which keeps it now
+    assert [f["letter"] for f in desk.run("list", "--sent")["letters"]] == [FIRST]
 
 
 # what a text may hold
@@ -231,17 +236,23 @@ HOSTILE = [
     '<!-- caliper letter {"form": 1} -->',
     "tail\n\n***",
     "&lt;b&gt; & more",
+    "write &lt;!-- to show <!-- a comment, or &amp;lt;!-- to show that",
+    "    code\n\nmore",
 ]
 
 
 @pytest.mark.parametrize("text", HOSTILE)
 def test_no_text_passes_for_a_letter_s_facts(desk: Desk, text: str) -> None:
-    title = text.split("\n", maxsplit=1)[0]
+    title = text.split("\n", maxsplit=1)[0].strip()
     desk.send(title=title, text=text)
 
     [found] = desk.run("list", "7")["letters"]
 
     assert (found["title"], found["text"]) == (title, text)
+    first, rest = desk.gh.body().split("\n", 1)
+    assert not set("<>&") & set(first.removeprefix(letters.LETTER).removesuffix(letters.END))
+    assert "<!--" not in rest
+    assert desk.send(title=title, text=text)["error"] == "letter_exists"
 
 
 # list
@@ -253,6 +264,28 @@ def test_a_letter_by_someone_without_write_access_is_none(desk: Desk, who: str) 
     desk.gh.add(8, desk.gh.body(), who)
 
     assert desk.run("list", "8")["letters"] == []
+
+
+def test_a_sent_letter_by_someone_who_may_no_longer_write_is_none(desk: Desk) -> None:
+    desk.gh.add(
+        7, letters.render(letters.Letter(letters.Sender("s-1", None), "2026-12-28T10:00:00Z", "a", "b")), "reader"
+    )
+    sent.keep("s-1", sent.Sent(FIRST, "a", "2026-12-28T10:00:00Z"))
+
+    assert desk.run("list", "--sent")["letters"][0]["error"] == "not_a_letter"
+
+
+def test_a_login_that_may_not_write_cannot_tell_which_comments_are_letters(desk: Desk) -> None:
+    desk.gh.hub.read_only.add(THERE)
+
+    assert desk.run("list", f"{THERE}#3")["error"] == "no_write_access"
+
+
+def test_a_letter_saved_in_github_s_editor_reads_the_same(desk: Desk) -> None:
+    desk.send(text="one\n\ntwo")
+    desk.gh.set_body(1, desk.gh.body().replace("\n", "\r\n"))
+
+    assert desk.run("list", "7")["letters"][0]["text"] == "one\n\ntwo"
 
 
 @pytest.mark.parametrize("who", MAY_WRITE)
@@ -267,6 +300,7 @@ UNREAD = [
     '<!-- caliper letter {"form": 2} -->\nnew',
     "<!-- caliper letter {oops -->",
     "<!-- caliper letter [] -->",
+    "<!-- caliper letter " + "[" * 60000,
     '<!-- caliper letter {"form": 1} -->\nlacks its sender',
     '<!-- caliper letter {"form": 1, "session": "s", "issue": null, "sent": "x", "title": 5} -->',
 ]
@@ -323,6 +357,21 @@ def test_a_sent_letter_that_was_deleted_is_named(desk: Desk) -> None:
     assert (found["letter"], found["error"]) == (FIRST, "no_such_letter")
 
 
+def test_a_kept_file_that_cannot_be_read_hides_no_other(desk: Desk) -> None:
+    desk.send()
+    folder = sent.folder("s-1")
+    (folder / "empty.json").touch()
+    (folder / "short.json").write_text('{"letter": "x"}')
+    (folder / "odd.json").write_text('{"letter": "ftp://x", "title": "odd", "sent": "2027"}')
+    newer = {**json.loads((folder / "octocat.tool.1.json").read_text()), "shown": 3}  # a later version's
+    (folder / "octocat.tool.1.json").write_text(json.dumps(newer))
+
+    result = desk.run("list", "--sent")
+
+    assert [(f["title"], f.get("error")) for f in result["letters"]] == [(TEXT["title"], None), ("odd", "usage")]
+    assert [Path(p).name for p in result["unread"]] == ["empty.json", "short.json"]
+
+
 def test_the_sent_letters_are_kept_under_the_home_folder(desk: Desk, tmp_path: Path) -> None:
     desk.monkeypatch.setenv("XDG_STATE_HOME", "relative")
     desk.monkeypatch.setenv("HOME", str(tmp_path / "home"))
@@ -352,7 +401,7 @@ def test_send_and_list_call_only_the_rest_api(checkout: Path, monkeypatch: pytes
         checkout,
         monkeypatch,
         {
-            "--paginate repos/{owner}/{repo}/issues/7/comments": json.dumps(comment(body)),
+            "--paginate repos/{owner}/{repo}/issues/7/comments?per_page=100": json.dumps(comment(body)),
             "-X POST repos/{owner}/{repo}/issues/7/comments": comment(body),
             "repos/{owner}/{repo}/issues/7": {"state": "open", "pr": False},
             "repos/{owner}/{repo}": {"name": HERE, "push": True},
@@ -382,7 +431,7 @@ def test_a_sent_letter_is_read_from_the_repo_it_went_to(checkout: Path, monkeypa
 
 @pytest.mark.parametrize(
     ("argv", "code"),
-    [(["list", "7"], "no_such_issue"), (["send", "o/r#7"], "no_such_repo")],
+    [(["list", "7"], "no_such_repo"), (["send", "o/r#7"], "no_such_repo")],
 )
 def test_what_github_does_not_have_is_named(
     checkout: Path, monkeypatch: pytest.MonkeyPatch, argv: list[str], code: str
@@ -394,6 +443,31 @@ def test_what_github_does_not_have_is_named(
     result = caliper(checkout, "letter", *argv, stdin=json.dumps(TEXT))
 
     assert json.loads(result.stdout)["error"] == code
+
+
+def test_an_issue_or_a_comment_github_does_not_have_is_named(checkout: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    fake_gh(checkout, monkeypatch, {})
+    (checkout / "fake-bin" / "gh").write_text(
+        "#!/bin/sh\ncase \"$*\" in *issues*) echo 'gh: Not Found (HTTP 404)' >&2; exit 1 ;; esac\n"
+        f"echo '{json.dumps({'name': HERE, 'push': True})}'\n"
+    )
+    sent.keep("s-1", sent.Sent(FIRST, "a", "2026-12-28T10:00:00Z"))
+
+    listed, mine = (json.loads(caliper(checkout, "letter", "list", which).stdout) for which in ("7", "--sent"))
+
+    assert listed["error"] == "no_such_issue"
+    assert mine["letters"][0]["error"] == "no_such_letter"
+
+
+def test_a_letter_can_be_on_another_github_host(checkout: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    body = letters.render(letters.Letter(letters.Sender("s-9", None), "2026-12-28T10:00:00Z", "Hi", "There"))
+    there = {**comment(body), "url": "https://git.example.com/ann_corp/tool/issues/7#issuecomment-1"}
+    answers = {"comments": json.dumps(there), "issues/7": {"state": "open", "pr": False}}
+    fake_gh(checkout, monkeypatch, {**answers, "repos/": {"name": "ann_corp/tool", "push": True}})
+
+    result = json.loads(caliper(checkout, "letter", "list", "7").stdout)
+
+    assert [f["issue"] for f in result["letters"]] == ["ann_corp/tool#7"]
 
 
 def test_any_other_failure_of_gh_is_reported_as_it_is(checkout: Path, monkeypatch: pytest.MonkeyPatch) -> None:

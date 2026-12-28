@@ -4,7 +4,7 @@ One comment holds a letter. Its facts are JSON in an HTML comment on the first l
 
     <!-- caliper letter {"form": 1, "session", "issue", "sent", "title"} -->
     ### The title
-    **Open letter** from ...
+    **Letter** from ...
 
     The text.
 """
@@ -14,6 +14,7 @@ import json
 import re
 from dataclasses import asdict, dataclass
 from enum import StrEnum
+from functools import cached_property
 from typing import Any
 
 from caliper.core.github import Author, BaseGitHub
@@ -62,13 +63,22 @@ def facts(mark: str, values: dict[str, Any]) -> str:
     return f"{mark}{text}{END}"
 
 
+ESCAPED = re.compile(r"&((?:amp;)*)lt;!--")
+
+
 def shown(text: str) -> str:
-    """The text with no HTML comment in it, which could pass for the facts of a letter."""
-    return text.replace("<!--", "&lt;!--")
+    """The text with no HTML comment in it: one could pass for a letter's facts, or hide a part of the text from people.
+    A text that holds the escape itself is escaped once more, so `written` gives back what was sent."""
+    return ESCAPED.sub(r"&amp;\1lt;!--", text).replace("<!--", "&lt;!--")
 
 
 def written(text: str) -> str:
-    return text.replace("&lt;!--", "<!--")
+    return ESCAPED.sub(lambda m: f"&{m[1].removeprefix('amp;')}lt;!--" if m[1] else "<!--", text)
+
+
+def tidy(text: str) -> str:
+    """The text without the blank lines around it. An indent of its first line is kept: it may be code."""
+    return re.sub(r"\A(?:[ \t]*\n)+", "", unix(text)).rstrip()
 
 
 def head(letter: Letter) -> list[str]:
@@ -91,7 +101,7 @@ def unix(body: str) -> str:
 def read_facts(line: str, mark: str) -> dict[str, Any]:
     try:
         values = json.loads(line.removeprefix(mark).rstrip().removesuffix(END))
-    except ValueError:
+    except (ValueError, RecursionError):  # the latter for brackets nested by the thousand
         values = None
     if not isinstance(values, dict):
         raise UnreadableError
@@ -99,7 +109,7 @@ def read_facts(line: str, mark: str) -> dict[str, Any]:
 
 
 def text_of(lines: list[str]) -> str:
-    return written("\n".join(lines[HEAD:]).strip())
+    return written(tidy("\n".join(lines[HEAD:])))
 
 
 def parse(body: str) -> Letter | None:
@@ -108,7 +118,7 @@ def parse(body: str) -> Letter | None:
         return None
     lines = unix(body).split("\n")
     values = read_facts(lines[0], LETTER)
-    if values.get("form") != FORM:
+    if values.get("form") != FORM or not isinstance(values.get("issue"), str | None):
         raise UnreadableError
     try:
         if not all(isinstance(values[k], str) for k in ("session", "sent", "title")):
@@ -128,9 +138,10 @@ class Post:
     author: Author
 
 
-REPO = r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+"
-ISSUE = re.compile(rf"(?:({REPO})#)?([1-9][0-9]*)")  # an issue here by its number, or another repo's
-POST = re.compile(rf"(?:https://github\.com/({REPO})/issues/([1-9][0-9]*)#issuecomment-)?([1-9][0-9]*)")
+REPO = r"[A-Za-z0-9_-]+/[A-Za-z0-9._-]+"
+NUMBER = r"[1-9][0-9]{0,17}"
+ISSUE = re.compile(rf"(?:({REPO})#)?({NUMBER})")  # an issue here by its number, or another repo's
+POST = re.compile(rf"(?:https://[^/]+/({REPO})/issues/({NUMBER})#issuecomment-)?({NUMBER})")
 POST_JQ = "{id, url: .html_url, body, association: .author_association, login: .user.login}"
 GONE = re.compile(r"HTTP (404|410)")
 
@@ -161,14 +172,20 @@ class GitHub(BaseGitHub):
 
     at: str | None = None
 
+    @cached_property
+    def _others(self) -> dict[str | None, "GitHub"]:
+        return {self.at: self}
+
     def of(self, repo: str | None) -> "GitHub":
-        """The same for the repo named, or for this one."""
-        if repo == self.at:
-            return self
-        other = copy.copy(self)
-        other.at = repo
-        other.__dict__.pop("_permissions", None)  # those of the people of this repo
-        return other
+        """The same for the repo named, or for the one the command runs in. Each repo has one, which keeps what it
+        looked up."""
+        if repo not in self._others:
+            other = copy.copy(self)
+            other.at = repo
+            for looked_up in ("_permissions", "about"):  # those of this repo; _others is shared
+                other.__dict__.pop(looked_up, None)
+            self._others[repo] = other
+        return self._others[repo]
 
     @property
     def path(self) -> str:
@@ -185,6 +202,7 @@ class GitHub(BaseGitHub):
     def permission(self, login: str) -> str:
         return self._gh("api", f"{self.path}/collaborators/{login}/permission", "--jq", ".permission").strip()
 
+    @cached_property
     def about(self) -> RepoFacts:
         missing = RefusalError(
             ErrorCode.NO_SUCH_REPO,
@@ -205,7 +223,7 @@ class GitHub(BaseGitHub):
         return Target(found["state"] == "open", found["pr"])
 
     def posts(self, n: int) -> list[Post]:
-        out = self._gh("api", "--paginate", f"{self.path}/issues/{n}/comments", "--jq", f".[] | {POST_JQ}")
+        out = self._gh("api", "--paginate", f"{self.path}/issues/{n}/comments?per_page=100", "--jq", f".[] | {POST_JQ}")
         return [self._post(c) for c in json_lines(out)]
 
     def post(self, comment: int) -> Post:

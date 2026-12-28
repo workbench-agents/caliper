@@ -7,7 +7,7 @@ once.
 import json
 import os
 import tempfile
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 
 
@@ -37,7 +37,18 @@ def keep(session: str, entry: Sent) -> None:
     Path(f.name).replace(path)
 
 
-def sent_by(session: str) -> list[Sent]:
-    """The letters the session sent, the oldest first."""
-    entries = [Sent(**json.loads(p.read_text(encoding="utf-8"))) for p in folder(session).glob("*.json")]
-    return sorted(entries, key=lambda e: (e.sent, e.letter))
+def read(path: Path) -> Sent | None:
+    """What the file keeps, or None when it cannot be read. The folder is shared by every version of caliper on this
+    machine, so a key this one does not know is passed over."""
+    try:
+        values = json.loads(path.read_text(encoding="utf-8"))
+        return Sent(**{f.name: values[f.name] for f in fields(Sent) if f.name in values})
+    except (OSError, ValueError, TypeError):
+        return None
+
+
+def sent_by(session: str) -> tuple[list[Sent], list[str]]:
+    """The letters the session sent, the oldest first, and the files that cannot be read."""
+    found = {path: read(path) for path in sorted(folder(session).glob("*.json"))}
+    entries = [entry for entry in found.values() if entry is not None]
+    return sorted(entries, key=lambda e: e.sent), [str(path) for path, entry in found.items() if entry is None]
