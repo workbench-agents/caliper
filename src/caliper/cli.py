@@ -59,7 +59,7 @@ COMMANDS = {
     "phase": ["new [--before <phase>]", "move <phase> [--before <phase>]"],
     "commit": ["check <file>"],
     "pr": ["check <n>"],
-    "release": ["prepare [--level patch|minor|major]", "publish <commit> --before <sha>"],
+    "release": ["prepare [--level patch|minor|major] [--upgrading <file>]", "publish <commit> --before <sha>"],
     "gate": ["unset", "uncovered <coverage.json>"],
     "contract": ["write <folder>", "show <name>"],
     "repo": ["setup", "check"],
@@ -87,7 +87,7 @@ def usage(message: str) -> dict[str, Any]:
 def release_argv(verb: str, rest: list[str]) -> list[str] | None:
     if verb == "publish":
         return ["publish", *rest]
-    return rest if rest[:1] in ([], ["--level"]) else None  # prepare: release with no mode
+    return rest if rest[:1] in ([], ["--level"], ["--upgrading"]) else None  # prepare: release with no mode
 
 
 def gate_argv(verb: str, rest: list[str], cwd: Path) -> dict[str, Any]:

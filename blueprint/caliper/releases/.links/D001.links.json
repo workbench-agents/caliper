@@ -7,7 +7,7 @@
       "start": 60,
       "end": 62,
       "name": "the commands commit check, pr check, release prepare and publish",
-      "fingerprint": "0861355132e8534e"
+      "fingerprint": "8b9a36938eaa1fad"
     },
     {
       "file": "src/caliper/cli.py",
@@ -56,9 +56,9 @@
     {
       "file": "tests/test_cli.py",
       "start": 51,
-      "end": 87,
+      "end": 93,
       "name": "test_a_command_goes_to_its_piece",
-      "fingerprint": "a8e9f7fd13729aec"
+      "fingerprint": "cbbbac0e81393470"
     }
   ],
   "references": {}

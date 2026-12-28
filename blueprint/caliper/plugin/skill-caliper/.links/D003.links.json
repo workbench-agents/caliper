@@ -1,7 +1,15 @@
 {
-  "state": "planned",
-  "revision": null,
-  "anchors": [],
+  "state": "implemented",
+  "revision": 1,
+  "anchors": [
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 3,
+      "end": 3,
+      "name": "description: a [caliper] section in the root .workbench.toml; before an issue, a PR, a release, or picking a command",
+      "fingerprint": "3d54b7baeab9f9d4"
+    }
+  ],
   "proofs": [],
   "references": {}
 }

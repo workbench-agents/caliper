@@ -7,14 +7,14 @@
       "start": 3,
       "end": 3,
       "name": "description: to set up a repo, use the skill init",
-      "fingerprint": "89b869d684ffe564"
+      "fingerprint": "3d54b7baeab9f9d4"
     },
     {
       "file": "plugin/skills/caliper/SKILL.md",
       "start": 8,
       "end": 8,
       "name": "the rules are the contracts the plugin loads",
-      "fingerprint": "53c0ef86e3451065"
+      "fingerprint": "868fdc9579c1e7b7"
     },
     {
       "file": "plugin/skills/caliper/SKILL.md",
