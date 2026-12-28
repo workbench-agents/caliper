@@ -22,7 +22,7 @@ pin=
 dir=$(pwd -P)
 while :; do
   if [ -f "$dir/$SETTINGS" ]; then
-    pin=$(read_pin "$dir/$SETTINGS")
+    pin=$(pin_of caliper <"$dir/$SETTINGS")
     break
   fi
   [ "$dir" = / ] && break
@@ -34,7 +34,7 @@ done
 # With no pin, the latest release runs, from the branch release, which uv fetches each time.
 ref=release
 if [ -n "$pin" ]; then
-  cache=$(cache_dir)
+  cache=$(cache_dir caliper)
   ref=$(cat "$cache/caliper--v$pin" 2>/dev/null) || ref=
   case $ref in
     [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]*) ;;
