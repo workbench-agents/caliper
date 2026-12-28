@@ -3,7 +3,7 @@
 
 # The release of caliper the repo runs on; caliper repo setup writes it.
 [caliper]
-version = "0.13.2"
+version = "0.14.0"
 
 # The facts several pieces of the tooling read.
 [caliper.repo]
