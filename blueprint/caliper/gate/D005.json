@@ -1,7 +1,7 @@
 {
   "id": "D005.01",
   "title": "CI runs on each PR and on each commit to main",
-  "statement": "The check tests runs pre-commit and pytest on each PR, where protect-main requires it, and again on each commit to main, where a failure blocks nothing but shows on the run and the README's badge.",
+  "statement": "The check tests runs pre-commit and pytest on each PR, where protect-main requires it, and again on each commit to main, where a failure blocks no merge but holds back that commit's release, and shows on the run and the README's badge.",
   "why": "protect-main does not require a PR to be up to date, so two PRs that each pass can break main together; the run on main shows it at once (blueprint#197).",
   "topic": "interface"
 }

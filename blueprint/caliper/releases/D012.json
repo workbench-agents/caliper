@@ -1,7 +1,7 @@
 {
   "id": "D012.01",
   "title": "release.yml's path filter is written from [caliper.release]",
-  "statement": "repo setup writes the version file [caliper.release] version names into release.yml's path filter, and repo check refuses when the two differ.",
+  "statement": "repo setup writes the version file [caliper.release] version names into release.yml's path filter, and repo check refuses when the two differ while caliper's mark is on release.yml.",
   "why": "A workflow cannot read .workbench.toml, so the filter is written from it and checked (E8, caliper#3).",
   "topic": "data"
 }
