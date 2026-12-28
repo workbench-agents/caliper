@@ -118,7 +118,7 @@ def find_root(cwd: Path) -> Path | dict[str, Any]:
         return refusal(
             "no_repo",
             f"{here} is not in a repo caliper acts on: no {settings.FILE} in it or any folder above.",
-            settings.move_hint(here) or f"Run caliper from inside a repo that has {settings.FILE} at its root.",
+            f"Run caliper from inside a repo that has {settings.FILE} at its root.",
         )
     top = git_top(here)
     if top is not None and top != root:
@@ -138,12 +138,6 @@ def pinned(root: Path) -> dict[str, Any] | None:
         return e.envelope()
     if pin is None or pin == version():
         return None
-    if tuple(int(n) for n in pin.split(".")) < settings.SINCE:
-        return refusal(
-            "version_mismatch",
-            f"{settings.FILE} pins caliper {pin}, which does not read that file; this is caliper {version()}.",
-            "Run `caliper repo setup`, which pins this version, in a PR of its own.",
-        )
     return refusal(
         "version_mismatch",
         f"{settings.FILE} pins caliper {pin}; this is caliper {version()}.",

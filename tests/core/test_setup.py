@@ -338,8 +338,6 @@ def test_resolve_reads_the_commit_of_the_versions_tag(tmp_path: Path, monkeypatc
 
 def test_setup_removes_a_marked_file_this_version_no_longer_ships(repo: Path) -> None:
     execute([], repo, "1.2.3")
-    old = repo / ".caliper.example.toml"
-    old.write_text(f"# caliper 0.2.0 {MARK}\n[repo]\n")
     gone = repo / ".github" / "workflows" / "retired.yml"
     gone.write_text(f"# caliper 0.2.0 {MARK}\nname: Retired\n")
     own = repo / ".github" / "workflows" / "mine.yml"
@@ -348,11 +346,10 @@ def test_setup_removes_a_marked_file_this_version_no_longer_ships(repo: Path) ->
     loose = repo / ".github" / "workflows" / "copy.yml"  # marked, but never committed
     loose.write_text(f"# caliper 0.2.0 {MARK}\nname: Copy\n")
 
-    assert check(repo)["stale"] == [".caliper.example.toml", ".github/workflows/retired.yml"]
+    assert check(repo)["stale"] == [".github/workflows/retired.yml"]
     result = execute([], repo, "1.2.3")
 
-    assert result["removed"] == [".caliper.example.toml", ".github/workflows/retired.yml"]
-    assert not old.exists()
+    assert result["removed"] == [".github/workflows/retired.yml"]
     assert not gone.exists()
     assert own.exists()  # not marked: the repo's own
     assert loose.exists()  # not tracked: work in progress
@@ -362,7 +359,7 @@ def test_setup_removes_a_marked_file_this_version_no_longer_ships(repo: Path) ->
 def test_no_file_is_written_at_the_root(repo: Path) -> None:
     execute([], repo, "1.2.3")
 
-    assert not (repo / ".caliper.example.toml").exists()
+    assert {p.name for p in repo.iterdir()} == {".git", ".github", ".githooks", ".workbench.toml"}
 
 
 def test_a_marked_settings_file_is_never_removed(repo: Path) -> None:
@@ -385,62 +382,6 @@ def test_a_file_that_is_not_text_is_left_alone(repo: Path) -> None:
 
     assert execute([], repo, "1.2.3")["removed"] == []
     assert blob.exists()
-
-
-def old_contracts(repo: Path) -> None:
-    """The contracts as versions before 0.12.0 wrote them into the repo, committed."""
-    (repo / ".caliper" / "contracts").mkdir(parents=True)
-    for target in ("CONTRACTS.md", "contracts/core.md", "contracts/issues.md"):
-        (repo / ".caliper" / target).write_text(f"<!-- caliper 0.11.1 {MARK} -->\n# rules\n")
-    git(repo, "add", "-A")
-    git(repo, "-c", "user.name=t", "-c", "user.email=t@example.com", "commit", "-qm", "chore: all", "--no-verify")
-
-
-def test_it_writes_no_contracts_and_removes_the_ones_an_earlier_version_wrote(repo: Path) -> None:
-    execute([], repo, "1.2.3")
-    assert not (repo / ".caliper").exists()
-    old_contracts(repo)
-    old = [".caliper/contracts/core.md", ".caliper/contracts/issues.md", ".caliper/CONTRACTS.md"]
-
-    assert check(repo)["stale"] == old
-    assert execute([], repo, "1.2.3")["removed"] == old
-    assert not (repo / ".caliper").exists()
-    assert check(repo)["ok"] is True
-
-
-def test_a_contract_the_repo_made_its_own_is_kept(repo: Path) -> None:
-    old_contracts(repo)
-    own = repo / ".caliper" / "contracts" / "issues.md"
-    own.write_text("# my own\n")
-
-    assert execute([], repo, "1.2.3")["kept"] == [".caliper/contracts/issues.md"]
-    assert check(repo) == {"ok": True, "version": "1.2.3", "kept": [".caliper/contracts/issues.md"]}
-    assert own.read_text() == "# my own\n"
-
-
-def test_a_contract_with_uncommitted_changes_or_behind_a_link_is_never_removed(repo: Path, tmp_path: Path) -> None:
-    execute([], repo, "1.2.3")
-    old_contracts(repo)
-    core, issues = (repo / ".caliper" / "contracts" / name for name in ("core.md", "issues.md"))
-    core.write_text(core.read_text() + "edited\n")
-    outside = tmp_path / "outside.md"
-    outside.write_text(issues.read_text())
-    issues.unlink()
-    issues.symlink_to(outside)
-
-    result = execute([], repo, "1.2.3")
-
-    assert result["removed"] == [".caliper/CONTRACTS.md"]
-    assert result["kept"] == [".caliper/contracts/issues.md", ".caliper/contracts/core.md"]
-    assert core.read_text().endswith("edited\n")
-    assert issues.is_symlink()
-    assert check(repo)["stale"] == [".caliper/contracts/core.md"]
-
-
-def test_removing_the_contracts_says_to_update_the_plugin_first(repo: Path) -> None:
-    assert "note" not in execute([], repo, "1.2.3")
-    old_contracts(repo)
-    assert "Update the plugin before" in execute([], repo, "1.2.3")["note"]
 
 
 def test_a_move_down_links_the_older_version_first() -> None:

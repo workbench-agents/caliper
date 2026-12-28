@@ -124,7 +124,7 @@ def test_a_command_runs_from_any_folder_of_the_repo(monkeypatch: pytest.MonkeyPa
     assert calls == [["next"]]
 
 
-def test_outside_a_repo_with_caliper_toml_it_refuses(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+def test_outside_a_repo_that_uses_caliper_it_refuses(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     calls = recorder(monkeypatch, cli.issue)
     git(tmp_path, "init", "-q")
 
@@ -133,11 +133,6 @@ def test_outside_a_repo_with_caliper_toml_it_refuses(monkeypatch: pytest.MonkeyP
     assert result["error"] == "no_repo"
     assert ".workbench.toml" in result["hint"]
     assert calls == []
-
-    (tmp_path / ".caliper.toml").write_text('[caliper]\nversion = "0.12.2"\n')
-    result = execute(["issue", "next"], tmp_path)
-    assert result["error"] == "no_repo"
-    assert "no longer reads" in result["hint"]
 
 
 def test_a_git_repo_inside_a_marked_repo_is_refused(monkeypatch: pytest.MonkeyPatch, repo: Path) -> None:
@@ -166,19 +161,6 @@ def test_the_pinned_version_runs(monkeypatch: pytest.MonkeyPatch, repo: Path) ->
 
     assert execute(["issue", "next"], repo)["ok"] is True
     assert calls == [["next"]]
-
-
-@pytest.mark.parametrize(("old", "says"), [("0.12.1", "Run `caliper repo setup`"), ("0.13.0", "Run the pinned one")])
-def test_a_pin_that_cannot_read_the_shared_file_is_told_to_repin(
-    monkeypatch: pytest.MonkeyPatch, repo: Path, old: str, says: str
-) -> None:
-    monkeypatch.setattr(cli, "version", lambda: "99.0.0")  # so that neither pin is ever the running version
-    pin(repo, old)
-
-    result = execute(["issue", "next"], repo)
-
-    assert result["error"] == "version_mismatch"
-    assert result["hint"].startswith(says)
 
 
 def test_another_version_is_refused_with_how_to_install_the_pinned_one(

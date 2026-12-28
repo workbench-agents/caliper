@@ -79,7 +79,6 @@ def test_a_file_that_is_not_toml_is_refused(tmp_path: Path) -> None:
         ('[caliper]\n"version" = "1.2.3"\n' + GOOD, "caliper.version"),
         ("", "caliper"),
         ('[calliper.repo]\nowner = "octocat"\nproject = 7\n', "caliper"),  # a misspelled section is another tool's
-        ('[repo]\nowner = "octocat"\nproject = 7\n', "caliper"),  # as .caliper.toml had it
         ("caliper = 3\n", "caliper"),
         ('[caliper]\nversion = "1.2.3"\n', "caliper.repo"),
         ('[caliper.repo]\nowner = "octocat"\n', "caliper.repo.project"),
@@ -155,20 +154,6 @@ def test_the_sections_of_other_tools_are_ignored(tmp_path: Path, before: bool) -
     loaded = load(write(tmp_path, others + ours if before else ours + others))
 
     assert loaded == Settings(repo=RepoSettings("octocat", 7), pin="1.2.3")
-
-
-@pytest.mark.parametrize("text", [None, '[level]\nversion = "0.0.1"\n'])
-def test_a_repo_with_its_settings_in_the_old_file_is_told_to_move(tmp_path: Path, text: str | None) -> None:
-    (tmp_path / ".caliper.toml").write_text('[repo]\nowner = "octocat"\nproject = 7\n')
-    if text is not None:
-        write(tmp_path, text)
-
-    hint = refusal(tmp_path).envelope()["hint"]
-
-    assert f"no longer reads {tmp_path / '.caliper.toml'}" in hint
-    assert "[caliper.repo], [caliper.release], [caliper.gate]" in hint
-    assert "leave the old version out" in hint
-    assert "caliper--v<that version> caliper issue start" in hint
 
 
 def test_the_example_file_is_valid_and_has_every_table(tmp_path: Path) -> None:

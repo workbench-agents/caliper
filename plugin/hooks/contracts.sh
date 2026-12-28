@@ -13,7 +13,7 @@
 # (blueprint/caliper/plugin). Writing them takes the network: it is given FETCH_SECONDS, less than the 60 hooks.json
 # gives the hook, and one that fails is not tried again by any session or subagent for RETRY_MINUTES, which are told why
 # meanwhile. In the index each "@<path>" line is replaced by that file. When they cannot be loaded, the first slot says
-# so, and so it does in a repo that still has its settings in .caliper.toml. In a repo with neither, it prints nothing.
+# so. In a repo that does not use caliper, it prints nothing.
 export LC_ALL=C
 NAME="caliper's contracts"
 BUDGET=9000
@@ -29,9 +29,7 @@ here=$(dirname -- "$0")
 dir=${CLAUDE_PROJECT_DIR:-$(pwd)}
 root=$(git -C "$dir" rev-parse --show-toplevel 2>/dev/null) || exit 0
 settings=$root/$SETTINGS
-moved=yes
-has_section "$settings" || moved=
-[ -n "$moved" ] || [ -f "$root/$OLD_SETTINGS" ] || exit 0
+has_section "$settings" || exit 0
 
 # Says in the first slot that the contracts were not loaded, and why; the other slots say nothing. Only ASCII is kept:
 # a tool's output may not be UTF-8, or may be cut inside a character.
@@ -61,10 +59,8 @@ failed_lately() {
   [ "$since" -le "$now" ] && [ "$now" -lt $((since + RETRY_MINUTES * 60)) ]
 }
 
-[ -n "$moved" ] || fail "this repo keeps its settings for caliper in $OLD_SETTINGS, which caliper no longer reads: they go in $SETTINGS at the repo's root, one file for the workbench's tools, as [caliper.repo], [caliper.release] and [caliper.gate]. If the repo's main branch has $SETTINGS already, bring it in. If not, the repo needs to move, in a PR of its own and when the user says so: write those tables from $OLD_SETTINGS, leave the old version out, delete $OLD_SETTINGS, and run caliper repo setup, which pins its own version in [caliper]. Before the move, only the version $OLD_SETTINGS pins runs here, for the move's own issue too: uvx --from git+https://github.com/workbench-agents/caliper@caliper--v<that version> caliper issue start <n> <slug>."
 pin=$(read_pin "$settings")
 [ -n "$pin" ] || fail "$SETTINGS pins no version of caliper that the plugin can read; caliper repo setup writes the pin."
-older "$pin" "$SINCE" && fail "$SETTINGS pins caliper $pin, which is older than $SINCE and does not read that file: run caliper repo setup, which pins a newer one, in a PR of its own."
 folder=$(cache_dir)/contracts/caliper--v$pin
 index=$folder/CONTRACTS.md
 failed=$folder.failed  # when the last try failed, in seconds since 1970, and from the second line why

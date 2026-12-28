@@ -149,32 +149,6 @@ def test_without_a_pin_it_runs_the_latest_release(tmp_path: Path, uvx: Path, tex
     assert "git+https://github.com/workbench-agents/caliper@release" in called(run(repo, uvx))
 
 
-def test_a_pin_from_before_the_shared_file_gives_way_to_the_latest(tmp_path: Path, uvx: Path) -> None:
-    repo = tmp_path / "repo"
-    repo.mkdir()
-    (repo / ".workbench.toml").write_text('[caliper]\nversion = "0.12.2"\n')
-
-    assert "git+https://github.com/workbench-agents/caliper@release" in called(run(repo, uvx))
-
-
-def test_the_first_version_that_reads_the_shared_file_runs(tmp_path: Path, uvx: Path) -> None:
-    repo = tmp_path / "repo"
-    repo.mkdir()
-    (repo / ".workbench.toml").write_text('[caliper]\nversion = "0.13.0"\n')
-
-    called(run(repo, uvx))
-
-    assert "refs/tags/caliper--v0.13.0" in (repo / "git.log").read_text()
-
-
-def test_the_old_settings_file_pins_nothing(tmp_path: Path, uvx: Path) -> None:
-    repo = tmp_path / "repo"
-    repo.mkdir()
-    (repo / ".caliper.toml").write_text('[caliper]\nversion = "1.9.0"\n')
-
-    assert "git+https://github.com/workbench-agents/caliper@release" in called(run(repo, uvx))
-
-
 # What the shell and the Python read of the same text: the pin, or None for no section, or for one Python refuses.
 READ_ALIKE = {
     "a comment that ends with quotes": (
