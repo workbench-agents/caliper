@@ -9,7 +9,7 @@ import pytest
 
 from caliper.releases import commits
 from caliper.releases.commits import HOOK, Commit, CommandFailedError, GitHub, Type, execute
-from tests.support import EXAMPLE, FILES, MANIFEST, caliper_on_path, copy_repos, write_settings
+from tests.support import EXAMPLE, FILES, MANIFEST, caliper_on_path, copy_repos, user_home, write_settings
 
 REPO = Path(__file__).parents[2]
 
@@ -203,6 +203,8 @@ def repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
         (tmp_path / ".githooks" / name).chmod(0o755)
     write_settings(tmp_path)
     monkeypatch.setenv("PATH", caliper_on_path(tmp_path.parent / "bin"))
+    for name, value in user_home(tmp_path.parent).items():
+        monkeypatch.setenv(name, value)
     for args in (
         ["init", "-q", "-b", "main"],
         ["config", "user.name", "test"],
