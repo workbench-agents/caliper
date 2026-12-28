@@ -3,7 +3,7 @@
 
 # The release of caliper the repo runs on; caliper repo setup writes it.
 [caliper]
-version = "0.13.0"
+version = "0.13.1"
 
 # The facts several pieces of the tooling read.
 [caliper.repo]
@@ -22,9 +22,9 @@ unset = []
 
 # The release of level this repo runs on; level repo setup writes it.
 [level]
-version = "0.4.0"
+version = "0.5.0"
 
 # The Blueprint release this repository uses: the blueprint command runs it, whatever release of the
 # plugin is installed. blueprint repo setup wrote it; a move to another release changes this line.
 [blueprint]
-version = "0.14.0"
+version = "0.14.1"
