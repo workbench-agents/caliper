@@ -1,8 +1,8 @@
 {
   "id": "D010.01",
-  "title": "A hook deletes only the folder it made",
-  "statement": "isolate.sh makes one temporary folder and, on the same line, sets its deletion for when the hook ends. The empty config home and the coverage report of .githooks/pytest go in it, and no hook deletes anything else.",
-  "why": "The hooks deleted the path in XDG_CONFIG_HOME, so with the line that set it gone they deleted the config folder of the person running them (#220). On one line, the deletion cannot outlive the making. Delegated.",
+  "title": "A hook removes only the folder it made",
+  "statement": "isolate.sh makes one temporary folder and, on the same line, sets its removal for when the hook ends. The empty config home and the coverage report of .githooks/pytest go in it, and that is the only rm in the hooks.",
+  "why": "The hooks removed the path in XDG_CONFIG_HOME, so with the line that set it gone they removed the config folder of the person running them (#220). On one line, the removal cannot outlive the making. Delegated.",
   "topic": "interface",
   "section": "failure"
 }

@@ -3,13 +3,13 @@ set -e
 cd "$(git rev-parse --show-toplevel)"
 # git hands a hook GIT_DIR and friends; a tool or test that runs git must not inherit them.
 for name in $(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do unset "$name"; done
-# The one folder a hook deletes when it ends, and the only deletion in the hooks; what a hook leaves for itself goes in it.
+# The one folder a hook removes when it ends, with the only rm in the hooks; a hook's own temporary files go in it.
 # It is made and marked for deletion on one line, so that the deletion never outlives the making: a path from the
 # environment, such as the user's own XDG_CONFIG_HOME, is never deleted.
-scratch=$(mktemp -d); trap 'rm -rf "$scratch"' EXIT
+caliper_scratch=$(mktemp -d); trap 'rm -rf "$caliper_scratch"' EXIT
 # An empty config home: no user-level ruff, ty or uv config (ty would merge ~/.config/ty/ty.toml).
-mkdir "$scratch/config"
-export XDG_CONFIG_HOME="$scratch/config"
+mkdir "$caliper_scratch/config"
+export XDG_CONFIG_HOME="$caliper_scratch/config"
 # No local pytest options. .githooks/pytest also clears the repo's own variables, `[caliper.gate] unset` in .workbench.toml.
 unset PYTEST_ADDOPTS PYTEST_DISABLE_PLUGIN_AUTOLOAD PYTEST_XDIST_AUTO_NUM_WORKERS
 # The caliper the repo pins, run for this checkout alone, so two worktrees on different pins never meet

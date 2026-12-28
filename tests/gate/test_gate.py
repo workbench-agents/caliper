@@ -119,9 +119,11 @@ def hooked(tmp_path: Path) -> Path:
 
 
 def run_hook(repo: Path) -> subprocess.CompletedProcess[str]:
+    home = user_home(repo.parent)
     env = {
         **os.environ,
-        **user_home(repo.parent),
+        **home,
+        "caliper_scratch": home["XDG_CONFIG_HOME"],  # the name of the folder the hook removes, set by someone else
         "PATH": f"{repo.parent / 'bin'}{os.pathsep}{os.environ['PATH']}",
         "MY_LIVE": "1",
         "MY_OTHER": "1",
