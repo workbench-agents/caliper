@@ -1,0 +1,341 @@
+import json
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from caliper.core import settings
+from caliper.core.github import Author
+from caliper.core.reply import RefusalError
+from caliper.issues import github
+from caliper.issues.github import PR, Comment, GitHub, Issue, OpenIssue
+from tests.support import (
+    SETTINGS,
+    recorded_gh,
+)
+
+
+# Every test in this file is kept off the real git config and Claude Code folder.
+pytestmark = pytest.mark.usefixtures("isolated_git", "isolated_claude")
+
+
+def test_github_marks_a_pr_reviewed_and_ready(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = recorded_gh(
+        monkeypatch,
+        {
+            "pr view": '{"headRefName": "12-work", "headRefOid": "f39d0b8"}',
+            "run list": '[{"status": "completed"}, {"status": "in_progress"}]',
+        },
+    )
+    gh = GitHub(Path(), SETTINGS)
+
+    assert gh.pr_head(12) == ("12-work", "f39d0b8")
+    assert gh.labels_runs("f39d0b8") == ["completed", "in_progress"]
+    gh.set_reviewed(12, reviewed=True)
+    gh.set_reviewed(12, reviewed=False)
+    gh.set_draft(12, draft=False)
+    gh.set_draft(12, draft=True)
+    assert calls == [
+        ["gh", "pr", "view", "12", "--json", "headRefName,headRefOid"],
+        ["gh", "run", "list", "--workflow", "pr-labels.yml", "--commit", "f39d0b8", "--json", "status"],
+        LABEL,
+        ["gh", "pr", "edit", "12", "--add-label", "pr:reviewed"],
+        LABEL,
+        ["gh", "pr", "edit", "12", "--remove-label", "pr:reviewed"],
+        ["gh", "pr", "ready", "12"],
+        ["gh", "pr", "ready", "12", "--undo"],
+    ]
+
+
+LABEL = [
+    "gh", "label", "create", "pr:reviewed", "--color", "5319E7",
+    "--description", "PR: its current commits were reviewed; ready to merge", "--force",
+]  # fmt: skip
+
+
+def ref(n: int) -> str:
+    return f'{{"id": "I_{n}", "number": {n}, "repository": {{"name": "blueprint"}}, "url": "u"}}'
+
+
+def test_github_reads_issue_and_pr_state(monkeypatch: pytest.MonkeyPatch) -> None:
+    recorded_gh(
+        monkeypatch,
+        {
+            "issue view": '{"state": "OPEN", "stateReason": ""}',
+            "pr list": f"""[
+              {{"number": 27, "closingIssuesReferences": [{ref(10)}]}},
+              {{"number": 26, "closingIssuesReferences": [{ref(24)}, {ref(10)}]}},
+              {{"number": 25, "closingIssuesReferences": []}}
+            ]""",
+        },
+    )
+    gh = GitHub(Path(), SETTINGS)
+
+    assert gh.issue_state(10) == ("OPEN", "")
+    assert gh.open_prs_linked(10) == [27, 26]
+    assert gh.open_prs_linked(24) == [26]
+
+
+def test_github_reads_prs_of_a_branch(monkeypatch: pytest.MonkeyPatch) -> None:
+    recorded_gh(
+        monkeypatch,
+        {"pr list": '[{"headRefOid": "f39d0b8", "number": 12, "state": "MERGED"}]'},
+    )
+
+    assert GitHub(Path(), SETTINGS).prs_of_branch("5-x") == [PR(12, "MERGED", "f39d0b8")]
+
+
+def status_target(items: list[tuple[str, str]], status_field: bool = True) -> str:
+    """What the query of set_status answers: the issue's items, each with its project, and the Status field."""
+    options = [{"id": "o_todo", "name": "Todo"}, {"id": "o_prog", "name": "In Progress"}]
+    nodes = [{"id": i, "project": {"id": p}} for i, p in items]
+    field = {"id": "F_status", "options": options} if status_field else None
+    return json.dumps({
+        "data": {
+            "repository": {"issue": {"projectItems": {"nodes": nodes}}},
+            "repositoryOwner": {"projectV2": {"id": "P_1", "field": field}},
+        }
+    })  # fmt: skip
+
+
+PROJECT_OUTPUTS = {"api graphql": status_target([("I_other", "P_9"), ("I_10", "P_1")])}
+
+
+def test_github_reads_and_writes_comments(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = recorded_gh(
+        monkeypatch,
+        {
+            "api --paginate": '{"author_association":"OWNER","body":"first\\nline","id":11,"login":"octocat"}\n'
+            '{"author_association":"NONE","body":"x","id":12,"login":null}\n'
+        },
+    )
+    gh = GitHub(Path(), SETTINGS)
+
+    assert gh.comments(5) == [Comment(11, "first\nline", OCTOCAT), Comment(12, "x", Author(None, "NONE"))]
+    gh.add_comment(5, "hello")
+    gh.edit_comment(12, "bye")
+
+    assert calls[0] == [
+        "gh", "api", "--paginate", "repos/{owner}/{repo}/issues/5/comments",
+        "--jq", ".[] | {id, body, author_association, login: .user.login}",
+    ]  # fmt: skip
+    assert calls[1] == ["gh", "api", "-X", "POST", "repos/{owner}/{repo}/issues/5/comments", "-f", "body=hello"]
+    assert calls[2] == ["gh", "api", "-X", "PATCH", "repos/{owner}/{repo}/issues/comments/12", "-f", "body=bye"]
+
+
+def test_github_set_status_edits_the_issue_item_with_one_read(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls = recorded_gh(monkeypatch, PROJECT_OUTPUTS)
+
+    GitHub(Path(), SETTINGS).set_status(10, "In Progress")
+
+    # One read, of the issue's own items and the project the repo's settings name: never the whole board,
+    # which GitHub prices at hundreds of points.
+    [read, edit] = calls
+    assert read[:3] == ["gh", "api", "graphql"]
+    for var in ("owner={owner}", "name={repo}", "number=10", "login=octocat", "project=7"):
+        assert var in read
+    assert "projectItems" in next(a for a in read if a.startswith("query="))
+    assert edit == [
+        "gh", "project", "item-edit", "--project-id", "P_1", "--id", "I_10",
+        "--field-id", "F_status", "--single-select-option-id", "o_prog",
+    ]  # fmt: skip
+
+
+def test_github_set_status_refuses_an_issue_not_on_the_project(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # On another project only, and on one the token cannot read, which GitHub answers as null.
+    recorded_gh(monkeypatch, {"api graphql": status_target([("I_other", "P_9")]).replace("[", "[null, ", 1)})
+
+    with pytest.raises(RefusalError) as e:
+        GitHub(Path(), SETTINGS).set_status(99, "In Progress")
+    assert e.value.code == "not_on_project"
+
+
+def test_github_set_status_refuses_an_owner_github_does_not_know(monkeypatch: pytest.MonkeyPatch) -> None:
+    unknown = {"data": {"repository": {"issue": {"projectItems": {"nodes": []}}}, "repositoryOwner": None}}
+    calls = recorded_gh(monkeypatch, {"api graphql": json.dumps(unknown)})
+
+    with pytest.raises(settings.SettingsError) as e:
+        GitHub(Path(), SETTINGS).set_status(10, "Todo")
+    assert e.value.field == "caliper.repo.owner"
+    assert len(calls) == 1  # nothing written
+
+
+def test_github_set_status_reads_the_project_through_its_owner_be_it_a_user_or_an_organization() -> None:
+    assert "repositoryOwner(login: $login)" in github.STATUS_TARGET
+    assert "... on ProjectV2Owner" in github.STATUS_TARGET
+    assert "user(" not in github.STATUS_TARGET
+
+
+def test_github_set_status_names_a_missing_option(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    recorded_gh(monkeypatch, PROJECT_OUTPUTS)
+
+    with pytest.raises(RuntimeError, match="no Status option 'Blocked'"):
+        GitHub(Path(), SETTINGS).set_status(10, "Blocked")
+
+
+def test_github_set_status_names_a_missing_status_field(monkeypatch: pytest.MonkeyPatch) -> None:
+    recorded_gh(monkeypatch, {"api graphql": status_target([("I_10", "P_1")], status_field=False)})
+
+    with pytest.raises(RuntimeError, match="no Status field"):
+        GitHub(Path(), SETTINGS).set_status(10, "Todo")
+
+
+OCTOCAT = Author("octocat", "OWNER")
+
+
+def plan_node(n: int, **more: Any) -> str:
+    repo = {"nameWithOwner": "octocat/repo"}
+    node = {
+        "number": n, "title": f"issue {n}", "authorAssociation": "OWNER", "author": {"login": "octocat"},
+        "repository": repo, "labels": {"nodes": []}, "parent": None, "projectItems": {"nodes": []},
+    }  # fmt: skip
+    return json.dumps(node | more, ensure_ascii=False)
+
+
+def on_project(number: int, owner: str, priority: str | None) -> dict[str, Any]:
+    value = {"name": priority} if priority else None
+    return {"project": {"number": number, "owner": {"login": owner}}, "fieldValueByName": value}
+
+
+def test_github_reads_what_next_plans_from_in_one_query(monkeypatch: pytest.MonkeyPatch) -> None:
+    here, there = {"nameWithOwner": "octocat/repo"}, {"nameWithOwner": "other/repo"}
+    lines = [
+        plan_node(62, title="Phase 2: Bootstrap", labels={"nodes": [{"name": "ask"}, {"name": "phase"}]}),
+        plan_node(
+            61,
+            authorAssociation="NONE",
+            author=None,
+            parent={"number": 62, "repository": here},
+            projectItems={
+                "nodes": [
+                    None,
+                    on_project(7, "Octocat", "P0"),
+                    on_project(7, "x", "P1"),
+                    on_project(8, "octocat", "P2"),
+                ]
+            },
+        ),
+        plan_node(
+            60,
+            title="sixty\u2028one",
+            parent={"number": 62, "repository": there},
+            projectItems={"nodes": [on_project(7, "octocat", None)]},
+        ),
+    ]
+    calls = recorded_gh(monkeypatch, {"api graphql": "\n".join(lines) + "\n"})
+
+    assert GitHub(Path(), SETTINGS).issues_to_plan() == [
+        OpenIssue(Issue(62, "OPEN", "Phase 2: Bootstrap"), OCTOCAT, is_phase=True),
+        OpenIssue(Issue(61, "OPEN", "issue 61"), Author(None, "NONE"), parent=62, priority="P0"),
+        OpenIssue(Issue(60, "OPEN", "sixty\u2028one"), OCTOCAT),
+    ]
+    [call] = calls
+    assert call[:4] == ["gh", "api", "graphql", "--paginate"]
+    assert {"owner={owner}", "name={repo}"} <= set(call)
+    assert 'fieldValueByName(name: "Priority")' in next(a for a in call if a.startswith("query="))
+    assert call[-2:] == ["--jq", ".data.repository.issues.nodes[]"]
+
+
+def issue_node(n: int, title: str, comments: list[tuple[int, str]], total: int | None = None) -> str:
+    nodes = [
+        {"databaseId": i, "body": b, "authorAssociation": "OWNER", "author": {"login": "octocat"}} for i, b in comments
+    ]
+    count = len(comments) if total is None else total
+    return json.dumps({"number": n, "title": title, "comments": {"totalCount": count, "nodes": nodes}})
+
+
+def test_github_reads_open_issues_with_their_comments_in_one_query(monkeypatch: pytest.MonkeyPatch) -> None:
+    lines = [issue_node(51, "Bootstrap", [(301, "a claim"), (302, "later")]), issue_node(52, "Other", [])]
+    calls = recorded_gh(monkeypatch, {"api graphql": "\n".join(lines) + "\n"})
+
+    assert GitHub(Path(), SETTINGS).open_issues_with_comments() == [
+        (Issue(51, "OPEN", "Bootstrap"), [Comment(301, "a claim", OCTOCAT), Comment(302, "later", OCTOCAT)]),
+        (Issue(52, "OPEN", "Other"), []),
+    ]
+    [call] = calls
+    assert call[:4] == ["gh", "api", "graphql", "--paginate"]
+    assert "-F" in call and "owner={owner}" in call and "name={repo}" in call
+    assert call[-2:] == ["--jq", ".data.repository.issues.nodes[]"]
+
+
+def test_github_reads_all_comments_of_an_issue_with_more_than_one_page(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = recorded_gh(
+        monkeypatch,
+        {
+            "api graphql": issue_node(51, "Long", [(399, "the last")], total=150) + "\n",
+            "api --paginate": '{"id": 301, "body": "a claim", "author_association": "OWNER", "login": "octocat"}\n'
+            '{"id": 399, "body": "the last", "author_association": "OWNER", "login": "octocat"}\n',
+        },
+    )
+
+    assert GitHub(Path(), SETTINGS).open_issues_with_comments() == [
+        (Issue(51, "OPEN", "Long"), [Comment(301, "a claim", OCTOCAT), Comment(399, "the last", OCTOCAT)])
+    ]
+    assert calls[1][:4] == ["gh", "api", "--paginate", "repos/{owner}/{repo}/issues/51/comments"]
+
+
+def test_a_comment_holding_a_line_separator_is_read_whole(monkeypatch: pytest.MonkeyPatch) -> None:
+    comment = '{"id": 301, "body": "one\u0085two\u2028three", "author_association": "OWNER", "login": "octocat"}\n'
+    recorded_gh(monkeypatch, {"api --paginate": comment})
+
+    assert GitHub(Path(), SETTINGS).comments(51) == [Comment(301, "one\u0085two\u2028three", OCTOCAT)]
+
+
+def node(n: int, state: str, title: str) -> str:
+    return f'{{"id": "I_{n}", "number": {n}, "state": "{state}", "title": "{title}", "url": "u"}}'
+
+
+def test_github_reads_sub_issues_in_order(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = recorded_gh(
+        monkeypatch,
+        {
+            "issue view": f"""{{"subIssues": {{"nodes": [
+                {node(45, "CLOSED", "Record core 1")}, {node(46, "OPEN", "Record core 2")}
+            ], "totalCount": 2}}}}"""
+        },
+    )
+
+    assert GitHub(Path(), SETTINGS).sub_issues(61) == [
+        Issue(45, "CLOSED", "Record core 1"),
+        Issue(46, "OPEN", "Record core 2"),
+    ]
+    assert calls[0] == ["gh", "issue", "view", "61", "--json", "subIssues"]
+
+
+def test_github_reads_the_parent(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = recorded_gh(monkeypatch, {"issue view": f'{{"parent": {node(61, "OPEN", "Phase 1: Record core")}}}'})
+
+    assert GitHub(Path(), SETTINGS).parent(47) == Issue(61, "OPEN", "Phase 1: Record core")
+    assert calls[0] == ["gh", "issue", "view", "47", "--json", "parent"]
+
+
+def test_github_reads_no_parent(monkeypatch: pytest.MonkeyPatch) -> None:
+    recorded_gh(monkeypatch, {"issue view": '{"parent": null}'})
+
+    assert GitHub(Path(), SETTINGS).parent(47) is None
+
+
+def test_github_reads_blockers(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = recorded_gh(
+        monkeypatch,
+        {"issue view": f"""{{"blockedBy": {{"nodes": [{node(46, "OPEN", "Record core 2")}], "totalCount": 1}}}}"""},
+    )
+
+    assert GitHub(Path(), SETTINGS).blockers(47) == [Issue(46, "OPEN", "Record core 2")]
+    assert calls[0] == ["gh", "issue", "view", "47", "--json", "blockedBy"]
+
+
+def test_github_refuses_a_list_gh_cut_short(monkeypatch: pytest.MonkeyPatch) -> None:
+    recorded_gh(
+        monkeypatch,
+        {"issue view": f"""{{"blockedBy": {{"nodes": [{node(46, "OPEN", "x")}], "totalCount": 51}}}}"""},
+    )
+
+    with pytest.raises(RuntimeError, match="51 blockedBy, more than gh returned"):
+        GitHub(Path(), SETTINGS).blockers(47)

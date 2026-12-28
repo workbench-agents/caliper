@@ -25,15 +25,15 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 from caliper.core import settings
 from caliper.core.reply import CommandFailedError, RefusalError
-from caliper.issues import issue, project
+from caliper.core.github import Author, BaseGitHub, failure
+from caliper.issues import project
+from caliper.issues.github import PHASE_LABEL, PHASE_TITLE
 
 USAGE = "caliper phase new [--before <phase>] | move <phase> [--before <phase>]"
-LABEL = issue.PHASE_LABEL
-TITLE = issue.PHASE_TITLE
 NAME_MAX = 200  # GitHub takes a title of 256 characters
 INPUT = '{"name": "<a line>", "goal": "<text>", "done_when": ["<outcome>", ...]}'
 
@@ -44,6 +44,7 @@ class ErrorCode(StrEnum):
     NOT_A_PHASE = "not_a_phase"
     PHASE_EXISTS = "phase_exists"
     TOO_MANY_BLOCKERS = "too_many_blockers"
+    BAD_PHASE_TITLE = "bad_phase_title"
     COMMAND_FAILED = "command_failed"
 
 
@@ -62,19 +63,19 @@ class Phase:
     id: str  # the issue's node id, which the mutations take
     title: str
     is_open: bool
-    author: issue.Author
+    author: Author
     blockers: tuple[str, ...]  # the node ids of the issues it is blocked by, of whatever repo
 
     @property
     def ordinal(self) -> int:
         """The <n> of its title."""
-        m = TITLE.fullmatch(self.title)
+        m = PHASE_TITLE.fullmatch(self.title)
         assert m is not None  # phases() refused any other title
         return int(m.group(1))
 
     @property
     def name(self) -> str:
-        m = TITLE.fullmatch(self.title)
+        m = PHASE_TITLE.fullmatch(self.title)
         assert m is not None
         return m.group(2)
 
@@ -83,7 +84,7 @@ class Phase:
 PHASES = f"""
 query($owner: String!, $name: String!, $endCursor: String) {{
   repository(owner: $owner, name: $name) {{
-    issues(labels: ["{LABEL}"], first: 100, after: $endCursor) {{
+    issues(labels: ["{PHASE_LABEL}"], first: 100, after: $endCursor) {{
       nodes {{
         number id title state authorAssociation author {{ login }}
         blockedBy(first: 100) {{ totalCount nodes {{ id }} }}
@@ -107,7 +108,7 @@ mutation($issue: ID!, $blocker: ID!) {
 """
 
 
-class GitHub(issue.BaseGitHub):
+class GitHub(BaseGitHub):
     def phases(self) -> list[Phase]:
         """Every issue labelled phase, open or closed, whoever filed it."""
         found = []
@@ -123,7 +124,7 @@ class GitHub(issue.BaseGitHub):
                 )
             found.append(
                 Phase(
-                    node["number"], node["id"], node["title"], node["state"] == "OPEN", issue.Author.of(node),
+                    node["number"], node["id"], node["title"], node["state"] == "OPEN", Author.of(node),
                     tuple(b["id"] for b in blockers["nodes"] if b),  # None: an issue the token cannot read
                 )
             )  # fmt: skip
@@ -131,7 +132,8 @@ class GitHub(issue.BaseGitHub):
 
     def create(self, title: str, body: str) -> tuple[int, str]:
         """File the issue; returns its number and its URL."""
-        url = self._gh("issue", "create", "--title", title, "--label", LABEL, "--body-file", "-", stdin=body).strip()
+        args = ["--title", title, "--label", PHASE_LABEL, "--body-file", "-"]
+        url = self._gh("issue", "create", *args, stdin=body).strip()
         return int(url.rsplit("/", 1)[-1]), url  # gh prints the new issue's URL, which ends in its number
 
     def add_to_board(self, url: str) -> str:
@@ -151,13 +153,39 @@ class GitHub(issue.BaseGitHub):
         self._graphql(UNBLOCK, {"issue": phase.id, "blocker": blocker.id})
 
 
+class Titled(Protocol):
+    @property
+    def number(self) -> int: ...
+    @property
+    def title(self) -> str: ...
+
+
+def by_ordinal[P: Titled](phases: list[P]) -> dict[int, P]:
+    """The open phases, by the <n> of their titles, which are refused when one has no <n> or two have the same."""
+    found: dict[int, P] = {}
+    for p in phases:
+        if (m := PHASE_TITLE.fullmatch(p.title)) is None:
+            raise RefusalError(
+                ErrorCode.BAD_PHASE_TITLE,
+                f"phase #{p.number} is titled {p.title!r}, not 'Phase <n>: <name>'",
+                hint=f"rename it with gh issue edit {p.number} --title, or remove its {PHASE_LABEL} label, then rerun",
+            )
+        if (other := found.setdefault(int(m.group(1)), p)) is not p:
+            raise RefusalError(
+                ErrorCode.BAD_PHASE_TITLE,
+                f"phases #{other.number} and #{p.number} are both numbered {int(m.group(1))}",
+                hint="renumber one of them with gh issue edit <n> --title, then rerun",
+            )
+    return found
+
+
 def read(gh: GitHub) -> list[Phase]:
     """The phases, open and closed, in their order: those filed by people with write access, by the <n> of
     their title. Open ones that `caliper issue next` would refuse are refused here too."""
     phases = [p for p in gh.phases() if gh.is_writer(p.author)]
-    issue.by_ordinal([p for p in phases if p.is_open])
+    by_ordinal([p for p in phases if p.is_open])
     # A closed one of another title has no number to keep.
-    return sorted((p for p in phases if TITLE.fullmatch(p.title)), key=lambda p: (p.ordinal, p.number))
+    return sorted((p for p in phases if PHASE_TITLE.fullmatch(p.title)), key=lambda p: (p.ordinal, p.number))
 
 
 def issue_number(arg: str, field: str) -> str:
@@ -276,7 +304,7 @@ def parse_input(text: str) -> tuple[str, str]:
             hint="it follows 'Phase <n>: ' in the title, so leave the number out",
             field="name",
         )
-    if TITLE.fullmatch(name):
+    if PHASE_TITLE.fullmatch(name):
         raise RefusalError(
             ErrorCode.BAD_INPUT,
             f"name is the phase's name alone, without its number: {name!r}",
@@ -403,8 +431,8 @@ def reply(work: Callable[[], dict[str, Any]], cwd: Path) -> dict[str, Any]:
     try:
         return {"ok": True, **work()}
     except CutShortError as e:
-        envelope = issue.failure(e.cause, cwd)
+        envelope = failure(e.cause, cwd)
         # A rate limit's own hint says when.
         return {**envelope, "hint": f"{envelope['hint']}; {e.hint}" if "hint" in envelope else e.hint}
     except (Exception, KeyboardInterrupt) as e:
-        return issue.failure(e, cwd)
+        return failure(e, cwd)

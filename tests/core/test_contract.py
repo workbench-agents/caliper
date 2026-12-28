@@ -4,7 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from caliper.core import cli, contract
+from caliper import cli
+from caliper.core import contract
 from caliper.core.contract import execute
 from tests.support import git, write_settings
 

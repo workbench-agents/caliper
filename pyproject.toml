@@ -8,7 +8,7 @@ requires-python = ">=3.12"
 dependencies = ["tomlkit>=0.15,<0.16"]
 
 [project.scripts]
-caliper = "caliper.core.cli:main"
+caliper = "caliper.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15"]

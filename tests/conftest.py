@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from tests.support import isolate_git
+from tests.support import FakeGitHub, World, copy_repos, git, isolate_git
 
 
 @pytest.fixture
@@ -28,3 +28,26 @@ def isolated_claude(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     (folder / "projects").mkdir()
     monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(folder))
     return folder
+
+
+@pytest.fixture(scope="module")
+def repos(template: Path) -> Path:
+    """GitHub's repo, the user's checkout, and the clone GitHub merges in."""
+    origin, main = template / "origin.git", template / "blueprint"
+    git(template, "init", "-q", "--bare", "-b", "main", str(origin))
+    git(template, "clone", "-q", str(origin), str(main))
+    (main / "README").write_text("blueprint\n")
+    git(main, "add", "README")
+    git(main, "commit", "-q", "-m", "init")
+    git(main, "push", "-q", "origin", "main")
+    git(template, "clone", "-q", str(origin), str(template / "hub"))
+    return template
+
+
+@pytest.fixture
+def world(repos: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> World:
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "s-1")
+    copy_repos(repos, tmp_path)
+    origin, main = tmp_path / "origin.git", tmp_path / "blueprint"
+    gh = FakeGitHub(origin=origin, issues={7: ("OPEN", ""), 8: ("OPEN", "")})
+    return World(main, origin, tmp_path / "hub", gh)
