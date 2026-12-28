@@ -1,0 +1,7 @@
+{
+  "id": "D010.01",
+  "title": "A sender is shown the answers to its letters",
+  "statement": "The issue commands also show, for the issue they are run on, each letter sent from it that has an answer its sender was not shown yet.",
+  "why": "The sender works on another issue, so it would never see an answer that stands only on the reader's (issue 101, the review of the design).",
+  "topic": "interface"
+}

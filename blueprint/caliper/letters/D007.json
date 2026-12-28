@@ -1,0 +1,7 @@
+{
+  "id": "D007.01",
+  "title": "Closing a letter says what came of it",
+  "statement": "caliper letter close takes one of three outcomes with a line of text: done, moved to another issue, or not acted on and why. There is no mark for a letter that was only read.",
+  "why": "A letter that was read is not dealt with, and a mark that says so could pass for it. The third outcome lets an agent close a letter it cannot act on honestly, so an open one never blocks an issue for good.",
+  "topic": "interface"
+}

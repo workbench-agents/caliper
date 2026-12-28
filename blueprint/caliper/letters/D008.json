@@ -1,0 +1,7 @@
+{
+  "id": "D008.01",
+  "title": "An issue with an open letter is neither ready nor finished",
+  "statement": "caliper issue ready and caliper issue finish refuse while a letter on the issue is open, and name each one. finish also counts the letters of a parent it would close. A letter the issue sent elsewhere does not block it.",
+  "why": "An issue is finished only when its letters are answered and closed (the user's decision, issue 101). A letter on blueprint#417 came 54 seconds after its PR was ready, so ready alone would miss it.",
+  "topic": "interface"
+}

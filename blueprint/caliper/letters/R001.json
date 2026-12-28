@@ -1,0 +1,7 @@
+{
+  "id": "R001.01",
+  "title": "A letter addressed to a session",
+  "statement": "A letter would name the session it is for, as messages between Claude Code sessions and in MCP Agent Mail do.",
+  "why": "The reader often does not exist yet, and a letter to a session that ended would need a rule for who inherits it. Claude Code's own messaging already reaches a session that is running.",
+  "of": "D004"
+}
