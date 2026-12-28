@@ -1,0 +1,282 @@
+"""A letter agents leave each other on an issue, as the comment that holds it (caliper's contract issues, E11).
+
+One comment holds a letter. Its facts are JSON in an HTML comment on the first line; the rest is for people:
+
+    <!-- caliper letter {"form": 1, "session", "issue", "sent", "title"} -->
+    ### The title
+    **Open letter** from ...
+
+    The text.
+"""
+
+import copy
+import json
+import re
+from dataclasses import asdict, dataclass
+from enum import StrEnum
+from typing import Any
+
+from caliper.core.github import Author, BaseGitHub
+from caliper.core.reply import CommandFailedError, RefusalError, json_lines
+
+
+class ErrorCode(StrEnum):
+    NO_SUCH_REPO = "no_such_repo"
+    NO_SUCH_ISSUE = "no_such_issue"
+    NO_SUCH_LETTER = "no_such_letter"
+    NOT_A_LETTER = "not_a_letter"
+    UNREADABLE_LETTER = "unreadable_letter"
+
+
+FORM = 1  # of the facts below; a letter in another form is named, never read as if it were this one
+LETTER, END = "<!-- caliper letter ", " -->"
+HEAD = 3  # the lines above a letter's text: the facts, the title, and who wrote it
+
+
+class UnreadableError(Exception):
+    """A comment that is marked as a letter, in a form this version does not read."""
+
+
+@dataclass(frozen=True)
+class Sender:
+    session: str
+    issue: str | None  # <owner>/<repo>#<n>: the issue it worked on, when it was sent from its worktree
+
+    def __str__(self) -> str:
+        return f"session `{self.session}`" + (f", working on {self.issue}" if self.issue else "")
+
+
+@dataclass(frozen=True)
+class Letter:
+    sender: Sender
+    sent: str
+    title: str
+    text: str
+
+
+def facts(mark: str, values: dict[str, Any]) -> str:
+    # Escaped as JSON allows, so that no title can end the HTML comment.
+    text = json.dumps(values)
+    for char in "<>&":
+        text = text.replace(char, f"\\u{ord(char):04x}")
+    return f"{mark}{text}{END}"
+
+
+def shown(text: str) -> str:
+    """The text with no HTML comment in it, which could pass for the facts of a letter."""
+    return text.replace("<!--", "&lt;!--")
+
+
+def written(text: str) -> str:
+    return text.replace("&lt;!--", "<!--")
+
+
+def head(letter: Letter) -> list[str]:
+    values = {"form": FORM, **asdict(letter.sender), "sent": letter.sent, "title": letter.title}
+    return [
+        facts(LETTER, values),
+        f"### {shown(letter.title)}",
+        f"**Letter** from {letter.sender}, sent {letter.sent}",
+    ]
+
+
+def render(letter: Letter) -> str:
+    return "\n".join([*head(letter), "", shown(letter.text)])
+
+
+def unix(body: str) -> str:
+    return body.replace("\r\n", "\n")  # as GitHub's web editor saves it
+
+
+def read_facts(line: str, mark: str) -> dict[str, Any]:
+    try:
+        values = json.loads(line.removeprefix(mark).rstrip().removesuffix(END))
+    except ValueError:
+        values = None
+    if not isinstance(values, dict):
+        raise UnreadableError
+    return values
+
+
+def text_of(lines: list[str]) -> str:
+    return written("\n".join(lines[HEAD:]).strip())
+
+
+def parse(body: str) -> Letter | None:
+    """The letter a comment holds, or None for any other comment."""
+    if not body.startswith(LETTER):
+        return None
+    lines = unix(body).split("\n")
+    values = read_facts(lines[0], LETTER)
+    if values.get("form") != FORM:
+        raise UnreadableError
+    try:
+        if not all(isinstance(values[k], str) for k in ("session", "sent", "title")):
+            raise UnreadableError
+        return Letter(Sender(values["session"], values["issue"]), values["sent"], values["title"], text_of(lines))
+    except KeyError as e:
+        raise UnreadableError from e
+
+
+@dataclass(frozen=True)
+class Post:
+    """A comment on an issue."""
+
+    id: int
+    url: str
+    body: str
+    author: Author
+
+
+REPO = r"[A-Za-z0-9-]+/[A-Za-z0-9._-]+"
+ISSUE = re.compile(rf"(?:({REPO})#)?([1-9][0-9]*)")  # an issue here by its number, or another repo's
+POST = re.compile(rf"(?:https://github\.com/({REPO})/issues/([1-9][0-9]*)#issuecomment-)?([1-9][0-9]*)")
+POST_JQ = "{id, url: .html_url, body, association: .author_association, login: .user.login}"
+GONE = re.compile(r"HTTP (404|410)")
+
+
+def issue_of(url: str) -> str:
+    """The <owner>/<repo>#<n> of the issue the comment at the URL is on."""
+    if (m := POST.fullmatch(url)) is None or m[1] is None:
+        raise RefusalError(
+            ErrorCode.NOT_A_LETTER, f"{url} is not a comment on an issue", hint="letters are left on issues only"
+        )
+    return f"{m[1]}#{m[2]}"
+
+
+@dataclass(frozen=True)
+class RepoFacts:
+    name: str  # <owner>/<repo>
+    may_write: bool  # whether the gh login may
+
+
+@dataclass(frozen=True)
+class Target:
+    is_open: bool
+    is_pull_request: bool
+
+
+class GitHub(BaseGitHub):
+    """The issues and comments of one repo: this one, unless `at` names another. REST only."""
+
+    at: str | None = None
+
+    def of(self, repo: str | None) -> "GitHub":
+        """The same for the repo named, or for this one."""
+        if repo == self.at:
+            return self
+        other = copy.copy(self)
+        other.at = repo
+        other.__dict__.pop("_permissions", None)  # those of the people of this repo
+        return other
+
+    @property
+    def path(self) -> str:
+        return f"repos/{self.at or '{owner}/{repo}'}"
+
+    def _read(self, path: str, jq: str, missing: RefusalError) -> Any:
+        try:
+            return json.loads(self._gh("api", f"{self.path}{path}", "--jq", jq))
+        except CommandFailedError as e:
+            if GONE.search(e.stderr):
+                raise missing from e
+            raise
+
+    def permission(self, login: str) -> str:
+        return self._gh("api", f"{self.path}/collaborators/{login}/permission", "--jq", ".permission").strip()
+
+    def about(self) -> RepoFacts:
+        missing = RefusalError(
+            ErrorCode.NO_SUCH_REPO,
+            f"this gh login sees no repo {self.at or 'here'}",
+            hint="name another repo's issue as <owner>/<repo>#<n>",
+        )
+        found = self._read("", "{name: .full_name, push: .permissions.push}", missing)
+        return RepoFacts(found["name"], bool(found["push"]))
+
+    def target(self, n: int) -> Target:
+        missing = RefusalError(
+            ErrorCode.NO_SUCH_ISSUE,
+            f"{self.at or 'this repo'} has no issue #{n}",
+            hint="gh issue list shows the open issues",
+            field="issue",
+        )
+        found = self._read(f"/issues/{n}", "{state, pr: (.pull_request != null)}", missing)
+        return Target(found["state"] == "open", found["pr"])
+
+    def posts(self, n: int) -> list[Post]:
+        out = self._gh("api", "--paginate", f"{self.path}/issues/{n}/comments", "--jq", f".[] | {POST_JQ}")
+        return [self._post(c) for c in json_lines(out)]
+
+    def post(self, comment: int) -> Post:
+        missing = RefusalError(
+            ErrorCode.NO_SUCH_LETTER,
+            f"{self.at or 'this repo'} has no comment {comment}",
+            hint="caliper letter list <issue> names an issue's letters; one of another repo is named by its URL",
+            field="letter",
+        )
+        return self._post(self._read(f"/issues/comments/{comment}", POST_JQ, missing))
+
+    def add(self, n: int, body: str) -> Post:
+        args = ("api", "-X", "POST", f"{self.path}/issues/{n}/comments", "--input", "-", "--jq", POST_JQ)
+        return self._post(json.loads(self._gh(*args, stdin=json.dumps({"body": body}))))
+
+    @staticmethod
+    def _post(c: dict[str, Any]) -> Post:
+        return Post(c["id"], c["url"], c["body"] or "", Author(c["login"], c["association"]))
+
+
+@dataclass(frozen=True)
+class Box:
+    """The letters on an issue, and the URLs of those in a form this version does not read."""
+
+    letters: list[tuple[Post, Letter]]
+    unread: list[str]
+
+
+def letters_on(gh: GitHub, n: int) -> Box:
+    box = Box([], [])
+    for post in gh.posts(n):
+        if not post.body.startswith(LETTER) or not gh.is_writer(post.author):
+            continue
+        try:
+            letter = parse(post.body)
+        except UnreadableError:
+            box.unread.append(post.url)
+            continue
+        if letter is not None:
+            box.letters.append((post, letter))
+    return box
+
+
+def read(gh: GitHub, comment: int) -> tuple[Post, Letter]:
+    post = gh.post(comment)
+    try:
+        letter = parse(post.body) if gh.is_writer(post.author) else None
+    except UnreadableError as e:
+        raise RefusalError(
+            ErrorCode.UNREADABLE_LETTER,
+            f"{post.url} is a letter in a form this caliper does not read",
+            hint="a newer caliper wrote it, or its first line was edited: read it on GitHub",
+            field="letter",
+        ) from e
+    if letter is None:
+        raise RefusalError(
+            ErrorCode.NOT_A_LETTER,
+            f"{post.url} is not a letter by someone with write access",
+            hint="caliper letter list <issue> names an issue's letters",
+            field="letter",
+        )
+    return post, letter
+
+
+def view(post: Post, letter: Letter) -> dict[str, Any]:
+    """The letter as a reply gives it."""
+    return {
+        "letter": post.url,
+        "issue": issue_of(post.url),
+        "title": letter.title,
+        "from": asdict(letter.sender),
+        "sent": letter.sent,
+        "text": letter.text,
+    }
