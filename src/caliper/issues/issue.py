@@ -24,6 +24,7 @@ import re
 from collections.abc import Callable
 from dataclasses import asdict, dataclass, field
 from enum import StrEnum
+from functools import cache
 from pathlib import Path
 from typing import Any
 
@@ -549,7 +550,7 @@ def parents_are_removable(c: FinishContext) -> None:
             break
         if any(s.state == "OPEN" and (s.repo is not None or s.number != child) for s in c.gh.sub_issues(p.number)):
             break
-        if p.state == "OPEN" and (on_it := mail.on(c.gh, p.number)).own:
+        if p.state == "OPEN" and (on_it := read_letters(c).parents[p.number]).own:
             c.held_up = mail.held_up(p, on_it)
             break
         c.parents.append((p, removable_branches(c.repo, c.gh, p.number, split=True), find_claim(c.gh, p.number)))
@@ -640,10 +641,7 @@ USAGE = (
 )
 
 
-def dispatch(argv: list[str], repo: Repo, gh: GitHub | None, cwd: Path) -> dict[str, Any]:
-    def connect() -> GitHub:  # the settings are read once the arguments are checked
-        return GitHub(repo.main_dir, settings.load(cwd).repo)
-
+def dispatch(argv: list[str], repo: Repo, connect: Callable[[], GitHub]) -> dict[str, Any]:
     match argv:
         case ["start", n, slug]:
             if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
@@ -653,45 +651,55 @@ def dispatch(argv: list[str], repo: Repo, gh: GitHub | None, cwd: Path) -> dict[
                     field="slug",
                 )
             number = parse_issue_number(n)
-            return start(repo, gh or connect(), number, slug)
+            return start(repo, connect(), number, slug)
         case ["status", n]:
             number = parse_issue_number(n)
-            return status(repo, gh or connect(), number)
+            return status(repo, connect(), number)
         case ["claim", n, *rest] if rest in ([], ["--force"]):
             number = parse_issue_number(n)
-            return claim(repo, gh or connect(), number, force=bool(rest))
+            return claim(repo, connect(), number, force=bool(rest))
         case ["next"]:
-            return next_issue(repo, gh or connect())
+            return next_issue(repo, connect())
         case ["list"]:
-            return list_held(repo, gh or connect())
+            return list_held(repo, connect())
         case ["ready", n]:
             number = parse_issue_number(n)
-            return review(READY, repo, gh or connect(), number)
+            return review(READY, repo, connect(), number)
         case ["draft", n]:
             number = parse_issue_number(n)
-            return review(DRAFT, repo, gh or connect(), number)
+            return review(DRAFT, repo, connect(), number)
         case ["finish", n, *rest] if rest in ([], ["--not-planned"]):
             reason = "not planned" if rest else "completed"
             number = parse_issue_number(n)
-            return finish(repo, gh or connect(), number, reason)
+            return finish(repo, connect(), number, reason)
         case _:
             raise RefusalError(ErrorCode.USAGE, f"usage: {USAGE}")
 
 
 def answers(gh: GitHub) -> dict[str, Any]:
-    """What came of the letters this session sent, which any of these commands shows."""
+    """What came of the letters this session sent, which any of these commands shows. What the command was run for is
+    done by now, so nothing here makes it fail."""
     session = this_session()
-    if session is None or not SESSION_ID.fullmatch(session) or not (found := mail.news(gh.mail, session)):
+    if session is None or not SESSION_ID.fullmatch(session):
         return {}
-    return {"sent_letters": found, "sent_letters_note": letters.NOTE}
+    try:
+        found = mail.news(gh.mail, session)
+    except Exception as e:
+        return {"sent_letters_error": f"{type(e).__name__}: {e}"}
+    return {"sent_letters": found, "sent_letters_note": letters.NOTE} if found else {}
 
 
 def execute(argv: list[str], cwd: Path, gh: GitHub | None = None) -> dict[str, Any]:
     repo: Repo | None = None
+
+    @cache
+    def connect() -> GitHub:  # the settings are read once, when the arguments are checked: finish may remove cwd
+        return gh or GitHub(Repo.at(cwd).main_dir, settings.load(cwd).repo)
+
     try:
         repo = Repo.at(cwd)
-        envelope: dict[str, Any] = {"ok": True, **dispatch(argv, repo, gh, cwd)}
-        envelope.update(answers(gh or GitHub(repo.main_dir, settings.load(cwd).repo)))
+        envelope: dict[str, Any] = {"ok": True, **dispatch(argv, repo, connect)}
+        envelope.update(answers(connect()))
     except (Exception, KeyboardInterrupt) as e:
         envelope = failure(e, cwd)
     if repo is not None and repo.removed:

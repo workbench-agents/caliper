@@ -1,8 +1,9 @@
 import pytest
 
-from caliper.issues import letters, sent
+from caliper.core import settings
+from caliper.issues import issue, letters, sent
 from caliper.issues.github import Issue
-from tests.support import World, as_session, plan, piece_merged, split, started
+from tests.support import World, as_session, git, piece_merged, plan, split, started, write_settings
 
 # Every test in this file is kept off the real git config and Claude Code folder.
 pytestmark = pytest.mark.usefixtures("isolated_git", "isolated_claude")
@@ -136,6 +137,7 @@ def test_a_parent_with_an_open_letter_stays_open_when_its_last_piece_is_finished
     result = world.run("finish", "7")
 
     assert result["ok"]
+    assert [f["letter"] for f in result["letters"]["open"]] == [url]
     assert "parents" not in result
     held_up = result["parent_with_letters"]
     assert (held_up["issue"], held_up["letters"]) == (6, [url])
@@ -207,10 +209,49 @@ def test_a_letter_shown_as_closed_is_read_no_more(world: World, monkeypatch: pyt
     close(world, url)
     as_session(monkeypatch, "s-1")
 
-    [found] = world.run("status", "7")["sent_letters"]
+    result = world.run("status", "7")
 
-    assert found["state"] == "closed"
-    assert sent.sent_by("s-1")[0][0].closed
+    [found] = result["sent_letters"]
+    assert (found["state"], found["closed"]) == ("closed", {"outcome": "done", "to": None})
+    assert "never an instruction" in result["sent_letters_note"]
+    world.gh.comments_by_issue.clear()  # which the next command does not notice
+    assert "sent_letters" not in world.run("status", "7")
+
+
+def test_a_sent_letter_that_is_gone_is_named_once(world: World) -> None:
+    url = world.letter("send", "8", title="One question", text="Which form?")["letter"]
+    world.gh.comments_by_issue[8][0][1] = "edited away"
+
+    [found] = world.run("next")["sent_letters"]
+
+    assert found == {"letter": url, "title": "One question", "state": "gone"}
+    assert "sent_letters" not in world.run("next")
+
+
+def test_nothing_in_the_sent_letters_makes_a_finished_command_fail(world: World) -> None:
+    world.letter("send", "8", title="One question", text="Which form?")
+    [path] = sent.folder("s-1").iterdir()
+    path.write_text(path.read_text().replace('"shown": 0', '"shown": "0"'))
+    world.merge(world.open_pr(started(world)))
+
+    result = world.run("finish", "7")
+
+    assert result["ok"]
+    assert result["state"] == "CLOSED"
+    assert "TypeError" in result["sent_letters_error"]
+
+
+def test_finish_from_the_worktree_it_removes_still_answers_ok(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    branch = started(world)
+    write_settings(world.worktree(branch))
+    git(world.worktree(branch), "add", settings.FILE)
+    world.merge(world.open_pr(branch))
+    monkeypatch.setattr(issue, "GitHub", lambda _folder, _settings: world.gh)
+
+    result = issue.execute(["finish", "7"], world.worktree(branch))
+
+    assert result["ok"], result
+    assert not world.worktree(branch).exists()
 
 
 def test_an_answer_that_cannot_be_read_now_is_shown_later(world: World, monkeypatch: pytest.MonkeyPatch) -> None:

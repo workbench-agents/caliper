@@ -9,7 +9,6 @@ from caliper.core.reply import CommandFailedError, RefusalError
 from caliper.issues import letters, sent
 from caliper.issues.github import GitHub, Issue
 from caliper.issues.letters import Letter, Post
-from itertools import starmap
 
 
 class ErrorCode(StrEnum):
@@ -24,16 +23,17 @@ class Mail:
     """The open letters on an issue and on its parents in this repo, and those this version cannot read."""
 
     own: list[tuple[Post, Letter]]
-    above: list[tuple[Post, Letter]] = field(default_factory=list)
-    unread: list[str] = field(default_factory=list)
+    unread: list[str]
+    parents: dict[int, "Mail"] = field(default_factory=dict)  # by number, the nearest first
 
     def report(self) -> dict[str, Any]:
         """What the reply says of them: nothing when there are none."""
         found: dict[str, Any] = {}
-        if self.own or self.above:
-            found["open"] = list(starmap(brief, (*self.own, *self.above)))
-        if self.unread:
-            found["unread"] = self.unread
+        everyone = [self, *self.parents.values()]
+        if still_open := [brief(*one) for mail in everyone for one in mail.own]:
+            found["open"] = still_open
+        if unread := [url for mail in everyone for url in mail.unread]:
+            found["unread"] = unread
         return {"letters": {**found, "note": letters.NOTE}} if found else {}
 
 
@@ -50,7 +50,7 @@ def brief(post: Post, letter: Letter) -> dict[str, Any]:
 def on(gh: GitHub, n: int) -> Mail:
     """The letters on the issue alone."""
     box = letters.letters_on(gh.mail, n)
-    return Mail([one for one in box.letters if one[1].closed is None], unread=box.unread)
+    return Mail([one for one in box.letters if one[1].closed is None], box.unread)
 
 
 def around(gh: GitHub, n: int) -> Mail:
@@ -58,8 +58,7 @@ def around(gh: GitHub, n: int) -> Mail:
     mail = on(gh, n)
     child = n
     while (parent := gh.parent(child)) is not None and parent.repo is None:
-        more = on(gh, parent.number)
-        mail = Mail(mail.own, mail.above + more.own, mail.unread + more.unread)
+        mail.parents[parent.number] = on(gh, parent.number)
         child = parent.number
     return mail
 
@@ -88,9 +87,12 @@ def held_up(parent: Issue, mail: Mail) -> dict[str, Any]:
     }
 
 
+NO_LETTER = (letters.ErrorCode.NO_SUCH_LETTER, letters.ErrorCode.NOT_A_LETTER)  # and never one again
+
+
 def news(mail: letters.GitHub, session: str) -> list[dict[str, Any]]:
-    """What came of the letters the session sent since it was last shown them, each once. A letter that cannot be read
-    now is left for the next command: what the command was run for is done."""
+    """What came of the letters the session sent since it was last shown them, each once. It costs a call to GitHub for
+    each that is still open; when one fails, the rest wait for the next command."""
     found = []
     for entry in sent.sent_by(session)[0]:
         place = letters.POST.fullmatch(entry.letter)
@@ -98,12 +100,26 @@ def news(mail: letters.GitHub, session: str) -> list[dict[str, Any]]:
             continue
         try:
             post, letter = letters.read(mail.of(place[1]), int(place[3]))
-        except (RefusalError, CommandFailedError):
+        except CommandFailedError:
+            break
+        except RefusalError as e:
+            if e.code in NO_LETTER:  # deleted, or its author may no longer write
+                found.append({"letter": entry.letter, "title": entry.title, "state": "gone"})
+                mark(session, entry, entry.shown, closed=True)
             continue
         whole = letters.view(post, letter)
         new = [a for a in whole["answers"][entry.shown :] if a["from"]["session"] != session]
         if new:
-            found.append({**{k: whole[k] for k in ("letter", "issue", "title", "state")}, "new_answers": new})
-        with suppress(OSError):  # shown again next time, then
-            sent.mark_shown(session, entry, len(letter.answers), closed=letter.closed is not None)
+            found.append(
+                {
+                    **{k: whole[k] for k in ("letter", "issue", "title", "state", "closed") if k in whole},
+                    "new_answers": new,
+                }
+            )
+        mark(session, entry, len(letter.answers), closed=letter.closed is not None)
     return found
+
+
+def mark(session: str, entry: sent.Sent, answers: int, *, closed: bool) -> None:
+    with suppress(OSError):  # shown again next time, then
+        sent.mark_shown(session, entry, answers, closed=closed)

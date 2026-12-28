@@ -283,6 +283,12 @@ def test_github_reads_all_comments_of_an_issue_with_more_than_one_page(monkeypat
     assert calls[1][:4] == ["gh", "api", "--paginate", "repos/{owner}/{repo}/issues/51/comments"]
 
 
+def test_the_letters_are_read_in_the_same_repo() -> None:
+    mail = GitHub(Path("repo"), SETTINGS).mail
+
+    assert (mail.repo_dir, mail.path) == (Path("repo"), "repos/{owner}/{repo}")
+
+
 def test_a_comment_holding_a_line_separator_is_read_whole(monkeypatch: pytest.MonkeyPatch) -> None:
     comment = '{"id": 301, "body": "one\u0085two\u2028three", "author_association": "OWNER", "login": "octocat"}\n'
     recorded_gh(monkeypatch, {"api --paginate": comment})
