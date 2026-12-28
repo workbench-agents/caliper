@@ -2,6 +2,6 @@
   "id": "D001.01",
   "title": "A letter tells whoever works an issue what arose elsewhere",
   "statement": "A letter is a message one agent leaves on an issue for whoever works it: a decision that changes it, a finding that belongs to it, a hand-off, or a question. caliper letter writes and reads letters.",
-  "why": "Agents work on different issues, at once or in turn, and not always on one machine; the issue is the place they all reach. By 2026-12-28 they had left about 26 such notes by hand, which no command showed to their reader (issue 101).",
+  "why": "Agents work on different issues, at once or in turn, and not always on one machine; the issue is the place they all reach. By 2026-12-26 they had left about 26 such notes by hand, which no command showed to their reader (issue 101, found by keyword).",
   "topic": "purpose"
 }

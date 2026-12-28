@@ -1,7 +1,7 @@
 {
   "id": "D009.01",
   "title": "The issue commands show the open letters",
-  "statement": "caliper issue start, claim, status, ready and finish show the issue's open letters, those of the issues it was split from included. start reads them before it removes a stale branch. Delegated (U4).",
-  "why": "An agent sees a letter when it takes the issue or hands it over, without having to know of it. A hand-off is taken up with claim, and its letter may name the branch that start would remove.",
+  "statement": "caliper issue start, claim, status, ready and finish show the open letters of the issue and of its parents in this repo, phases included. start refuses to remove the branch of a PR closed unmerged while the issue has an open letter. Delegated (U4).",
+  "why": "An agent sees a letter when it takes the issue or hands it over, without having to know of it. The letter may be a hand-off that names the branch, as on issue 77, where start would have removed it.",
   "topic": "interface"
 }

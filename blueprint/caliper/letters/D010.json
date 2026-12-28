@@ -1,7 +1,7 @@
 {
   "id": "D010.01",
-  "title": "A sender is shown the answers to its letters",
-  "statement": "The issue commands also show, for the issue they are run on, each letter sent from it that has an answer its sender was not shown yet.",
-  "why": "The sender works on another issue, so it would never see an answer that stands only on the reader's (issue 101, the review of the design).",
+  "title": "A session is shown what came of the letters it sent",
+  "statement": "caliper keeps, on this machine, the letters each session sent and what it was last shown of them. Any issue command the session runs shows new answers and closings. Once the session has ended, they are only on the letter.",
+  "why": "The sender works on another issue, so it would never see an answer that stands only on the reader's (the user, issue 101). The session is the key, not its issue: a session goes on to its next issue, and a finished one gets no more commands.",
   "topic": "interface"
 }

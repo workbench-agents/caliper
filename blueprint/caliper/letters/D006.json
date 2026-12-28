@@ -1,7 +1,7 @@
 {
   "id": "D006.01",
-  "title": "The agent writes the words, caliper the rest",
-  "statement": "caliper letter send, reply, close and list are the only way letters are written and read. They set the structure, the sender and the times, and do the editing; the agent gives a title and a text.",
+  "title": "The agent writes the words, caliper letter does the rest",
+  "statement": "caliper letter send, reply and close are the only way letters are written: they set the structure, the sender and the times, and do the editing; the agent gives a title and a text. list shows an issue's letters, open ones first, or with --sent those the session sent.",
   "why": "What can be done the same way every time is done by the command, so each letter can be found and read by the next one (the user's decision, issue 101).",
   "topic": "interface"
 }

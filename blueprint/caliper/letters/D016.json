@@ -1,0 +1,7 @@
+{
+  "id": "D016.01",
+  "title": "A letter that is moved is sent again where it belongs",
+  "statement": "close with the outcome moved sends the letter to the issue named, with its first sender and a link back, before it closes the first one. A closed issue is refused as in [[D011]]. There it counts as any open letter. Delegated (U4).",
+  "why": "A link alone would leave the letter on an issue nobody reads again, and nothing would hold the issue it now concerns.",
+  "of": "D007"
+}

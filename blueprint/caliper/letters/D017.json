@@ -1,0 +1,7 @@
+{
+  "id": "D017.01",
+  "title": "Letters cross repos",
+  "statement": "A letter can be sent to an issue of another repo the user can write to. Write access is judged on the repo of the issue. Only a comment is written there: nothing is started or closed. A letter in a form the pinned version does not read is named, never passed over. Delegated (U4).",
+  "why": "Of 78 sessions with finished claims, 15 held issues in two repos at once. [[issues:D031]] keeps the issue commands out of other repos for want of their checkout, which a comment does not need. Repos may pin different versions.",
+  "topic": "scope"
+}
