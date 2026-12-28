@@ -6,8 +6,8 @@ from typing import Any
 
 import pytest
 
-from caliper.core import cli
-from caliper.core.cli import COMMANDS, execute
+from caliper import cli
+from caliper.cli import COMMANDS, execute
 from tests.support import git, write_settings
 
 # Every test in this file is kept off the real git config and Claude Code folder.

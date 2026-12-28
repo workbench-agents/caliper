@@ -6,7 +6,7 @@
 With no mode, it opens the release PR, run on the user's machine when the user asks for a release: it
 computes the next version from the PR titles on main since the last tag `<name>--v*` (`fix` patch,
 `feat` minor, `!` minor before 1.0.0 and major after; the largest wins), or takes `--level`; files the
-chore issue "Release <version>" on the repo's project, starts it as `issue.py start` does, commits the
+chore issue "Release <version>" on the repo's project, starts it as `caliper issue start` does, commits the
 version line of the version file alone, pushes, and opens the draft PR `chore(release): <version>`
 as the user, so its checks run. Running it again after a failure finishes what the first run started.
 It alone writes a file, through `json` or `tomlkit`, and in a uv project whose version is in pyproject.toml it runs
@@ -36,7 +36,7 @@ from typing import Any
 import tomlkit
 
 from caliper.releases import commits
-from caliper.issues import issue
+from caliper.issues import claims, github, issue, worktrees
 from caliper.core import settings
 from caliper.core.reply import CommandFailedError, RefusalError, internal, refusal, run
 from caliper.releases.commits import VERSION, ReleaseSettings, Type, UnreadableVersionError, VersionSpec, read_version
@@ -326,7 +326,7 @@ def release_flags(version: str) -> list[str]:
 # The release PR: everything is read and checked first, and only then are the issue, branch and PR made.
 
 
-class GitHub(issue.GitHub):
+class GitHub(github.GitHub):
     def tests_runs(self, sha: str) -> list[WorkflowRun]:
         """The runs of the tests on the commit, from its push to main."""
         found = self._json(
@@ -335,9 +335,9 @@ class GitHub(issue.GitHub):
         )  # fmt: skip
         return [WorkflowRun(r["databaseId"], r["status"], r["conclusion"] or "", r["url"]) for r in found]
 
-    def open_issues(self) -> list[issue.Issue]:
+    def open_issues(self) -> list[github.Issue]:
         found = self._json("issue", "list", "--state", "open", "--limit", "1000", "--json", "number,state,title")
-        return [issue.Issue(i["number"], i["state"], i["title"]) for i in found]
+        return [github.Issue(i["number"], i["state"], i["title"]) for i in found]
 
     def open_prs(self) -> list[tuple[int, str]]:
         found = self._json("pr", "list", "--state", "open", "--limit", "200", "--json", "number,title")
@@ -533,7 +533,7 @@ def release_of(title: str) -> str | None:
 
 
 # The open issue an earlier run filed for this version, if any; every other open release is refused.
-def check_github(gh: GitHub, version: str) -> issue.Issue | None:
+def check_github(gh: GitHub, version: str) -> github.Issue | None:
     if prs := [n for n, title in gh.open_prs() if release_of(title) is not None]:
         raise RefusalError(
             ErrorCode.RELEASE_PR_OPEN,
@@ -585,7 +585,7 @@ def pr_body(n: int, plan: Plan, release: ReleaseSettings) -> str:
 
 # An earlier run made the release's branch and stopped before its worktree: start would refuse the branch,
 # which has no PR yet, so its worktree is added here.
-def add_worktree(starter: issue.Repo, branch: str) -> Path:
+def add_worktree(starter: worktrees.Repo, branch: str) -> Path:
     path = starter.worktree_path(branch)
     if path.exists():
         raise RefusalError(
@@ -599,7 +599,7 @@ def add_worktree(starter: issue.Repo, branch: str) -> Path:
     return path
 
 
-def start_issue(starter: issue.Repo, gh: GitHub, n: int, slug: str) -> Path:
+def start_issue(starter: worktrees.Repo, gh: GitHub, n: int, slug: str) -> Path:
     branch = f"{n}-{slug}"
     worktree = starter.worktree_of(branch)
     if worktree is None:
@@ -609,9 +609,9 @@ def start_issue(starter: issue.Repo, gh: GitHub, n: int, slug: str) -> Path:
         worktree = add_worktree(starter, branch)
     # An earlier run started it and stopped: it is taken up only by the session that holds its claim, and
     # the steps of start after the worktree are done again, as they may not have been.
-    holder = issue.held(issue.find_claim(gh, n))
-    if holder is not None and holder.session != issue.this_session():
-        refused = issue.held_refusal(n, holder, issue.liveness(holder))
+    holder = claims.held(claims.find_claim(gh, n))
+    if holder is not None and holder.session != claims.this_session():
+        refused = claims.held_refusal(n, holder, claims.liveness(holder))
         refused.hint = f"{refused.hint}, then run this again"
         raise refused
     if holder is None:
@@ -628,7 +628,7 @@ def commit_version(worktree: Path, plan: Plan, spec: VersionSpec) -> None:
         return  # an earlier run made it
     if work.git("status", "--porcelain").strip():
         raise RefusalError(
-            issue.ErrorCode.DIRTY_WORKTREE,
+            worktrees.ErrorCode.DIRTY_WORKTREE,
             f"{worktree} has changes an earlier run did not commit",
             hint=f"look at them, discard them with git -C {worktree} checkout -- ., then run this again",
         )
@@ -649,13 +649,13 @@ def prepare(cwd: Path, gh: GitHub | None, chosen: Level | None) -> dict[str, Any
             "This runs in a GitHub workflow; a PR opened with a workflow's token starts no checks.",
             "Run `caliper release prepare` on the user's machine, logged in to gh as the user.",
         )
-    if issue.this_session() is None:  # the release's issue is claimed for this session, after it is filed
+    if claims.this_session() is None:  # the release's issue is claimed for this session, after it is filed
         raise RefusalError(
             issue.ErrorCode.NO_SESSION,
             "CLAUDE_CODE_SESSION_ID is not set: the release's issue is claimed for the session running this.",
             hint="Run `caliper release prepare` from a Claude Code session.",
         )
-    starter = issue.Repo.at(cwd)
+    starter = worktrees.Repo.at(cwd)
     repo = Repo(starter.main_dir)
     loaded = settings.load(cwd)
     release = commits.parse_release(loaded.table(commits.TABLE))

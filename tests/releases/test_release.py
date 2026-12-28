@@ -10,8 +10,8 @@ from pathlib import Path
 import pytest
 
 from caliper.releases import release
-from caliper.issues import issue
-from caliper.issues.issue import Issue
+from caliper.issues import worktrees
+from caliper.issues.github import Issue
 from caliper.releases.release import TESTS_LIMIT, TESTS_POLL, CommandFailedError, WorkflowRun, execute, release_notes
 from tests.support import FILES, MANIFEST, FakeGitHub, FakePR, copy_repos, write_settings
 
@@ -623,7 +623,7 @@ def test_publish_refuses_a_bad_settings_file(tmp_path: Path) -> None:
 
 @dataclass
 class FakeHub(FakeGitHub, release.GitHub):
-    """GitHub as release.py sees it: issue.py's fake, plus filing issues and opening PRs."""
+    """GitHub as release.py sees it: the fake of `caliper issue`, plus filing issues and opening PRs."""
 
     issue_bodies: dict[int, str] = field(default_factory=dict)
     fail_pr: int = 0  # how many PRs to refuse before one is opened
@@ -720,7 +720,7 @@ def test_the_first_release_with_a_level_files_the_issue_starts_it_and_opens_the_
         "pr": reply["pr"],
         "resumed": False,
     }
-    # The chore issue, started as issue.py start does.
+    # The chore issue, started as `caliper issue start` does.
     assert hub.titles[n] == "Release 0.2.0"
     assert hub.issue_bodies[n].startswith("### What and why\n\nRelease 0.2.0 of blueprint, from 0.1.0: a minor step")
     assert hub.calls == [f"create issue {n}", f"develop {n} {branch}", f"create pr {reply['pr']}"]
@@ -896,7 +896,7 @@ def test_a_run_that_stopped_inside_start_is_finished_by_the_next_run(world, hub,
     set_status = FakeHub.set_status
 
     def down(self: FakeHub, n: int, status: str) -> None:
-        raise issue.CommandFailedError(["gh", "project", "item-edit"], "HTTP 502")
+        raise CommandFailedError(["gh", "project", "item-edit"], "HTTP 502")
 
     monkeypatch.setattr(FakeHub, "set_status", down)
     failed = prepare(world, hub)
@@ -922,22 +922,22 @@ def stop_once(monkeypatch: pytest.MonkeyPatch, owner: type, name: str, *, before
             return real(self, *args)
         if not before:
             real(self, *args)
-        raise issue.CommandFailedError([name], "HTTP 502")
+        raise CommandFailedError([name], "HTTP 502")
 
     monkeypatch.setattr(owner, name, once)
 
 
 def stop_at_worktree_add(monkeypatch: pytest.MonkeyPatch) -> None:
-    real = issue.Repo.git
+    real = worktrees.Repo.git
     stopped = []
 
-    def git_(self: issue.Repo, *args: str) -> str:
+    def git_(self: worktrees.Repo, *args: str) -> str:
         if args[:2] == ("worktree", "add") and not stopped:
             stopped.append(args)
-            raise issue.CommandFailedError(["git", *args], "fatal: could not create the worktree")
+            raise CommandFailedError(["git", *args], "fatal: could not create the worktree")
         return real(self, *args)
 
-    monkeypatch.setattr(issue.Repo, "git", git_)
+    monkeypatch.setattr(worktrees.Repo, "git", git_)
 
 
 @pytest.mark.parametrize(
@@ -1018,7 +1018,7 @@ def test_a_stopped_run_whose_worktree_has_changes_is_refused(world, hub, monkeyp
     change_plugin(world, "fix: a (#5)")
 
     def down(self: FakeHub, n: int, status: str) -> None:
-        raise issue.CommandFailedError(["gh", "project", "item-edit"], "HTTP 502")
+        raise CommandFailedError(["gh", "project", "item-edit"], "HTTP 502")
 
     # A context of its own: undoing the test's monkeypatch would also undo what the hub fixture set.
     with monkeypatch.context() as broken:

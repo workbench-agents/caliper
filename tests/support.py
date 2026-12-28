@@ -5,13 +5,17 @@ import stat
 import subprocess
 import sys
 from dataclasses import dataclass, field
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 import pytest
 
 from caliper.core import settings
-from caliper.issues.issue import PR, REVIEWED, Author, Comment, GitHub, Issue, OpenIssue
+from caliper.core import github as core_github
+from caliper.core.github import Author
+from caliper.issues.github import PR, REVIEWED, Comment, GitHub, Issue, OpenIssue
+from caliper.issues.issue import execute
 
 SETTINGS = settings.RepoSettings("octocat", 7)
 REPO = Path(__file__).parents[1]
@@ -101,7 +105,7 @@ class FakePR:
 
 @dataclass
 class FakeGitHub(KnownPeople, GitHub):
-    """GitHub as issue.py sees it, backed by a local bare repo standing in for origin."""
+    """GitHub as `caliper issue` sees it, backed by a local bare repo standing in for origin."""
 
     origin: Path
     issues: dict[int, tuple[str, str]] = field(default_factory=dict)
@@ -208,6 +212,134 @@ class FakeGitHub(KnownPeople, GitHub):
 
     def blockers(self, n: int) -> list[Issue]:
         return [self.issue(b) for b in self.blocked_by.get(n, [])]
+
+
+@dataclass
+class World:
+    main: Path
+    origin: Path
+    hub: Path  # where GitHub merges PRs
+    gh: FakeGitHub
+
+    def run(self, *argv: str) -> dict:
+        return execute(list(argv), self.main, self.gh)
+
+    def worktree(self, branch: str) -> Path:
+        return self.main.parent / "blueprint-worktrees" / f"blueprint-{branch}"
+
+    def push_commit(self, branch: str) -> str:
+        wt = self.worktree(branch)
+        (wt / "work.txt").write_text(f"{(wt / 'work.txt').exists()} more\n")
+        git(wt, "add", "work.txt")
+        git(wt, "commit", "-q", "-m", "work")
+        git(wt, "push", "-q", "origin", branch)
+        return git(wt, "rev-parse", "HEAD")
+
+    def open_pr(self, branch: str) -> FakePR:
+        head = self.push_commit(branch)
+        pr = FakePR(100 + len(self.gh.prs), branch, "OPEN", head, int(branch.split("-", maxsplit=1)[0]))
+        self.gh.prs.append(pr)
+        return pr
+
+    def merge(self, pr: FakePR, how: str = "merge") -> None:
+        """As GitHub does: main gains the PR, the head branch is deleted, the issue closes."""
+        git(self.hub, "fetch", "-q", "origin")
+        git(self.hub, "checkout", "-q", "-B", "main", "origin/main")
+        if how == "squash":
+            git(self.hub, "merge", "-q", "--squash", pr.head)
+            git(self.hub, "commit", "-q", "-m", f"squash #{pr.number}")
+        else:
+            mode = {"merge": "--no-ff", "fast-forward": "--ff-only"}[how]
+            git(self.hub, "merge", "-q", mode, "-m", f"merge #{pr.number}", pr.head)
+        git(self.hub, "push", "-q", "origin", "main")
+        git(self.origin, "branch", "-D", pr.branch)
+        pr.state = "MERGED"
+        self.gh.issues[pr.closes] = ("CLOSED", "COMPLETED")
+
+    def branches(self) -> tuple[list[str], list[str]]:
+        git(self.main, "fetch", "-q", "--prune", "origin")
+        local = git(self.main, "for-each-ref", "--format=%(refname:lstrip=2)", "refs/heads")
+        remote = git(self.origin, "for-each-ref", "--format=%(refname:lstrip=2)", "refs/heads")
+        return local.split(), remote.split()
+
+
+def started(world: World, slug: str = "work") -> str:
+    assert world.run("start", "7", slug)["ok"]
+    return f"7-{slug}"
+
+
+def as_session(monkeypatch: pytest.MonkeyPatch, session: str | None) -> None:
+    if session is None:
+        monkeypatch.delenv("CLAUDE_CODE_SESSION_ID", raising=False)
+    else:
+        monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", session)
+
+
+def claude_folder() -> Path:
+    return Path(os.environ["CLAUDE_CONFIG_DIR"])
+
+
+def lstart(pid: int) -> str:
+    """The process's start as Claude Code writes procStart: ps -o lstart= in English and UTC, padding kept."""
+    env = {**os.environ, "LC_ALL": "C", "TZ": "UTC"}
+    argv = ["ps", "-p", str(pid), "-o", "lstart="]
+    return subprocess.run(argv, check=True, capture_output=True, text=True, env=env).stdout.strip()
+
+
+def running(session: str, *, pid: int | None = None, started: str | None = None, version: str = "2.1.335") -> None:
+    """A file of Claude Code's for a running session; by default the process is this test's."""
+    pid = pid or os.getpid()
+    facts = {"pid": pid, "sessionId": session, "procStart": started or lstart(pid), "version": version}
+    (claude_folder() / "sessions" / f"{session}.json").write_text(json.dumps(facts))
+
+
+def transcript(session: str, folder: str = "-repo", when: str = "2026-12-01T10:00:00Z") -> None:
+    path = claude_folder() / "projects" / folder / f"{session}.jsonl"
+    path.parent.mkdir(exist_ok=True)
+    path.write_text("{}\n")
+    t = datetime.strptime(when, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC).timestamp()
+    os.utime(path, (t, t))
+
+
+def held_by_another(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    started(world)
+    as_session(monkeypatch, "s-2")
+
+
+def plan(world: World, phase: int, title: str, subs: list[int]) -> None:
+    for n in (phase, *subs):
+        world.gh.issues.setdefault(n, ("OPEN", ""))
+    world.gh.titles[phase] = title
+    world.gh.subs[phase] = subs
+
+
+def held_by_s1(world: World, monkeypatch: pytest.MonkeyPatch, n: int = 7) -> None:
+    as_session(monkeypatch, "s-1")
+    assert world.run("start", str(n), "work")["ok"]
+    as_session(monkeypatch, "s-2")
+
+
+def split(world: World, parent: int, pieces: list[int]) -> None:
+    """The parent's work goes on in its sub-issues, as when an issue is split."""
+    for n in pieces:
+        world.gh.issues.setdefault(n, ("OPEN", ""))
+    world.gh.subs[parent] = pieces
+
+
+def piece_merged(world: World, n: int) -> None:
+    assert world.run("start", str(n), "piece")["ok"]
+    world.merge(world.open_pr(f"{n}-piece"), "squash")
+
+
+def recorded_gh(monkeypatch: pytest.MonkeyPatch, outputs: dict[str, str]) -> list[list[str]]:
+    calls: list[list[str]] = []
+
+    def fake_run(argv: list[str], cwd: Path, _stdin: str | None = None) -> str:
+        calls.append(argv)
+        return outputs.get(" ".join(argv[1:3]), "")
+
+    monkeypatch.setattr(core_github, "run", fake_run)
+    return calls
 
 
 def fake_gh(tmp: Path, monkeypatch: pytest.MonkeyPatch, answers: dict[str, Any]) -> Path:

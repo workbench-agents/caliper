@@ -21,6 +21,7 @@ from typing import Any
 from caliper.core import settings
 from caliper.core.reply import CommandFailedError, RefusalError
 from caliper.issues import phase
+from caliper.issues.github import PHASE_LABEL
 
 USAGE = "caliper issue place <n> --phase <phase> [--before <issue>]"
 
@@ -87,7 +88,7 @@ mutation($phase: ID!, $issue: ID!, $before: ID, $after: ID) {
 
 
 def is_phase(labels: dict[str, Any]) -> bool:
-    return any(label["name"] == phase.LABEL for label in labels["nodes"])
+    return any(label["name"] == PHASE_LABEL for label in labels["nodes"])
 
 
 class GitHub(phase.GitHub):
@@ -150,11 +151,11 @@ def place(gh: GitHub, n: int, phase_arg: str, before_arg: str | None) -> dict[st
         ours = any(p.number == n for p in phases)
         raise RefusalError(
             ErrorCode.IS_A_PHASE,
-            f"issue #{n} is labelled {phase.LABEL}: {found.title!r}",
+            f"issue #{n} is labelled {PHASE_LABEL}: {found.title!r}",
             hint=f"a phase is put in its place with caliper phase move {n} [--before <phase>]"
             if ours
             else f"its author has no write access, so it is not a phase: gh issue edit {n} --remove-label "
-            f"{phase.LABEL}, then rerun",
+            f"{PHASE_LABEL}, then rerun",
             field="n",
         )
     if found.parent is not None and not found.parent_is_phase:

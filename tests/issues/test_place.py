@@ -6,7 +6,7 @@ from typing import Any
 import pytest
 
 from caliper.issues import place
-from caliper.issues.issue import CommandFailedError
+from caliper.core.reply import CommandFailedError
 from caliper.issues.phase import Phase
 from caliper.issues.place import GitHub, Placing, SubIssue, execute
 from tests.support import author, caliper, fake_gh
