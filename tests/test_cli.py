@@ -65,6 +65,11 @@ def test_no_arguments_lists_every_command_and_the_version() -> None:
         (["release", "prepare", "--level", "minor"], "release", ["--level", "minor"]),
         (["release", "prepare", "--upgrading", "up.md"], "release", ["--upgrading", "up.md"]),
         (
+            ["release", "prepare", "--upgrading", "up.md", "--level", "minor"],
+            "release",
+            ["--upgrading", "up.md", "--level", "minor"],
+        ),
+        (
             ["release", "publish", "a" * 40, "--before", "b" * 40],
             "release",
             ["publish", "a" * 40, "--before", "b" * 40],
