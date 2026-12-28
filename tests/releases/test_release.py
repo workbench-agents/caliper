@@ -36,6 +36,10 @@ class FakeRuns(release.GitHub):
 
     answers: list[list[WorkflowRun]] = field(default_factory=lambda: [[a_run()]])
     looks: list[str] = field(default_factory=list)
+    merged: dict[str, release.MergedPR] = field(default_factory=dict)  # by the commit its merge made
+
+    def merged_pr(self, sha: str) -> release.MergedPR | None:
+        return self.merged.get(sha)
 
     def tests_runs(self, sha: str) -> list[WorkflowRun]:
         self.looks.append(sha)
@@ -167,6 +171,9 @@ def test_the_next_release_lists_the_titles_since_the_previous_tag_and_fast_forwa
     world.land("docs: say how to install (#5)")
     before = world.land("feat(cli)!: drop the old reply field (#6)")
     bump = world.land("chore(release): 0.3.0 (#7)", version="0.3.0")
+    world.tests.merged[bump] = release.MergedPR(
+        7, "Closes #6.\r\n\r\n## Upgrading\r\n\r\nRead `new`.\r\n\r\n## feat\r\n"
+    )
 
     reply = world.publish(bump, before)
 
@@ -177,10 +184,84 @@ def test_the_next_release_lists_the_titles_since_the_previous_tag_and_fast_forwa
     assert world.ref("refs/tags/blueprint--v0.3.0") == bump
     assert reply["notes"] == (
         "Changes since blueprint--v0.2.0.\n\n"
+        "## Upgrading\n\nRead `new`.\n\n"
         "## feat\n\n- **Breaking:** cli: drop the old reply field (#6)\n\n"
         "## docs\n\n- say how to install (#5)\n\n"
         "## chore\n\n- release: 0.3.0 (#7)"
     )
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        "Closes #6.",
+        "## Upgrading\n\n \n## feat\n\n- x",  # the heading alone
+        "### Upgrading\n\nRead `new`.",
+        "See ## Upgrading",
+        "```\n## Upgrading\n\nRead `new`.\n```",
+        "## Upgrading\n\n<!-- TODO -->",
+        None,  # no PR made the commit
+    ],
+)
+def test_a_breaking_release_that_does_not_say_how_to_upgrade_is_not_published_until_it_does(world, body):
+    assert world.publish(world.land("chore(release): 0.2.0 (#4)", version="0.2.0"), ZERO)["ok"]
+    before = world.land("feat(cli)!: drop the old reply field (#6)")
+    bump = world.land("chore(release): 0.3.0 (#7)", version="0.3.0")
+    if body is not None:
+        world.tests.merged[bump] = release.MergedPR(7, body)
+
+    refused = world.publish(bump, before)
+
+    assert refused["error"] == "no_upgrading"
+    assert "feat(cli)!: drop the old reply field (#6)" in refused["message"]
+    assert ("gh pr edit 7" in refused["hint"]) == (body is not None)
+    assert world.tags() == ["blueprint--v0.2.0"]
+    assert world.ref("refs/heads/release") != bump
+
+    world.tests.merged[bump] = release.MergedPR(7, "## Upgrading\n\nRead `new`.")
+    reply = world.publish(bump, before)
+
+    assert reply["tag_action"] == "created", reply
+    assert "## Upgrading\n\nRead `new`." in reply["notes"]
+
+
+def test_a_release_without_a_breaking_change_does_not_look_for_its_pr(world, monkeypatch):
+    first = world.land("chore(release): 0.2.0 (#4)", version="0.2.0")
+    assert world.publish(first, ZERO)["ok"]
+    second = world.land("chore(release): 0.2.1 (#5)", version="0.2.1")
+
+    def not_allowed(self: FakeRuns, sha: str) -> None:
+        raise CommandFailedError(["gh", "api"], "HTTP 403")  # a workflow of the repo's own, without the permission
+
+    monkeypatch.setattr(FakeRuns, "merged_pr", not_allowed)
+
+    assert world.publish(second, first)["tag_action"] == "created"
+
+
+def test_a_first_release_needs_no_word_on_upgrading(world):
+    before = world.land("feat!: start over (#1)")
+
+    assert world.publish(world.land("chore(release): 0.2.0 (#2)", version="0.2.0"), before)["ok"]
+
+
+def test_the_merged_pr_of_a_commit_is_the_one_whose_merge_made_it(monkeypatch):
+    def pr(number: int, sha: str, merged_at: str | None, body: str | None) -> dict:
+        return {"number": number, "merge_commit_sha": sha, "merged_at": merged_at, "body": body}
+
+    when = "2026-12-01T10:00:00Z"
+    found = [pr(1, "a" * 40, None, "open"), pr(2, "b" * 40, when, "holds it"), pr(3, "a" * 40, when, None)]
+    calls: list[list[str]] = []
+
+    def gh(self: release.GitHub, *args: str, stdin: str | None = None) -> str:
+        calls.append(list(args))
+        return json.dumps(found)
+
+    monkeypatch.setattr(release.GitHub, "_gh", gh)
+    hub = release.GitHub(Path(), release.settings.RepoSettings("octocat", 7))
+
+    assert hub.merged_pr("a" * 40) == release.MergedPR(3, "")
+    assert hub.merged_pr("c" * 40) is None
+    assert calls[0] == ["api", f"repos/{{owner}}/{{repo}}/commits/{'a' * 40}/pulls"]
 
 
 @pytest.mark.parametrize(
@@ -411,9 +492,9 @@ def before_the_push(monkeypatch: pytest.MonkeyPatch, act: Callable[[], object]) 
     """Has `act` change origin once publish has fetched and checked everything: the notes are made last."""
     notes = release.release_notes
 
-    def act_first(titles: list[str], previous: str | None) -> str:
+    def act_first(titles: list[str], previous: str | None, upgrading: str | None) -> str:
         act()
-        return notes(titles, previous)
+        return notes(titles, previous, upgrading)
 
     monkeypatch.setattr(release, "release_notes", act_first)
 
@@ -684,6 +765,104 @@ def change_plugin(world: World, title: str) -> str:
     return world.land(title, path=f"plugin/cli/{len(world.tags())}-{abs(hash(title))}.py")
 
 
+def upgrading(world: World, titles: list[str]) -> list[str]:
+    """The arguments a release of the titles needs: the text for who upgrades, when one is breaking."""
+    if not any("!:" in title for title in titles):
+        return []
+    (world.tmp / "upgrading.md").write_text("Read `new`, not `old`.\n")
+    return ["--upgrading", str(world.tmp / "upgrading.md")]
+
+
+def test_a_breaking_release_is_refused_until_it_says_how_to_upgrade(world, hub):
+    released(world, "0.2.0")
+    change_plugin(world, "fix: a (#5)")
+    change_plugin(world, "refactor(store)!: move the store (#6)")
+
+    refused = prepare(world, hub)
+
+    assert refused["error"] == "no_upgrading"
+    assert "refactor(store)!: move the store (#6)" in refused["message"]
+    assert "fix: a" not in refused["message"]
+    assert "--upgrading <file>" in refused["hint"]
+    assert hub.calls == []
+
+    (world.tmp / "blueprint" / "up.md").write_text(
+        "### Move the store\n\nThis closes #12.\n\n```\n# once\nmv a b\n```\n"
+    )
+    reply = prepare(world, hub, "--upgrading", "up.md", "--level", "minor")
+
+    assert reply["ok"] is True, reply
+    body = hub.prs[0].body
+    text = "### Move the store\n\nThis closes `#12`.\n\n```\n# once\nmv a b\n```"
+    assert f"## Upgrading\n\n{text}\n\n## fix" in body
+    # What publish will read from the body once it is merged.
+    assert release.upgrading_in(body) == text
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        None,
+        "",
+        " \n",
+        "Do this.\n\n## Then\n\nThat.",
+        "# Upgrading\n\nDo this.",
+        "```\na\n```\n## b",
+        "```sh\nmv a b",
+        "<!-- TODO -->",
+        b"\xff",
+    ],
+)
+def test_an_upgrading_file_that_cannot_be_the_section_is_refused(world, hub, text):
+    released(world, "0.2.0")
+    change_plugin(world, "feat!: a (#5)")
+    file = world.tmp / "up.md"
+    if text is not None:
+        file.write_bytes(text if isinstance(text, bytes) else text.encode())
+
+    reply = prepare(world, hub, "--upgrading", str(file))
+
+    assert reply["error"] == "bad_upgrading"
+    assert str(file) in reply["message"]
+    assert "###" in reply["hint"]
+    assert hub.calls == []
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "```mv a b``` moves it.",
+        "- ```sh\n  # once\n  mv a b\n  ```\n- then `c`",
+        "````md\n```\n# x\n```\n````",
+        "```\n```sh\n# c\n```",
+        "~~~\n```\n# c\n~~~",
+        "Commit it:\n\n```\ngit commit -m 'fixes #12'\n```\n\nor `fixes #12`.",
+        "a\x0cb\u2028c",
+    ],
+)
+def test_the_text_on_upgrading_reaches_the_notes_as_it_was_written(world, hub, text):
+    released(world, "0.2.0")
+    change_plugin(world, "feat!: a (#5)")
+    (world.tmp / "up.md").write_text(text, encoding="utf-8")
+
+    reply = prepare(world, hub, "--upgrading", str(world.tmp / "up.md"))
+
+    assert reply["ok"] is True, reply
+    assert release.upgrading_in(hub.prs[0].body.replace("\n", "\r\n")) == text
+
+
+def test_a_text_on_upgrading_is_refused_when_nothing_breaks(world, hub):
+    released(world, "0.2.0")
+    change_plugin(world, "fix: a (#5)")
+    (world.tmp / "up.md").write_text("Nothing.")
+
+    reply = prepare(world, hub, "--upgrading", str(world.tmp / "up.md"))
+
+    assert reply["error"] == "bad_upgrading"
+    assert "without `--upgrading`" in reply["hint"]
+    assert hub.calls == []
+
+
 def test_the_first_release_needs_a_level_and_the_hint_says_so(world, hub):
     world.land("feat(unit): create units (#92)")
 
@@ -758,7 +937,7 @@ def test_the_step_before_1_0_0(world, hub, titles, version, computed):
     for title in titles:
         change_plugin(world, title)
 
-    reply = prepare(world, hub)
+    reply = prepare(world, hub, *upgrading(world, titles))
 
     assert reply["ok"] is True, reply
     assert (reply["version"], reply["computed"], reply["level"]) == (version, computed, computed)
@@ -780,7 +959,7 @@ def test_the_step_from_1_0_0(world, hub, titles, version, computed):
     for title in titles:
         change_plugin(world, title)
 
-    reply = prepare(world, hub)
+    reply = prepare(world, hub, *upgrading(world, titles))
 
     assert (reply["version"], reply["computed"]) == (version, computed), reply
 
@@ -1151,6 +1330,7 @@ def test_a_closing_keyword_in_a_title_does_not_close_that_issue(world, hub):
     released(world, "0.2.0")
     change_plugin(world, "fix: closes #12 when the store is empty (#5)")
     change_plugin(world, "fix(cli): Resolves: dima-lurie/other#3 too (#6)")
+    change_plugin(world, "fix: b fixes https://github.com/o/r/issues/9 (#7)")
 
     reply = prepare(world, hub)
 
@@ -1158,6 +1338,7 @@ def test_a_closing_keyword_in_a_title_does_not_close_that_issue(world, hub):
     assert reply["ok"] is True, reply
     assert "closes `#12` when" in body
     assert "Resolves: `dima-lurie/other#3` too" in body
+    assert "fixes `https://github.com/o/r/issues/9`" in body
     assert re.findall(r"(?i)\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+[\w./-]*#\d+", body) == [
         f"Closes #{reply['issue']}"
     ]
@@ -1175,6 +1356,8 @@ def test_a_closing_keyword_in_a_title_does_not_close_that_issue(world, hub):
         ["extra"],
         ["-l", "minor"],
         ["--lev", "minor"],
+        ["--upgrading"],
+        ["--upgrading", "a.md", "--level", "huge"],
     ],
 )
 def test_other_arguments_of_the_release_pr_are_refused(world, hub, argv):
@@ -1316,6 +1499,11 @@ def test_the_release_workflow_fires_on_the_version_file_repo_setup_writes_in():
     [filtered] = re.findall(r"^    paths: \[(.+)\]$", workflow, re.MULTILINE)
 
     assert filtered == "@caliper.release_version_file@"
+
+
+def test_the_release_workflow_may_read_the_release_pr():
+    # Without it GitHub hides a private repo's PR, and publish would find no section Upgrading.
+    assert "\n      pull-requests: read" in (FILES / "workflows" / "release.yml").read_text()
 
 
 def test_a_toml_version_whose_old_value_comes_earlier_on_its_line_is_refused(toml_world):

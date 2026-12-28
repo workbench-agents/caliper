@@ -1,6 +1,6 @@
 """Make a release of the project (caliper's contract releases, E8), as `[caliper.release]` in .workbench.toml says.
 
-    caliper release prepare [--level patch|minor|major]
+    caliper release prepare [--level patch|minor|major] [--upgrading <file>]
     caliper release publish <commit> --before <sha>
 
 With no mode, it opens the release PR, run on the user's machine when the user asks for a release: it
@@ -8,7 +8,9 @@ computes the next version from the PR titles on main since the last tag `<name>-
 `feat` minor, `!` minor before 1.0.0 and major after; the largest wins), or takes `--level`; files the
 chore issue "Release <version>" on the repo's project, starts it as `caliper issue start` does, commits the
 version line of the version file alone, pushes, and opens the draft PR `chore(release): <version>`
-as the user, so its checks run. Running it again after a failure finishes what the first run started.
+as the user, so its checks run. When a title since that tag is breaking (`!`), it refuses until <file> says
+what who upgrades must do; that text is the section "Upgrading" of the PR's body. Running it again after a failure
+finishes what the first run started.
 It alone writes a file, through `json` or `tomlkit`, and in a uv project whose version is in pyproject.toml it runs
 `uv lock` so uv.lock follows.
 
@@ -16,7 +18,8 @@ It alone writes a file, through `json` or `tomlkit`, and in a uv project whose v
 file differs between <sha> and <commit>, it waits for the run of the workflow `tests` on <commit> on
 main, and refuses, writing nothing, when that run fails or has not passed within TESTS_LIMIT. Then it
 tags <commit> `<name>--v<version>`, fast-forwards the branch `release` to it, and replies with the
-release notes, the PR titles on main since the previous tag grouped by type (E7), and the flags the GitHub
+release notes: the section "Upgrading" of the merged PR's body as it is then, without which a breaking release
+is refused, and the PR titles on main since the previous tag grouped by type (E7). It also gives the flags the GitHub
 release is created with. The workflow then creates it: while the version's major is 0, a pre-release that
 is not Latest. Running it again for one version is harmless, and after a refusal it releases.
 
@@ -49,19 +52,31 @@ FIRST = (Type.FEAT, Type.FIX)
 GROUPS = [*FIRST, *(t for t in Type if t not in FIRST)]
 OTHER = "other"
 USAGE = (
-    "Run `caliper release prepare` to open the release PR, with `--level patch|minor|major` to choose the "
-    "step; or `caliper release publish <commit> --before <sha>`, each a full commit id."
+    "Run `caliper release prepare` to open the release PR, with `--level patch|minor|major` to choose the step "
+    "and `--upgrading <file>` to say what a breaking release asks of who upgrades; or `caliper release publish "
+    "<commit> --before <sha>`, each a full commit id."
 )
 RERUN = "Rerunning the workflow is harmless once that is fixed."
-AGAIN = "Running `caliper release prepare` again finishes what this run started."
+AGAIN = "Running `caliper release prepare` again finishes what this run started, given the same arguments."
 TESTS_WORKFLOW = "tests.yml"
 # A run of the tests takes one to two minutes; the rest is room for GitHub's queue of runners.
 TESTS_LIMIT = 30 * 60  # seconds
 TESTS_POLL = 20  # seconds between two looks at the run
+UPGRADING = "## Upgrading"
+HEADING = re.compile(r"##?(\s|$)")  # one of the section's level or above, which ends it
+# A line that opens or closes a code block, in a list item too.
+FENCE = re.compile(r"\s*(?:(?:[-*+]|[0-9]+[.)])\s+)*(`{3,}|~{3,})(.*)")
+COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.DOTALL)
 PR_SUFFIX = re.compile(r" \(#[0-9]+\)$")
 RELEASE_ISSUE = re.compile(r"Release (" + VERSION.pattern + ")")
-# A keyword GitHub reads as "close this issue" when the PR merges, followed by an issue reference.
-CLOSING = re.compile(r"\b(close[sd]?|fix(?:e[sd])?|resolve[sd]?)(:?\s+)([\w.-]+/[\w.-]+)?#([0-9]+)", re.IGNORECASE)
+# A keyword GitHub reads as "close this issue" when the PR merges, followed by an issue reference; or a code span,
+# which GitHub reads none in.
+CLOSING = re.compile(
+    r"(?P<code>(?P<ticks>`+)(?!`).*?(?<!`)(?P=ticks)(?!`))"
+    r"|\b(?P<keyword>(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+)"
+    r"(?P<issue>(?:[\w.-]+/[\w.-]+)?#[0-9]+|https?://[\w.-]+/[\w.-]+/[\w.-]+/issues/[0-9]+)",
+    re.IGNORECASE,
+)
 
 
 class ErrorCode(StrEnum):
@@ -81,6 +96,8 @@ class ErrorCode(StrEnum):
     RELEASE_PR_OPEN = "release_pr_open"
     RELEASE_ISSUE_OPEN = "release_issue_open"
     COMMAND_FAILED = "command_failed"
+    NO_UPGRADING = "no_upgrading"
+    BAD_UPGRADING = "bad_upgrading"
 
 
 class Level(StrEnum):
@@ -155,13 +172,58 @@ def item(title: str) -> tuple[str, str]:
     return subject.type, f"- **Breaking:** {line}" if subject.breaking else f"- {line}"
 
 
-def release_notes(titles: list[str], previous: str | None) -> str:
+def is_breaking(title: str) -> bool:
+    try:
+        return commits.parse(title).breaking
+    except RefusalError:
+        return False  # free text, from before E7
+
+
+def breaking_titles(titles: list[str], previous: str | None) -> list[str]:
+    """The titles that ask something of who moves to the release; no one moves to a first release from another."""
+    return [t for t in titles if is_breaking(t)] if previous is not None else []
+
+
+def in_code(lines: list[str]) -> list[bool]:
+    """Whether each line is of a fenced code block, its fences included, as Markdown reads them."""
+    found, fence = [], ""
+    for line in lines:
+        mark, info = m.groups() if (m := FENCE.match(line)) is not None else ("", "")
+        if fence:
+            found.append(True)
+            # Closed by a fence of the same character, at least as long, with nothing after it.
+            if mark[:1] == fence[0] and len(mark) >= len(fence) and not info.strip():
+                fence = ""
+        else:
+            # ```x``` on one line is a code span, not a block.
+            fence = mark if mark and not (mark[0] == "`" and "`" in info) else ""
+            found.append(bool(fence))
+    return found
+
+
+def upgrading_in(body: str) -> str | None:
+    """The text of the section "Upgrading" of a PR's body, up to the next heading of its level, or None.
+
+    A `# ...` in a code block is a comment of the shell, not a heading. A section that shows nothing is none."""
+    lines = body.replace("\r\n", "\n").split("\n")  # GitHub's web editor ends lines with \r\n
+    headings = [i for i, code in enumerate(in_code(lines)) if not code and HEADING.match(lines[i])]
+    start = next((i for i in headings if lines[i].rstrip() == UPGRADING), None)
+    if start is None:
+        return None
+    end = next((i for i in headings if i > start), None)
+    text = "\n".join(lines[start + 1 : end]).strip()
+    return text if COMMENT.sub("", text).strip() else None
+
+
+def release_notes(titles: list[str], previous: str | None, upgrading: str | None = None) -> str:
     groups: dict[str, list[str]] = {}
     for title in titles:
         group, line = item(title)
         groups.setdefault(group, []).append(line)
     since = f"Changes since {previous}." if previous else "The first release: every change so far."
     sections = [f"## {g}\n\n" + "\n".join(groups[g]) for g in [*GROUPS, OTHER] if g in groups]
+    if upgrading is not None:
+        since = f"{since}\n\n{UPGRADING}\n\n{upgrading}"
     return "\n\n".join([since, *sections]) if sections else f"{since}\n\nNo changes."
 
 
@@ -273,6 +335,29 @@ def wait_for_tests(gh: "GitHub", commit: str, clock: Clock) -> WorkflowRun:
         clock.sleep(TESTS_POLL)
 
 
+def upgrading_of(gh: "GitHub", commit: str, breaking: list[str]) -> str | None:
+    """What the merged release PR says of upgrading, which a release with a breaking change must say."""
+    if not breaking:
+        return None
+    merged = gh.merged_pr(commit)
+    if merged is not None and (upgrading := upgrading_in(merged.body)) is not None:
+        return upgrading
+    what = f"{commit[:12]} releases a breaking change ({'; '.join(breaking)}), so nothing was tagged or published:"
+    says = f"section `{UPGRADING}`, which says what who upgrades has to do"
+    if merged is None:
+        raise RefusalError(
+            ErrorCode.NO_UPGRADING,
+            f"{what} no merged PR made the commit, so there is no body to have the {says}.",
+            "Release it from a PR titled `chore(release): <next version>` whose body has the section.",
+        )
+    raise RefusalError(
+        ErrorCode.NO_UPGRADING,
+        f"{what} the body of PR #{merged.number}, whose merge made the commit, has no {says}.",
+        f"Write the section into that body, above the lists of titles (`gh pr edit {merged.number} --body-file <f>`; "
+        "a merged PR's body can be edited), then rerun this run of the Release workflow.",
+    )
+
+
 def publish(
     repo: Repo, release: ReleaseSettings, commit_arg: str, before: str, gh: "GitHub", clock: Clock
 ) -> dict[str, Any]:
@@ -292,7 +377,8 @@ def publish(
     tagged = tag_action(repo, tag, commit)
     moved = branch_action(repo, commit)
     previous = previous_tag(repo, release.tag_prefix, commit, tag)
-    notes = release_notes(titles_since(repo, previous, commit), previous)
+    titles = titles_since(repo, previous, commit)
+    notes = release_notes(titles, previous, upgrading_of(gh, commit, breaking_titles(titles, previous)))
     # Everything is checked; now the writes. One atomic push: origin takes the tag and the branch, or neither.
     if tagged is Action.CREATED:
         repo.git("tag", tag, commit)
@@ -326,7 +412,19 @@ def release_flags(version: str) -> list[str]:
 # The release PR: everything is read and checked first, and only then are the issue, branch and PR made.
 
 
+@dataclass(frozen=True)
+class MergedPR:
+    number: int
+    body: str
+
+
 class GitHub(github.GitHub):
+    def merged_pr(self, sha: str) -> MergedPR | None:
+        """The PR whose merge made the commit, with its body as it is now."""
+        found = self._json("api", f"repos/{{owner}}/{{repo}}/commits/{sha}/pulls")
+        made = next((p for p in found if p["merged_at"] and p["merge_commit_sha"] == sha), None)
+        return MergedPR(made["number"], made["body"] or "") if made is not None else None
+
     def tests_runs(self, sha: str) -> list[WorkflowRun]:
         """The runs of the tests on the commit, from its push to main."""
         found = self._json(
@@ -554,8 +652,13 @@ def check_github(gh: GitHub, version: str) -> github.Issue | None:
 
 
 def unlinked(text: str) -> str:
-    # In code, `fixes #12` is not a closing reference, so merging the PR closes only its own issue.
-    return CLOSING.sub(lambda m: f"{m[1]}{m[2]}`{m[3] or ''}#{m[4]}`", text)
+    # In code, `fixes #12` is not a closing reference, so merging the PR closes only its own issue. What is
+    # in code already is kept as it is.
+    lines = text.split("\n")
+    return "\n".join(
+        line if code else CLOSING.sub(lambda m: m["code"] or f"{m['keyword']}`{m['issue']}`", line)
+        for line, code in zip(lines, in_code(lines), strict=True)
+    )
 
 
 def describe(plan: Plan, release: ReleaseSettings) -> str:
@@ -574,12 +677,52 @@ def issue_body(plan: Plan, release: ReleaseSettings) -> str:
     )
 
 
-def pr_body(n: int, plan: Plan, release: ReleaseSettings) -> str:
+def read_upgrading(path: Path) -> str:
+    """The text of the section, from the file `--upgrading` names."""
+    hint = (
+        "Write what a user must do by hand to move to this release, in Markdown, with headings from `###` down: "
+        "the body of the section, without its own heading. Then run this again."
+    )
+    try:
+        text = path.read_text(encoding="utf-8").strip()
+    except (OSError, UnicodeDecodeError) as e:
+        raise RefusalError(ErrorCode.BAD_UPGRADING, f"{path} cannot be read: {e}", hint) from None
+    # As publish will read it from the PR's body, where the lists of titles follow it.
+    if upgrading_in(f"{UPGRADING}\n\n{text}\n\n## {Type.FEAT}\n") != text:
+        raise RefusalError(
+            ErrorCode.BAD_UPGRADING,
+            f"{path} cannot be the section `{UPGRADING}`: it is empty, has a heading `#` or `##`, which would end the "
+            "section, or a code block that is not closed.",
+            hint,
+        )
+    return text
+
+
+def check_upgrading(plan: Plan, upgrading: str | None) -> None:
+    breaking = breaking_titles(plan.titles, plan.previous)
+    if upgrading is not None and not breaking:
+        raise RefusalError(
+            ErrorCode.BAD_UPGRADING,
+            f"{plan.version} has no breaking change, so its notes take no section `{UPGRADING}`.",
+            "Run this again without `--upgrading`.",
+        )
+    if upgrading is None and breaking:
+        raise RefusalError(
+            ErrorCode.NO_UPGRADING,
+            f"{plan.version} has a breaking change since {plan.previous}: {'; '.join(breaking)}. Its notes must say "
+            "what who upgrades has to do.",
+            "Read the PRs of those titles, write what a user must do by hand to a file, in Markdown, and show the user "
+            "the text; then run this again with `--upgrading <file>`. When nothing has to be done, the text says so.",
+        )
+
+
+def pr_body(n: int, plan: Plan, release: ReleaseSettings, upgrading: str | None) -> str:
     return (
         f"Closes #{n}.\n\n{describe(plan, release)}\n\n"
         f"Merging it tags the commit `{release.tag_prefix}{plan.version}`, moves the branch `{BRANCH}` to it and "
-        "creates the GitHub release, whose notes are the titles on main since the last release (E8).\n\n"
-        f"{unlinked(release_notes(plan.titles, plan.previous))}\n"
+        "creates the GitHub release, whose notes are the titles on main since the last release and, for a "
+        "breaking one, the section Upgrading below (E8).\n\n"
+        f"{unlinked(release_notes(plan.titles, plan.previous, upgrading))}\n"
     )
 
 
@@ -642,7 +785,7 @@ def commit_version(worktree: Path, plan: Plan, spec: VersionSpec) -> None:
     work.git("commit", "-q", "-m", title)
 
 
-def prepare(cwd: Path, gh: GitHub | None, chosen: Level | None) -> dict[str, Any]:
+def prepare(cwd: Path, gh: GitHub | None, chosen: Level | None, upgrading_file: str | None) -> dict[str, Any]:
     if os.environ.get("GITHUB_ACTIONS") == "true":
         raise RefusalError(
             ErrorCode.IN_WORKFLOW,
@@ -655,6 +798,7 @@ def prepare(cwd: Path, gh: GitHub | None, chosen: Level | None) -> dict[str, Any
             "CLAUDE_CODE_SESSION_ID is not set: the release's issue is claimed for the session running this.",
             hint="Run `caliper release prepare` from a Claude Code session.",
         )
+    upgrading = read_upgrading(cwd / upgrading_file) if upgrading_file is not None else None
     starter = worktrees.Repo.at(cwd)
     repo = Repo(starter.main_dir)
     loaded = settings.load(cwd)
@@ -663,6 +807,7 @@ def prepare(cwd: Path, gh: GitHub | None, chosen: Level | None) -> dict[str, Any
     repo.git("fetch", "--quiet", "--tags", "origin")  # main and the tags as they are on GitHub now
     main = repo.git("rev-parse", "--verify", f"{MAIN}^{{commit}}").strip()
     plan = make_plan(repo, release, main, chosen)
+    check_upgrading(plan, upgrading)
     filed = check_github(gh, plan.version)
     # Everything is checked; now the writes, each skipped when an earlier run did it.
     n = filed.number if filed is not None else gh.create_issue(f"Release {plan.version}", issue_body(plan, release))
@@ -671,7 +816,7 @@ def prepare(cwd: Path, gh: GitHub | None, chosen: Level | None) -> dict[str, Any
     commit_version(worktree, plan, release.version)
     branch = f"{n}-{slug}"
     Repo(worktree).git("push", "-q", "-u", "origin", branch)
-    pr = gh.create_pr(branch, commits.release_title(plan.version), pr_body(n, plan, release))
+    pr = gh.create_pr(branch, commits.release_title(plan.version), pr_body(n, plan, release, upgrading))
     return {
         "version": plan.version,
         "from": plan.current,
@@ -689,9 +834,13 @@ def prepare(cwd: Path, gh: GitHub | None, chosen: Level | None) -> dict[str, Any
 def dispatch(argv: list[str], cwd: Path, gh: GitHub | None, clock: Clock | None) -> dict[str, Any]:
     match argv:
         case []:
-            return prepare(cwd, gh, None)
+            return prepare(cwd, gh, None, None)
         case ["--level", level] if level in LEVELS:
-            return prepare(cwd, gh, Level(level))
+            return prepare(cwd, gh, Level(level), None)
+        case ["--upgrading", file]:
+            return prepare(cwd, gh, None, file)
+        case ["--level", level, "--upgrading", file] | ["--upgrading", file, "--level", level] if level in LEVELS:
+            return prepare(cwd, gh, Level(level), file)
         case ["publish", commit, "--before", before] if SHA.fullmatch(commit) and (
             SHA.fullmatch(before) or NO_COMMIT.fullmatch(before)
         ):

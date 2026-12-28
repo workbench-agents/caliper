@@ -25,7 +25,7 @@ Do not take over an issue another session holds (`caliper issue claim`) without 
 
 ## A release
 
-Only when the user asks: `caliper release prepare` files the release's issue and opens its PR. Merging it publishes the release.
+Only when the user asks: `caliper release prepare` files the release's issue and opens its PR. When a change since the last release is breaking, it first asks for a text on how to upgrade (`--upgrading <file>`). Merging it publishes the release.
 
 ## Setting up a new repo
 
