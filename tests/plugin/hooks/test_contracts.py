@@ -294,6 +294,26 @@ def test_a_cache_with_a_missing_file_is_written_again(repo: Path, cached: tuple[
     assert "half" not in text
 
 
+@pytest.mark.parametrize("empty", ["CONTRACTS.md", "contracts/a.md"])
+def test_a_cache_with_an_empty_file_is_written_again(
+    repo: Path, cached: tuple[Path, dict[str, str]], empty: str
+) -> None:
+    folder, env = cached
+    run(repo, env=env)
+    (folder / empty).write_text("")
+    assert "## E1. Rule 1" in context(run(repo, env=env))
+    assert tries(env) == 2
+
+
+def test_an_empty_file_that_is_not_repaired_is_told_to_the_user(
+    repo: Path, cached: tuple[Path, dict[str, str]]
+) -> None:
+    folder, env = cached
+    run(repo, env=env)
+    (folder / "CONTRACTS.md").write_text("")
+    assert "were not loaded into this session" in context(run(repo, env={**env, "FAIL": "1"}))
+
+
 def test_a_reply_that_is_not_utf8_is_shown(repo: Path, cached: tuple[Path, dict[str, str]]) -> None:
     Path(cached[1]["CALIPER"]).write_text("#!/bin/sh\nprintf 'bad \\377 byte'\n", encoding="utf-8")
     assert "It printed: bad  byte" in context(run(repo, env=cached[1]))
