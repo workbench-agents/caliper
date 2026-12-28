@@ -1,4 +1,4 @@
-# caliper 0.13.2 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# caliper 0.14.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
 # The required check of caliper's contract issues, E1, set in the ruleset protect-main: a PR
 # comes from branch <n>-<slug>, is linked to open issue n, and is the only open PR linked to it. A PR that
 # Dependabot opened passes with no issue (E1): its author is dependabot[bot], which no person can be, it comes from
@@ -20,6 +20,8 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
+      # An issue is told by its URL: a PR can also close one of another repo, whose number is another issue's here.
+      ISSUES: ${{ github.server_url }}/${{ github.repository }}/issues
       PR: ${{ github.event.pull_request.number }}
       BRANCH: ${{ github.event.pull_request.head.ref }}
       AUTHOR: ${{ github.event.pull_request.user.login }}
@@ -35,11 +37,11 @@ jobs:
           [[ $BRANCH =~ ^([0-9]+)-[a-z0-9-]+$ ]] \
             || fail "branch $BRANCH is not <issue#>-<slug>; start work with caliper issue start"
           n=${BASH_REMATCH[1]}
-          linked=$(gh pr view "$PR" --json closingIssuesReferences --jq '.closingIssuesReferences[].number')
-          grep -qx "$n" <<<"$linked" \
+          linked=$(gh pr view "$PR" --json closingIssuesReferences --jq '.closingIssuesReferences[].url')
+          grep -qxF "$ISSUES/$n" <<<"$linked" \
             || fail "PR is not linked to issue #$n; add 'Closes #$n' to the body (a sidebar link needs a rerun of this check)"
           [[ $(gh issue view "$n" --json state --jq .state) == OPEN ]] || fail "issue #$n is not open"
           others=$(gh pr list --state open --limit 200 --json number,closingIssuesReferences --jq \
-            "[.[] | select(.number != $PR and any(.closingIssuesReferences[]; .number == $n)) | \"#\(.number)\"] | join(\", \")")
+            "[.[] | select(.number != $PR and any(.closingIssuesReferences[]; .url == \"$ISSUES/$n\")) | \"#\(.number)\"] | join(\", \")")
           [[ -z $others ]] || fail "issue #$n already has open PR $others; one open PR per issue"
           echo "PR is linked to open issue #$n and is its only open PR"
