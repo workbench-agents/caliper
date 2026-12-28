@@ -3,18 +3,32 @@
   "wording": "3258e2898b1cf9d0",
   "anchors": [
     {
-      "file": "tests/support.py",
-      "start": 109,
-      "end": 230,
-      "name": "FakeGitHub, backed by a local bare origin: against a temporary git repo and a fake GitHub",
-      "fingerprint": "6e0ca06ee8952834"
+      "file": ".githooks/pytest",
+      "start": 31,
+      "end": 31,
+      "name": "no source file is left without a test",
+      "fingerprint": "b82e64523c8d6f4f"
+    },
+    {
+      "file": "pyproject.toml",
+      "start": 41,
+      "end": 41,
+      "name": "the tests cover the commands, refusals and cleanup included",
+      "fingerprint": "be8d2c545a5223df"
     },
     {
       "file": "tests/support.py",
-      "start": 271,
-      "end": 320,
-      "name": "World: runs a command against the main checkout: each command, its refusals and cleanup paths, is tested through the command",
-      "fingerprint": "8496a7238c9508d9"
+      "start": 110,
+      "end": 110,
+      "name": "against a fake GitHub",
+      "fingerprint": "64bcfe4aea3a434f"
+    },
+    {
+      "file": "tests/support.py",
+      "start": 272,
+      "end": 272,
+      "name": "against a temporary git repo, through the command",
+      "fingerprint": "80adf35ab5bde76d"
     }
   ],
   "proofs": [],
