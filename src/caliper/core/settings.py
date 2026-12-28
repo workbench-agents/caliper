@@ -1,4 +1,4 @@
-"""The repo's settings for caliper, in .workbench.toml at its root (caliper's contract core, E2).
+"""The repo's settings for caliper, in .workbench.toml at its root (caliper's contract setup, E10).
 
 The workbench's tools (caliper, Blueprint, level) share the file, which has the shape pyproject.toml has: each reads
 the section under its own name and ignores the rest. caliper's is [caliper]. It holds the version the repo runs on, and

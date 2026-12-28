@@ -1,7 +1,7 @@
 # caliper's part of an example .workbench.toml: every table and key caliper reads, each with what it means and what to
 # write. Copy it to .workbench.toml at the root of a repo, or into the one that is there, and fill it in. The file is
 # shared by the workbench's tools, and caliper ignores the sections of the others, such as [level]. In its own it refuses
-# a table or key it does not know, a missing key, and a value of the wrong kind, and names it (caliper's contract core, E2).
+# a table or key it does not know, a missing key, and a value of the wrong kind, and names it (caliper's contract setup, E10).
 
 # The release of caliper the repo runs on. caliper repo setup writes it; every other command refuses to run as
 # another version. Leave the version out to run any.

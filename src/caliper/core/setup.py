@@ -1,4 +1,4 @@
-"""`caliper repo setup`: write the files a repo holds itself, and pin this version (caliper's contract core, E2).
+"""`caliper repo setup`: write the files a repo holds itself, and pin this version (caliper's contract setup, E10).
 
 caliper ships, under caliper/files, what a repo must hold in its own tree: the git hooks, the workflows, the issue
 forms and the PR template; it writes nothing else, so a repo keeps its own rules wherever it likes. `repo setup` writes
