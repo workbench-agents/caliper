@@ -23,24 +23,25 @@ caliper is a Claude Code plugin that gives your agent a fixed path from an issue
    /plugin install caliper@workbench
    ```
 
-2. **Set up your repo.** Open it in Claude Code and run `/caliper:init`. It walks you through every step, and asks before it changes anything on GitHub.
+2. **Set up your repo.** Open it in Claude Code and run `/caliper:init`. It walks you through every step, and asks before it changes your GitHub settings.
 
 3. **Ask for work.** "Start the next issue."
 
 ## What you get
 
 - **A board** that says what to build next.
-- **One branch for each issue**, claimed by one session, so two agents don't take the same one.
-- **Checks on every commit and PR**: lint, types, tests and coverage.
+- **One branch for each issue.** A Claude Code session claims the issue it starts, so two agents don't take the same one.
+- **Checks**: lint and types on every commit, tests and coverage on every PR.
 - **A protected `main`**: only a PR that passes the checks gets in.
-- **Releases from one PR**: merge it, and the tag and the GitHub release are made.
+- **Releases**: merge the release PR, and the tag and the GitHub release are made.
+- **[Rules for your agent](src/caliper/files/contracts/)**, loaded into every session by the plugin, with no copy in your repo.
 
 Needs macOS or Linux, [uv](https://docs.astral.sh/uv/), git and the GitHub CLI. Your repo must be a Python project on GitHub.
 
 ## More
 
 - [The commands, setup by hand, and moving to a new version](docs/setup.md)
-- [Every setting](.workbench.example.toml)
+- [Every setting in `.workbench.toml`](.workbench.example.toml), the file that sets caliper up in your repo
 - The other workbench tools: [Blueprint](https://github.com/workbench-agents/blueprint) for design records, [level](https://github.com/workbench-agents/level) for how the agent works with you.
 - Proposals and bug reports are welcome as issues, pull requests are not: [CONTRIBUTING.md](CONTRIBUTING.md). Report a vulnerability privately: [SECURITY.md](SECURITY.md).
 
