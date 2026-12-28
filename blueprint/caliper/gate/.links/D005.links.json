@@ -29,23 +29,8 @@
       "end": 31,
       "name": "runs pre-commit and pytest",
       "fingerprint": "7a2c0925e60ecf34"
-    },
-    {
-      "file": "src/caliper/releases/release.py",
-      "start": 302,
-      "end": 318,
-      "name": "a failed run on main holds back the release",
-      "fingerprint": "05477bb49f253fa4"
     }
   ],
-  "proofs": [
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 334,
-      "end": 349,
-      "name": "failed tests stop the release",
-      "fingerprint": "40edc4ca6509c72b"
-    }
-  ],
+  "proofs": [],
   "references": {}
 }

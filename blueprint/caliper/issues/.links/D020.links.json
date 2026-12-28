@@ -31,6 +31,13 @@
       "fingerprint": "308e5dc75c5de722"
     },
     {
+      "file": "src/caliper/issues/letter.py",
+      "start": 385,
+      "end": 385,
+      "name": "a letter command refuses the same way",
+      "fingerprint": "5b4e3109e61adcca"
+    },
+    {
       "file": "src/caliper/issues/phase.py",
       "start": 430,
       "end": 438,

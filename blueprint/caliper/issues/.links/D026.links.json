@@ -38,13 +38,6 @@
       "end": 47,
       "name": "test_github_marks_a_pr_reviewed_and_ready (name and description)",
       "fingerprint": "2d6271516aabfad1"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 1076,
-      "end": 1078,
-      "name": "test_the_label_workflow_removes_the_label_ready_adds",
-      "fingerprint": "4bd9d2661b990a65"
     }
   ],
   "references": {}

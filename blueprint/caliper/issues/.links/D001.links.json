@@ -80,13 +80,6 @@
       "end": 1148,
       "name": "issue-link passes only a PR linked to its issue",
       "fingerprint": "1246d7d8d86046bb"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 41,
-      "end": 48,
-      "name": "every command is listed",
-      "fingerprint": "68258330fac34db2"
     }
   ],
   "references": {}

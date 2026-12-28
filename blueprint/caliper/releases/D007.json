@@ -1,7 +1,7 @@
 {
   "id": "D007.01",
   "title": "The version changes only in a release PR",
-  "statement": "caliper release prepare, run when the user asks, steps the version by the titles on main since the last release (fix patch, feat minor, ! minor before 1.0.0, major after) or by --level, which a first release needs, and opens its issue and PR. commit-format refuses a version change in any other PR.",
+  "statement": "caliper release prepare, run when the user asks, steps the version by the titles on main since the last release (fix patch, feat minor, ! minor before 1.0.0, major after), or by --level where they give none, and opens its issue and PR. commit-format refuses a version change in any other PR.",
   "why": "Claude Code offers an update only when the version changes, so one bump per release gives users one update, with a number that says how much changed (E8, blueprint#77).",
   "topic": "interface"
 }

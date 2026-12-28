@@ -24,14 +24,6 @@
       "fingerprint": "39df4242c100a5c7"
     }
   ],
-  "proofs": [
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 42,
-      "end": 56,
-      "name": "the hooks written are pre-commit, commit-msg, pytest, isolate.sh",
-      "fingerprint": "ff2178b085bd4d40"
-    }
-  ],
+  "proofs": [],
   "references": {}
 }

@@ -47,13 +47,6 @@
   ],
   "proofs": [
     {
-      "file": "tests/core/test_setup.py",
-      "start": 42,
-      "end": 56,
-      "name": "the hooks and tests.yml are written into the repo",
-      "fingerprint": "ff2178b085bd4d40"
-    },
-    {
       "file": "tests/gate/test_uncovered.py",
       "start": 30,
       "end": 35,

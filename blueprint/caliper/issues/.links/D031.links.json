@@ -59,13 +59,6 @@
       "fingerprint": "fa04fb815e0bc1f5"
     },
     {
-      "file": "src/caliper/issues/mail.py",
-      "start": 113,
-      "end": 118,
-      "name": "letters the session sent are read where they are",
-      "fingerprint": "66971f14e3a69afd"
-    },
-    {
       "file": "src/caliper/issues/planning.py",
       "start": 22,
       "end": 30,

@@ -38,14 +38,6 @@
       "fingerprint": "8df0664a217bd974"
     }
   ],
-  "proofs": [
-    {
-      "file": "tests/test_cli.py",
-      "start": 41,
-      "end": 48,
-      "name": "every command is listed",
-      "fingerprint": "68258330fac34db2"
-    }
-  ],
+  "proofs": [],
   "references": {}
 }

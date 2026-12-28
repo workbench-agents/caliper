@@ -38,14 +38,6 @@
       "fingerprint": "3cd328cee44cf82c"
     }
   ],
-  "proofs": [
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 1076,
-      "end": 1078,
-      "name": "test_the_label_workflow_removes_the_label_ready_adds",
-      "fingerprint": "4bd9d2661b990a65"
-    }
-  ],
+  "proofs": [],
   "references": {}
 }

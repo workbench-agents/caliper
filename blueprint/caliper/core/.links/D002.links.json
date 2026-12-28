@@ -36,13 +36,6 @@
       "end": 276,
       "name": "repo check compares only the shipped files",
       "fingerprint": "728efb3883b1785b"
-    },
-    {
-      "file": "src/caliper/files/workflows/pr-labels.yml",
-      "start": 30,
-      "end": 38,
-      "name": "only edits in .claude/rules/ get pr:contract-change",
-      "fingerprint": "8db846385949e4b8"
     }
   ],
   "proofs": [
