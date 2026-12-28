@@ -30,7 +30,18 @@ from typing import Any
 from caliper.core import settings
 from caliper.core.reply import CommandFailedError, RefusalError
 from caliper.core.github import failure
-from caliper.issues.claims import Claim, SessionState, find_claim, held, held_refusal, liveness, now, this_session
+from caliper.issues import letters, mail
+from caliper.issues.claims import (
+    SESSION_ID,
+    Claim,
+    SessionState,
+    find_claim,
+    held,
+    held_refusal,
+    liveness,
+    now,
+    this_session,
+)
 from caliper.issues.github import LABELS_WORKFLOW, PR, GitHub, Issue
 from caliper.issues.planning import next_issue
 from caliper.issues.status import list_held, status
@@ -103,6 +114,7 @@ class Context:
     gh: GitHub
     n: int
     result: dict[str, Any] = field(default_factory=dict, kw_only=True)
+    inbox: mail.Mail | None = field(default=None, kw_only=True)
 
 
 def issue_is_open(c: Context) -> None:
@@ -112,6 +124,21 @@ def issue_is_open(c: Context) -> None:
 
 def issue_is_not_split(c: Context) -> None:
     refuse_split(c.gh, c.n)
+
+
+def read_letters(c: Context) -> mail.Mail:
+    if c.inbox is None:
+        c.inbox = mail.around(c.gh, c.n)
+        c.result.update(c.inbox.report())
+    return c.inbox
+
+
+def show_letters(c: Context) -> None:
+    read_letters(c)
+
+
+def letters_are_closed(c: Context) -> None:
+    mail.refuse_open(read_letters(c), c.n)
 
 
 @dataclass
@@ -172,6 +199,20 @@ def stale_branches_are_removable(c: StartContext) -> None:
         c.stale.append((b, pr))
 
 
+def no_letter_may_name_a_stale_branch(c: StartContext) -> None:
+    # The branch of a PR that was closed unmerged may be the work a hand-off is about.
+    dropped = [b for b, pr in c.stale if pr.state == "CLOSED"]
+    own = read_letters(c).own
+    if dropped and own:
+        raise RefusalError(
+            mail.ErrorCode.OPEN_LETTERS,
+            f"start would remove branch {', '.join(dropped)}, whose PR was closed unmerged, while issue #{c.n} has "
+            f"open letters: {mail.named(own)}",
+            hint=f"read them with caliper letter list {c.n}: to go on with that branch, caliper issue claim {c.n}; if "
+            "it is not needed, close the letters with caliper letter close, then rerun",
+        )
+
+
 def remove_stale_branches(c: StartContext) -> None:
     for b, pr in c.stale:
         c.repo.remove_branch(b, pr)
@@ -221,6 +262,7 @@ START: list[Step[StartContext]] = [
     Step("no other session holds it", check=no_other_session_holds_it),
     Step("no open PR", check=no_open_pr),
     Step("stale branches", check=stale_branches_are_removable, apply=remove_stale_branches),
+    Step("letters", check=no_letter_may_name_a_stale_branch),
     Step("worktree", check=path_is_free, apply=create_worktree),
     # Written as soon as the worktree exists, so a later failure leaves the work claimed.
     Step("claim", apply=leave_claim),
@@ -239,6 +281,7 @@ def start(repo: Repo, gh: GitHub, n: int, slug: str) -> dict[str, Any]:
         "worktree": str(c.path),
         "status": c.result["status"],
         "claim": c.result["claim"],
+        **read_letters(c).report(),
     }
 
 
@@ -328,6 +371,7 @@ def set_in_review(c: ReviewContext) -> None:
 READY: list[Step[ReviewContext]] = [
     Step("the issue is open", check=issue_is_open),
     Step("no other session holds it", check=no_other_session_holds_it),
+    Step("letters", check=letters_are_closed),
     Step("pull request", check=has_one_open_pr),
     Step("labels run", check=labels_run_is_finished),
     Step("label", apply=add_reviewed_label),
@@ -395,6 +439,7 @@ CLAIM: list[Step[ClaimContext]] = [
     Step("in a session", check=in_a_session),
     Step("the issue is open", check=issue_is_open),
     Step("the issue is not split", check=issue_is_not_split),
+    Step("letters", check=show_letters),
     Step("claim", check=has_a_branch_or_a_claim, apply=move_claim),
 ]
 
@@ -432,6 +477,7 @@ class FinishContext(Context):
     # Each parent this finish closes, with its branches and its claim.
     parents: list[tuple[Issue, list[tuple[str, PR | None]], tuple[int, Claim] | None]] = field(default_factory=list)
     elsewhere: Issue | None = None  # the parent in another repo that the way up ends at
+    held_up: dict[str, Any] | None = None  # the parent that its open letters keep open, where the way up ends too
 
 
 def sub_issues_are_closed(c: FinishContext) -> None:
@@ -503,6 +549,9 @@ def parents_are_removable(c: FinishContext) -> None:
             break
         if any(s.state == "OPEN" and (s.repo is not None or s.number != child) for s in c.gh.sub_issues(p.number)):
             break
+        if p.state == "OPEN" and (on_it := mail.on(c.gh, p.number)).own:
+            c.held_up = mail.held_up(p, on_it)
+            break
         c.parents.append((p, removable_branches(c.repo, c.gh, p.number, split=True), find_claim(c.gh, p.number)))
         child = p.number
 
@@ -521,6 +570,8 @@ def close_parents(c: FinishContext) -> None:
         closed.append({"issue": parent.number, "state": state, "state_reason": state_reason})
     if closed:
         c.result["parents"] = closed
+    if c.held_up is not None:
+        c.result["parent_with_letters"] = c.held_up
     if (p := c.elsewhere) is not None and p.state == "OPEN":
         c.result["parent_in_other_repo"] = {
             "issue": p.ref,
@@ -533,6 +584,7 @@ def close_parents(c: FinishContext) -> None:
 # before anything is deleted.
 FINISH: list[Step[FinishContext]] = [
     Step("sub-issues are closed", check=sub_issues_are_closed),
+    Step("letters", check=letters_are_closed),
     Step("branches", check=branches_are_removable, apply=remove_branches),
     Step("the claim is readable", check=claim_is_readable),
     Step("close", check=close_reason_is_known, apply=close_issue),
@@ -626,11 +678,20 @@ def dispatch(argv: list[str], repo: Repo, gh: GitHub | None, cwd: Path) -> dict[
             raise RefusalError(ErrorCode.USAGE, f"usage: {USAGE}")
 
 
+def answers(gh: GitHub) -> dict[str, Any]:
+    """What came of the letters this session sent, which any of these commands shows."""
+    session = this_session()
+    if session is None or not SESSION_ID.fullmatch(session) or not (found := mail.news(gh.mail, session)):
+        return {}
+    return {"sent_letters": found, "sent_letters_note": letters.NOTE}
+
+
 def execute(argv: list[str], cwd: Path, gh: GitHub | None = None) -> dict[str, Any]:
     repo: Repo | None = None
     try:
         repo = Repo.at(cwd)
         envelope: dict[str, Any] = {"ok": True, **dispatch(argv, repo, gh, cwd)}
+        envelope.update(answers(gh or GitHub(repo.main_dir, settings.load(cwd).repo)))
     except (Exception, KeyboardInterrupt) as e:
         envelope = failure(e, cwd)
     if repo is not None and repo.removed:
