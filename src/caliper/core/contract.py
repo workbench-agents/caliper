@@ -23,7 +23,7 @@ def contracts() -> dict[str, str]:
 
 
 def index() -> str:
-    return files("caliper").joinpath("files", "caliper", INDEX).read_text(encoding="utf-8")
+    return files("caliper").joinpath("files", INDEX).read_text(encoding="utf-8")
 
 
 def swap_in(folder: Path, texts: dict[str, str]) -> None:

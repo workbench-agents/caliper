@@ -10,4 +10,5 @@ Loaded in every session:
 @contracts/gate.md
 
 Read on demand:
+- `setup`, with `caliper contract show setup` — before changing a setting in `.workbench.toml`, a file caliper wrote, or the version of caliper the repo runs on.
 - `issue-forms`, with `caliper contract show issue-forms` — before filing or editing an issue.

@@ -62,7 +62,7 @@ The hooks and workflows run the pinned version through `uvx`, so each checkout r
 
 | Piece | Commands | Rules |
 |---|---|---|
-| core | `caliper`, `caliper repo setup`, `caliper repo check`, `caliper contract …`, `.workbench.toml` | E2 |
+| core | `caliper`, `caliper repo setup`, `caliper repo check`, `caliper contract …`, `.workbench.toml` | E2, E10 |
 | issue flow | `caliper issue …`, `caliper project sync`, `caliper phase …`, the workflows issue-link, issue-recheck and pr-labels, the forms Ask, Chore and Phase, the PR template | E1, E3 to E5, E9, I2, I3 |
 | commits and release | `caliper commit check`, `caliper pr check`, `caliper release …`, the workflows commit-format and release | E7, E8 |
 | Python gate | `caliper gate …`, the hooks, the workflow tests | C4 |

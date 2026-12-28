@@ -1,0 +1,7 @@
+{
+  "id": "D023.01",
+  "title": "The rules of setup are read on demand",
+  "statement": "What repo setup writes, how each setting is checked and how a repo moves to another version are a contract of their own, setup, read on demand. E2, loaded in every session, says when to read it.",
+  "why": "The contracts go into every session and every subagent, and these matter a few times a year. A refusal already carries its fix in the hint. Delegated.",
+  "of": "D004"
+}

@@ -20,7 +20,7 @@ def test_write_fills_a_new_folder_with_the_index_and_the_contracts_as_shipped(tm
     result = execute(["write", str(folder)], tmp_path, "1.2.3")
 
     assert result == {"ok": True, "version": "1.2.3", "folder": str(folder), "written": True}
-    assert (folder / "CONTRACTS.md").read_text() == (shipped() / "caliper" / "CONTRACTS.md").read_text()
+    assert (folder / "CONTRACTS.md").read_text() == (shipped() / "CONTRACTS.md").read_text()
     names = {p.name for p in (shipped() / "contracts").iterdir()}
     assert {p.name for p in (folder / "contracts").iterdir()} == names
     for name in names:
@@ -98,7 +98,7 @@ def test_show_refuses_a_name_it_does_not_ship_and_lists_the_ones_it_does(tmp_pat
     result = execute(["show", "../core"], tmp_path, "1.2.3")
 
     assert result["error"] == "unknown_contract"
-    assert "core, gate, issue-forms, issues, releases" in result["hint"]
+    assert "core, gate, issue-forms, issues, releases, setup" in result["hint"]
 
 
 @pytest.mark.parametrize("argv", [["write"], ["write", ""], ["write", "a", "b"], ["show"]])
