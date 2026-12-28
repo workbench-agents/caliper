@@ -64,11 +64,19 @@ TESTS_LIMIT = 30 * 60  # seconds
 TESTS_POLL = 20  # seconds between two looks at the run
 UPGRADING = "## Upgrading"
 HEADING = re.compile(r"##?(\s|$)")  # one of the section's level or above, which ends it
-FENCE = re.compile(r" {0,3}(```|~~~)")
+# A line that opens or closes a code block, in a list item too.
+FENCE = re.compile(r"\s*(?:(?:[-*+]|[0-9]+[.)])\s+)*(`{3,}|~{3,})(.*)")
+COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.DOTALL)
 PR_SUFFIX = re.compile(r" \(#[0-9]+\)$")
 RELEASE_ISSUE = re.compile(r"Release (" + VERSION.pattern + ")")
-# A keyword GitHub reads as "close this issue" when the PR merges, followed by an issue reference.
-CLOSING = re.compile(r"\b(close[sd]?|fix(?:e[sd])?|resolve[sd]?)(:?\s+)([\w.-]+/[\w.-]+)?#([0-9]+)", re.IGNORECASE)
+# A keyword GitHub reads as "close this issue" when the PR merges, followed by an issue reference; or a code span,
+# which GitHub reads none in.
+CLOSING = re.compile(
+    r"(?P<code>(?P<ticks>`+)(?!`).*?(?<!`)(?P=ticks)(?!`))"
+    r"|\b(?P<keyword>(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+)"
+    r"(?P<issue>(?:[\w.-]+/[\w.-]+)?#[0-9]+|https?://[\w.-]+/[\w.-]+/[\w.-]+/issues/[0-9]+)",
+    re.IGNORECASE,
+)
 
 
 class ErrorCode(StrEnum):
@@ -176,25 +184,35 @@ def breaking_titles(titles: list[str], previous: str | None) -> list[str]:
     return [t for t in titles if is_breaking(t)] if previous is not None else []
 
 
-def next_heading(lines: list[str]) -> int | None:
-    """The first line that ends the section. In a fenced block, `# ...` is a comment of the shell, not a heading."""
-    fence = None
-    for i, line in enumerate(lines):
-        if (mark := FENCE.match(line)) is not None and fence in {None, mark[1]}:
-            fence = mark[1] if fence is None else None
-        elif fence is None and HEADING.match(line):
-            return i
-    return None
+def in_code(lines: list[str]) -> list[bool]:
+    """Whether each line is of a fenced code block, its fences included, as Markdown reads them."""
+    found, fence = [], ""
+    for line in lines:
+        mark, info = m.groups() if (m := FENCE.match(line)) is not None else ("", "")
+        if fence:
+            found.append(True)
+            # Closed by a fence of the same character, at least as long, with nothing after it.
+            if mark[:1] == fence[0] and len(mark) >= len(fence) and not info.strip():
+                fence = ""
+        else:
+            # ```x``` on one line is a code span, not a block.
+            fence = mark if mark and not (mark[0] == "`" and "`" in info) else ""
+            found.append(bool(fence))
+    return found
 
 
 def upgrading_in(body: str) -> str | None:
-    """The text of the section "Upgrading" of a PR's body, up to the next heading of its level, or None."""
-    lines = body.splitlines()  # GitHub's web editor ends lines with \r\n
-    start = next((i for i, line in enumerate(lines) if line.rstrip() == UPGRADING), None)
+    """The text of the section "Upgrading" of a PR's body, up to the next heading of its level, or None.
+
+    A `# ...` in a code block is a comment of the shell, not a heading. A section that shows nothing is none."""
+    lines = body.replace("\r\n", "\n").split("\n")  # GitHub's web editor ends lines with \r\n
+    headings = [i for i, code in enumerate(in_code(lines)) if not code and HEADING.match(lines[i])]
+    start = next((i for i in headings if lines[i].rstrip() == UPGRADING), None)
     if start is None:
         return None
-    rest = lines[start + 1 :]
-    return "\n".join(rest[: next_heading(rest)]).strip() or None
+    end = next((i for i in headings if i > start), None)
+    text = "\n".join(lines[start + 1 : end]).strip()
+    return text if COMMENT.sub("", text).strip() else None
 
 
 def release_notes(titles: list[str], previous: str | None, upgrading: str | None = None) -> str:
@@ -319,9 +337,10 @@ def wait_for_tests(gh: "GitHub", commit: str, clock: Clock) -> WorkflowRun:
 
 def upgrading_of(gh: "GitHub", commit: str, breaking: list[str]) -> str | None:
     """What the merged release PR says of upgrading, which a release with a breaking change must say."""
+    if not breaking:
+        return None
     merged = gh.merged_pr(commit)
-    upgrading = upgrading_in(merged.body) if merged is not None else None
-    if upgrading is not None or not breaking:
+    if merged is not None and (upgrading := upgrading_in(merged.body)) is not None:
         return upgrading
     what = f"{commit[:12]} releases a breaking change ({'; '.join(breaking)}), so nothing was tagged or published:"
     says = f"section `{UPGRADING}`, which says what who upgrades has to do"
@@ -334,8 +353,8 @@ def upgrading_of(gh: "GitHub", commit: str, breaking: list[str]) -> str | None:
     raise RefusalError(
         ErrorCode.NO_UPGRADING,
         f"{what} the body of PR #{merged.number}, whose merge made the commit, has no {says}.",
-        f"Write the section into that body (`gh pr edit {merged.number} --body-file <file>`; a merged PR's body can be "
-        "edited), then rerun this run of the Release workflow.",
+        f"Write the section into that body, above the lists of titles (`gh pr edit {merged.number} --body-file <f>`; "
+        "a merged PR's body can be edited), then rerun this run of the Release workflow.",
     )
 
 
@@ -633,8 +652,13 @@ def check_github(gh: GitHub, version: str) -> github.Issue | None:
 
 
 def unlinked(text: str) -> str:
-    # In code, `fixes #12` is not a closing reference, so merging the PR closes only its own issue.
-    return CLOSING.sub(lambda m: f"{m[1]}{m[2]}`{m[3] or ''}#{m[4]}`", text)
+    # In code, `fixes #12` is not a closing reference, so merging the PR closes only its own issue. What is
+    # in code already is kept as it is.
+    lines = text.split("\n")
+    return "\n".join(
+        line if code else CLOSING.sub(lambda m: m["code"] or f"{m['keyword']}`{m['issue']}`", line)
+        for line, code in zip(lines, in_code(lines), strict=True)
+    )
 
 
 def describe(plan: Plan, release: ReleaseSettings) -> str:
@@ -663,20 +687,26 @@ def read_upgrading(path: Path) -> str:
         text = path.read_text(encoding="utf-8").strip()
     except (OSError, UnicodeDecodeError) as e:
         raise RefusalError(ErrorCode.BAD_UPGRADING, f"{path} cannot be read: {e}", hint) from None
-    if not text:
-        raise RefusalError(ErrorCode.BAD_UPGRADING, f"{path} is empty.", hint)
-    lines = text.splitlines()
-    if (at := next_heading(lines)) is not None:
+    # As publish will read it from the PR's body, where the lists of titles follow it.
+    if upgrading_in(f"{UPGRADING}\n\n{text}\n\n## {Type.FEAT}\n") != text:
         raise RefusalError(
             ErrorCode.BAD_UPGRADING,
-            f"{path} has the line {lines[at]!r}, which would end the section `{UPGRADING}`.",
+            f"{path} cannot be the section `{UPGRADING}`: it is empty, has a heading `#` or `##`, which would end the "
+            "section, or a code block that is not closed.",
             hint,
         )
     return text
 
 
 def check_upgrading(plan: Plan, upgrading: str | None) -> None:
-    if upgrading is None and (breaking := breaking_titles(plan.titles, plan.previous)):
+    breaking = breaking_titles(plan.titles, plan.previous)
+    if upgrading is not None and not breaking:
+        raise RefusalError(
+            ErrorCode.BAD_UPGRADING,
+            f"{plan.version} has no breaking change, so its notes take no section `{UPGRADING}`.",
+            "Run this again without `--upgrading`.",
+        )
+    if upgrading is None and breaking:
         raise RefusalError(
             ErrorCode.NO_UPGRADING,
             f"{plan.version} has a breaking change since {plan.previous}: {'; '.join(breaking)}. Its notes must say "
@@ -690,8 +720,8 @@ def pr_body(n: int, plan: Plan, release: ReleaseSettings, upgrading: str | None)
     return (
         f"Closes #{n}.\n\n{describe(plan, release)}\n\n"
         f"Merging it tags the commit `{release.tag_prefix}{plan.version}`, moves the branch `{BRANCH}` to it and "
-        "creates the GitHub release, whose notes are the titles on main since the last release and, when this body "
-        "has one, its section Upgrading (E8).\n\n"
+        "creates the GitHub release, whose notes are the titles on main since the last release and, for a "
+        "breaking one, the section Upgrading below (E8).\n\n"
         f"{unlinked(release_notes(plan.titles, plan.previous, upgrading))}\n"
     )
 

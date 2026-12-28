@@ -198,6 +198,8 @@ def test_the_next_release_lists_the_titles_since_the_previous_tag_and_fast_forwa
         "## Upgrading\n\n \n## feat\n\n- x",  # the heading alone
         "### Upgrading\n\nRead `new`.",
         "See ## Upgrading",
+        "```\n## Upgrading\n\nRead `new`.\n```",
+        "## Upgrading\n\n<!-- TODO -->",
         None,  # no PR made the commit
     ],
 )
@@ -223,15 +225,17 @@ def test_a_breaking_release_that_does_not_say_how_to_upgrade_is_not_published_un
     assert "## Upgrading\n\nRead `new`." in reply["notes"]
 
 
-def test_a_release_without_a_breaking_change_needs_no_word_on_upgrading_and_keeps_one_it_has(world):
+def test_a_release_without_a_breaking_change_does_not_look_for_its_pr(world, monkeypatch):
     first = world.land("chore(release): 0.2.0 (#4)", version="0.2.0")
     assert world.publish(first, ZERO)["ok"]
     second = world.land("chore(release): 0.2.1 (#5)", version="0.2.1")
-    third = world.land("chore(release): 0.2.2 (#6)", version="0.2.2")
-    world.tests.merged[third] = release.MergedPR(6, "## Upgrading\n\nNothing.")
 
-    assert "Upgrading" not in world.publish(second, first)["notes"]
-    assert "## Upgrading\n\nNothing.\n\n## chore" in world.publish(third, second)["notes"]
+    def not_allowed(self: FakeRuns, sha: str) -> None:
+        raise CommandFailedError(["gh", "api"], "HTTP 403")  # a workflow of the repo's own, without the permission
+
+    monkeypatch.setattr(FakeRuns, "merged_pr", not_allowed)
+
+    assert world.publish(second, first)["tag_action"] == "created"
 
 
 def test_a_first_release_needs_no_word_on_upgrading(world):
@@ -635,14 +639,14 @@ def test_a_crash_is_reported_as_internal(world, monkeypatch):
 
 
 def fake_gh(tmp: Path, monkeypatch: pytest.MonkeyPatch, runs: list[dict]) -> Path:
-    """A gh on PATH that knows the runs and no PR, and logs its arguments one call a line."""
+    """A gh on PATH that answers every call with the runs, and logs its arguments one call a line."""
     bin_dir, log = tmp / "fake-bin", tmp / "gh.log"
     bin_dir.mkdir()
     gh = bin_dir / "gh"
     gh.write_text(
         f"#!{sys.executable}\nimport json, sys\n"
         f"open({str(log)!r}, 'a').write(json.dumps(sys.argv[1:]) + '\\n')\n"
-        f"print({json.dumps(runs)!r} if sys.argv[1] == 'run' else '[]')\n"
+        f"print({json.dumps(runs)!r})\n"
     )
     gh.chmod(0o755)
     monkeypatch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
@@ -668,7 +672,6 @@ def test_publish_runs_as_the_workflow_runs_it(world, monkeypatch):
     assert [json.loads(line) for line in log.read_text().splitlines()] == [
         ["run", "list", "--workflow", "tests.yml", "--commit", bump, "--branch", "main", "--event", "push",
          "--json", "databaseId,status,conclusion,url"],
-        ["api", f"repos/{{owner}}/{{repo}}/commits/{bump}/pulls"],
     ]  # fmt: skip
 
 
@@ -797,7 +800,18 @@ def test_a_breaking_release_is_refused_until_it_says_how_to_upgrade(world, hub):
 
 
 @pytest.mark.parametrize(
-    "text", [None, "", " \n", "Do this.\n\n## Then\n\nThat.", "# Upgrading\n\nDo this.", "```\na\n```\n## b", b"\xff"]
+    "text",
+    [
+        None,
+        "",
+        " \n",
+        "Do this.\n\n## Then\n\nThat.",
+        "# Upgrading\n\nDo this.",
+        "```\na\n```\n## b",
+        "```sh\nmv a b",
+        "<!-- TODO -->",
+        b"\xff",
+    ],
 )
 def test_an_upgrading_file_that_cannot_be_the_section_is_refused(world, hub, text):
     released(world, "0.2.0")
@@ -811,6 +825,41 @@ def test_an_upgrading_file_that_cannot_be_the_section_is_refused(world, hub, tex
     assert reply["error"] == "bad_upgrading"
     assert str(file) in reply["message"]
     assert "###" in reply["hint"]
+    assert hub.calls == []
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "```mv a b``` moves it.",
+        "- ```sh\n  # once\n  mv a b\n  ```\n- then `c`",
+        "````md\n```\n# x\n```\n````",
+        "```\n```sh\n# c\n```",
+        "~~~\n```\n# c\n~~~",
+        "Commit it:\n\n```\ngit commit -m 'fixes #12'\n```\n\nor `fixes #12`.",
+        "a\x0cb\u2028c",
+    ],
+)
+def test_the_text_on_upgrading_reaches_the_notes_as_it_was_written(world, hub, text):
+    released(world, "0.2.0")
+    change_plugin(world, "feat!: a (#5)")
+    (world.tmp / "up.md").write_text(text, encoding="utf-8")
+
+    reply = prepare(world, hub, "--upgrading", str(world.tmp / "up.md"))
+
+    assert reply["ok"] is True, reply
+    assert release.upgrading_in(hub.prs[0].body.replace("\n", "\r\n")) == text
+
+
+def test_a_text_on_upgrading_is_refused_when_nothing_breaks(world, hub):
+    released(world, "0.2.0")
+    change_plugin(world, "fix: a (#5)")
+    (world.tmp / "up.md").write_text("Nothing.")
+
+    reply = prepare(world, hub, "--upgrading", str(world.tmp / "up.md"))
+
+    assert reply["error"] == "bad_upgrading"
+    assert "without `--upgrading`" in reply["hint"]
     assert hub.calls == []
 
 
@@ -1281,6 +1330,7 @@ def test_a_closing_keyword_in_a_title_does_not_close_that_issue(world, hub):
     released(world, "0.2.0")
     change_plugin(world, "fix: closes #12 when the store is empty (#5)")
     change_plugin(world, "fix(cli): Resolves: dima-lurie/other#3 too (#6)")
+    change_plugin(world, "fix: b fixes https://github.com/o/r/issues/9 (#7)")
 
     reply = prepare(world, hub)
 
@@ -1288,6 +1338,7 @@ def test_a_closing_keyword_in_a_title_does_not_close_that_issue(world, hub):
     assert reply["ok"] is True, reply
     assert "closes `#12` when" in body
     assert "Resolves: `dima-lurie/other#3` too" in body
+    assert "fixes `https://github.com/o/r/issues/9`" in body
     assert re.findall(r"(?i)\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+[\w./-]*#\d+", body) == [
         f"Closes #{reply['issue']}"
     ]
