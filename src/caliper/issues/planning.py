@@ -19,12 +19,21 @@ def pick(repo: Repo, gh: GitHub, i: Issue, skipped: list[dict[str, Any]]) -> tup
 
     Otherwise None, with why added to skipped. Also the open blockers of i, or of its sub-issues.
     """
+    if i.repo is not None:
+        # Its number is another issue's here, so nothing is looked up by it.
+        skipped.append({
+            "issue": i.ref,
+            "title": i.title,
+            "reason": "other_repo",
+            "hint": f"it is worked in {i.repo}",
+        })  # fmt: skip
+        return None, []
     if blockers := [b for b in gh.blockers(i.number) if b.state == "OPEN"]:
         skipped.append({
             "issue": i.number,
             "title": i.title,
             "reason": "blocked",
-            "blockers": [b.number for b in blockers],
+            "blockers": [b.ref for b in blockers],
         })  # fmt: skip
         return None, blockers
     if subs := gh.sub_issues(i.number):
@@ -61,7 +70,7 @@ def pick(repo: Repo, gh: GitHub, i: Issue, skipped: list[dict[str, Any]]) -> tup
 
 def under(gh: GitHub, n: int, tops: set[int]) -> bool:
     """Whether issue n is a sub-issue, at any depth, of one of tops: a piece of a split issue of the phase."""
-    while (p := gh.parent(n)) is not None:
+    while (p := gh.parent(n)) is not None and p.repo is None:
         if p.number in tops:
             return True
         n = p.number
@@ -143,14 +152,15 @@ def standing(gh: GitHub, plan: Plan, i: Issue) -> Issue:
 
 def first_free(repo: Repo, gh: GitHub, plan: Plan, issues: list[Issue], skipped: list[dict[str, Any]]) -> Issue | None:
     """The first free one of issues, in order, or else the first free one of the open issues that block them."""
-    own = {i.number for i in issues}
+    own = {i.number for i in issues if i.repo is None}
     outside: dict[int, Issue] = {}  # open blockers from outside issues, in the order first named
     for i in issues:
         found, blockers = pick(repo, gh, i, skipped)
         if found is not None:
             return found
         # A phase is not work, and an outsider's issue is not ours to do: neither is in ancestors.
-        outside |= {b.number: b for b in blockers if b.number in plan.ancestors.keys() - own - outside.keys()}
+        ours = [b for b in blockers if b.repo is None]
+        outside |= {b.number: b for b in ours if b.number in plan.ancestors.keys() - own - outside.keys()}
     # None is free, so the blockers come first; one level deep: their own blockers are named in the skip
     # list but not followed.
     for b in outside.values():

@@ -54,7 +54,7 @@ class ErrorCode(StrEnum):
 
 
 def numbers(issues: list[Issue]) -> str:
-    return ", ".join(f"#{i.number}" for i in issues)
+    return ", ".join(i.name for i in issues)
 
 
 def refuse_split(gh: GitHub, n: int) -> None:
@@ -62,10 +62,13 @@ def refuse_split(gh: GitHub, n: int) -> None:
     if not (subs := gh.sub_issues(n)):
         return
     if still := [s for s in subs if s.state == "OPEN"]:
+        ours = next((s for s in still if s.repo is None), None)
         raise RefusalError(
             ErrorCode.OPEN_SUB_ISSUES,
             f"issue #{n} is worked through its sub-issues; {numbers(still)} still open",
-            hint=f"caliper issue start {still[0].number} <slug>",
+            hint=f"caliper issue start {ours.number} <slug>"
+            if ours is not None
+            else f"start {still[0].name} in {still[0].repo}",
         )
     raise RefusalError(
         ErrorCode.SUB_ISSUES_CLOSED,
@@ -428,6 +431,7 @@ class FinishContext(Context):
     state_reason: str = ""
     # Each parent this finish closes, with its branches and its claim.
     parents: list[tuple[Issue, list[tuple[str, PR | None]], tuple[int, Claim] | None]] = field(default_factory=list)
+    elsewhere: Issue | None = None  # the parent in another repo that the way up ends at
 
 
 def sub_issues_are_closed(c: FinishContext) -> None:
@@ -487,10 +491,14 @@ def mark_claim_finished(c: FinishContext) -> None:
 def parents_are_removable(c: FinishContext) -> None:
     # A parent closes with its last open sub-issue, and so on up: a piece, the issue it was split
     # from, that issue's phase. A parent already closed is passed through, and what it left behind
-    # is removed: a rerun after a failure, or a close by hand, still reaches the top.
+    # is removed: a rerun after a failure, or a close by hand, still reaches the top. A parent in another
+    # repo is that repo's to close: it is named, and nothing here is looked up by its number.
     child = c.n
     while (p := c.gh.parent(child)) is not None:
-        if any(s.state == "OPEN" and s.number != child for s in c.gh.sub_issues(p.number)):
+        if p.repo is not None:
+            c.elsewhere = p
+            break
+        if any(s.state == "OPEN" and (s.repo is not None or s.number != child) for s in c.gh.sub_issues(p.number)):
             break
         c.parents.append((p, removable_branches(c.repo, c.gh, p.number, split=True), find_claim(c.gh, p.number)))
         child = p.number
@@ -510,6 +518,12 @@ def close_parents(c: FinishContext) -> None:
         closed.append({"issue": parent.number, "state": state, "state_reason": state_reason})
     if closed:
         c.result["parents"] = closed
+    if (p := c.elsewhere) is not None and p.state == "OPEN":
+        c.result["parent_in_other_repo"] = {
+            "issue": p.ref,
+            "title": p.title,
+            "hint": f"once its sub-issues are all closed, close it from {p.repo}: caliper issue finish {p.number}",
+        }
 
 
 # Every branch, of this issue and of the parents it closes, and the close reason are checked
@@ -551,7 +565,7 @@ def removable_branches(repo: Repo, gh: GitHub, n: int, *, split: bool) -> list[t
 
 def reason_from(gh: GitHub, subs: list[Issue]) -> str:
     """A parent is completed when one of its sub-issues was, and not planned when all were dropped."""
-    return "completed" if any(gh.issue_state(s.number)[1] == "COMPLETED" for s in subs) else "not planned"
+    return "completed" if any(gh.issue_state(s.number, s.repo)[1] == "COMPLETED" for s in subs) else "not planned"
 
 
 def finish_claim(gh: GitHub, found: tuple[int, Claim] | None) -> None:

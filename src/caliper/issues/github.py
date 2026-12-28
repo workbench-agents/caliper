@@ -33,6 +33,16 @@ class Issue:
     number: int
     state: str  # OPEN or CLOSED
     title: str
+    repo: str | None = None  # <owner>/<repo> when it is another repo's, whose numbers say nothing here
+
+    @property
+    def ref(self) -> int | str:
+        """How a reply names it: its number, or <owner>/<repo>#<n> for another repo's."""
+        return self.number if self.repo is None else self.name
+
+    @property
+    def name(self) -> str:
+        return f"{self.repo or ''}#{self.number}"
 
 
 @dataclass(frozen=True)
@@ -106,12 +116,25 @@ query($owner: String!, $name: String!, $endCursor: String) {
 """
 
 
+def repo_of(url: str) -> str:
+    """The <owner>/<repo> of an issue's URL, https://<host>/<owner>/<repo>/issues/<n>."""
+    return "/".join(url.split("/")[3:5])
+
+
+def linked_issue(node: dict[str, Any], beside: str) -> Issue:
+    """An issue gh gives as linked to the one at the URL `beside`. gh names its repo in its URL alone."""
+    repo = repo_of(node["url"])
+    return Issue(node["number"], node["state"], node["title"], repo if repo != repo_of(beside) else None)
+
+
 class GitHub(BaseGitHub):
     def _json(self, *args: str) -> Any:
         return json.loads(self._gh(*args))
 
-    def issue_state(self, n: int) -> tuple[str, str]:
-        data = self._json("issue", "view", str(n), "--json", "state,stateReason")
+    def issue_state(self, n: int, repo: str | None = None) -> tuple[str, str]:
+        """The state of issue n, of this repo unless repo names another, and the reason it was closed for."""
+        where = ["--repo", repo] if repo is not None else []
+        data = self._json("issue", "view", str(n), *where, "--json", "state,stateReason")
         return data["state"], data.get("stateReason") or ""
 
     def open_prs_linked(self, n: int) -> list[int]:
@@ -238,12 +261,13 @@ class GitHub(BaseGitHub):
         )
 
     def _linked(self, n: int, kind: str) -> list[Issue]:
-        data = self._json("issue", "view", str(n), "--json", kind)[kind]
+        read = self._json("issue", "view", str(n), "--json", f"{kind},url")
+        data = read[kind]
         # gh reads one page; a longer list would be cut short without saying so.
         if data["totalCount"] > len(data["nodes"]):
             msg = f"issue #{n} has {data['totalCount']} {kind}, more than gh returned ({len(data['nodes'])})"
             raise RuntimeError(msg)
-        return [Issue(i["number"], i["state"], i["title"]) for i in data["nodes"]]
+        return [linked_issue(i, read["url"]) for i in data["nodes"]]
 
     def sub_issues(self, n: int) -> list[Issue]:
         return self._linked(n, "subIssues")
@@ -252,5 +276,5 @@ class GitHub(BaseGitHub):
         return self._linked(n, "blockedBy")
 
     def parent(self, n: int) -> Issue | None:
-        p = self._json("issue", "view", str(n), "--json", "parent")["parent"]
-        return Issue(p["number"], p["state"], p["title"]) if p else None
+        read = self._json("issue", "view", str(n), "--json", "parent,url")
+        return linked_issue(read["parent"], read["url"]) if read["parent"] else None
