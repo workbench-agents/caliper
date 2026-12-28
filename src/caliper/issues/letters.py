@@ -184,9 +184,12 @@ def read_closing(values: Any) -> Closing | None:
     if values is None:
         return None
     try:
-        return Closing(Outcome(values["outcome"]), values["to"])
+        outcome, to = Outcome(values["outcome"]), values["to"]
     except (KeyError, TypeError, ValueError) as e:
         raise UnreadableError from e
+    if not isinstance(to, str | None):
+        raise UnreadableError
+    return Closing(outcome, to)
 
 
 def parse(body: str) -> Letter | None:
@@ -200,9 +203,11 @@ def parse(body: str) -> Letter | None:
     if values.get("form") != FORM:
         raise UnreadableError
     session, sent, title = strings(values, "session", "sent", "title")
+    if not isinstance(moved_from := values.get("moved_from"), str | None):
+        raise UnreadableError
     return Letter(
         Sender(session, values.get("issue")), sent, title, text_of(first), tuple(read_answer(part) for part in rest),
-        read_closing(values.get("closed")), values.get("moved_from"),
+        read_closing(values.get("closed")), moved_from,
     )  # fmt: skip
 
 
@@ -357,8 +362,7 @@ def read(gh: GitHub, comment: int) -> tuple[Post, Letter]:
         raise RefusalError(
             ErrorCode.UNREADABLE_LETTER,
             f"{post.url} is a letter in a form this caliper does not read",
-            hint="a newer caliper wrote it, or its first line was edited: read it on GitHub, and answer it from a "
-            "repo that runs the newer one",
+            hint="a newer caliper wrote it, or the HTML comments in it were edited: read it on GitHub",
             field="letter",
         ) from e
     if letter is None:

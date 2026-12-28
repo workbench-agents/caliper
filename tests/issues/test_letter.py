@@ -31,6 +31,9 @@ class Hub:
     writes: list[str] = field(default_factory=list)
     lose: int = 0  # so many edits are written over by another agent's, made from an old copy
     fail_edit: bool = False
+    stale: int = 0  # so many reads after an edit still give the comment as it was
+    old: tuple[int, str] | None = None
+    before_edit: str | None = None  # the body another agent writes right before the next edit is read back
 
 
 class FakeLetters(GitHub):
@@ -65,6 +68,9 @@ class FakeLetters(GitHub):
     def post(self, comment: int) -> Post:
         for r, i, c, b, w in self.hub.comments:
             if (r, c) == (self.name, comment):
+                if self.hub.old and self.hub.stale:
+                    self.hub.stale -= 1
+                    return self._made(i, c, self.hub.old[1], w)
                 return self._made(i, c, b, w)
         raise RefusalError(letters.ErrorCode.NO_SUCH_LETTER, f"no comment {comment}")
 
@@ -77,6 +83,10 @@ class FakeLetters(GitHub):
         if self.hub.fail_edit:
             raise RuntimeError("boom")
         self.hub.writes.append(f"edit {comment}")
+        self.hub.old = comment, self.body(comment)
+        if self.hub.before_edit is not None:
+            self.set_body(comment, self.hub.before_edit)
+            return
         if self.hub.lose:
             self.hub.lose -= 1
             return
@@ -303,6 +313,10 @@ def test_a_reply_run_twice_is_written_once(desk: Desk) -> None:
     assert again["ok"]
     assert not again["changed"]
     assert len(again["answers"]) == 1
+    desk.now_in("s-2")
+    desk.run("reply", "1", stdin={"text": "Thanks."})
+    desk.now_in("s-1")
+    assert not desk.run("reply", "1", stdin={"text": "On it."})["changed"]
 
 
 def test_an_answer_another_edit_removed_is_written_again(desk: Desk) -> None:
@@ -319,6 +333,48 @@ def test_an_answer_that_keeps_being_removed_is_reported(desk: Desk) -> None:
     desk.gh.hub.lose = 99
 
     assert desk.run("reply", "1", stdin={"text": "On it."})["error"] == "answer_lost"
+
+
+def test_an_answer_read_back_too_early_is_not_written_twice(desk: Desk) -> None:
+    desk.send()
+    desk.gh.hub.stale = 1
+
+    assert desk.run("reply", "1", stdin={"text": "On it."})["ok"]
+    assert desk.run("list", "7")["letters"][0]["answers"][1:] == []
+
+
+def test_a_letter_another_agent_closed_meanwhile_is_not_reopened(desk: Desk) -> None:
+    desk.send()
+    desk.run("close", "1", "--as", "done", stdin={"text": "Back."})
+    closed = desk.gh.body()
+    desk.gh.set_body(1, closed.split("<!-- caliper answer")[0].replace('{"outcome": "done", "to": null}', "null"))
+    desk.gh.hub.before_edit = closed
+
+    result = desk.run("reply", "1", stdin={"text": "On it."})
+
+    assert result["error"] == "letter_closed"
+    assert desk.gh.body() == closed
+
+
+def test_a_letter_can_always_be_closed(desk: Desk) -> None:
+    room = 65536 - letter.TO_CLOSE - len(desk.send(text="x") and desk.gh.body())
+    desk.run("close", "1", "--as", "done", stdin={"text": "x"})
+    assert desk.send(text="a" * (room + 1))["ok"]
+
+    assert desk.run("reply", "2", stdin={"text": "x"})["error"] == "too_long"
+    assert desk.run("close", "2", "--as", "moved", "--to", "8", stdin={"text": "a" * 3000})["error"] == "too_long"
+    assert desk.gh.posts(8) == []
+    assert desk.run("close", "2", "--as", "not-acted-on", stdin={"text": "Too much to read."})["ok"]
+
+
+@pytest.mark.parametrize("argv", [["reply"], ["close", "--as", "done"]])
+def test_a_login_that_may_not_write_answers_nothing(desk: Desk, argv: list[str]) -> None:
+    desk.send(f"{THERE}#3")
+    desk.gh.hub.read_only.add(THERE)
+    desk.gh.of(THERE).__dict__.pop("about")
+    url = f"https://github.com/{THERE}/issues/3#issuecomment-1"
+
+    assert desk.run(argv[0], url, *argv[1:], stdin={"text": "x"})["error"] == "no_write_access"
 
 
 def test_what_people_wrote_into_the_letter_is_kept(desk: Desk) -> None:
@@ -390,7 +446,8 @@ def test_a_move_run_again_to_another_issue_is_refused(desk: Desk) -> None:
     argv = ("close", "1", "--as", "moved", "--to")
 
     assert not desk.run(*argv, "8", stdin={"text": "There."})["changed"]
-    assert desk.run(*argv, f"{THERE}#3", stdin={"text": "There."})["error"] == "letter_closed"
+    desk.gh.hub.issues[THERE][8] = Target(True, False)
+    assert desk.run(*argv, f"{THERE}#8", stdin={"text": "There."})["error"] == "letter_closed"
 
 
 def test_a_letter_on_a_closed_issue_can_be_answered_and_closed(desk: Desk) -> None:
@@ -549,8 +606,13 @@ def test_the_letters_a_session_sent_are_listed_with_what_is_new(desk: Desk) -> N
 
     first, again = desk.run("list", "--sent")["letters"], desk.run("list", "--sent")["letters"]
 
-    assert {f["issue"]: f["new_answers"] for f in first} == {f"{HERE}#7": 1, f"{THERE}#3": 0}
-    assert [f["new_answers"] for f in again] == [0, 0]
+    assert {f["issue"]: [a["new"] for a in f["answers"]] for f in first} == {
+        f"{HERE}#7": [False, True],
+        f"{THERE}#3": [],
+    }
+    assert not [a for f in again for a in f["answers"] if "new" in a]
+    desk.send()  # refused, and forgets nothing
+    assert not [a for f in desk.run("list", "--sent")["letters"] for a in f["answers"] if "new" in a]
 
 
 def test_a_sent_letter_that_was_deleted_is_named(desk: Desk) -> None:
@@ -632,7 +694,7 @@ def test_reply_edits_the_comment_of_the_repo_the_url_names(checkout: Path, monke
         {
             f"-X PATCH repos/{HERE}/issues/comments/1": "{}",
             f"repos/{HERE}/issues/comments/1": comment(body),
-            "repos/{owner}/{repo}": {"name": HERE, "push": True},
+            "repos/": {"name": HERE, "push": True},
         },
     )
 
@@ -644,7 +706,7 @@ def test_reply_edits_the_comment_of_the_repo_the_url_names(checkout: Path, monke
 
 @pytest.mark.parametrize(
     ("argv", "code"),
-    [(["list", "7"], "no_such_repo"), (["reply", "1"], "no_such_letter"), (["send", "o/r#7"], "no_such_repo")],
+    [(["list", "7"], "no_such_repo"), (["reply", "1"], "no_such_repo"), (["send", "o/r#7"], "no_such_repo")],
 )
 def test_what_github_does_not_have_is_named(
     checkout: Path, monkeypatch: pytest.MonkeyPatch, argv: list[str], code: str
