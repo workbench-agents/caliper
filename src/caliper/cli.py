@@ -50,6 +50,8 @@ COMMANDS = {
     ],
     "letter": [
         "send <issue>",
+        "reply <letter>",
+        "close <letter> --as done|moved|not-acted-on [--to <issue>]",
         "list <issue>",
         "list --sent",
     ],
