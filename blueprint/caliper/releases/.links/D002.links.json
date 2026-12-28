@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "d0cc06d3a7ba2c35",
   "anchors": [
     {
       "file": "src/caliper/files/workflows/release.yml",

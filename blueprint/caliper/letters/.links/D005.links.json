@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "aef4b9a67484d7af",
   "anchors": [
     {
       "file": "src/caliper/issues/letter.py",

@@ -1,0 +1,37 @@
+{
+  "state": "implemented",
+  "wording": "8201988f8cc12307",
+  "anchors": [
+    {
+      "file": "plugin/bin/caliper",
+      "start": 35,
+      "end": 52,
+      "name": "the pin's tag, or the branch release, run with uvx: the launcher runs a released caliper through uvx",
+      "fingerprint": "0219ee7ca9413cc6"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 31,
+      "end": 36,
+      "name": "the places of the shipped files: the files a repo must hold still come from caliper repo setup",
+      "fingerprint": "18b4a8df68c683ea"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 33,
+      "end": 39,
+      "name": "setup writes every shipped file: the files a repo must hold still come from caliper repo setup",
+      "fingerprint": "8a591d2b0c9a6aeb"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 60,
+      "end": 71,
+      "name": "the launcher runs the pinned release through uvx: the launcher runs a released caliper through uvx",
+      "fingerprint": "0c9c9c2076897a65"
+    }
+  ],
+  "references": {}
+}

@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "42e4f5bab6c275ba",
   "anchors": [
     {
       "file": "src/caliper/issues/planning.py",

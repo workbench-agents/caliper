@@ -1,0 +1,65 @@
+{
+  "state": "implemented",
+  "wording": "5a550aea56030ed5",
+  "anchors": [
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 3,
+      "end": 128,
+      "name": "the plugin's hooks on Claude Code's events: the plugin is how caliper reaches Claude Code",
+      "fingerprint": "adcb5cd6370a0b7f"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 93,
+      "end": 96,
+      "name": "gate goes to the gate piece: gate holds the Python checks",
+      "fingerprint": "78b441230420e674"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 100,
+      "end": 103,
+      "name": "issue, letter, project and phase go to issues: issues holds issues, branches, worktrees, claims, letters and the board",
+      "fingerprint": "38235b99be14e0fa"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 104,
+      "end": 108,
+      "name": "commit, pr and release go to releases: releases holds commit form and releases",
+      "fingerprint": "472a39047e4f8326"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 110,
+      "end": 111,
+      "name": "contract and repo go to core: core holds the settings, the files a repo holds and what the pieces share",
+      "fingerprint": "37e5b066469b790e"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 160,
+      "end": 174,
+      "name": "execute sends a noun and verb to its piece: the router stands beside the pieces",
+      "fingerprint": "701bf7ab8b98e81e"
+    },
+    {
+      "file": "src/caliper/core/reply.py",
+      "start": 1,
+      "end": 1,
+      "name": "core.reply: what every piece shares: core holds the settings, the files a repo holds and what the pieces share",
+      "fingerprint": "be552e5dfe8d61ac"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/test_cli.py",
+      "start": 51,
+      "end": 93,
+      "name": "a command goes to its piece: the router stands beside the pieces; a command goes to its piece: issues holds issues, branches, worktrees, claims, letters and the board; a command goes to its piece: releases holds commit form and releases; a command goes to its piece: gate holds the Python checks",
+      "fingerprint": "cbbbac0e81393470"
+    }
+  ],
+  "references": {}
+}

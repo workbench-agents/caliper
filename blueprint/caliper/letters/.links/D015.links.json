@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "ff542c3906978ad5",
   "anchors": [
     {
       "file": "src/caliper/issues/letters.py",
@@ -62,6 +62,6 @@
     }
   ],
   "references": {
-    "issues:D022": "D022.01"
+    "issues:D022": "6b256c852897bfeb"
   }
 }

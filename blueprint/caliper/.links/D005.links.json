@@ -1,0 +1,29 @@
+{
+  "state": "implemented",
+  "wording": "f1301a75c3364646",
+  "anchors": [
+    {
+      "file": "plugin/.claude-plugin/plugin.json",
+      "start": 1,
+      "end": 5,
+      "name": "the plugin's manifest: and a Claude Code plugin",
+      "fingerprint": "162980a93048c705"
+    },
+    {
+      "file": "pyproject.toml",
+      "start": 1,
+      "end": 2,
+      "name": "the package caliper: caliper is one Python package",
+      "fingerprint": "f6de0a2f0f9fea2f"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 33,
+      "end": 37,
+      "name": "the router imports the four pieces: with a folder per piece: core, issues, releases and gate",
+      "fingerprint": "8dc7acce1c51fbab"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

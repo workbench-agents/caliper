@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "7f47295f28809108",
   "anchors": [
     {
       "file": "src/caliper/releases/release.py",

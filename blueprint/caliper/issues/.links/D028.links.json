@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "d5002c8cc5682fbe",
   "anchors": [
     {
       "file": "src/caliper/issues/phase.py",

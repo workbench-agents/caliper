@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "51d6f64a248131bc",
   "anchors": [
     {
       "file": "src/caliper/files/githooks/pre-commit",

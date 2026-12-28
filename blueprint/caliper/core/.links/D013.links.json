@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "096e701a1e83f92a",
   "anchors": [
     {
       "file": "src/caliper/cli.py",
@@ -27,8 +27,8 @@
     },
     {
       "file": "tests/test_cli.py",
-      "start": 218,
-      "end": 227,
+      "start": 224,
+      "end": 233,
       "name": "test_a_crash_outside_the_pieces_is_answered_as_internal",
       "fingerprint": "1930078aefaa010d"
     }

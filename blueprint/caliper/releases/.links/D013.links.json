@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "917c788663abebcb",
   "anchors": [
     {
       "file": "src/caliper/cli.py",

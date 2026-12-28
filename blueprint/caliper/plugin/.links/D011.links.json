@@ -1,0 +1,44 @@
+{
+  "state": "implemented",
+  "wording": "16d92f92ef35fc3b",
+  "anchors": [
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 36,
+      "end": 44,
+      "name": "fail: only slot 1 speaks, ending Tell the user: it says the agent tells the user, and the other slots say nothing",
+      "fingerprint": "ee16d12b615d13c9"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 63,
+      "end": 64,
+      "name": "no pin the plugin can read fails: with no valid pin the first slot says the contracts were not loaded",
+      "fingerprint": "a90b4fdab59cd30f"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 76,
+      "end": 83,
+      "name": "the reason, with what caliper printed: when the pinned caliper cannot write them, it says so with caliper's reply",
+      "fingerprint": "a444f0fdb0695009"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 168,
+      "end": 176,
+      "name": "when caliper cannot write them the first slot says so: when the pinned caliper cannot write them, it says so with caliper's reply; when caliper cannot write them the first slot alone says so: it says the agent tells the user, and the other slots say nothing",
+      "fingerprint": "3cc8e2cfc45e6382"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 337,
+      "end": 340,
+      "name": "with no pin the first slot alone says so: with no valid pin the first slot says the contracts were not loaded",
+      "fingerprint": "4d8bcfbee1fdfc3b"
+    }
+  ],
+  "references": {}
+}

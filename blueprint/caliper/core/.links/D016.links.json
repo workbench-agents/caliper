@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "9ac66e0a72886bf8",
   "anchors": [
     {
       "file": "src/caliper/cli.py",
@@ -97,8 +97,8 @@
     },
     {
       "file": "tests/test_cli.py",
-      "start": 138,
-      "end": 147,
+      "start": 144,
+      "end": 153,
       "name": "a repo nested below the file is refused",
       "fingerprint": "3dbf398d3df379b7"
     }

@@ -1,0 +1,51 @@
+{
+  "state": "implemented",
+  "wording": "67852c44f2926f21",
+  "anchors": [
+    {
+      "file": "plugin/bin/caliper",
+      "start": 20,
+      "end": 52,
+      "name": "the pin, found from here up, run with uvx: launcher: run the pinned caliper",
+      "fingerprint": "acfabc6467304012"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 5,
+      "end": 15,
+      "name": "requirements.sh on SessionStart: launcher: check at session start what caliper needs",
+      "fingerprint": "779f92f9cadcdfe2"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 3,
+      "end": 3,
+      "name": "the skill caliper's description: skill-caliper: how to work in a repo that uses caliper",
+      "fingerprint": "3d54b7baeab9f9d4"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 3,
+      "end": 3,
+      "name": "the skill init's description: skill-init: how to set a repo up for caliper, with the user",
+      "fingerprint": "2cea12d654954ca7"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 60,
+      "end": 71,
+      "name": "the launcher runs the pinned release: launcher: run the pinned caliper",
+      "fingerprint": "0c9c9c2076897a65"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 214,
+      "end": 221,
+      "name": "the hook is registered on SessionStart: launcher: check at session start what caliper needs",
+      "fingerprint": "0b2fbd2db1ba7d9c"
+    }
+  ],
+  "references": {}
+}

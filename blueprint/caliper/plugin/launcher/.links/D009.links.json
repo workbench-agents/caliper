@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "0aa496e8ee93648a",
   "anchors": [
     {
       "file": "plugin/hooks/requirements.sh",

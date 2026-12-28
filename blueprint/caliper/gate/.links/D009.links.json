@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "75dd6b5ac5b25942",
   "anchors": [
     {
       "file": "src/caliper/files/githooks/pytest",

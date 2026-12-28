@@ -1,0 +1,72 @@
+{
+  "state": "implemented",
+  "wording": "a42c30784fea9ab5",
+  "anchors": [
+    {
+      "file": "plugin/bin/caliper",
+      "start": 52,
+      "end": 52,
+      "name": "the launcher runs caliper with uvx: run with uv",
+      "fingerprint": "ec1903f80a9d3af9"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 24,
+      "end": 27,
+      "name": "a system other than macOS or Linux is named to the user: Windows is not supported",
+      "fingerprint": "e7f9f6365ee8b357"
+    },
+    {
+      "file": "src/caliper/core/github.py",
+      "start": 84,
+      "end": 85,
+      "name": "every GitHub call goes through gh: a repo on GitHub, reached through git and gh",
+      "fingerprint": "b3c7f15635b018be"
+    },
+    {
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 21,
+      "end": 22,
+      "name": "the job tests runs on ubuntu-latest: CI runs on Linux",
+      "fingerprint": "bc199563a8073b72"
+    },
+    {
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 42,
+      "end": 43,
+      "name": "the job badges runs on ubuntu-latest: CI runs on Linux",
+      "fingerprint": "f945145e02d1bc6e"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 156,
+      "end": 163,
+      "name": "a claim refuses outside a Claude Code session: by an agent in Claude Code",
+      "fingerprint": "472b009998716dba"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 118,
+      "end": 126,
+      "name": "start and claim need a session: by an agent in Claude Code",
+      "fingerprint": "166cf58ed51ce42d"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 60,
+      "end": 71,
+      "name": "the launcher runs the pinned release through uvx: run with uv",
+      "fingerprint": "0c9c9c2076897a65"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 184,
+      "end": 188,
+      "name": "another system is named: Windows is not supported",
+      "fingerprint": "5470cfb9641ca3e3"
+    }
+  ],
+  "references": {}
+}

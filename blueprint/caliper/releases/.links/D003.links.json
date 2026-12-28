@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "69f45e98fda5d6b7",
   "anchors": [
     {
       "file": "src/caliper/files/githooks/commit-msg",

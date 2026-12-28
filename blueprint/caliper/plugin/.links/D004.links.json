@@ -1,0 +1,43 @@
+{
+  "state": "implemented",
+  "wording": "739674742bc511e5",
+  "anchors": [
+    {
+      "file": "plugin/bin/caliper",
+      "start": 18,
+      "end": 18,
+      "name": "the launcher sources lib/pin.sh: the launcher bin/caliper with its hooks and the shell they share in lib/",
+      "fingerprint": "bde677c68d81eb36"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 26,
+      "end": 28,
+      "name": "the contracts hook sources lib/: the launcher bin/caliper with its hooks and the shell they share in lib/",
+      "fingerprint": "bcedba2adc3d3d57"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 20,
+      "end": 21,
+      "name": "the requirements hook sources lib/: the launcher bin/caliper with its hooks and the shell they share in lib/",
+      "fingerprint": "c75888afbd8d87ea"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 1,
+      "end": 4,
+      "name": "the skill caliper: the skill caliper and the skill init",
+      "fingerprint": "1ef12cb77d860912"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 1,
+      "end": 4,
+      "name": "the skill init: the skill caliper and the skill init",
+      "fingerprint": "f14b6312e7a0f7c6"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

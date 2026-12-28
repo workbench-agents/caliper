@@ -1,0 +1,37 @@
+{
+  "state": "implemented",
+  "wording": "cff53cee504a24bc",
+  "anchors": [
+    {
+      "file": "plugin/bin/caliper",
+      "start": 1,
+      "end": 1,
+      "name": "the launcher's shebang: the launcher and the hook are POSIX sh",
+      "fingerprint": "a8076d3d28d21e02"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 1,
+      "end": 1,
+      "name": "the contracts hook's shebang: the launcher and the hook are POSIX sh",
+      "fingerprint": "a8076d3d28d21e02"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 1,
+      "end": 1,
+      "name": "the requirements hook's shebang: the launcher and the hook are POSIX sh",
+      "fingerprint": "a8076d3d28d21e02"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 97,
+      "end": 98,
+      "name": "the hook runs under sh with system tools only: the launcher and the hook are POSIX sh; the hook runs under sh with system tools only: they run with the system's tools, uv, git and gh, and never need Python to start",
+      "fingerprint": "bf534f1cdefb8321"
+    }
+  ],
+  "references": {}
+}

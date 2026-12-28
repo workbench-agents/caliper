@@ -1,0 +1,36 @@
+{
+  "state": "implemented",
+  "wording": "3258e2898b1cf9d0",
+  "anchors": [
+    {
+      "file": ".githooks/pytest",
+      "start": 31,
+      "end": 31,
+      "name": "no source file is left without a test",
+      "fingerprint": "b82e64523c8d6f4f"
+    },
+    {
+      "file": "pyproject.toml",
+      "start": 41,
+      "end": 41,
+      "name": "the tests cover the commands, refusals and cleanup included",
+      "fingerprint": "be8d2c545a5223df"
+    },
+    {
+      "file": "tests/support.py",
+      "start": 110,
+      "end": 110,
+      "name": "against a fake GitHub",
+      "fingerprint": "64bcfe4aea3a434f"
+    },
+    {
+      "file": "tests/support.py",
+      "start": 272,
+      "end": 272,
+      "name": "against a temporary git repo, through the command",
+      "fingerprint": "80adf35ab5bde76d"
+    }
+  ],
+  "proofs": [],
+  "references": {}
+}

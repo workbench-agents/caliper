@@ -1,0 +1,65 @@
+{
+  "state": "implemented",
+  "wording": "6ee95cfd0f9f8335",
+  "anchors": [
+    {
+      "file": "plugin/bin/caliper",
+      "start": 51,
+      "end": 58,
+      "name": "the launcher runs caliper and passes its reply on: it puts a caliper launcher on the agent's PATH",
+      "fingerprint": "ffaf122a9cf05004"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 5,
+      "end": 15,
+      "name": "requirements.sh on SessionStart: it checks at session start what caliper needs",
+      "fingerprint": "779f92f9cadcdfe2"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 24,
+      "end": 43,
+      "name": "the checks of the system, uv, git and gh: it checks at session start what caliper needs",
+      "fingerprint": "5777a372121d8720"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 1,
+      "end": 4,
+      "name": "the skill caliper: it carries two skills",
+      "fingerprint": "1ef12cb77d860912"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 1,
+      "end": 4,
+      "name": "the skill init: it carries two skills",
+      "fingerprint": "f14b6312e7a0f7c6"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 60,
+      "end": 71,
+      "name": "the launcher runs the pinned release with the arguments: it puts a caliper launcher on the agent's PATH",
+      "fingerprint": "0c9c9c2076897a65"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 107,
+      "end": 115,
+      "name": "a missing tool is named with its fix: it checks at session start what caliper needs",
+      "fingerprint": "15d02292638dfa28"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 214,
+      "end": 221,
+      "name": "the hook is registered on SessionStart: it checks at session start what caliper needs",
+      "fingerprint": "0b2fbd2db1ba7d9c"
+    }
+  ],
+  "references": {}
+}

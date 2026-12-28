@@ -1,0 +1,58 @@
+{
+  "state": "implemented",
+  "wording": "9f607f28b8a5e6f3",
+  "anchors": [
+    {
+      "file": "plugin/bin/caliper",
+      "start": 35,
+      "end": 52,
+      "name": "the launcher resolves the pin's tag and runs it with uvx: runs its pinned release through uvx",
+      "fingerprint": "0219ee7ca9413cc6"
+    },
+    {
+      "file": "src/caliper/core/github.py",
+      "start": 84,
+      "end": 89,
+      "name": "gh and its GraphQL calls: reads and writes git state and GitHub's issues, PRs, labels and Project through gh",
+      "fingerprint": "aa65a00e889a5535"
+    },
+    {
+      "file": "src/caliper/issues/claims.py",
+      "start": 123,
+      "end": 162,
+      "name": "the running sessions, from Claude Code's sessions folder: reads Claude Code's own session files to tell a claim's holder",
+      "fingerprint": "4fb0bac07578a064"
+    },
+    {
+      "file": "src/caliper/issues/claims.py",
+      "start": 165,
+      "end": 171,
+      "name": "a session's transcript, from Claude Code's projects folder: reads Claude Code's own session files to tell a claim's holder",
+      "fingerprint": "d64aee8e69b2610f"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_claims.py",
+      "start": 136,
+      "end": 141,
+      "name": "a holder running here is active: reads Claude Code's own session files to tell a claim's holder",
+      "fingerprint": "a96be23be8aab120"
+    },
+    {
+      "file": "tests/issues/test_claims.py",
+      "start": 144,
+      "end": 148,
+      "name": "a holder with a transcript is dormant: reads Claude Code's own session files to tell a claim's holder",
+      "fingerprint": "1a3faa26839e0220"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 60,
+      "end": 71,
+      "name": "the launcher runs the pinned release through uvx: runs its pinned release through uvx",
+      "fingerprint": "0c9c9c2076897a65"
+    }
+  ],
+  "references": {}
+}

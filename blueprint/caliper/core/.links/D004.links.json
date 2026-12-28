@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "86c3b30def05a457",
   "anchors": [
     {
       "file": "plugin/hooks/contracts.sh",
