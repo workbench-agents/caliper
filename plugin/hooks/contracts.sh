@@ -43,11 +43,12 @@ fail() {
   exit 0
 }
 
-# Every file the index names is there: a cache some cleaner went through is written again.
+# The index can be read, every file it names is there, and none is empty: a cache some cleaner went through, or a full
+# disk left empty, is written again. A file cut short but not empty is not noticed here; only the writer compares texts.
 complete() {
-  [ -f "$index" ] || return 1
+  [ -f "$index" ] && [ -r "$index" ] && [ -s "$index" ] || return 1
   missing=$(tr -d '\r' <"$index" | sed -n 's/^@[[:space:]]*//p' | sed 's/[[:space:]]*$//' |
-    while IFS= read -r path; do [ -f "$folder/$path" ] || echo "$path"; done)
+    while IFS= read -r path; do [ -f "$folder/$path" ] && [ -s "$folder/$path" ] || echo "$path"; done)
   [ -z "$missing" ]
 }
 
@@ -91,7 +92,7 @@ else
       fi
     fi
   fi
-  complete || fail "$(sed 1d "$failed") It is not tried again for $RETRY_MINUTES minutes from then; to try sooner, delete $failed and start a session."
+  complete || fail "$(sed 1d "$failed") It is not tried again for $RETRY_MINUTES minutes from then; to try sooner, delete $failed and $folder and start a session."
 fi
 
 body() {

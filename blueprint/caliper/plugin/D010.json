@@ -1,7 +1,7 @@
 {
   "id": "D010.01",
   "title": "The hooks read the pinned contracts from the user's cache",
-  "statement": "A version's contracts are in ~/.cache/caliper/contracts/caliper--v<version>/, or under XDG_CACHE_HOME when absolute. When a file of it is missing, the hook has the pinned caliper's contract write fill it, stopped after 45 of the hook's 60 seconds. Delegated (U4).",
+  "statement": "A version's contracts are in ~/.cache/caliper/contracts/caliper--v<version>/, or under XDG_CACHE_HOME when absolute. When a file of it is missing or empty, the hook has the pinned caliper's contract write fill it, stopped after 45 of the hook's 60 seconds. Delegated (U4).",
   "why": "Every session and subagent reads files, with no Python to start and no network after a version's first use, as pre-commit does (#140). A hook Claude Code stops at 60 seconds says nothing, so it gives up before that (#144).",
   "of": "D008"
 }
