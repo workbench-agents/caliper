@@ -130,7 +130,7 @@ ISO = "%Y-%m-%dT%H:%M:%SZ"
 
 
 def failure(e: BaseException, cwd: Path) -> dict[str, Any]:
-    """The reply for what stopped a command of this piece: a refusal, gh or git failing, an interrupt or a crash."""
+    """The reply for what stopped a command that asks GitHub: a refusal, gh or git failing, an interrupt or a crash."""
     match e:
         case RefusalError():
             return e.envelope()
