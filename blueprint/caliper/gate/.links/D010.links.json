@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "7d22a265e7fff959",
   "anchors": [
     {
       "file": "src/caliper/files/githooks/isolate.sh",

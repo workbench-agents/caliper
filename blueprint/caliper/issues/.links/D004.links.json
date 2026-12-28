@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "d4afdea379bf85d7",
   "anchors": [
     {
       "file": "src/caliper/files/workflows/issue-link.yml",

@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "7e2500358c18cbd0",
   "anchors": [
     {
       "file": "src/caliper/cli.py",
@@ -20,22 +20,22 @@
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 118,
-      "end": 124,
+      "start": 124,
+      "end": 130,
       "name": "a command runs from any folder of the repo",
       "fingerprint": "fde58d3fbca21282"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 127,
-      "end": 135,
+      "start": 133,
+      "end": 141,
       "name": "no .workbench.toml: no_repo",
       "fingerprint": "cb55b49dbe69422a"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 138,
-      "end": 148,
+      "start": 144,
+      "end": 154,
       "name": "a git repo inside: nested_repo",
       "fingerprint": "cd8c1e60ac47e420"
     }

@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "619e3294794de1a9",
   "anchors": [
     {
       "file": "src/caliper/cli.py",
@@ -20,22 +20,22 @@
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 166,
-      "end": 176,
+      "start": 172,
+      "end": 182,
       "name": "test_another_version_is_refused_with_how_to_install_the_pinned_one",
       "fingerprint": "a264f4eb3ee211c1"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 179,
-      "end": 184,
+      "start": 185,
+      "end": 190,
       "name": "test_repo_setup_runs_whatever_the_pin",
       "fingerprint": "f24c9aecc56c7ecc"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 187,
-      "end": 192,
+      "start": 193,
+      "end": 198,
       "name": "test_repo_check_runs_only_as_the_pinned_version",
       "fingerprint": "fbb9e84d421cc6ac"
     }

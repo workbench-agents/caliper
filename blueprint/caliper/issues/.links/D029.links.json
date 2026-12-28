@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "839e74d335ec0109",
   "anchors": [
     {
       "file": "src/caliper/issues/place.py",

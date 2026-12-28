@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "9ceaeff02a161950",
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",

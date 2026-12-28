@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "983f7da4b0774e92",
   "anchors": [
     {
       "file": "src/caliper/cli.py",
@@ -34,8 +34,8 @@
     },
     {
       "file": "tests/test_cli.py",
-      "start": 91,
-      "end": 113,
+      "start": 96,
+      "end": 118,
       "name": "test_other_arguments_are_refused_with_the_list",
       "fingerprint": "074f7666de6f2281"
     }

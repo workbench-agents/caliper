@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "1dd6d13c5da61ebb",
   "anchors": [
     {
       "file": "src/caliper/core/setup.py",

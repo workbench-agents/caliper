@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "revision": 1,
+  "wording": "ef6b79e78ab97306",
   "anchors": [
     {
       "file": "src/caliper/core/github.py",
@@ -69,6 +69,6 @@
     }
   ],
   "references": {
-    "issues:D018": "D018.01"
+    "issues:D018": "826fe68d0fff8864"
   }
 }
