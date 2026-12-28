@@ -108,7 +108,7 @@ def with_pin(text: str, version: str) -> str:
     header, found = settings.find_pin(text)
     if header:
         if found:
-            new = f'{text[: found.start(1)]}"{version}"{text[found.end(1) :]}'
+            new = f"{text[: found.start(1)]}{version}{text[found.end(1) :]}"
         else:
             new = f"{text[: header.end()]}{end}{line}{text[header.end() :]}"
     else:
