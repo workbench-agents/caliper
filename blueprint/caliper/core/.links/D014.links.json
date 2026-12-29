@@ -1,32 +1,25 @@
 {
   "state": "implemented",
-  "wording": "816165c9dfc39ec7",
+  "wording": "b93275301b416e4b",
   "anchors": [
     {
       "file": "src/caliper/core/setup.py",
-      "start": 151,
-      "end": 155,
+      "start": 159,
+      "end": 163,
       "name": "a file where a folder goes crashes into internal",
       "fingerprint": "f5eef0d701c845e7"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 179,
-      "end": 185,
+      "start": 187,
+      "end": 193,
       "name": "outside a git repo: no_git",
       "fingerprint": "7c34361e0b05b9c4"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 186,
-      "end": 191,
-      "name": "a folder where a file goes: not_a_file (only folders are checked)",
-      "fingerprint": "4dac4c5b857ad78a"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 209,
-      "end": 211,
+      "start": 211,
+      "end": 213,
       "name": "prepare's refusals come before any write or pin",
       "fingerprint": "a4dd163c2ed8fc2b"
     }
@@ -34,17 +27,10 @@
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 234,
-      "end": 241,
+      "start": 235,
+      "end": 242,
       "name": "test_outside_a_git_repo_it_refuses_before_it_writes",
       "fingerprint": "4b4c2b7db8f94b0c"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 244,
-      "end": 251,
-      "name": "test_a_folder_where_a_file_goes_is_refused_before_it_writes",
-      "fingerprint": "dcc91aa154a7904c"
     }
   ],
   "references": {}

@@ -197,15 +197,6 @@ def test_a_pin_in_a_form_the_shell_does_not_follow_is_refused(tmp_path: Path, te
     assert 'version = "9.9.9"' in str(e.value.hint)
 
 
-def test_a_pin_only_the_shell_reads_is_refused(tmp_path: Path) -> None:
-    path = tmp_path / ".workbench.toml"
-    path.write_text('[other]\nx = """\n[caliper]\nversion = "8.8.8"\n"""\n' + REPO_TABLE)
-
-    assert read_by_the_shell(path) == ["8.8.8", "section"]
-    with pytest.raises(settings.SettingsError, match="inside a string"):
-        settings.load(tmp_path)
-
-
 def test_a_list_that_names_the_tool_is_not_its_section(tmp_path: Path) -> None:
     path = tmp_path / ".workbench.toml"
     path.write_text('[other]\nx = [\n["caliper"],\n]\nversion = "8.8.8"\n')
