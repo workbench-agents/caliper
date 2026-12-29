@@ -11,18 +11,21 @@ from typing import Any
 
 import pytest
 
+from caliper import cli
 from caliper.core import contract
+from tests.support import write_settings
 
 PLUGIN = Path(__file__).parents[3] / "plugin"
 HOOK = PLUGIN / "hooks" / "contracts.sh"
 
-# Prints the contracts as this version ships them, as `caliper contract part` does in a repo that pins it.
+# This version of caliper, as uvx runs it, with a warning of uv's on standard error.
 CALIPER = f"""#!{sys.executable}
-import json, os, sys
-from caliper.core import contract
+import os, sys
+from caliper import cli
 with open(os.environ["LOG"], "a") as log:
     print(os.getcwd(), *sys.argv[1:], file=log)
-print(json.dumps(contract.execute(sys.argv[2:], "1.2.3"), indent=2))
+print('warning: a "quoted" \\\\ path', file=sys.stderr, flush=True)
+sys.exit(cli.main())
 """
 
 
@@ -75,9 +78,12 @@ def test_outside_a_repo_that_uses_caliper_it_says_nothing(tmp_path: Path) -> Non
 @pytest.mark.parametrize("event", ["SessionStart", "SubagentStart"])
 def test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo(repo: Path, tools: Path, event: str) -> None:
     env = caliper(tools)
+    write_settings(repo)
+    with (repo / ".workbench.toml").open("a") as file:
+        file.write(f'[caliper]\nversion = "{cli.version()}"\n')
     for number in range(1, contract.PARTS + 1):
         reply = run(repo, event, number, env)
-        text = contract.execute(["part", str(number)], "1.2.3")["text"]
+        text = contract.execute(["part", str(number)], cli.version())["text"]
         assert reply == ({"hookSpecificOutput": {"hookEventName": event, "additionalContext": text}} if text else None)
     calls = (tools / "log").read_text().splitlines()
     assert calls == [f"{repo.resolve()} contract part {k}" for k in range(1, contract.PARTS + 1)]
@@ -102,17 +108,17 @@ def test_the_hook_is_executable() -> None:
         ("""echo '{"ok": false, "error": "usage", "message": "no\\tpart"}'; exit 1""", '"error": "usage"'),
         ("printf 'bad \\377 byte'", "It printed: bad  byte."),
         ("exit 3", "It printed: nothing."),
+        ("""echo '{"ok": true, "text": "on one line"}'""", '"ok": true'),
     ],
 )
-def test_when_caliper_does_not_print_them_the_first_part_alone_says_why(
-    repo: Path, tools: Path, script: str, told: str
-) -> None:
+def test_a_part_caliper_does_not_print_is_told_with_the_reason(repo: Path, tools: Path, script: str, told: str) -> None:
     env = caliper(tools, f"#!/bin/sh\n{script}\n")
-    text = context(run(repo, "SubagentStart", env=env))
-    assert "were not loaded into this session: caliper 1.2.3 did not print them." in text
-    assert told in text
-    assert text.endswith("Tell the user.")
-    assert run(repo, part=2, env=env) is None
+    for part in (1, 3):
+        text = context(run(repo, "SubagentStart", part, env))
+        assert text.startswith(f"Part {part} of caliper's contracts")
+        assert "was not loaded into this session: caliper 1.2.3 did not print it." in text
+        assert told in text
+        assert text.endswith("Tell the user.")
 
 
 def test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up(

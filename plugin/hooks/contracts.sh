@@ -5,8 +5,8 @@
 #
 # Claude Code cuts one hook's text at about 10,000 characters, so the contracts go out in parts, a hook for each. The
 # pinned caliper prints them (`caliper contract part`), so they always match the pin; uv keeps a version it has fetched,
-# and only the first run of one takes the network. When they cannot be loaded, the hook of the first part says so. In a
-# repo that does not use caliper, it prints nothing.
+# and only the first run of one takes the network. A part that cannot be loaded is told to the
+# session by its own hook. In a repo that does not use caliper, it prints nothing.
 export LC_ALL=C
 SECONDS_TO_ANSWER=45  # less than the 60 hooks.json gives the hook, after which Claude Code stops it and says nothing
 
@@ -25,24 +25,24 @@ say() {
   exit 0
 }
 
-# Says in the first part's place that the contracts were not loaded, and why. Only ASCII is kept: a tool's output may
-# not be UTF-8, or may be cut inside a character.
+# Says that this part of the contracts was not loaded, and why. Only ASCII is kept: a tool's output may not be UTF-8, or
+# may be cut inside a character.
 fail() {
-  [ "$part" = 1 ] || exit 0
-  say "$(printf '%s' "caliper's contracts, the rules of this repo's tooling, were not loaded into this session: $1 Tell the user." |
+  say "$(printf '%s' "Part $part of caliper's contracts, the rules of this repo's tooling, was not loaded into this session: $1 Tell the user." |
     tr -d '\000-\010\013-\037\200-\377' | awk -v RS='\001' '{
       gsub(/\\/, "\\\\"); gsub(/"/, "\\\""); gsub(/\t/, "\\t"); gsub(/\n/, "\\n"); print
     }')"
 }
 
 pin=$(pin_of caliper <"$root/$SETTINGS")
+[ -n "$pin" ] || [ "$part" = 1 ] || exit 0  # the same for every part, so it is told once
 [ -n "$pin" ] || fail "$SETTINGS pins no version of caliper that the plugin can read; caliper repo setup writes the pin."
 reply=$(cd "$root" && bounded "$SECONDS_TO_ANSWER" "${CALIPER:-$here/../bin/caliper}" contract part "$part" 2>&1)
 status=$?
 # caliper's reply is JSON with a field on each line, so the text is taken as it is, escaped.
 text=$(printf '%s\n' "$reply" | sed -n 's/^  "text": "\(.*\)",\{0,1\}$/\1/p')
 [ -z "$text" ] || say "$text"
-case $reply in *'"ok": true'*) exit 0 ;; esac  # there are fewer parts than hooks
-did="did not print them"
+case $reply in *'"text": ""'*) exit 0 ;; esac  # there are fewer parts than hooks
+did="did not print it"
 [ "$status" = 124 ] && did="$did within $SECONDS_TO_ANSWER seconds and was stopped, as on a network that hangs"
-fail "caliper $pin $did. It printed: $(printf '%s' "${reply:-nothing}" | head -c 3000). A new session tries again. When the error is usage, that version is too old for this plugin: the repo has to move to a newer one."
+fail "caliper $pin $did. It printed: $(printf '%s' "${reply:-nothing}" | head -c 1000). A new session tries again. When the error is usage, that version is too old for this plugin: the repo has to move to a newer one."
