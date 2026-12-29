@@ -599,7 +599,6 @@ VERSION_TABLE = '{ file = "plugin/v.json", key = "version" }'
 @pytest.mark.parametrize(
     ("table", "field"),
     [
-        ("", "caliper.release"),
         (f'name = "x"\npaths = ["plugin"]\nversion = {VERSION_TABLE}\ntag = "v"\n', "caliper.release.tag"),
         (f'paths = ["plugin"]\nversion = {VERSION_TABLE}\n', "caliper.release.name"),
         (f'name = "a b"\npaths = ["plugin"]\nversion = {VERSION_TABLE}\n', "caliper.release.name"),
@@ -638,7 +637,7 @@ VERSION_TABLE = '{ file = "plugin/v.json", key = "version" }'
     ],
 )
 def test_a_bad_release_table_is_refused_naming_its_key(world, table, field):
-    write_settings(world.repo, f"[caliper.release]\n{table}" if table else "")
+    write_settings(world.repo, f"[caliper.release]\n{table}")
     world.commit("feat: one", "plugin/x.py")
 
     reply = world.check("feat: one")
@@ -646,6 +645,24 @@ def test_a_bad_release_table_is_refused_naming_its_key(world, table, field):
     assert reply["error"] == "bad_settings"
     assert reply["field"] == field
     assert reply["hint"]
+
+
+def test_an_empty_release_table_is_refused_and_not_read_as_no_releases(world):
+    write_settings(world.repo, "[caliper.release]\n")
+
+    assert world.check("feat: one")["error"] == "bad_settings"
+
+
+@pytest.mark.parametrize("title", ["feat: one", "fix(cli)!: two", "chore: bump the version"])
+def test_in_a_repo_that_releases_nothing_the_title_alone_is_judged(released_world, title):
+    write_settings(released_world.repo, "")
+    released_world.set_version("chore: a version of the repo's own", "0.2.0")
+
+    reply = released_world.check(title)
+
+    assert reply["ok"] is True, reply
+    assert reply["version"] is None
+    assert released_world.check("Free text")["error"] == "not_conventional"
 
 
 def test_the_paths_decide_what_a_feat_must_change(world):

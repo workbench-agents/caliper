@@ -4,17 +4,17 @@
   "anchors": [
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 82,
-      "end": 96,
-      "name": "ReleaseSettings: name, paths, version",
+      "start": 84,
+      "end": 98,
+      "name": "ReleaseSettings: [caliper.release] names the name, the paths, and the version's file and key",
       "fingerprint": "77c34638b7099eb8"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 118,
-      "end": 153,
-      "name": "parse_release and load_release read [caliper.release]",
-      "fingerprint": "52a02411d5f29778"
+      "start": 120,
+      "end": 156,
+      "name": "parse_release and release_in: [caliper.release] names the name, the paths, and the version's file and key",
+      "fingerprint": "d6ef2d9aaa3ec1a1"
     }
   ],
   "proofs": [
@@ -22,28 +22,28 @@
       "file": "tests/releases/test_commits.py",
       "start": 579,
       "end": 585,
-      "name": "test_the_example_files_release_table_is_valid",
+      "name": "the example's table is valid: [caliper.release] names the name, the paths, and the version's file and key",
       "fingerprint": "0faa0fe677eed29b"
     },
     {
       "file": "tests/releases/test_commits.py",
       "start": 599,
-      "end": 648,
-      "name": "test_a_bad_release_table_is_refused_naming_its_key",
-      "fingerprint": "3d4b81b75cad6bbf"
+      "end": 647,
+      "name": "a bad [caliper.release] is refused naming its key: [caliper.release] names the name, the paths, and the version's file and key",
+      "fingerprint": "3500b53d62ef1a06"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 651,
-      "end": 657,
-      "name": "test_the_paths_decide_what_a_feat_must_change",
+      "start": 668,
+      "end": 674,
+      "name": "the paths decide what a feat must change: [caliper.release] names the name, the paths, and the version's file and key",
       "fingerprint": "9150e7098a753ec7"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1303,
-      "end": 1314,
-      "name": "test_publish_reads_a_toml_version_and_tags_with_the_name",
+      "start": 1325,
+      "end": 1336,
+      "name": "a toml version, tagged with the name: nothing about one repo is in the code",
       "fingerprint": "fce5ab3a1261d794"
     }
   ],

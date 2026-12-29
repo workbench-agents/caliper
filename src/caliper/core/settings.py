@@ -13,8 +13,8 @@ needs settings of its own, which that piece checks. The core finds the file, rea
     owner = "octocat"      # the account, a user or an organization, the GitHub Project belongs to
     project = 3            # the number of that Project
 
-The table of a piece is handed over as it is read, and the piece checks it (`[caliper.release]`: commits.py). caliper's
-.workbench.example.toml (EXAMPLE) lists every table and key.
+The table of a piece is handed over as it is read, and the piece checks it, and says what a repo without it gets
+(`[caliper.release]`: commits.py). caliper's .workbench.example.toml (EXAMPLE) lists every table and key.
 """
 
 import re
@@ -66,15 +66,6 @@ class Settings:
     repo: RepoSettings
     pin: str | None = None  # `[caliper] version`: the release of caliper the repo runs on, when it pins one
     tables: dict[str, dict[str, Any]] = field(default_factory=dict)  # the pieces' tables, unchecked
-
-    def table(self, name: str) -> dict[str, Any]:
-        if name not in self.tables:
-            raise SettingsError(
-                message=f"{FILE} has no [{SECTION}.{name}] table.",
-                hint=f"Add [{SECTION}.{name}]; {EXAMPLE} shows its keys.",
-                field=f"{SECTION}.{name}",
-            )
-        return self.tables[name]
 
 
 def check_keys(table: str, values: dict[str, Any], known: set[str]) -> None:

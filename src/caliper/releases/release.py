@@ -22,6 +22,8 @@ is refused, and the PR titles on main since the previous tag grouped by type (E7
 release is created with. The workflow then creates it: while the version's major is 0, a pre-release that
 is not Latest. Running it again for one version is harmless, and after a refusal it releases.
 
+In a repo without `[caliper.release]`, which releases nothing, the first refuses and `publish` finds nothing changed.
+
 Prints one JSON object: {"ok": true, ...} or {"ok": false, "error", "message", "hint"}.
 """
 
@@ -88,6 +90,7 @@ class ErrorCode(StrEnum):
     COMMAND_FAILED = "command_failed"
     NO_UPGRADING = "no_upgrading"
     BAD_UPGRADING = "bad_upgrading"
+    NO_RELEASES = "no_releases"
 
 
 class Level(StrEnum):
@@ -706,7 +709,14 @@ def prepare(cwd: Path, gh: GitHub | None, chosen: Level | None, upgrading_file: 
     starter = worktrees.Repo.at(cwd)
     repo = Repo(starter.main_dir)
     loaded = settings.load(cwd)
-    release = commits.parse_release(loaded.table(commits.TABLE))
+    release = commits.release_in(loaded)
+    if release is None:
+        raise RefusalError(
+            ErrorCode.NO_RELEASES,
+            f"This repo releases nothing: {settings.FILE} has no [{commits.PATH}].",
+            f"Tell the user. To start releasing, add [{commits.PATH}] in a PR of its own; {settings.EXAMPLE} shows "
+            "its keys.",
+        )
     gh = gh or GitHub(starter.main_dir, loaded.repo)
     repo.git("fetch", "--quiet", "--tags", "origin")  # main and the tags as they are on GitHub now
     main = repo.git("rev-parse", "--verify", f"{MAIN}^{{commit}}").strip()
@@ -749,7 +759,9 @@ def dispatch(argv: list[str], cwd: Path, gh: GitHub | None) -> dict[str, Any]:
             SHA.fullmatch(before) or NO_COMMIT.fullmatch(before)
         ):
             loaded = settings.load(cwd)
-            release = commits.parse_release(loaded.table(commits.TABLE))
+            release = commits.release_in(loaded)
+            if release is None:  # the job runs in every repo, also in one that releases nothing
+                return {"version": None, "changed": False}
             return publish(Repo(cwd), release, commit, before, gh or GitHub(cwd, loaded.repo))
         case _:
             raise RefusalError(ErrorCode.USAGE, "Unknown arguments.", USAGE)

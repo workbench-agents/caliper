@@ -1,0 +1,7 @@
+{
+  "id": "D015",
+  "title": "A repo that releases nothing leaves [caliper.release] out",
+  "statement": "With no [caliper.release] a repo releases nothing: caliper pr check judges the title's form alone, prepare refuses with no_releases, and publish finds nothing changed, so the job release passes. An empty table is refused as before. Delegated (U4).",
+  "why": "Such a repo had to name a version file and paths it does not have, or commit-format refused every PR (#281). Leaving the table out needs no new key, and a misspelled table inside [caliper] is refused already.",
+  "of": "D002"
+}

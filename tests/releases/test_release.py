@@ -555,6 +555,17 @@ def test_publish_runs_as_the_workflow_runs_it(world, monkeypatch):
     assert not log.exists()  # a release with no breaking change asks GitHub nothing
 
 
+def test_in_a_repo_that_releases_nothing_the_workflows_publish_passes_and_does_nothing(world):
+    before = world.land("feat: a feature (#1)")
+    commit = world.land("chore: a version of the repo's own (#2)", version="0.2.0")
+    checkout = world.checkout()
+    write_settings(checkout, "")
+
+    assert world.publish(commit, before, checkout) == {"ok": True, "version": None, "changed": False}
+    assert world.tags() == []
+    assert world.ref("refs/heads/release") is None
+
+
 def test_publish_refuses_a_bad_settings_file(tmp_path: Path) -> None:
     (tmp_path / ".workbench.toml").write_text("[caliper.repo]\nproject = 7\n")
 
@@ -619,6 +630,17 @@ def user_checkout(world: World) -> Path:
 
 def prepare(world: World, hub: FakeHub, *argv: str) -> dict:
     return execute(list(argv), user_checkout(world), hub)
+
+
+def test_in_a_repo_that_releases_nothing_prepare_refuses_and_files_nothing(world, hub):
+    write_settings(user_checkout(world), "")
+
+    reply = prepare(world, hub)
+
+    assert reply["error"] == "no_releases"
+    assert "[caliper.release]" in reply["hint"]
+    assert ".workbench.example.toml" in reply["hint"]
+    assert hub.calls == []
 
 
 def released(world: World, version: str, n: int = 50) -> str:
