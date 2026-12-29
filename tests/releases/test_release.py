@@ -12,7 +12,7 @@ import pytest
 from caliper.releases import release
 from caliper.issues import worktrees
 from caliper.issues.github import Issue
-from caliper.releases.release import TESTS_LIMIT, TESTS_POLL, CommandFailedError, WorkflowRun, execute, release_notes
+from caliper.releases.release import CommandFailedError, execute, release_notes
 from tests.support import FILES, MANIFEST, FakeGitHub, FakePR, copy_repos, write_settings
 
 REPO = Path(__file__).parents[2]
@@ -26,35 +26,14 @@ def git(cwd: Path, *args: str) -> str:
     return subprocess.run(["git", *args], cwd=cwd, check=True, capture_output=True, text=True).stdout.strip()
 
 
-def a_run(status: str = "completed", conclusion: str = "success", run_id: int = 7) -> WorkflowRun:
-    return WorkflowRun(run_id, status, conclusion, f"https://github.com/o/r/actions/runs/{run_id}")
-
-
 @dataclass
-class FakeRuns(release.GitHub):
-    """The runs of the tests as GitHub reports them: each look takes the next answer, and the last one stays."""
+class FakeMerges(release.GitHub):
+    """The merged PRs, as GitHub gives them."""
 
-    answers: list[list[WorkflowRun]] = field(default_factory=lambda: [[a_run()]])
-    looks: list[str] = field(default_factory=list)
     merged: dict[str, release.MergedPR] = field(default_factory=dict)  # by the commit its merge made
 
     def merged_pr(self, sha: str) -> release.MergedPR | None:
         return self.merged.get(sha)
-
-    def tests_runs(self, sha: str) -> list[WorkflowRun]:
-        self.looks.append(sha)
-        return self.answers.pop(0) if len(self.answers) > 1 else self.answers[0]
-
-
-@dataclass
-class FakeClock(release.Clock):
-    t: float = 0
-
-    def now(self) -> float:
-        return self.t
-
-    def sleep(self, seconds: float) -> None:
-        self.t += seconds
 
 
 @dataclass
@@ -63,8 +42,7 @@ class World:
     origin: Path  # GitHub
     dev: Path  # where PRs are squash-merged into main: a worktree of origin, so a commit here is on its main
     runs: int = 0
-    tests: FakeRuns = field(default_factory=FakeRuns)
-    clock: FakeClock = field(default_factory=FakeClock)
+    gh: FakeMerges = field(default_factory=FakeMerges)
 
     def land(
         self, title: str, version: str | None = None, description: str = "the plugin", path: str = "work.txt"
@@ -93,8 +71,8 @@ class World:
         return clone
 
     def publish(self, commit: str, before: str, checkout: Path | None = None) -> dict:
-        """`checkout` is one made earlier, so origin can have changed since, as while a run waits for the tests."""
-        return execute(["publish", commit, "--before", before], checkout or self.checkout(), self.tests, self.clock)
+        """`checkout` is one made earlier, so origin can have changed since."""
+        return execute(["publish", commit, "--before", before], checkout or self.checkout(), self.gh)
 
     def tag_off_main(self, tag: str) -> str:
         """A tag on a commit no branch has, so that only a fetch of every tag brings it."""
@@ -171,9 +149,7 @@ def test_the_next_release_lists_the_titles_since_the_previous_tag_and_fast_forwa
     world.land("docs: say how to install (#5)")
     before = world.land("feat(cli)!: drop the old reply field (#6)")
     bump = world.land("chore(release): 0.3.0 (#7)", version="0.3.0")
-    world.tests.merged[bump] = release.MergedPR(
-        7, "Closes #6.\r\n\r\n## Upgrading\r\n\r\nRead `new`.\r\n\r\n## feat\r\n"
-    )
+    world.gh.merged[bump] = release.MergedPR(7, "Closes #6.\r\n\r\n## Upgrading\r\n\r\nRead `new`.\r\n\r\n## feat\r\n")
 
     reply = world.publish(bump, before)
 
@@ -208,7 +184,7 @@ def test_a_breaking_release_that_does_not_say_how_to_upgrade_is_not_published_un
     before = world.land("feat(cli)!: drop the old reply field (#6)")
     bump = world.land("chore(release): 0.3.0 (#7)", version="0.3.0")
     if body is not None:
-        world.tests.merged[bump] = release.MergedPR(7, body)
+        world.gh.merged[bump] = release.MergedPR(7, body)
 
     refused = world.publish(bump, before)
 
@@ -218,7 +194,7 @@ def test_a_breaking_release_that_does_not_say_how_to_upgrade_is_not_published_un
     assert world.tags() == ["blueprint--v0.2.0"]
     assert world.ref("refs/heads/release") != bump
 
-    world.tests.merged[bump] = release.MergedPR(7, "## Upgrading\n\nRead `new`.")
+    world.gh.merged[bump] = release.MergedPR(7, "## Upgrading\n\nRead `new`.")
     reply = world.publish(bump, before)
 
     assert reply["tag_action"] == "created", reply
@@ -230,10 +206,10 @@ def test_a_release_without_a_breaking_change_does_not_look_for_its_pr(world, mon
     assert world.publish(first, ZERO)["ok"]
     second = world.land("chore(release): 0.2.1 (#5)", version="0.2.1")
 
-    def not_allowed(self: FakeRuns, sha: str) -> None:
+    def not_allowed(self: FakeMerges, sha: str) -> None:
         raise CommandFailedError(["gh", "api"], "HTTP 403")  # a workflow of the repo's own, without the permission
 
-    monkeypatch.setattr(FakeRuns, "merged_pr", not_allowed)
+    monkeypatch.setattr(FakeMerges, "merged_pr", not_allowed)
 
     assert world.publish(second, first)["tag_action"] == "created"
 
@@ -314,98 +290,6 @@ def test_a_manifest_change_that_keeps_the_version_releases_nothing(world):
     assert reply == {"ok": True, "version": "0.2.0", "changed": False}
     assert world.tags() == []
     assert world.ref("refs/heads/release") is None
-    assert world.tests.looks == []  # nothing to release, so no wait for the tests
-
-
-def test_a_release_waits_for_the_tests_of_its_commit(world):
-    before = world.land("feat: a feature (#1)")
-    bump = world.land("chore(release): 0.2.0 (#2)", version="0.2.0")
-    world.tests.answers = [[], [a_run("queued", "")], [a_run("in_progress", "")], [a_run()]]
-
-    reply = world.publish(bump, before)
-
-    assert reply["ok"] is True, reply
-    assert world.tests.looks == [bump] * 4
-    assert world.clock.t == 3 * TESTS_POLL
-    assert reply["tests_run"] == "https://github.com/o/r/actions/runs/7"
-    assert world.ref("refs/tags/blueprint--v0.2.0") == bump
-
-
-@pytest.mark.parametrize("conclusion", ["failure", "cancelled", "timed_out", "skipped", "startup_failure"])
-def test_tests_that_did_not_pass_stop_the_release_before_anything_is_written(world, conclusion):
-    before = world.land("feat: a feature (#1)")
-    bump = world.land("chore(release): 0.2.0 (#2)", version="0.2.0")
-    world.tests.answers = [[a_run("in_progress", "")], [a_run("completed", conclusion)]]
-
-    reply = world.publish(bump, before)
-
-    assert reply["ok"] is False
-    assert reply["error"] == "tests_failed"
-    assert f"`{conclusion}`" in reply["message"]
-    assert "actions/runs/7" in reply["message"]
-    assert "`gh run rerun 7`" in reply["hint"]
-    assert "rerun this run of the Release workflow" in reply["hint"]
-    assert world.tags() == []
-    assert world.ref("refs/heads/release") is None
-
-
-def test_tests_still_running_at_the_limit_stop_the_release(world):
-    before = world.land("feat: a feature (#1)")
-    bump = world.land("chore(release): 0.2.0 (#2)", version="0.2.0")
-    world.tests.answers = [[a_run("in_progress", "")]]
-
-    reply = world.publish(bump, before)
-
-    assert reply["ok"] is False
-    assert reply["error"] == "tests_unfinished"
-    assert f"after {TESTS_LIMIT // 60} minutes" in reply["message"]
-    assert "`gh run watch 7`" in reply["hint"]
-    assert world.clock.t == TESTS_LIMIT
-    assert len(world.tests.looks) == TESTS_LIMIT // TESTS_POLL + 1
-    assert world.tags() == []
-    assert world.ref("refs/heads/release") is None
-
-
-def test_no_tests_run_by_the_limit_stops_the_release(world):
-    before = world.land("feat: a feature (#1)")
-    bump = world.land("chore(release): 0.2.0 (#2)", version="0.2.0")
-    world.tests.answers = [[]]
-
-    reply = world.publish(bump, before)
-
-    assert reply["ok"] is False
-    assert reply["error"] == "tests_unfinished"
-    assert "No run of tests.yml" in reply["message"]
-    assert "tests.yml still runs on a push to main" in reply["hint"]
-    assert world.tags() == []
-    assert world.ref("refs/heads/release") is None
-
-
-def test_a_rerun_after_the_tests_pass_releases(world):
-    before = world.land("feat: a feature (#1)")
-    bump = world.land("chore(release): 0.2.0 (#2)", version="0.2.0")
-    world.tests.answers = [[a_run("completed", "failure")]]
-    assert world.publish(bump, before)["error"] == "tests_failed"
-    # The tests are rerun: a new attempt of the same run, which passes.
-    world.tests.answers = [[a_run()]]
-
-    reply = world.publish(bump, before)
-
-    assert reply["ok"] is True, reply
-    assert reply["tag_action"] == "created"
-    assert world.ref("refs/tags/blueprint--v0.2.0") == bump
-    assert world.ref("refs/heads/release") == bump
-
-
-def test_the_newest_run_of_the_tests_decides(world):
-    before = world.land("feat: a feature (#1)")
-    bump = world.land("chore(release): 0.2.0 (#2)", version="0.2.0")
-    world.tests.answers = [[a_run(run_id=9), a_run("completed", "failure", run_id=12)]]
-
-    reply = world.publish(bump, before)
-
-    assert reply["error"] == "tests_failed"
-    assert "actions/runs/12" in reply["message"]
 
 
 def test_a_rerun_for_the_same_version_is_harmless(world):
@@ -638,15 +522,15 @@ def test_a_crash_is_reported_as_internal(world, monkeypatch):
     assert reply["hint"]
 
 
-def fake_gh(tmp: Path, monkeypatch: pytest.MonkeyPatch, runs: list[dict]) -> Path:
-    """A gh on PATH that answers every call with the runs, and logs its arguments one call a line."""
+def fake_gh(tmp: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """A gh on PATH that answers every call with an empty list, and logs its arguments one call a line."""
     bin_dir, log = tmp / "fake-bin", tmp / "gh.log"
     bin_dir.mkdir()
     gh = bin_dir / "gh"
     gh.write_text(
         f"#!{sys.executable}\nimport json, sys\n"
         f"open({str(log)!r}, 'a').write(json.dumps(sys.argv[1:]) + '\\n')\n"
-        f"print({json.dumps(runs)!r})\n"
+        "print([])\n"
     )
     gh.chmod(0o755)
     monkeypatch.setenv("PATH", f"{bin_dir}{os.pathsep}{os.environ['PATH']}")
@@ -662,31 +546,13 @@ def run_as_the_workflow(world: World, commit: str, before: str) -> subprocess.Co
 def test_publish_runs_as_the_workflow_runs_it(world, monkeypatch):
     before = world.land("feat: a feature (#1)")
     bump = world.land("chore(release): 0.2.0 (#2)", version="0.2.0")
-    passed = {"databaseId": 7, "status": "completed", "conclusion": "success", "url": "https://x/runs/7"}
-    log = fake_gh(world.tmp, monkeypatch, [passed])
+    log = fake_gh(world.tmp, monkeypatch)
 
     proc = run_as_the_workflow(world, bump, before)
 
     assert proc.returncode == 0, proc.stdout + proc.stderr
     assert json.loads(proc.stdout)["tag"] == "blueprint--v0.2.0"
-    assert [json.loads(line) for line in log.read_text().splitlines()] == [
-        ["run", "list", "--workflow", "tests.yml", "--commit", bump, "--branch", "main", "--event", "push",
-         "--json", "databaseId,status,conclusion,url"],
-    ]  # fmt: skip
-
-
-def test_the_script_run_as_the_workflow_runs_it_stops_on_failed_tests(world, monkeypatch):
-    before = world.land("feat: a feature (#1)")
-    bump = world.land("chore(release): 0.2.0 (#2)", version="0.2.0")
-    failed = {"databaseId": 7, "status": "completed", "conclusion": "failure", "url": "https://x/runs/7"}
-    fake_gh(world.tmp, monkeypatch, [failed])
-
-    proc = run_as_the_workflow(world, bump, before)
-
-    assert proc.returncode == 1, proc.stdout + proc.stderr
-    assert json.loads(proc.stdout)["error"] == "tests_failed"
-    assert world.tags() == []
-    assert world.ref("refs/heads/release") is None
+    assert not log.exists()  # a release with no breaking change asks GitHub nothing
 
 
 def test_publish_refuses_a_bad_settings_file(tmp_path: Path) -> None:
@@ -1234,20 +1100,20 @@ def test_an_open_release_issue_for_another_version_is_refused(world, hub):
 def test_a_version_merged_but_not_published_is_refused(world, hub):
     released(world, "0.2.0")
     change_plugin(world, "fix: a (#5)")
-    world.land("chore(release): 0.2.1 (#6)", version="0.2.1")  # the Release workflow did not tag it
+    world.land("chore(release): 0.2.1 (#6)", version="0.2.1")  # its job release did not tag it
 
     reply = prepare(world, hub)
 
     assert reply["error"] == "unreleased_version"
     assert "chore(release): 0.2.1 (#6)" in reply["message"]
     assert "blueprint--v0.2.1" in reply["message"]
-    assert "release.yml" in reply["hint"]
+    assert "tests.yml" in reply["hint"]
     assert hub.calls == []
 
 
 def test_a_first_release_merged_but_not_published_is_refused(world, hub):
     change_plugin(world, "feat: a (#5)")
-    world.land("chore(release): 0.2.0 (#6)", version="0.2.0")  # the Release workflow failed: no tag at all
+    world.land("chore(release): 0.2.0 (#6)", version="0.2.0")  # its job release failed: no tag at all
     change_plugin(world, "fix: b (#7)")
 
     reply = prepare(world, hub, "--level", "minor")
@@ -1255,7 +1121,7 @@ def test_a_first_release_merged_but_not_published_is_refused(world, hub):
     assert reply["error"] == "unreleased_version"
     assert "chore(release): 0.2.0 (#6)" in reply["message"]
     assert "blueprint--v0.2.0" in reply["message"]
-    assert "release.yml" in reply["hint"]
+    assert "tests.yml" in reply["hint"]
     assert hub.calls == []
 
 
@@ -1441,7 +1307,7 @@ def test_publish_reads_a_toml_version_and_tags_with_the_name(toml_world):
     checkout = toml_world.checkout()
     write_settings(checkout, TOML_RELEASE)
 
-    reply = execute(["publish", bump, "--before", before], checkout, toml_world.tests, toml_world.clock)
+    reply = execute(["publish", bump, "--before", before], checkout, toml_world.gh)
 
     assert reply["ok"] is True, reply
     assert (reply["tag"], reply["title"]) == ("lib--v0.2.0", "lib 0.2.0")
@@ -1493,17 +1359,22 @@ def test_the_release_issue_is_filed_on_the_board_by_its_own_title(monkeypatch):
     assert calls[1][calls[1].index("--project") + 1] == "The board"
 
 
-def test_the_release_workflow_fires_on_the_version_file_repo_setup_writes_in():
-    workflow = (FILES / "workflows" / "release.yml").read_text()
-
-    [filtered] = re.findall(r"^    paths: \[(.+)\]$", workflow, re.MULTILINE)
-
-    assert filtered == "@caliper.release_version_file@"
+def release_job() -> str:
+    """The job that releases, the last of tests.yml."""
+    _, _, job = (FILES / "workflows" / "tests.yml").read_text().partition("\n  release:\n")
+    return job
 
 
-def test_the_release_workflow_may_read_the_release_pr():
+def test_a_release_is_made_only_after_the_tests_of_a_push_to_main():
+    job = release_job()
+
+    assert job.startswith("    needs: tests\n    if: github.event_name == 'push' && github.ref == 'refs/heads/main'\n")
+    assert 'caliper release publish "$AFTER" --before "$BEFORE"' in job
+
+
+def test_the_release_job_may_read_the_release_pr():
     # Without it GitHub hides a private repo's PR, and publish would find no section Upgrading.
-    assert "\n      pull-requests: read" in (FILES / "workflows" / "release.yml").read_text()
+    assert "\n      pull-requests: read" in release_job()
 
 
 def test_a_toml_version_whose_old_value_comes_earlier_on_its_line_is_refused(toml_world):
