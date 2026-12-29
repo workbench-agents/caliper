@@ -1,0 +1,7 @@
+{
+  "id": "D032",
+  "title": "sync names every open issue the board does not list",
+  "statement": "not_on_project in the reply of caliper project sync names each open issue of the repo, whoever filed it, that the board does not list, and the closed ones of a phase. manual says to rerun the sync, then add those still missing. Delegated (U4).",
+  "why": "An issue in no phase could stay off the board unseen, and GitHub lists a new item a little late, so one sync cannot tell late from missing (#282). Comparing counts would not show it: the board holds closed issues too.",
+  "of": "D015"
+}

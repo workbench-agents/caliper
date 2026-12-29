@@ -1,7 +1,7 @@
 {
   "id": "D007",
   "title": "caliper acts on the repo it is run in",
-  "statement": "caliper acts on the first folder from where it runs, upward, that holds .workbench.toml. With none it refuses no_repo; when that folder is not the root of the git repo, nested_repo.",
-  "why": "A refusal runs nothing, so caliper never acts on a repo it was not made for; repos do not nest (E2).",
+  "statement": "caliper acts on the first folder from where it runs, upward, that holds .workbench.toml. With none it refuses no_repo, all but contract show, which acts on no repo and prints the running version's text. When that folder is not the root of the git repo, it refuses nested_repo.",
+  "why": "A refusal runs nothing, so caliper never acts on a repo it was not made for; repos do not nest (E2). contract show changes nothing, and an agent setting up a repo reads the contract setup before the file exists (#283).",
   "topic": "interface"
 }

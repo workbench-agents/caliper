@@ -1,0 +1,44 @@
+{
+  "state": "implemented",
+  "wording": "d714ff733a97936c",
+  "anchors": [
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 212,
+      "end": 221,
+      "name": "the open issues of the repo",
+      "fingerprint": "99d041cc263707ae"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 369,
+      "end": 373,
+      "name": "those the board does not list",
+      "fingerprint": "6d30dea8d95c036e"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 482,
+      "end": 490,
+      "name": "named in the reply, with what to do",
+      "fingerprint": "091e5887e338e512"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 377,
+      "end": 387,
+      "name": "an open issue in no phase is named",
+      "fingerprint": "a51bea668411ab9a"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 390,
+      "end": 401,
+      "name": "a late one is named until it is listed",
+      "fingerprint": "77b4f2585bf28232"
+    }
+  ],
+  "references": {}
+}

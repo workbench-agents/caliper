@@ -13,6 +13,9 @@ changes nothing:
   order, each followed by its own sub-issues (E9); then the other open issues, then the closed ones;
   pull requests, drafts and issues of other repos last, as they were. Only the items out of order move.
 
+`not_on_project` names the issues the board does not list: every open one, in a phase or not, and the
+closed ones of a phase.
+
 What the API cannot set is listed in `manual`, as a step in the web UI: a view's grouping is one.
 With --dry-run, it reports what it would change and changes nothing.
 
@@ -206,6 +209,17 @@ query($owner: String!, $name: String!, $endCursor: String) {{
 }}
 """
 
+OPEN_ISSUES_QUERY = """
+query($owner: String!, $name: String!, $endCursor: String) {
+  repository(owner: $owner, name: $name) {
+    issues(states: OPEN, first: 100, after: $endCursor) {
+      nodes { number }
+      pageInfo { hasNextPage endCursor }
+    }
+  }
+}
+"""
+
 SUB_ISSUES_QUERY = f"""
 query($owner: String!, $name: String!, $number: Int!) {{
   repository(owner: $owner, name: $name) {{ issue(number: $number) {{ {SUBS} }} }}
@@ -309,6 +323,9 @@ class GitHub(BaseGitHub):
             for p in self._issues(PHASES_QUERY)
         ]
 
+    def open_issues(self) -> list[int]:
+        return [i["number"] for i in self._issues(OPEN_ISSUES_QUERY)]
+
     def create_view(self, project: str, view: View, field_ids: list[str]) -> str:
         data = self._graphql(
             CREATE_VIEW, {"project": project, "name": view.name, "layout": view.layout, "fields": field_ids}
@@ -349,9 +366,11 @@ def build_order(phases: list[PhaseIssue], items: list[Item]) -> list[str]:
     return [i.id for i in [*placed, *(i for i in rest if i.open), *(i for i in rest if not i.open), *others]]
 
 
-def unplanned_missing(phases: list[PhaseIssue], items: list[Item]) -> list[int]:
+def off_board(phases: list[PhaseIssue], open_issues: list[int], items: list[Item]) -> list[int]:
+    """The issues the board does not list: those of the phases, open or closed, then the other open ones."""
     on = {i.number for i in items}
-    return [n for p in phases for n in [p.number, *walk(p.subs)] if n not in on]
+    planned = [n for p in phases for n in [p.number, *walk(p.subs)]]
+    return [n for n in dict.fromkeys([*planned, *sorted(open_issues)]) if n not in on]
 
 
 def kept(current: list[str], target: list[str]) -> set[str]:
@@ -460,11 +479,14 @@ def sync(gh: GitHub, *, dry_run: bool, just_added: dict[int, str] | None = None)
             gh.move(board.id, item, after)
     result["items"] = len(items)
     result["moved"] = len(planned)
-    missing = unplanned_missing(phases, items)
+    missing = off_board(phases, gh.open_issues(), items)
     result["not_on_project"] = missing
     if missing:
         add = f"gh project item-add {gh.project} --owner {gh.owner} --url <issue url>"
-        manual.append(f"add each to the project, then rerun: {add}")
+        manual.append(
+            "rerun caliper project sync, as GitHub may list a new item late; add each issue still in not_on_project "
+            f"to the project, then rerun: {add}"
+        )
     result["manual"] = manual
     return result
 
