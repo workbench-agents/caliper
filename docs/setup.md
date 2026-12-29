@@ -42,7 +42,7 @@ The repo must be a git repo with a GitHub remote, a GitHub Project of the accoun
 
 1. Copy [`.workbench.example.toml`](../.workbench.example.toml) to `.workbench.toml` at the root of the repo, and fill it in. When the repo has that file already, for another of the workbench's tools, add caliper's sections to it: each tool reads its own and ignores the rest.
 2. Run `caliper repo setup` from inside the repo. It writes the hooks, the workflows, the issue forms and the PR template, pins its version in `.workbench.toml`, and points git at `.githooks/`. Commit what it wrote.
-3. Install the caliper plugin (`/plugin install caliper@workbench`): its hooks load the contracts of the pinned version into every session and subagent. Your repo holds no copy: they are kept in `~/.cache/caliper/contracts/`, a folder for each version, and `caliper contract show <name>` prints one. Nothing goes into `CLAUDE.md`, and the repo's own rules stay wherever it keeps them.
+3. Install the caliper plugin (`/plugin install caliper@workbench`): its hooks load the contracts of the pinned version into every session and subagent. Your repo holds no copy: that version prints them, and `caliper contract show <name>` prints one. Nothing goes into `CLAUDE.md`, and the repo's own rules stay wherever it keeps them.
 
 ## The files caliper writes
 

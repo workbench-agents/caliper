@@ -1,5 +1,4 @@
 import json
-import shutil
 from pathlib import Path
 
 import pytest
@@ -14,96 +13,55 @@ def shipped() -> Path:
     return Path(contract.__file__).parents[1] / "files"
 
 
-def test_write_fills_a_new_folder_with_the_index_and_the_contracts_as_shipped(tmp_path: Path) -> None:
-    folder = tmp_path / "cache" / "caliper--v1.2.3"
-
-    result = execute(["write", str(folder)], tmp_path, "1.2.3")
-
-    assert result == {"ok": True, "version": "1.2.3", "folder": str(folder), "written": True}
-    assert (folder / "CONTRACTS.md").read_text() == (shipped() / "CONTRACTS.md").read_text()
-    names = {p.name for p in (shipped() / "contracts").iterdir()}
-    assert {p.name for p in (folder / "contracts").iterdir()} == names
-    for name in names:
-        assert (folder / "contracts" / name).read_text() == (shipped() / "contracts" / name).read_text()
-    assert [p.name for p in folder.parent.iterdir()] == [folder.name]  # nothing temporary is left
+def texts() -> list[str]:
+    return [execute(["part", str(k)], "1.2.3")["text"] for k in range(1, contract.PARTS + 1)]
 
 
-def test_write_leaves_a_complete_folder_and_repairs_one_that_is_not(tmp_path: Path) -> None:
-    (tmp_path / "there").mkdir()
-
-    assert execute(["write", "there"], tmp_path, "1.2.3")["written"] is True
-    assert execute(["write", "there"], tmp_path, "1.2.3")["written"] is False
-    (tmp_path / "there" / "contracts" / "core.md").unlink()
-    assert execute(["write", "there"], tmp_path, "1.2.3")["written"] is True
-    assert (tmp_path / "there" / "contracts" / "core.md").is_file()
-    assert (tmp_path / "there").stat().st_mode & 0o055 == 0o055
-    assert [p.name for p in tmp_path.iterdir()] == ["there"]
-
-
-@pytest.mark.parametrize("name", ["CONTRACTS.md", "contracts/core.md"])
-@pytest.mark.parametrize("damage", ["", "# half"])
-def test_write_repairs_a_file_that_is_not_as_shipped(tmp_path: Path, name: str, damage: str) -> None:
-    execute(["write", "there"], tmp_path, "1.2.3")
-    file = tmp_path / "there" / name
-    shipped_text = file.read_text()
-    file.write_text(damage)
-
-    assert execute(["write", "there"], tmp_path, "1.2.3")["written"] is True
-    assert file.read_text() == shipped_text
-    assert [p.name for p in tmp_path.iterdir()] == ["there"]
+def test_the_parts_hold_the_index_and_every_contract_it_imports_whole() -> None:
+    whole = "".join(text.partition(":\n\n")[2] for text in texts())
+    index = (shipped() / "CONTRACTS.md").read_text()
+    for line in index.splitlines():
+        if line.startswith("@contracts/"):
+            assert (shipped() / line.removeprefix("@")).read_text() in whole
+        else:
+            assert line in whole
+    assert "\n@contracts/" not in whole
 
 
-def test_write_refuses_a_folder_of_other_files(tmp_path: Path) -> None:
-    (tmp_path / "docs").mkdir()
-    (tmp_path / "docs" / "mine.md").write_text("mine")
-
-    assert execute(["write", "docs"], tmp_path, "1.2.3")["error"] == "not_a_folder"
-    assert (tmp_path / "docs" / "mine.md").read_text() == "mine"
-
-
-def test_write_refuses_where_it_cannot_write(tmp_path: Path) -> None:
-    (tmp_path / "file").write_text("")
-
-    assert execute(["write", "file/there"], tmp_path, "1.2.3")["error"] == "not_writable"
+def test_each_part_fits_a_hook_starts_at_a_rule_and_says_which_it_is() -> None:
+    reply = execute(["part", "1"], "1.2.3")
+    assert reply == {"ok": True, "version": "1.2.3", "parts": reply["parts"], "text": texts()[0]}
+    used = [text for text in texts() if text]
+    assert len(used) == reply["parts"] <= contract.PARTS
+    for number, text in enumerate(used, start=1):
+        head, _, body = text.partition(":\n\n")
+        assert head == f"caliper's contracts, part {number} of {len(used)}"
+        assert len(text) < 9500
+        assert body.startswith("## " if number > 1 else "# caliper's contracts")
 
 
-def test_write_that_loses_the_race_leaves_the_winners_folder(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    folder = tmp_path / "there"
-
-    def rename(self: Path, _target: Path) -> Path:
-        shutil.copytree(self, folder)
-        raise OSError("not empty")
-
-    monkeypatch.setattr(Path, "rename", rename)
-
-    assert execute(["write", str(folder)], tmp_path, "1.2.3")["written"] is False
-    assert (folder / "CONTRACTS.md").read_text() == contract.index()
-    assert [p.name for p in tmp_path.iterdir()] == ["there"]
+def test_a_part_past_the_last_is_empty(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(contract, "PART_SIZE", 10**6)
+    assert execute(["part", "2"], "1.2.3") == {"ok": True, "version": "1.2.3", "parts": 1, "text": ""}
 
 
-def test_write_refuses_a_file_where_the_folder_goes(tmp_path: Path) -> None:
-    (tmp_path / "there").write_text("a file")
-
-    assert execute(["write", "there"], tmp_path, "1.2.3")["error"] == "not_a_folder"
-
-
-def test_show_replies_with_a_contract_s_text(tmp_path: Path) -> None:
-    result = execute(["show", "issue-forms"], tmp_path, "1.2.3")
+def test_show_replies_with_a_contract_s_text() -> None:
+    result = execute(["show", "issue-forms"], "1.2.3")
 
     text = (shipped() / "contracts" / "issue-forms.md").read_text()
     assert result == {"ok": True, "version": "1.2.3", "name": "issue-forms", "text": text}
 
 
-def test_show_refuses_a_name_it_does_not_ship_and_lists_the_ones_it_does(tmp_path: Path) -> None:
-    result = execute(["show", "../core"], tmp_path, "1.2.3")
+def test_show_refuses_a_name_it_does_not_ship_and_lists_the_ones_it_does() -> None:
+    result = execute(["show", "../core"], "1.2.3")
 
     assert result["error"] == "unknown_contract"
     assert "core, gate, issue-forms, issues, releases, setup" in result["hint"]
 
 
-@pytest.mark.parametrize("argv", [["write"], ["write", ""], ["write", "a", "b"], ["show"]])
-def test_other_arguments_are_refused(tmp_path: Path, argv: list[str]) -> None:
-    assert execute(argv, tmp_path, "1.2.3")["error"] == "usage"
+@pytest.mark.parametrize("argv", [["part"], ["part", "0"], ["part", "6"], ["part", "x"], ["show"], ["write", "a"]])
+def test_other_arguments_are_refused(argv: list[str]) -> None:
+    assert execute(argv, "1.2.3")["error"] == "usage"
 
 
 def test_the_index_imports_every_contract_but_the_ones_it_says_to_read_on_demand() -> None:
@@ -116,10 +74,9 @@ def test_the_index_imports_every_contract_but_the_ones_it_says_to_read_on_demand
 def test_the_commands_obey_the_pin(tmp_path: Path) -> None:
     git(tmp_path, "init", "-q", "-b", "main")
     write_settings(tmp_path)
-    assert cli.execute(["contract", "show", "core"], tmp_path)["ok"] is True
+    assert cli.execute(["contract", "part", "1"], tmp_path)["ok"] is True
     settings = tmp_path / ".workbench.toml"
     settings.write_text(settings.read_text() + "\n[caliper]\nversion = " + json.dumps("0.0.1") + "\n")
 
     assert cli.execute(["contract", "show", "core"], tmp_path)["error"] == "version_mismatch"
-    assert cli.execute(["contract", "write", "there"], tmp_path)["error"] == "version_mismatch"
-    assert not (tmp_path / "there").exists()
+    assert cli.execute(["contract", "part", "1"], tmp_path)["error"] == "version_mismatch"

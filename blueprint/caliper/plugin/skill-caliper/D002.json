@@ -1,7 +1,7 @@
 {
   "id": "D002.01",
   "title": "The skill points at the contracts and the commands",
-  "statement": "The skill names the commands and when to run them; the rules stay in the contracts, and the details in each command's reply and hint. Setting up a repo is left to the skill init.",
-  "why": "Each fact keeps one home: caliper with no arguments lists the commands, and the main skill points at init instead of holding its steps (caliper#32).",
+  "statement": "The skill names the commands and when to run them; the rules stay in the contracts, and the details in each command's reply and hint. It is of the plugin's version, not the pin's, and says that the pinned caliper's list and rules win. Setting up a repo is left to the skill init.",
+  "why": "Each fact keeps one home: caliper with no arguments lists the commands (caliper#32). A skill printed by the pin would cost a call each time it is used, for an overview the loaded rules already correct (#243).",
   "topic": "scope"
 }

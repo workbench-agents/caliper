@@ -10,7 +10,7 @@
     caliper pr check <n>                  caliper.releases.commits: a PR's title, files and version (E7, E8), for CI
     caliper release prepare|publish       caliper.releases.release (E8)
     caliper gate uncovered <report>       caliper.gate (C4), for .githooks/pytest
-    caliper contract write|show           caliper.core.contract (E2): the contracts, for the plugin's hooks and to read
+    caliper contract show|part            caliper.core.contract (E2): the contracts, for the plugin's hooks and to read
     caliper repo setup                    caliper.core.setup: writes the files a repo holds itself
     caliper repo check                    caliper.core.setup: those files are as the pinned version writes them
 
@@ -61,7 +61,7 @@ COMMANDS = {
     "pr": ["check <n>"],
     "release": ["prepare [--level patch|minor|major] [--upgrading <file>]", "publish <commit> --before <sha>"],
     "gate": ["uncovered <coverage.json>"],
-    "contract": ["write <folder>", "show <name>"],
+    "contract": ["show <name>", "part <number>"],
     "repo": ["setup", "check"],
 }
 
@@ -101,7 +101,7 @@ ROUTES: dict[str, Callable[[str, list[str], Path], dict[str, Any]]] = {
         release.execute(argv, cwd) if (argv := release_argv(verb, rest)) is not None else usage("unknown arguments")
     ),
     "gate": lambda _verb, rest, _cwd: uncovered.execute(rest),
-    "contract": lambda verb, rest, cwd: contract.execute([verb, *rest], cwd, version()),
+    "contract": lambda verb, rest, _cwd: contract.execute([verb, *rest], version()),
     "repo": lambda verb, rest, cwd: setup.execute(rest, cwd, version(), check=verb == "check"),
 }
 
