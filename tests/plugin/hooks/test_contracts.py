@@ -109,14 +109,17 @@ def test_the_hook_is_executable() -> None:
         ("printf 'bad \\377 byte'", "It printed: bad  byte."),
         ("exit 3", "It printed: nothing."),
         ("""echo '{"ok": true, "text": "on one line"}'""", '"ok": true'),
+        ("""echo 'error: "text": ""'; exit 2""", "It printed: error:"),
     ],
 )
 def test_a_part_caliper_does_not_print_is_told_with_the_reason(repo: Path, tools: Path, script: str, told: str) -> None:
     env = caliper(tools, f"#!/bin/sh\n{script}\n")
     for part in (1, 3):
         text = context(run(repo, "SubagentStart", part, env))
-        assert text.startswith(f"Part {part} of caliper's contracts")
-        assert "was not loaded into this session: caliper 1.2.3 did not print it." in text
+        assert text.startswith(
+            f"Part {part} of caliper's contracts, the rules of this repo's tooling, if there is one, was"
+        )
+        assert "not loaded into this session: caliper 1.2.3 did not print it." in text
         assert told in text
         assert text.endswith("Tell the user.")
 
@@ -146,5 +149,7 @@ def test_the_hook_runs_the_plugin_s_own_launcher(repo: Path) -> None:
 
 def test_with_no_pin_the_first_part_alone_says_so(repo: Path) -> None:
     (repo / ".workbench.toml").write_text('[caliper.repo]\nowner = "octocat"\n[level]\nversion = "2.0.0"\n')
-    assert "pins no version of caliper" in context(run(repo))
+    text = context(run(repo))
+    assert text.startswith("caliper's contracts, the rules of this repo's tooling, were not loaded")
+    assert "pins no version of caliper" in text
     assert run(repo, part=2) is None
