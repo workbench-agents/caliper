@@ -17,9 +17,6 @@ class ErrorCode(StrEnum):
     NOT_ON_PROJECT = "not_on_project"
 
 
-REVIEWED = "pr:reviewed"
-REVIEWED_COLOR, REVIEWED_ABOUT = "5319E7", "PR: its current commits were reviewed; ready to merge"
-LABELS_WORKFLOW = "pr-labels.yml"  # removes REVIEWED when a PR gets new commits
 PHASE_LABEL = "phase"
 PHASE_TITLE = re.compile(r"Phase ([0-9]+): (.+)")
 
@@ -177,20 +174,8 @@ class GitHub(BaseGitHub):
         )
         return [PR(p["number"], p["state"], p["headRefOid"]) for p in prs]
 
-    def pr_head(self, pr: int) -> tuple[str, str]:
-        """The PR's branch and its head commit, as GitHub has them."""
-        data = self._json("pr", "view", str(pr), "--json", "headRefName,headRefOid")
-        return data["headRefName"], data["headRefOid"]
-
-    def labels_runs(self, sha: str) -> list[str]:
-        """The status of each run of the labels workflow on the commit."""
-        runs = self._json("run", "list", "--workflow", LABELS_WORKFLOW, "--commit", sha, "--json", "status")
-        return [r["status"] for r in runs]
-
-    def set_reviewed(self, pr: int, *, reviewed: bool) -> None:
-        # The label is made first, so a repo that lacks it needs no step of its own.
-        self._gh("label", "create", REVIEWED, "--color", REVIEWED_COLOR, "--description", REVIEWED_ABOUT, "--force")
-        self._gh("pr", "edit", str(pr), "--add-label" if reviewed else "--remove-label", REVIEWED)
+    def pr_branch(self, pr: int) -> str:
+        return self._json("pr", "view", str(pr), "--json", "headRefName")["headRefName"]
 
     def set_draft(self, pr: int, *, draft: bool) -> None:
         self._gh("pr", "ready", str(pr), *(["--undo"] if draft else []))

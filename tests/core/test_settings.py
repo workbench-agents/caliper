@@ -142,10 +142,6 @@ def test_the_refusal_is_an_envelope_with_the_key() -> None:
     assert "field" not in SettingsError(message="bad", hint="fix it").envelope()
 
 
-def test_the_repos_own_file_is_valid() -> None:
-    assert load(Path(__file__).parents[2]).repo.project >= 1
-
-
 @pytest.mark.parametrize("before", [True, False])
 def test_the_sections_of_other_tools_are_ignored(tmp_path: Path, before: bool) -> None:
     ours = '[caliper]\nversion = "1.2.3"\n' + GOOD

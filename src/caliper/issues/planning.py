@@ -7,7 +7,6 @@ them took it into an issue or a phase.
 from dataclasses import dataclass
 from typing import Any
 
-from caliper.issues.claims import SessionState
 from caliper.issues.github import PHASE_LABEL, GitHub, Issue, OpenIssue
 from caliper.issues.phase import by_ordinal
 from caliper.issues.status import status
@@ -59,10 +58,6 @@ def pick(repo: Repo, gh: GitHub, i: Issue, skipped: list[dict[str, Any]]) -> tup
     # Held by another session: its claim, or with no claim (started before claims existed), a branch.
     if (st["claim"] is not None and not st["claim"]["yours"]) or (st["claim"] is None and st["branches"]):
         skip = {"issue": i.number, "title": i.title, "reason": "held", "claim": st["claim"], "branches": st["branches"]}
-        if st["claim"] is not None and st["claim"]["state"] == SessionState.GONE:
-            skip["hint"] = (
-                f"its session cannot be resumed on this machine; if the user agrees, caliper issue claim {i.number}"
-            )
         skipped.append(skip)
         return None, []
     return i, []

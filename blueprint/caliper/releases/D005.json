@@ -1,7 +1,7 @@
 {
   "id": "D005.01",
   "title": "A PR lands under its title, by squash",
-  "statement": "A PR is squash-merged under its title, so the title is the one commit on main the release reads.",
-  "why": "The branch's own commits never reach main, so the release reads only titles; they are still checked, as every commit is (E7).",
+  "statement": "A PR is squash-merged under its title, so the title is the one commit on main the release reads. The check commit-format judges the title, not the commits of the branch; those only the local hook judges.",
+  "why": "The branch's commits never reach main. Judging them in CI, as was decided at first (blueprint#77), left a wrong one with no way out but a force-push: Blueprint's PR 538 was redone as 539 over two (#247).",
   "topic": "interface"
 }

@@ -7,7 +7,7 @@ SETTINGS=.workbench.toml
 
 # pin_of <tool>: the version in the tool's section of the settings on standard input, or nothing. It reads one form
 # only, the one repo setup writes: the header [<tool>], and below it, before the next header, the line
-# version = "<x.y.z>". The tool itself reads the file as TOML, and refuses one whose pin is not the one read here.
+# version = "<x.y.z>". The tool itself reads the file as TOML, and refuses a pin that is not the one read here.
 pin_of() {
   tr -d '\r' | awk -v header="[$1]" '
     /^[ \t]*\[/ { inside = ($1 == header); next }

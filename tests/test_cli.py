@@ -10,8 +10,8 @@ from caliper import cli
 from caliper.cli import COMMANDS, execute
 from tests.support import git, write_settings
 
-# Every test in this file is kept off the real git config and Claude Code folder.
-pytestmark = pytest.mark.usefixtures("isolated_git", "isolated_claude")
+# Every test in this file is kept off the real git config.
+pytestmark = pytest.mark.usefixtures("isolated_git")
 
 
 @pytest.fixture
@@ -74,7 +74,6 @@ def test_no_arguments_lists_every_command_and_the_version() -> None:
             "release",
             ["publish", "a" * 40, "--before", "b" * 40],
         ),
-        (["gate", "unset"], "gate", ["unset"]),
         (["gate", "uncovered", "c.json"], "uncovered", ["c.json"]),
         (["repo", "setup"], "setup", []),
         (["repo", "check"], "setup", []),

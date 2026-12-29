@@ -7,9 +7,9 @@
     caliper project sync                  caliper.issues.project (E3)
     caliper phase new|move                caliper.issues.phase (I3)
     caliper commit check <file>           caliper.releases.commits: a commit message (E7), for .githooks/commit-msg
-    caliper pr check <n>                  caliper.releases.commits: a PR's title and commits (E7, E8), for CI
+    caliper pr check <n>                  caliper.releases.commits: a PR's title, files and version (E7, E8), for CI
     caliper release prepare|publish       caliper.releases.release (E8)
-    caliper gate unset|uncovered          caliper.gate (C4), for .githooks/pytest
+    caliper gate uncovered <report>       caliper.gate (C4), for .githooks/pytest
     caliper contract write|show           caliper.core.contract (E2): the contracts, for the plugin's hooks and to read
     caliper repo setup                    caliper.core.setup: writes the files a repo holds itself
     caliper repo check                    caliper.core.setup: those files are as the pinned version writes them
@@ -32,7 +32,7 @@ from typing import Any
 
 from caliper.core import contract, settings, setup
 from caliper.core.reply import internal, refusal
-from caliper.gate import gate, uncovered
+from caliper.gate import uncovered
 from caliper.issues import issue, letter, phase, place, project
 from caliper.releases import commits, release
 
@@ -60,7 +60,7 @@ COMMANDS = {
     "commit": ["check <file>"],
     "pr": ["check <n>"],
     "release": ["prepare [--level patch|minor|major] [--upgrading <file>]", "publish <commit> --before <sha>"],
-    "gate": ["unset", "uncovered <coverage.json>"],
+    "gate": ["uncovered <coverage.json>"],
     "contract": ["write <folder>", "show <name>"],
     "repo": ["setup", "check"],
 }
@@ -90,12 +90,6 @@ def release_argv(verb: str, rest: list[str]) -> list[str] | None:
     return rest if rest[:1] in ([], ["--level"], ["--upgrading"]) else None  # prepare: release with no mode
 
 
-def gate_argv(verb: str, rest: list[str], cwd: Path) -> dict[str, Any]:
-    if verb == "unset":
-        return gate.execute(["unset", *rest], cwd)
-    return uncovered.execute(rest)
-
-
 ROUTES: dict[str, Callable[[str, list[str], Path], dict[str, Any]]] = {
     "issue": lambda verb, rest, cwd: (place if verb == "place" else issue).execute([verb, *rest], cwd),
     "letter": lambda verb, rest, cwd: letter.execute([verb, *rest], cwd),
@@ -106,7 +100,7 @@ ROUTES: dict[str, Callable[[str, list[str], Path], dict[str, Any]]] = {
     "release": lambda verb, rest, cwd: (
         release.execute(argv, cwd) if (argv := release_argv(verb, rest)) is not None else usage("unknown arguments")
     ),
-    "gate": gate_argv,
+    "gate": lambda _verb, rest, _cwd: uncovered.execute(rest),
     "contract": lambda verb, rest, cwd: contract.execute([verb, *rest], cwd, version()),
     "repo": lambda verb, rest, cwd: setup.execute(rest, cwd, version(), check=verb == "check"),
 }

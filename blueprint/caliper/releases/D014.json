@@ -1,0 +1,7 @@
+{
+  "id": "D014.01",
+  "title": "The version is replaced in the file's text, and read back",
+  "statement": "caliper release prepare replaces the old version in the text of its file, in the one place where a reader of the format then finds the new version and nothing else changed. A version not written as a plain quoted string is refused with version_rewrite. Delegated (U4).",
+  "why": "A library that writes the whole file changed its layout or refused it, and was caliper's only dependency (#251).",
+  "of": "D007"
+}

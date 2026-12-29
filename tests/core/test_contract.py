@@ -112,7 +112,7 @@ def test_the_index_imports_every_contract_but_the_ones_it_says_to_read_on_demand
         assert (f"@contracts/{name}.md\n" in text) != (f"`caliper contract show {name}`" in text), name
 
 
-@pytest.mark.usefixtures("isolated_git", "isolated_claude")
+@pytest.mark.usefixtures("isolated_git")
 def test_the_commands_obey_the_pin(tmp_path: Path) -> None:
     git(tmp_path, "init", "-q", "-b", "main")
     write_settings(tmp_path)

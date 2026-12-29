@@ -189,18 +189,12 @@ def prepare(argv: list[str], cwd: Path, version: str, verb: str) -> Prepared | d
             f"{root} holds {settings.FILE} but is not a git repo.",
             "Run `git init` there first, or run it in a git repo.",
         )
-    if folders := [i.target for i in shipped() if (root / i.target).is_dir()]:
-        return refusal(
-            "not_a_file",
-            f"{folders[0]} is a folder, where caliper writes a file.",
-            "Move the folder away, then run the command again.",
-        )
     commit = (installed_commit() if verb == "check" else None) or resolve(version)
     if commit is None:
         return refusal(
             "no_release",
             f"caliper {version} has no tag caliper--v{version} at {REPO_URL}, or GitHub cannot be reached.",
-            "Run a released caliper: uv tool install git+" + REPO_URL + "@caliper--v<version>, then run it again.",
+            f"Run a released caliper: uvx --from git+{REPO_URL}@caliper--v<version> caliper repo setup.",
         )
     values = {"version": version, "source": f"git+{REPO_URL}@{commit}"}
     return Prepared(path, values, loaded.pin, repinned)
