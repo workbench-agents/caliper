@@ -12,9 +12,9 @@
     {
       "file": "plugin/hooks/contracts.sh",
       "start": 38,
-      "end": 38,
-      "name": "| [~plugin can read; caliper|no pin: told once",
-      "fingerprint": "0f9bde075fc9d10f"
+      "end": 40,
+      "name": "no pin: told once",
+      "fingerprint": "9c3d5f1502bc4a1d"
     },
     {
       "file": "plugin/hooks/contracts.sh",
