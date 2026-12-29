@@ -3,7 +3,7 @@
 
 # The release of caliper the repo runs on; caliper repo setup writes it.
 [caliper]
-version = "0.15.0"
+version = "0.16.0"
 
 # The facts several pieces of the tooling read.
 [caliper.repo]
@@ -16,13 +16,9 @@ name = "caliper"  # tags are caliper--v<version>, releases are titled "caliper <
 paths = ["src", "plugin"]  # the project: a feat or fix changes it, and a release needs a change in it
 version = { file = "pyproject.toml", key = "project.version" }
 
-# The Python gate's own settings (caliper's contract gate, C4).
-[caliper.gate]
-unset = []
-
 # The release of level this repo runs on; level repo setup writes it.
 [level]
-version = "0.6.0"
+version = "0.7.0"
 
 # The Blueprint release this repository uses: the blueprint command runs it, whatever release of the
 # plugin is installed. blueprint repo setup wrote it; a move to another release changes this line.

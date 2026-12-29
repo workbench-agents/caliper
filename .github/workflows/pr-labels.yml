@@ -1,5 +1,5 @@
-# caliper 0.15.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
-# Keeps the mechanical PR labels in step with the PR (caliper's contract issues, E5).
+# caliper 0.16.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# Keeps the label pr:contract-change in step with the PR (caliper's contract issues, E5).
 name: PR labels
 
 on:
@@ -12,7 +12,7 @@ permissions: {}
 jobs:
   labels:
     runs-on: ubuntu-latest
-    # Read the PR's files, and add or remove its labels.
+    # Read the PR's files, and add or remove the label.
     permissions:
       contents: read
       pull-requests: write
@@ -21,13 +21,6 @@ jobs:
       GH_REPO: ${{ github.repository }}
       PR: ${{ github.event.pull_request.number }}
     steps:
-      # First, so a failure below cannot leave a stale label. Labels are read from the
-      # event, but a run that starts late still removes a label re-added after its push:
-      # caliper issue ready refuses until this run has finished (E5).
-      - name: new commits remove pr:reviewed
-        if: github.event.action != 'opened' && contains(github.event.pull_request.labels.*.name, 'pr:reviewed')
-        run: gh pr edit "$PR" --remove-label pr:reviewed
-
       - name: pr:contract-change follows whether a contract is edited
         run: |
           files=$(gh api --paginate "repos/$GH_REPO/pulls/$PR/files" --jq '.[].filename')  # a failed read fails the step
