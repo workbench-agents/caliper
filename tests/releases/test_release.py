@@ -639,6 +639,7 @@ def test_in_a_repo_that_releases_nothing_prepare_refuses_and_files_nothing(world
 
     assert reply["error"] == "no_releases"
     assert "[caliper.release]" in reply["hint"]
+    assert ".workbench.example.toml" in reply["hint"]
     assert hub.calls == []
 
 
