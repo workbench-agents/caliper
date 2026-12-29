@@ -1,6 +1,6 @@
 """caliper, a repo's own tooling (caliper's contract core, E2): `caliper <noun> <verb>`, each noun sent to its piece.
 
-    caliper                               lists the commands
+    caliper                               lists the commands; --help after a noun, or a noun and a verb, only those
     caliper issue <verb> ...              caliper.issues.issue (E4, E5)
     caliper issue place ...               caliper.issues.place (I3)
     caliper letter <verb> ...             caliper.issues.letter (E11)
@@ -70,8 +70,10 @@ def version() -> str:
     return installed_version("caliper")
 
 
-def listing() -> list[str]:
-    return [f"caliper {noun} {verb}" for noun, verbs in COMMANDS.items() for verb in verbs]
+def listing(*words: str) -> list[str]:
+    """Every command, or those whose first words, the noun and the verb, are these."""
+    commands = [f"{noun} {verb}" for noun, verbs in COMMANDS.items() for verb in verbs]
+    return [f"caliper {command}" for command in commands if command.split()[: len(words)] == list(words)]
 
 
 def usage(message: str) -> dict[str, Any]:
@@ -155,6 +157,8 @@ def execute(argv: list[str], cwd: Path) -> dict[str, Any]:
     match argv:
         case []:
             return {"ok": True, "version": version(), "commands": listing()}
+        case [*words, "--help"] if commands := listing(*words[:2]):
+            return {"ok": True, "version": version(), "commands": commands}
         case [noun, verb, *rest] if verb in {v.split()[0] for v in COMMANDS.get(noun, [])}:
             root = find_root(cwd)
             if isinstance(root, dict):

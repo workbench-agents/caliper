@@ -1,7 +1,7 @@
 {
   "id": "D008",
-  "title": "caliper with no arguments lists its commands",
-  "statement": "caliper with no arguments lists every noun and verb, and its own version; an unknown command is refused with that list.",
-  "why": "One way in keeps the repo's commands short and in one list (E2, blueprint#327).",
+  "title": "caliper with no arguments, or with --help, lists its commands",
+  "statement": "caliper with no arguments lists every noun and verb, and its own version. --help as the last argument lists those that start with the noun and the verb before it, in any folder, and runs nothing. An unknown command is refused with the whole list. Delegated (U4).",
+  "why": "One way in keeps the repo's commands short and in one list (E2, blueprint#327). --help is the first thing an agent or a person tries on a command they do not know; an error there reads as a broken tool (#284).",
   "topic": "interface"
 }
