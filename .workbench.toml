@@ -23,4 +23,10 @@ version = "0.8.0"
 # The Blueprint release this repository uses: the blueprint command runs it, whatever release of the
 # plugin is installed. blueprint repo setup wrote it; a move to another release changes this line.
 [blueprint]
-version = "0.17.0"
+version = "0.18.0"
+
+# What `blueprint coverage show` counts, and the README's badge of it shows (blueprint-badges.yml).
+[blueprint.coverage]
+code = ["src", "plugin"]
+tests = ["tests"]
+leave_out = ["plugin/LICENSE", "plugin/NOTICE"]

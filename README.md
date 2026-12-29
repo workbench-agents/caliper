@@ -7,6 +7,7 @@
 <div align="center">
 
 [![Tests](https://github.com/workbench-agents/caliper/actions/workflows/tests.yml/badge.svg?branch=main&event=push)](https://github.com/workbench-agents/caliper/actions/workflows/tests.yml?query=branch%3Amain) [![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Fworkbench-agents%2Fcaliper%2Fbadges%2Fcoverage.json)](https://github.com/workbench-agents/caliper/actions/workflows/tests.yml?query=branch%3Amain) [![Release](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fworkbench-agents%2Fcaliper%2Frelease%2Fpyproject.toml&query=%24.project.version&prefix=v&label=release&color=blue)](https://github.com/workbench-agents/caliper/releases) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/workbench-agents/caliper/badge)](https://scorecard.dev/viewer/?uri=github.com/workbench-agents/caliper)<br>
+[![Units](https://github.com/workbench-agents/caliper/raw/badges/units.svg)](blueprint) [![Spec coverage](https://github.com/workbench-agents/caliper/raw/badges/spec.svg)](blueprint)<br>
 ![macOS](https://img.shields.io/badge/macOS-supported-success?logo=apple) ![Linux](https://img.shields.io/badge/Linux-supported-success?logo=linux)<br>
 [![License](https://img.shields.io/github/license/workbench-agents/caliper)](LICENSE) [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/dimalurie)
 
