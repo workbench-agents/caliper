@@ -7,7 +7,7 @@
     caliper project sync                  caliper.issues.project (E3)
     caliper phase new|move                caliper.issues.phase (I3)
     caliper commit check <file>           caliper.releases.commits: a commit message (E7), for .githooks/commit-msg
-    caliper pr check <n>                  caliper.releases.commits: a PR's title and commits (E7, E8), for CI
+    caliper pr check <n>                  caliper.releases.commits: a PR's title, files and version (E7, E8), for CI
     caliper release prepare|publish       caliper.releases.release (E8)
     caliper gate unset|uncovered          caliper.gate (C4), for .githooks/pytest
     caliper contract write|show           caliper.core.contract (E2): the contracts, for the plugin's hooks and to read
