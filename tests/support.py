@@ -16,7 +16,7 @@ from caliper.core import settings
 from caliper.core import github as core_github
 from caliper.core.github import Author
 from caliper.core.reply import CommandFailedError, RefusalError
-from caliper.issues.github import PR, REVIEWED, Comment, GitHub, Issue, OpenIssue
+from caliper.issues.github import PR, Comment, GitHub, Issue, OpenIssue
 from caliper.issues import letter, letters
 from caliper.issues.issue import execute
 
@@ -147,15 +147,8 @@ class FakeGitHub(KnownPeople, GitHub):
     def pr(self, number: int) -> FakePR:
         return next(p for p in self.prs if p.number == number)
 
-    def pr_head(self, pr: int) -> tuple[str, str]:
-        return self.pr(pr).branch, self.pr(pr).head
-
-    def labels_runs(self, sha: str) -> list[str]:
-        return self.runs.get(sha, ["completed"])
-
-    def set_reviewed(self, pr: int, *, reviewed: bool) -> None:
-        self.calls.append(f"reviewed {pr} {reviewed}")
-        (self.pr(pr).labels.add if reviewed else self.pr(pr).labels.discard)(REVIEWED)
+    def pr_branch(self, pr: int) -> str:
+        return self.pr(pr).branch
 
     def set_draft(self, pr: int, *, draft: bool) -> None:
         self.calls.append(f"draft {pr} {draft}")

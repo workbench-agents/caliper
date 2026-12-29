@@ -1,0 +1,7 @@
+{
+  "id": "R006.01",
+  "title": "A label that says a PR's commits were reviewed",
+  "statement": "ready would add the label pr:reviewed, and a workflow would remove it whenever new commits arrive.",
+  "why": "It said what ready and the status In Review say, and ready had to wait for the workflow's run, which would have removed the label again. The user dropped it (#245).",
+  "of": "D013"
+}
