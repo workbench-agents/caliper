@@ -15,6 +15,7 @@ import os
 import subprocess
 import tomllib
 from dataclasses import dataclass
+from importlib.metadata import distribution
 from importlib.resources import files
 from importlib.resources.abc import Traversable
 from pathlib import Path
@@ -50,6 +51,13 @@ def resolve(version: str) -> str | None:
     )
     found = result.stdout.split()
     return found[0] if result.returncode == 0 and found else None
+
+
+def installed_commit() -> str | None:
+    """The commit this caliper was installed from, as uv recorded it, or None when it came from a folder. The hooks run
+    caliper by the commit `repo setup` wrote, so `repo check` knows it with no network."""
+    recorded = distribution("caliper").read_text("direct_url.json")
+    return json.loads(recorded).get("vcs_info", {}).get("commit_id") if recorded else None
 
 
 @dataclass(frozen=True)
@@ -189,7 +197,7 @@ def prepare(argv: list[str], cwd: Path, version: str, verb: str) -> Prepared | d
             f"{folders[0]} is a folder, where caliper writes a file.",
             "Move the folder away, then run the command again.",
         )
-    commit = resolve(version)
+    commit = (installed_commit() if verb == "check" else None) or resolve(version)
     if commit is None:
         return refusal(
             "no_release",
