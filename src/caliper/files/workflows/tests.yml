@@ -85,12 +85,13 @@ jobs:
   release:
     needs: tests
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     # Push the tag and the branch, and create the release; read the release PR. Nothing else.
     permissions:
       contents: write
       pull-requests: read  # the section Upgrading of the release PR
-    # One release at a time, in push order. queue: max keeps every waiting job; the default would cancel all but
+    # One release at a time. queue: max keeps every waiting job; the default would cancel all but
     # the newest, and a cancelled version would get no tag.
     concurrency:
       group: release
