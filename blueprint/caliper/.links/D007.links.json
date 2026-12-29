@@ -4,31 +4,31 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 157,
-      "end": 171,
-      "name": "execute routes noun and verb, refusing the rest: every multi-step sequence is a command of one CLI, caliper <noun> <verb>",
-      "fingerprint": "5390a6c0154f4e0e"
+      "start": 159,
+      "end": 175,
+      "name": "execute: every multi-step sequence is a command of one CLI, caliper <noun> <verb>",
+      "fingerprint": "10d2bab4ac67c831"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 174,
-      "end": 180,
-      "name": "main prints one JSON object, a crash included: every command prints one JSON object",
+      "start": 178,
+      "end": 184,
+      "name": "main: every command prints one JSON object",
       "fingerprint": "55798a53d493f9a6"
     },
     {
       "file": "src/caliper/core/reply.py",
-      "start": 19,
-      "end": 25,
-      "name": "a refusal's envelope: a result has ok true; a refusal has error, message and hint",
-      "fingerprint": "f007c4b197cd8c3e"
+      "start": 35,
+      "end": 36,
+      "name": "refusal: a result has ok true; a refusal has error, message and hint",
+      "fingerprint": "3775a1a44564e6f6"
     },
     {
       "file": "src/caliper/core/reply.py",
-      "start": 35,
+      "start": 39,
       "end": 41,
-      "name": "refusal and internal: a result has ok true; a refusal has error, message and hint",
-      "fingerprint": "17ea03e6f874831e"
+      "name": "internal: a result has ok true; a refusal has error, message and hint",
+      "fingerprint": "3ea3ddefd07078d2"
     },
     {
       "file": "src/caliper/files/contracts/core.md",
@@ -41,30 +41,30 @@
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 51,
-      "end": 92,
-      "name": "a command goes to its piece: every multi-step sequence is a command of one CLI, caliper <noun> <verb>",
+      "start": 74,
+      "end": 115,
+      "name": "test_a_command_goes_to_its_piece: every multi-step sequence is a command of one CLI, caliper <noun> <verb>",
       "fingerprint": "d4cd70d0a3a69313"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 95,
-      "end": 120,
-      "name": "other arguments are refused with the list: every multi-step sequence is a command of one CLI, caliper <noun> <verb>; other arguments are refused with the list: a result has ok true; a refusal has error, message and hint",
-      "fingerprint": "9a244748cca70c4a"
+      "start": 118,
+      "end": 140,
+      "name": "test_other_arguments_are_refused_with_the_list: every multi-step sequence is a command of one CLI, caliper <noun> <verb>; test_other_arguments_are_refused_with_the_list: a result has ok true; a refusal has error, message and hint",
+      "fingerprint": "074f7666de6f2281"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 226,
-      "end": 232,
-      "name": "the module prints one JSON object: every command prints one JSON object",
+      "start": 257,
+      "end": 263,
+      "name": "test_the_module_prints_one_json_object_and_exits_by_its_status: every command prints one JSON object",
       "fingerprint": "f55569f5b7cf900e"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 235,
-      "end": 244,
-      "name": "a crash is answered as internal: every command prints one JSON object",
+      "start": 266,
+      "end": 275,
+      "name": "test_a_crash_outside_the_pieces_is_answered_as_internal: every command prints one JSON object",
       "fingerprint": "1930078aefaa010d"
     }
   ],
