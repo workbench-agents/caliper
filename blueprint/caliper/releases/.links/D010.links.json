@@ -1,50 +1,36 @@
 {
   "state": "implemented",
-  "wording": "7f47295f28809108",
+  "wording": "715ec6b6f3fc3ba4",
   "anchors": [
     {
-      "file": "src/caliper/releases/release.py",
-      "start": 307,
-      "end": 318,
-      "name": "failed tests: nothing tagged; hint: rerun if the cause is outside the code, else fix main and skip the version with chore(release): <next version>",
-      "fingerprint": "6cad5a88757a66a3"
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 85,
+      "end": 88,
+      "name": "the job needs the tests: when they fail, nothing is tagged",
+      "fingerprint": "ac954e5532f884dc"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 372,
-      "end": 373,
-      "name": "the tests are waited for before anything is tagged",
-      "fingerprint": "dd7d6273e3e174ed"
-    },
-    {
-      "file": "src/caliper/releases/release.py",
-      "start": 581,
-      "end": 584,
-      "name": "prepare's hint for a merged, unpublished version gives the same two ways out",
-      "fingerprint": "33fdde73c2601021"
+      "start": 484,
+      "end": 486,
+      "name": "prepare's hint for a merged, unpublished version: rerun, or fix main and skip it",
+      "fingerprint": "23807dfd60f767b1"
     }
   ],
   "proofs": [
     {
       "file": "tests/releases/test_release.py",
-      "start": 334,
-      "end": 349,
-      "name": "failed tests: nothing tagged, hint says rerun",
-      "fingerprint": "40edc4ca6509c72b"
+      "start": 1100,
+      "end": 1111,
+      "name": "test_a_version_merged_but_not_published_is_refused",
+      "fingerprint": "bcca3c5862393ac3"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 384,
-      "end": 397,
-      "name": "a rerun after the tests pass releases",
-      "fingerprint": "91b82438b2051f4c"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 1234,
-      "end": 1245,
-      "name": "prepare refuses a merged, unpublished version and points at release.yml",
-      "fingerprint": "56e68b7ab39b5f89"
+      "start": 1369,
+      "end": 1373,
+      "name": "test_a_release_is_made_only_after_the_tests_of_a_push_to_main",
+      "fingerprint": "e70bdc45481eecfd"
     }
   ],
   "references": {}

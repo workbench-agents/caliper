@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "9f607f28b8a5e6f3",
+  "wording": "962bc7aa6f7bb18d",
   "anchors": [
     {
       "file": "plugin/bin/caliper",
@@ -18,33 +18,19 @@
     },
     {
       "file": "src/caliper/issues/claims.py",
-      "start": 123,
-      "end": 162,
-      "name": "the running sessions, from Claude Code's sessions folder: reads Claude Code's own session files to tell a claim's holder",
-      "fingerprint": "4fb0bac07578a064"
-    },
-    {
-      "file": "src/caliper/issues/claims.py",
-      "start": 165,
-      "end": 171,
-      "name": "a session's transcript, from Claude Code's projects folder: reads Claude Code's own session files to tell a claim's holder",
-      "fingerprint": "d64aee8e69b2610f"
+      "start": 52,
+      "end": 53,
+      "name": "the session's id, from the environment, is all that is read of Claude Code",
+      "fingerprint": "6df3a1f6c96ff93a"
     }
   ],
   "proofs": [
     {
-      "file": "tests/issues/test_claims.py",
-      "start": 136,
-      "end": 141,
-      "name": "a holder running here is active: reads Claude Code's own session files to tell a claim's holder",
-      "fingerprint": "a96be23be8aab120"
-    },
-    {
-      "file": "tests/issues/test_claims.py",
-      "start": 144,
-      "end": 148,
-      "name": "a holder with a transcript is dormant: reads Claude Code's own session files to tell a claim's holder",
-      "fingerprint": "1a3faa26839e0220"
+      "file": "tests/issues/test_issue.py",
+      "start": 116,
+      "end": 124,
+      "name": "test_a_claim_needs_a_session",
+      "fingerprint": "166cf58ed51ce42d"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",

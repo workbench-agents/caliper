@@ -7,12 +7,12 @@
       "start": 39,
       "end": 66,
       "name": "the commands: issue, letter, project, phase, commit, pr, release, gate, contract, repo: caliper gives commands that take work from an issue to a merged PR and a release",
-      "fingerprint": "ded92d1a1ce58882"
+      "fingerprint": "ef7ee85d603945e0"
     },
     {
       "file": "src/caliper/core/contract.py",
-      "start": 18,
-      "end": 26,
+      "start": 19,
+      "end": 27,
       "name": "the contracts and their index are read from caliper's package: it gives contracts",
       "fingerprint": "71460c3785fa8ba6"
     },
@@ -25,31 +25,31 @@
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 156,
-      "end": 163,
+      "start": 153,
+      "end": 160,
       "name": "a claim refuses outside a Claude Code session: for a repo worked by Claude Code",
-      "fingerprint": "472b009998716dba"
+      "fingerprint": "9b953a9669b7ea16"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_contract.py",
-      "start": 17,
-      "end": 29,
+      "start": 20,
+      "end": 28,
       "name": "the index and contracts written are the package's: it gives contracts",
-      "fingerprint": "d9b979af2891f893"
+      "fingerprint": "22e41b3e8cdaf7af"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 42,
+      "start": 43,
       "end": 56,
       "name": "setup writes a file of each piece: it gives git hooks, CI workflows and issue forms",
-      "fingerprint": "ff2178b085bd4d40"
+      "fingerprint": "0744ca6c2886a8e9"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 118,
-      "end": 126,
+      "start": 116,
+      "end": 124,
       "name": "start and claim need a session: for a repo worked by Claude Code",
       "fingerprint": "166cf58ed51ce42d"
     },

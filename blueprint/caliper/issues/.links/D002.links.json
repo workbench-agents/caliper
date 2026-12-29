@@ -18,17 +18,17 @@
     },
     {
       "file": "src/caliper/files/workflows/pr-labels.yml",
-      "start": 1,
+      "start": 2,
       "end": 6,
       "name": "PR labels",
-      "fingerprint": "f17807990cfe9dee"
+      "fingerprint": "48ae34fae75d46eb"
     },
     {
       "file": "src/caliper/issues/claims.py",
-      "start": 35,
-      "end": 50,
+      "start": 30,
+      "end": 45,
       "name": "claims",
-      "fingerprint": "f10b941473eb4503"
+      "fingerprint": "dcb51c3cd178480f"
     },
     {
       "file": "src/caliper/issues/worktrees.py",

@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "040f29cef641e767",
+  "wording": "9ac8cb39f203c413",
   "anchors": [
     {
       "file": ".github/dependabot.yml",
@@ -18,24 +18,10 @@
     },
     {
       "file": "src/caliper/files/workflows/pr-labels.yml",
-      "start": 26,
-      "end": 28,
-      "name": "a push or reopen removes pr:reviewed",
-      "fingerprint": "a154fece6ac748ed"
-    },
-    {
-      "file": "src/caliper/files/workflows/pr-labels.yml",
-      "start": 30,
-      "end": 38,
+      "start": 23,
+      "end": 31,
       "name": "pr:contract-change while the PR edits .claude/rules/",
       "fingerprint": "8db846385949e4b8"
-    },
-    {
-      "file": "src/caliper/issues/github.py",
-      "start": 20,
-      "end": 20,
-      "name": "PR label pr:reviewed starts with pr:",
-      "fingerprint": "3cd328cee44cf82c"
     }
   ],
   "proofs": [],

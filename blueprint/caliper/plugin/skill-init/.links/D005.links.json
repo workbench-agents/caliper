@@ -46,50 +46,50 @@
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 38,
-      "end": 38,
+      "start": 37,
+      "end": 37,
       "name": "5 repo setup",
       "fingerprint": "6f0da6ba07929825"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 42,
-      "end": 42,
+      "start": 41,
+      "end": 41,
       "name": "6 contracts load",
       "fingerprint": "60e539a0c81b335d"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 48,
-      "end": 52,
+      "start": 47,
+      "end": 51,
       "name": "7 first commit, push of main, project sync",
       "fingerprint": "ccb8467e0d08ea49"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 56,
-      "end": 60,
+      "start": 57,
+      "end": 65,
       "name": "8 in order: labels, merges (squash and its title), Actions policy",
-      "fingerprint": "33db9f1892fd1907"
+      "fingerprint": "846e38edfea5e8d2"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 69,
-      "end": 69,
+      "start": 68,
+      "end": 68,
       "name": "8 ruleset protect-main, last",
       "fingerprint": "574f669ef1baba0f"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 83,
-      "end": 83,
+      "start": 82,
+      "end": 82,
       "name": "8 ruleset protect-release-tags",
-      "fingerprint": "deb7fd3f06f047fc"
+      "fingerprint": "2087c2f21da942a9"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 85,
-      "end": 85,
+      "start": 84,
+      "end": 84,
       "name": "9 first issue",
       "fingerprint": "d8a3e616320fc8c5"
     }

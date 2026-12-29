@@ -25,22 +25,22 @@
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 145,
+      "start": 146,
       "end": 158,
       "name": "unknown table or name in [caliper], missing [caliper.repo]",
-      "fingerprint": "4c7cb4a5a7912171"
+      "fingerprint": "324f949cda9a9ea5"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 177,
-      "end": 194,
+      "start": 172,
+      "end": 189,
       "name": "a value where a table goes; a bad version",
       "fingerprint": "39fc73d36e944ce4"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 101,
-      "end": 106,
+      "start": 99,
+      "end": 104,
       "name": "a piece's bad setting names caliper.release.<key>",
       "fingerprint": "6c91a066ac3f75a1"
     }

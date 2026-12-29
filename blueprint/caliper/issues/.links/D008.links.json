@@ -1,92 +1,36 @@
 {
   "state": "implemented",
-  "wording": "42c8f90a462d7fd8",
+  "wording": "f69dbb4345dd6f5b",
   "anchors": [
     {
       "file": "src/caliper/issues/claims.py",
-      "start": 69,
-      "end": 72,
-      "name": "SessionState: active, dormant, gone",
-      "fingerprint": "8f02a89871db7d00"
+      "start": 30,
+      "end": 45,
+      "name": "a claim names the session, and nothing of its state",
+      "fingerprint": "dcb51c3cd178480f"
     },
     {
       "file": "src/caliper/issues/claims.py",
-      "start": 75,
-      "end": 76,
-      "name": "claude_dir: only this machine's Claude Code folder is read",
-      "fingerprint": "c95dbdb92bd4aa7e"
-    },
-    {
-      "file": "src/caliper/issues/claims.py",
-      "start": 123,
-      "end": 162,
-      "name": "running_sessions: active means a session with its id runs here",
-      "fingerprint": "4fb0bac07578a064"
-    },
-    {
-      "file": "src/caliper/issues/claims.py",
-      "start": 165,
-      "end": 171,
-      "name": "last_active: a transcript here makes a non-running holder dormant",
-      "fingerprint": "d64aee8e69b2610f"
-    },
-    {
-      "file": "src/caliper/issues/claims.py",
-      "start": 174,
-      "end": 184,
-      "name": "liveness: active, else dormant with a transcript, else gone",
-      "fingerprint": "27e856185376f302"
-    },
-    {
-      "file": "src/caliper/issues/claims.py",
-      "start": 199,
-      "end": 204,
-      "name": "dormant holder: ask it with claude --resume",
-      "fingerprint": "4ec4f9747b3100b9"
+      "start": 59,
+      "end": 67,
+      "name": "the refusal: leave a letter, or take over with --force",
+      "fingerprint": "34a42eb916359167"
     }
   ],
   "proofs": [
     {
-      "file": "tests/issues/test_claims.py",
-      "start": 136,
-      "end": 141,
-      "name": "test_a_holder_running_on_this_machine_is_active",
-      "fingerprint": "a96be23be8aab120"
+      "file": "tests/issues/test_issue.py",
+      "start": 127,
+      "end": 138,
+      "name": "test_start_refuses_an_issue_another_session_holds",
+      "fingerprint": "a19be48e40207035"
     },
     {
-      "file": "tests/issues/test_claims.py",
-      "start": 144,
-      "end": 148,
-      "name": "test_a_holder_not_running_with_a_transcript_is_dormant",
-      "fingerprint": "1a3faa26839e0220"
-    },
-    {
-      "file": "tests/issues/test_claims.py",
-      "start": 151,
-      "end": 154,
-      "name": "test_a_holder_with_no_transcript_is_gone",
-      "fingerprint": "bffa88c1932244dd"
-    },
-    {
-      "file": "tests/issues/test_claims.py",
-      "start": 157,
-      "end": 162,
-      "name": "test_a_session_whose_process_exited_is_not_active",
-      "fingerprint": "c2491e4b7baa558d"
-    },
-    {
-      "file": "tests/issues/test_claims.py",
-      "start": 165,
-      "end": 169,
-      "name": "test_a_pid_reused_by_another_process_is_not_active",
-      "fingerprint": "d8d7bba202a41b65"
-    },
-    {
-      "file": "tests/issues/test_claims.py",
-      "start": 172,
-      "end": 176,
-      "name": "test_your_own_claim_is_active_without_reading_claudes_files",
-      "fingerprint": "bb3d12effc646b8e"
+      "file": "tests/issues/test_issue.py",
+      "start": 259,
+      "end": 268,
+      "name": "test_claim_refuses_an_issue_another_session_holds",
+      "fingerprint": "3d17e5f4c27b9f83"
     }
   ],
   "references": {}

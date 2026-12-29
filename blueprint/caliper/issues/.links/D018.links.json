@@ -32,29 +32,29 @@
     },
     {
       "file": "src/caliper/issues/claims.py",
-      "start": 226,
-      "end": 227,
+      "start": 83,
+      "end": 84,
       "name": "a claim counts only from a writer",
       "fingerprint": "faadacd5fb09ca73"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 185,
-      "end": 185,
+      "start": 148,
+      "end": 148,
       "name": "a phase counts only from a writer (phase commands)",
       "fingerprint": "a1906ec100e725d1"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 96,
-      "end": 111,
+      "start": 91,
+      "end": 106,
       "name": "next passes over an outsider's phase",
       "fingerprint": "1c6bd53785e55f44"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 128,
-      "end": 139,
+      "start": 123,
+      "end": 134,
       "name": "an outsider's issue is triage until a writer takes it in",
       "fingerprint": "5ae43019b8656501"
     },
@@ -90,43 +90,43 @@
     },
     {
       "file": "tests/issues/test_claims.py",
-      "start": 85,
-      "end": 95,
+      "start": 74,
+      "end": 84,
       "name": "test_an_outsiders_claim_comment_is_not_a_claim",
       "fingerprint": "6143cf05c73d4657"
     },
     {
       "file": "tests/issues/test_claims.py",
-      "start": 98,
-      "end": 103,
+      "start": 87,
+      "end": 92,
       "name": "test_the_claim_of_a_member_or_collaborator_with_write_access_holds_the_issue",
       "fingerprint": "298657ae545effc3"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 497,
-      "end": 506,
+      "start": 449,
+      "end": 457,
       "name": "test_an_outsiders_phase_is_not_a_phase",
-      "fingerprint": "2d38dcf74ed13ab6"
+      "fingerprint": "070552ff1d939ccc"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 395,
-      "end": 406,
+      "start": 374,
+      "end": 385,
       "name": "test_an_outsiders_issue_is_listed_for_triage_and_never_named",
       "fingerprint": "032c85c26da1b83e"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 409,
-      "end": 415,
+      "start": 388,
+      "end": 394,
       "name": "test_an_outsiders_issue_placed_in_a_phase_is_taken_in",
       "fingerprint": "5c3118c3eee0ed62"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 609,
-      "end": 619,
+      "start": 588,
+      "end": 598,
       "name": "test_what_a_member_or_collaborator_with_read_access_filed_is_an_outsiders",
       "fingerprint": "b288bf5057c37294"
     },

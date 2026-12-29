@@ -12,9 +12,9 @@
     {
       "file": "plugin/hooks/hooks.json",
       "start": 4,
-      "end": 71,
+      "end": 67,
       "name": "the SessionStart hooks: Claude Code loads the plugin and runs its SessionStart hook",
-      "fingerprint": "6895c1749c08f28f"
+      "fingerprint": "8269a1529ec1b937"
     },
     {
       "file": "plugin/hooks/requirements.sh",

@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 60,
-      "end": 67,
+      "start": 59,
+      "end": 66,
       "name": "allow pull_request_target for the three checks only, on a public repo",
       "fingerprint": "eda507f1501c99a0"
     },
@@ -14,7 +14,7 @@
       "start": 5,
       "end": 12,
       "name": "commit-format: pull_request_target, never runs PR code",
-      "fingerprint": "1432a594d8fb6ad0"
+      "fingerprint": "8027f6935b0377a0"
     },
     {
       "file": "src/caliper/files/workflows/commit-format.yml",

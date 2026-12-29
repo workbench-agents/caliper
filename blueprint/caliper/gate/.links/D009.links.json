@@ -4,26 +4,26 @@
   "anchors": [
     {
       "file": "src/caliper/files/githooks/pytest",
-      "start": 18,
-      "end": 23,
+      "start": 11,
+      "end": 16,
       "name": "-n auto when xdist imports, else one at a time",
       "fingerprint": "19290d04bdbd66d6"
     }
   ],
   "proofs": [
     {
-      "file": "tests/gate/test_gate.py",
-      "start": 147,
-      "end": 151,
+      "file": "tests/gate/test_uncovered.py",
+      "start": 139,
+      "end": 141,
       "name": "parallel with pytest-xdist",
-      "fingerprint": "14bfebe776e28c4a"
+      "fingerprint": "bb809af49d340625"
     },
     {
-      "file": "tests/gate/test_gate.py",
-      "start": 154,
-      "end": 159,
+      "file": "tests/gate/test_uncovered.py",
+      "start": 144,
+      "end": 148,
       "name": "one at a time without it",
-      "fingerprint": "e14a4030e42a9237"
+      "fingerprint": "fe300da5931910d2"
     }
   ],
   "references": {}

@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "a835136a1262ef13",
+  "wording": "c6af5dfc645a5389",
   "anchors": [
     {
       "file": ".python-version",
@@ -43,37 +43,8 @@
       "end": 87,
       "name": "ruff and ty config",
       "fingerprint": "d80e666bbe9e30eb"
-    },
-    {
-      "file": "src/caliper/gate/gate.py",
-      "start": 22,
-      "end": 23,
-      "name": "[caliper.gate] in .workbench.toml",
-      "fingerprint": "c1b7dec7c19b18e3"
-    },
-    {
-      "file": "src/caliper/gate/gate.py",
-      "start": 29,
-      "end": 40,
-      "name": "unset: the variables to clear",
-      "fingerprint": "484c383401c96331"
     }
   ],
-  "proofs": [
-    {
-      "file": "tests/gate/test_gate.py",
-      "start": 82,
-      "end": 85,
-      "name": "the repo's own and the example tables are valid",
-      "fingerprint": "56d85eaeaf36ebd4"
-    },
-    {
-      "file": "tests/gate/test_gate.py",
-      "start": 138,
-      "end": 144,
-      "name": "the named variables are not seen by the tests",
-      "fingerprint": "5344df7c1194a3e9"
-    }
-  ],
+  "proofs": [],
   "references": {}
 }

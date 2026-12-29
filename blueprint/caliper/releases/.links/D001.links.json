@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "c56c300231f4ec05",
+  "wording": "bdf5985e266990b7",
   "anchors": [
     {
       "file": "src/caliper/cli.py",
@@ -11,8 +11,8 @@
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 104,
-      "end": 108,
+      "start": 98,
+      "end": 102,
       "name": "commit and pr go to commits, release to release",
       "fingerprint": "472a39047e4f8326"
     },
@@ -21,19 +21,19 @@
       "start": 31,
       "end": 41,
       "name": "commit-format runs caliper pr check",
-      "fingerprint": "cc789b5ba0577d48"
+      "fingerprint": "293327bfd87b8a8a"
     },
     {
-      "file": "src/caliper/files/workflows/release.yml",
-      "start": 57,
-      "end": 82,
-      "name": "release.yml runs caliper release publish and creates the release",
-      "fingerprint": "bc291140939edf5d"
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 117,
+      "end": 142,
+      "name": "the job release runs caliper release publish and creates the release",
+      "fingerprint": "3e6a6f97dbbb5b7d"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 230,
-      "end": 233,
+      "start": 220,
+      "end": 223,
       "name": "a release reads the titles on main",
       "fingerprint": "563ab5d3e68e9971"
     }
@@ -41,24 +41,24 @@
   "proofs": [
     {
       "file": "tests/releases/test_commits.py",
-      "start": 378,
-      "end": 389,
-      "name": "test_a_pr_whose_title_and_commits_are_conventional_passes",
-      "fingerprint": "34b96642cb755b10"
+      "start": 342,
+      "end": 351,
+      "name": "test_a_pr_whose_title_is_conventional_passes_whatever_its_commits_say",
+      "fingerprint": "dcdc816f7c74510f"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 142,
-      "end": 165,
+      "start": 120,
+      "end": 143,
       "name": "test_a_first_release_tags_the_commit_creates_release_and_lists_every_title",
       "fingerprint": "0fbb116b2a08e7e6"
     },
     {
       "file": "tests/test_cli.py",
       "start": 51,
-      "end": 93,
+      "end": 92,
       "name": "test_a_command_goes_to_its_piece",
-      "fingerprint": "cbbbac0e81393470"
+      "fingerprint": "d4cd70d0a3a69313"
     }
   ],
   "references": {}

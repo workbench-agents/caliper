@@ -4,36 +4,36 @@
   "anchors": [
     {
       "file": "src/caliper/issues/claims.py",
-      "start": 29,
-      "end": 32,
+      "start": 24,
+      "end": 27,
       "name": "claim mark: JSON in an HTML comment on the first line",
       "fingerprint": "f58866416893d491"
     },
     {
       "file": "src/caliper/issues/claims.py",
-      "start": 35,
-      "end": 50,
+      "start": 30,
+      "end": 45,
       "name": "session, since, finished; then lines for people",
-      "fingerprint": "f10b941473eb4503"
+      "fingerprint": "dcb51c3cd178480f"
     },
     {
       "file": "src/caliper/issues/claims.py",
-      "start": 218,
-      "end": 239,
+      "start": 75,
+      "end": 96,
       "name": "a claim read from its comment's first line",
       "fingerprint": "838dbfe0950139b9"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 235,
-      "end": 242,
+      "start": 230,
+      "end": 237,
       "name": "one comment: an open claim is rewritten, else a new one",
       "fingerprint": "56ba9f7fd2358c01"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 627,
-      "end": 629,
+      "start": 571,
+      "end": 573,
       "name": "finish marks the claim finished, kept on the issue",
       "fingerprint": "320fb1faabe45715"
     }
@@ -41,29 +41,29 @@
   "proofs": [
     {
       "file": "tests/issues/test_claims.py",
-      "start": 28,
-      "end": 34,
+      "start": 19,
+      "end": 25,
       "name": "start leaves one claim comment naming the session",
       "fingerprint": "dbb8e725833bbebd"
     },
     {
       "file": "tests/issues/test_claims.py",
-      "start": 71,
-      "end": 74,
+      "start": 60,
+      "end": 63,
       "name": "the mark counts only on the first line",
       "fingerprint": "175abbe9cb6a1761"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 237,
-      "end": 247,
+      "start": 234,
+      "end": 244,
       "name": "finish marks the claim finished",
       "fingerprint": "939b38df3f354a0e"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 250,
-      "end": 259,
+      "start": 247,
+      "end": 256,
       "name": "the finished claim stays; a new start adds one",
       "fingerprint": "6486dbc63b8be717"
     }

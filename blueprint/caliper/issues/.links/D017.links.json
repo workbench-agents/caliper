@@ -67,29 +67,29 @@
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 135,
-      "end": 135,
+      "start": 104,
+      "end": 104,
       "name": "phase new files with the label phase",
       "fingerprint": "6c17ab2b969475e2"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 328,
-      "end": 328,
+      "start": 276,
+      "end": 276,
       "name": "phase new uses the Phase form's headings",
       "fingerprint": "9b23870d05227dea"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 450,
-      "end": 453,
+      "start": 373,
+      "end": 376,
       "name": "release prepare files with the label chore",
       "fingerprint": "94825475901d9be5"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 674,
-      "end": 678,
+      "start": 577,
+      "end": 581,
       "name": "release prepare uses the Chore form's heading",
       "fingerprint": "d7220bef3b05e88c"
     }
@@ -97,22 +97,22 @@
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 42,
+      "start": 43,
       "end": 56,
       "name": "test_what_it_writes_covers_each_piece",
-      "fingerprint": "ff2178b085bd4d40"
+      "fingerprint": "0744ca6c2886a8e9"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 127,
-      "end": 142,
+      "start": 116,
+      "end": 129,
       "name": "test_the_first_phase_is_number_one_with_the_forms_headings",
-      "fingerprint": "64b150664cf8cb7a"
+      "fingerprint": "51b7fbced074d41b"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 879,
-      "end": 922,
+      "start": 745,
+      "end": 788,
       "name": "test_the_first_release_with_a_level_files_the_issue_starts_it_and_opens_the_draft_pr",
       "fingerprint": "54799a94d495b61e"
     }
