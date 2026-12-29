@@ -1,13 +1,13 @@
 {
   "state": "implemented",
-  "wording": "8f6a99eeded7480d",
+  "wording": "3df402cda02bcc4c",
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 60,
       "end": 67,
       "name": "allow pull_request_target for the three checks only, on a public repo",
-      "fingerprint": "90a232a60b519283"
+      "fingerprint": "eda507f1501c99a0"
     },
     {
       "file": "src/caliper/files/workflows/commit-format.yml",
@@ -28,21 +28,7 @@
       "start": 5,
       "end": 11,
       "name": "issue-link: pull_request_target, never checks out the PR",
-      "fingerprint": "3cb8fc36c7895566"
-    },
-    {
-      "file": "src/caliper/files/workflows/issue-recheck.yml",
-      "start": 6,
-      "end": 10,
-      "name": "issue-recheck: pull_request_target",
-      "fingerprint": "0f30a3d90f02f601"
-    },
-    {
-      "file": "src/caliper/files/workflows/issue-recheck.yml",
-      "start": 29,
-      "end": 31,
-      "name": "issue-recheck: no checkout, API only",
-      "fingerprint": "c062f2f73e46ad3b"
+      "fingerprint": "ea83348ce4e70571"
     }
   ],
   "proofs": [],

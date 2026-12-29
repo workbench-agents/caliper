@@ -1078,25 +1078,20 @@ def test_the_label_workflow_removes_the_label_ready_adds() -> None:
     assert f"--remove-label {REVIEWED}" in workflow
 
 
-# issue-link and issue-recheck, run as GitHub runs them, with bash -e, against a gh that applies --jq with jq
+# issue-link, run as GitHub runs it, with bash -e, against a gh that applies --jq with jq
 
 HERE, THERE = "https://github.com/o/r/issues", "https://github.com/o/other/issues"
 needs_jq = pytest.mark.skipif(shutil.which("jq") is None, reason="the fake gh runs --jq through jq")
 
 
-def run_issue_workflow(
-    tmp: Path, name: str, closes: dict[int, list[str]], **event: str
-) -> tuple[subprocess.CompletedProcess[str], list[str]]:
-    """Run the workflow's one step on a repo o/r whose open PRs close the issues named by URL.
-
-    Returns how it ended, and the runs it reran: the run of PR n is n."""
-    workflow = (FILES / "workflows" / name).read_text()
+def run_issue_link(tmp: Path, closes: dict[int, list[str]], **event: str) -> subprocess.CompletedProcess[str]:
+    """Run the workflow's one step on a repo o/r whose open PRs close the issues named by URL."""
+    workflow = (FILES / "workflows" / "issue-link.yml").read_text()
     [script] = re.findall(r"^        run: \|\n((?:          .*\n|\n)+)", workflow, re.MULTILINE)
     [issues] = re.findall(r"^      ISSUES: (.+)$", workflow, re.MULTILINE)
     prs = [
         {
             "number": n,
-            "headRefOid": f"sha{n}",
             "closingIssuesReferences": [{"number": int(u.rsplit("/", 1)[1]), "url": u} for u in urls],
         }
         for n, urls in closes.items()
@@ -1104,14 +1099,10 @@ def run_issue_workflow(
     (tmp / "list.json").write_text(json.dumps(prs))
     for pr in prs:
         (tmp / f"view-{pr['number']}.json").write_text(json.dumps(pr))
-        (tmp / f"run-{pr['headRefOid']}.json").write_text(json.dumps([{"databaseId": pr["number"]}]))
-    log = tmp / "gh.log"
-    log.write_text("")
     gh = tmp / "gh"
     gh.write_text(
         f'#!/bin/bash\ncd "{tmp}"\nfilter="${{@: -1}}"\ncase "$1 $2" in\n"pr view") jq -r "$filter" "view-$3.json" ;;\n'
-        '"pr list") jq -r "$filter" list.json ;;\n"issue view") echo OPEN ;;\n'
-        '"run list") jq -r "$filter" "run-$6.json" ;;\n"run rerun") echo "$3" >>gh.log ;;\n*) exit 9 ;;\nesac\n'
+        '"pr list") jq -r "$filter" list.json ;;\n"issue view") echo OPEN ;;\n*) exit 9 ;;\nesac\n'
     )
     gh.chmod(0o755)
     env = {
@@ -1121,10 +1112,9 @@ def run_issue_workflow(
         ),
         **event,
     }  # fmt: skip
-    proc = subprocess.run(
+    return subprocess.run(
         ["bash", "-e", "-c", textwrap.dedent(script)], env=env, capture_output=True, text=True, check=False
     )
-    return proc, log.read_text().split()
 
 
 @needs_jq
@@ -1142,19 +1132,7 @@ def run_issue_workflow(
 def test_issue_link_counts_only_the_issues_of_this_repo(
     tmp_path: Path, closes: dict[int, list[str]], says: str | None
 ) -> None:
-    proc, _ = run_issue_workflow(tmp_path, "issue-link.yml", closes, PR="5", BRANCH="12-work")
+    proc = run_issue_link(tmp_path, closes, PR="5", BRANCH="12-work")
 
     assert (proc.returncode == 0) == (says is None), proc.stdout + proc.stderr
     assert (says or "is its only open PR") in proc.stdout
-
-
-@needs_jq
-def test_issue_recheck_reruns_only_the_prs_of_this_repos_issues(tmp_path: Path) -> None:
-    closes = {5: [f"{HERE}/12", f"{THERE}/13"], 6: [f"{HERE}/12"], 7: [f"{THERE}/12"], 8: [f"{HERE}/13"]}
-
-    # A PR closed: the open PRs of the issues of this repo it closes.
-    proc, reran = run_issue_workflow(tmp_path, "issue-recheck.yml", closes, PR="5", ISSUE="")
-    assert (proc.returncode, reran) == (0, ["5", "6"]), proc.stderr
-    # An issue closed or reopened.
-    proc, reran = run_issue_workflow(tmp_path, "issue-recheck.yml", closes, PR="", ISSUE="13")
-    assert (proc.returncode, reran) == (0, ["8"]), proc.stderr
