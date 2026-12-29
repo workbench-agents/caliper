@@ -103,7 +103,6 @@ class FakePR:
     title: str = ""
     body: str = ""
     draft: bool = True
-    labels: set[str] = field(default_factory=set)
 
 
 @dataclass
@@ -119,7 +118,6 @@ class FakeGitHub(KnownPeople, GitHub):
     titles: dict[int, str] = field(default_factory=dict)
     subs: dict[int, list[int]] = field(default_factory=dict)  # each parent's sub-issues, in order
     blocked_by: dict[int, list[int]] = field(default_factory=dict)
-    runs: dict[str, list[str]] = field(default_factory=dict)  # a head's labels runs, when not one finished run
     mail_fails: dict[int, str] = field(default_factory=dict)  # what gh says when it fails to read a letter, by its id
     comment_reads: list[int] = field(default_factory=list)  # each issue whose comments were read on their own
     priorities: dict[int, str] = field(default_factory=dict)  # an issue's Priority on the project

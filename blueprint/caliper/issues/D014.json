@@ -1,7 +1,7 @@
 {
   "id": "D014.01",
   "title": "pr-labels.yml marks contract changes",
-  "statement": "On a push or reopen, pr-labels.yml adds pr:contract-change while the PR edits .claude/rules/, and removes it when it no longer does. PR labels start with pr:.",
+  "statement": "When a PR opens or reopens, and on each push to it, pr-labels.yml adds pr:contract-change while the PR edits .claude/rules/, and removes it when it no longer does. PR labels start with pr:.",
   "why": "A rule's wording needs the user's approval, so it shows on the PR without anyone remembering (E5, blueprint PR 11).",
   "topic": "interface"
 }
