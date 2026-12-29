@@ -17,9 +17,9 @@ owner = "octocat"
 # The number of that Project, as its URL shows it: github.com/users/octocat/projects/7 (orgs/… for an organization).
 project = 7
 
-# What the repo releases: read by caliper pr check (E7) and caliper release (E8). A repo has one release: several
-# projects in it share this name and version. A repo that releases nothing leaves the whole table out: a PR is then
-# judged by its title's form alone, and caliper release prepare refuses.
+# What the repo releases: read by caliper pr check (E7) and caliper release (E8). A repo has one release:
+# all that `paths` names shares this name and version. A repo that releases nothing leaves the whole table out: a PR is
+# then judged by its title's form alone, and caliper release prepare refuses.
 [caliper.release]
 # The project's name. Tags are <name>--v<version> (example--v1.2.0); GitHub releases are titled "<name> <version>".
 # Letters, digits and inner `.`, `_` or `-`.
