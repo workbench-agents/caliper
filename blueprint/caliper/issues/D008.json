@@ -1,7 +1,7 @@
 {
   "id": "D008.01",
-  "title": "A claim's holder is active, dormant or gone, read locally",
-  "statement": "Active: a Claude Code session with its id runs on this machine. Dormant: none runs, but its transcript is here, so claude --resume brings it back. Gone: no transcript here. Only local sessions are known.",
-  "why": "A session that exited can still be resumed, so it is not abandoned; the state says what the script can see, and the user decides (the user's decision, blueprint#98).",
+  "title": "Whether a claim's holder still runs is not known",
+  "statement": "A claim says which session holds the issue and since when, and caliper does not look whether that session runs. To ask it something, an agent leaves a letter on the issue and looks for the answer later.",
+  "why": "The user's decision (#244), as work moves to the cloud: the check knew only sessions on this machine, from files Claude Code does not document, and past sessions met a held issue once. It reverses blueprint#98.",
   "topic": "interface"
 }

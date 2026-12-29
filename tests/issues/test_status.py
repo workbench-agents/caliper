@@ -6,14 +6,12 @@ from tests.support import (
     as_session,
     git,
     held_by_s1,
-    running,
     started,
-    transcript,
 )
 
 
-# Every test in this file is kept off the real git config and Claude Code folder.
-pytestmark = pytest.mark.usefixtures("isolated_git", "isolated_claude")
+# Every test in this file is kept off the real git config.
+pytestmark = pytest.mark.usefixtures("isolated_git")
 
 
 def test_status_reports_the_claim_and_each_branch_as_it_is_now(world: World) -> None:
@@ -31,8 +29,6 @@ def test_status_reports_the_claim_and_each_branch_as_it_is_now(world: World) -> 
             "since": result["claim"]["since"],
             "finished": None,
             "yours": True,
-            "state": "active",
-            "last_active": None,
         },
         "branches": [
             {
@@ -64,8 +60,7 @@ def test_list_reports_each_open_issue_with_a_claim_or_a_branch(world: World, mon
     # GitHub's order is not the issues' numbers: list sorts them.
     world.gh.issues = {11: ("CLOSED", "COMPLETED"), 10: ("OPEN", ""), 9: ("OPEN", ""), **world.gh.issues}
     world.gh.titles[8] = "branch only"
-    held_by_s1(world, monkeypatch, 9)  # held by s-1, which is dormant; this session is s-2
-    transcript("s-1")
+    held_by_s1(world, monkeypatch, 9)  # this session is s-2
     as_session(monkeypatch, "s-1")
     assert world.run("start", "7", "work")["ok"]
     pr = world.open_pr("7-work")
@@ -110,8 +105,6 @@ def test_list_reports_each_open_issue_with_a_claim_or_a_branch(world: World, mon
             "since": entry["claim"]["since"],
             "finished": None,
             "yours": False,
-            "state": "dormant",
-            "last_active": "2026-12-01T10:00:00Z",
         }
 
 
@@ -124,19 +117,6 @@ def test_list_reads_every_claim_in_one_call(world: World, monkeypatch: pytest.Mo
     assert len(world.run("list")["issues"]) == 2
     assert world.gh.calls == ["open issues with comments"]
     assert world.gh.comment_reads == []
-
-
-@pytest.mark.parametrize("state", ["active", "dormant", "gone"])
-def test_list_gives_the_state_of_each_holder(world: World, monkeypatch: pytest.MonkeyPatch, state: str) -> None:
-    held_by_s1(world, monkeypatch)
-    if state == "active":
-        running("s-1")
-    if state == "dormant":
-        transcript("s-1")
-
-    [entry] = world.run("list")["issues"]
-
-    assert entry["claim"]["state"] == state
 
 
 def test_list_counts_a_claim_whose_branch_is_gone(world: World, monkeypatch: pytest.MonkeyPatch) -> None:

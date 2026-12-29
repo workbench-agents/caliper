@@ -1,7 +1,0 @@
-{
-  "id": "R001.01",
-  "title": "A check of the Claude Code version",
-  "statement": "The hook would check that Claude Code is at least the version caliper issue reads session files from.",
-  "why": "The claude on the PATH need not be the one running, and caliper issue checks the session files itself (the review of caliper#27).",
-  "of": "D003"
-}

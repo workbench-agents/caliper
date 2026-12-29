@@ -4,7 +4,7 @@ from dataclasses import asdict
 from typing import Any
 
 from caliper.issues import mail
-from caliper.issues.claims import Claim, claim_in, find_claim, held, liveness, this_session
+from caliper.issues.claims import Claim, claim_in, find_claim, held, this_session
 from caliper.issues.github import GitHub
 from caliper.issues.worktrees import Repo
 
@@ -13,7 +13,7 @@ def claim_report(holder: Claim | None) -> dict[str, Any] | None:
     # Only a claim someone still holds; a finished one is history, kept on the issue.
     if holder is None:
         return None
-    return {**asdict(holder), "yours": holder.session == this_session(), **liveness(holder)}
+    return {**asdict(holder), "yours": holder.session == this_session()}
 
 
 def branches_report(repo: Repo, gh: GitHub, branches: list[str]) -> list[dict[str, Any]]:

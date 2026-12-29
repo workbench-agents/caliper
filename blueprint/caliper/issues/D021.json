@@ -1,8 +1,0 @@
-{
-  "id": "D021.01",
-  "title": "Claude Code's files are read from a known version on",
-  "statement": "The claim states are read from Claude Code's own files, which are not documented, from the version CLAUDE_MIN_VERSION names on; when they are not as expected, the command refuses with unsupported_claude and never guesses a state.",
-  "why": "A guessed state could let a running session be taken over without --force (blueprint#98).",
-  "topic": "interface",
-  "section": "failure"
-}
