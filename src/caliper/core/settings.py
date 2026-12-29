@@ -13,8 +13,8 @@ needs settings of its own, which that piece checks. The core finds the file, rea
     owner = "octocat"      # the account, a user or an organization, the GitHub Project belongs to
     project = 3            # the number of that Project
 
-The tables of the pieces are handed over as they are read; each piece checks its own (`[caliper.release]`: commits.py;
-`[caliper.gate]`: gate.py). caliper's .workbench.example.toml (EXAMPLE) lists every table and key.
+The table of a piece is handed over as it is read, and the piece checks it (`[caliper.release]`: commits.py). caliper's
+.workbench.example.toml (EXAMPLE) lists every table and key.
 """
 
 import re
@@ -29,7 +29,7 @@ FILE = ".workbench.toml"
 SECTION = "caliper"
 EXAMPLE = "https://github.com/workbench-agents/caliper/blob/main/.workbench.example.toml"  # every table and key
 ERROR = "bad_settings"
-TABLES = ("repo", "release", "gate")
+TABLES = ("repo", "release")
 REPO = f"{SECTION}.repo"
 LOGIN = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?")  # a GitHub account name
 INT_MAX = 2**31 - 1  # GraphQL's Int
@@ -149,7 +149,8 @@ def load(cwd: Path) -> Settings:
         elif name != "version":
             raise SettingsError(
                 message=f"{path} has {name!r} in [{SECTION}], which caliper does not know.",
-                hint=f"[{SECTION}] takes version and the tables {', '.join(f'[{SECTION}.{t}]' for t in TABLES)}.",
+                hint=f"Remove it, or correct its name: [{SECTION}] takes version and the tables "
+                f"{', '.join(f'[{SECTION}.{t}]' for t in TABLES)}.",
                 field=f"{SECTION}.{name}",
             )
     if "repo" not in section:

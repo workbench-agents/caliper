@@ -33,7 +33,6 @@ Write it at the repo's root, or add to the one that is there, which the workbenc
 
 - `[caliper.repo]`: the Project's owner and number.
 - `[caliper.release]`: the project's name (tags are `<name>--v<version>`), the paths that ship (what a `feat` or `fix` must change), and the file and key of the version, such as `pyproject.toml` and `project.version`.
-- `[caliper.gate]`: environment variables the tests must not see, often none: `unset = []`.
 
 ## 5. `caliper repo setup`
 

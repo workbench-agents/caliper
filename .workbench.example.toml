@@ -29,9 +29,3 @@ paths = ["src", "pyproject.toml"]
 # for a key inside tables. Only a release PR changes it. The release workflow (.github/workflows/release.yml) runs
 # on a change to this file, so its path filter names the file too.
 version = { file = "pyproject.toml", key = "project.version" }
-
-# The Python gate's own settings: read by caliper gate unset for .githooks/pytest (caliper's contract gate, C4).
-[caliper.gate]
-# Environment variables of the repo's own that the tests must not see, cleared before them, such as one that turns
-# on a test meant to run by hand only. Each is a plain name: letters, digits and `_`. An empty list clears none.
-unset = ["EXAMPLE_LIVE"]
