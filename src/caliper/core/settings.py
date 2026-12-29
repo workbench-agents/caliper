@@ -43,7 +43,7 @@ VERSION_LINE = re.compile(r'^version = "([0-9]+\.[0-9]+\.[0-9]+)"', re.MULTILINE
 
 def find_pin(text: str) -> tuple[re.Match[str] | None, re.Match[str] | None]:
     """The [caliper] header and its version line, where the plugin's pin.sh reads them. Neither knows TOML, so a header
-    inside a string misleads both; what is read here is only trusted when tomllib reads the same."""
+    inside a string misleads both; a pin is only trusted when tomllib reads the same."""
     if (header := HEADER.search(text)) is None:
         return None, None
     after = TABLE.search(text, header.end())
@@ -160,12 +160,6 @@ def load(cwd: Path) -> Settings:
     tables = {name: value for name, value in section.items() if name not in {"repo", "version"}}
     pin = parse_version(section["version"]) if "version" in section else None
     _, line = find_pin(text)
-    if pin is None and line is not None:
-        raise SettingsError(
-            message=f"{path} pins no version, but the plugin takes a line inside a string for [{SECTION}] version.",
-            hint=f"Change that string, so that no line of it is [{SECTION}].",
-            field=f"{SECTION}.version",
-        )
     if pin is not None and (line is None or line[1] != pin):
         raise SettingsError(
             message=f"{path} sets [{SECTION}] version in a form the plugin cannot read.",
