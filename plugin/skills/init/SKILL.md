@@ -29,7 +29,7 @@ Issues live on a GitHub Project of the repo's own owner, a user or an organizati
 
 ## 4. `.workbench.toml`
 
-Write it at the repo's root, or add to the one that is there, which the workbench's tools share, using https://github.com/workbench-agents/caliper/blob/main/.workbench.example.toml as the guide to its keys, with the user's answers. Leave out the table `[caliper]` itself, which holds only the pin: `repo setup` writes it, at its own version.
+Write it at the repo's root, or add to the one that is there, which the workbench's tools share, using https://github.com/workbench-agents/caliper/blob/main/.workbench.example.toml as the guide to its keys, with the user's answers. `caliper contract show setup`, which runs before the file exists, says what the settings mean and what `repo setup` writes: read it first. Leave out the table `[caliper]` itself, which holds only the pin: `repo setup` writes it, at its own version.
 
 - `[caliper.repo]`: the Project's owner and number.
 - `[caliper.release]`: the project's name (tags are `<name>--v<version>`), the paths that ship (what a `feat` or `fix` must change), and the file and key of the version, such as `pyproject.toml` and `project.version`.
