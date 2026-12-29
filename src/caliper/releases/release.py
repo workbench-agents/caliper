@@ -731,7 +731,7 @@ def start_issue(starter: worktrees.Repo, gh: GitHub, n: int, slug: str) -> Path:
     # the steps of start after the worktree are done again, as they may not have been.
     holder = claims.held(claims.find_claim(gh, n))
     if holder is not None and holder.session != claims.this_session():
-        refused = claims.held_refusal(n, holder, claims.liveness(holder))
+        refused = claims.held_refusal(n, holder)
         refused.hint = f"{refused.hint}, then run this again"
         raise refused
     if holder is None:

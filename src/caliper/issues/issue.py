@@ -14,8 +14,7 @@ and the finish of its last open sub-issue closes it and removes its branch.
 
 Only issues and comments by people with write access to the repo count as phases and claims.
 
-A claim names the Claude Code session that holds it, which is active (running on this machine),
-dormant (not running, but its transcript is here, so it can be resumed) or gone (no transcript here).
+A claim names the Claude Code session that holds the issue; --force takes the issue over from another.
 
 Prints one JSON object: {"ok": true, ...} or {"ok": false, "error", "message", "hint"?, ...}.
 """
@@ -35,11 +34,9 @@ from caliper.issues import letters, mail
 from caliper.issues.claims import (
     SESSION_ID,
     Claim,
-    SessionState,
     find_claim,
     held,
     held_refusal,
-    liveness,
     now,
     this_session,
 )
@@ -59,7 +56,6 @@ class ErrorCode(StrEnum):
     NO_MERGED_PR = "no_merged_pr"
     OPEN_SUB_ISSUES = "open_sub_issues"
     SUB_ISSUES_CLOSED = "sub_issues_closed"
-    CLAIM_ACTIVE = "claim_active"
     NO_SESSION = "no_session"
     NOT_STARTED = "not_started"
 
@@ -151,11 +147,11 @@ def no_other_session_holds_it(c: HeldContext) -> None:
     c.found = find_claim(c.gh, c.n)
     c.holder = held(c.found)
     if c.holder is not None and c.holder.session != this_session():
-        raise held_refusal(c.n, c.holder, liveness(c.holder))
+        raise held_refusal(c.n, c.holder)
 
 
 def in_a_session(c: Context) -> None:
-    # A claim names the session that holds it, so it can be asked, resumed and told from a gone one.
+    # A claim names the session that holds it, so another one knows it is held, and the user can resume it.
     if this_session() is None:
         raise RefusalError(
             ErrorCode.NO_SESSION,
@@ -357,41 +353,31 @@ def review(steps: list[Step[ReviewContext]], repo: Repo, gh: GitHub, n: int) -> 
 @dataclass
 class ClaimContext(HeldContext):
     force: bool = field(default=False, kw_only=True)
-    state: dict[str, Any] | None = field(default=None, kw_only=True)
 
 
 def has_a_branch_or_a_claim(c: ClaimContext) -> None:
     c.found = find_claim(c.gh, c.n)
     c.holder = held(c.found)
-    # A held claim can be taken over even when its branch is gone: start refuses it, so claim must not.
+    # A claim can be taken over even when its branch is gone: start refuses the issue, so claim must not.
     if c.holder is None and not c.repo.issue_branches(c.n):
         raise RefusalError(
             ErrorCode.NOT_STARTED,
             f"issue #{c.n} has no branch and no claim to take over",
             hint=f"caliper issue start {c.n} <slug>",
         )
-    if c.holder is None or c.holder.session == this_session():
-        return
-    # A running session is not pushed aside unless the user said so: it would go on working on the issue.
-    c.state = liveness(c.holder)
-    if c.state["state"] == SessionState.ACTIVE and not c.force:
-        raise RefusalError(
-            ErrorCode.CLAIM_ACTIVE,
-            f"issue #{c.n} is held by session {c.holder.session}, running on this machine, since {c.holder.since}",
-            hint=f"ask the user whether to take it over with caliper issue claim {c.n} --force",
-        )
+    # Another session is not pushed aside unless the user said so: it may go on working on the issue.
+    if c.holder is not None and c.holder.session != this_session() and not c.force:
+        raise held_refusal(c.n, c.holder)
 
 
 def move_claim(c: ClaimContext) -> None:
     if c.found is not None and c.holder is not None and c.holder.session == this_session():
         c.result.update(claim=asdict(c.holder), previous=None)
         return
-    previous = {**asdict(c.holder), **(c.state or {})} if c.holder else None
-    c.result.update(claim=write_claim(c), previous=previous)
-    if c.holder is not None and c.state is not None and c.state["state"] == SessionState.ACTIVE:
-        c.result["warning"] = (
-            f"session {c.holder.session} still runs and may go on working in the issue's worktree; stop it"
-        )
+    c.result.update(claim=write_claim(c), previous=asdict(c.holder) if c.holder else None)
+    if c.holder is not None:
+        session = f"session {c.holder.session}" if c.holder.session else "the session that held it"
+        c.result["warning"] = f"if {session} still runs, it may go on working in the issue's worktree; stop it"
 
 
 CLAIM: list[Step[ClaimContext]] = [

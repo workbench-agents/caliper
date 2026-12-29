@@ -20,16 +20,6 @@ def template(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Path]:
         yield folder
 
 
-@pytest.fixture
-def isolated_claude(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    """An empty Claude Code folder: no session runs, and none has a transcript, unless a test writes one."""
-    folder = tmp_path / "claude"
-    (folder / "sessions").mkdir(parents=True)
-    (folder / "projects").mkdir()
-    monkeypatch.setenv("CLAUDE_CONFIG_DIR", str(folder))
-    return folder
-
-
 @pytest.fixture(scope="module")
 def repos(template: Path) -> Path:
     """GitHub's repo, the user's checkout, and the clone GitHub merges in."""

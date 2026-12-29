@@ -15,8 +15,8 @@ from tests.support import (
 )
 
 
-# Every test in this file is kept off the real git config and Claude Code folder.
-pytestmark = pytest.mark.usefixtures("isolated_git", "isolated_claude")
+# Every test in this file is kept off the real git config.
+pytestmark = pytest.mark.usefixtures("isolated_git")
 
 
 def test_github_marks_a_pr_ready_and_draft(monkeypatch: pytest.MonkeyPatch) -> None:

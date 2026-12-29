@@ -23,15 +23,13 @@ from tests.support import (
     held_by_s1,
     piece_merged,
     plan,
-    running,
     split,
     started,
-    transcript,
 )
 
 
-# Every test in this file is kept off the real git config and Claude Code folder.
-pytestmark = pytest.mark.usefixtures("isolated_git", "isolated_claude")
+# Every test in this file is kept off the real git config.
+pytestmark = pytest.mark.usefixtures("isolated_git")
 
 
 def test_git_variables_from_the_caller_are_cleared(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -128,15 +126,14 @@ def test_a_claim_needs_a_session(world: World, monkeypatch: pytest.MonkeyPatch, 
 
 def test_start_refuses_an_issue_another_session_holds(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
     started(world)
-    transcript("s-1")
     as_session(monkeypatch, "s-2")
 
     result = world.run("start", "7", "other")
 
     assert result["error"] == "claimed"
     assert "session s-1" in result["message"]
-    assert "claude --resume s-1" in result["hint"]
-    assert "caliper issue claim 7" in result["hint"]
+    assert "caliper letter send 7" in result["hint"]
+    assert "caliper issue claim 7 --force" in result["hint"]
     assert world.branches() == (["7-work", "main"], ["7-work", "main"])
     assert len(world.gh.bodies(7)) == 1
 
@@ -160,7 +157,7 @@ def test_claim_moves_the_claim_to_this_session(world: World, monkeypatch: pytest
     started(world)
     as_session(monkeypatch, "s-2")
 
-    result = world.run("claim", "7")
+    result = world.run("claim", "7", "--force")
 
     assert result["ok"], result
     assert result["previous"]["session"] == "s-1"
@@ -200,7 +197,7 @@ def test_a_claim_whose_branch_is_gone_can_be_taken_over_and_started(
     as_session(monkeypatch, "s-2")
     assert world.run("start", "7", "again")["error"] == "claimed"
 
-    assert world.run("claim", "7")["previous"]["session"] == "s-1"
+    assert world.run("claim", "7", "--force")["previous"]["session"] == "s-1"
 
     assert world.run("start", "7", "again")["ok"]
     [body] = world.gh.bodies(7)  # start rewrote the claim it held, and left no second one open
@@ -259,65 +256,26 @@ def test_start_after_a_finished_claim_leaves_a_new_one(world: World, monkeypatch
     assert world.run("status", "7")["claim"]["session"] == "s-2"
 
 
-@pytest.mark.parametrize(
-    ("state", "hint"),
-    [
-        ("active", "ask the user whether to take it over with caliper issue claim 7 --force"),
-        ("dormant", "ask it with claude --resume s-1; or, if the user agrees, caliper issue claim 7"),
-        ("gone", "if the user agrees, caliper issue claim 7"),
-    ],
-)
-def test_start_says_how_to_take_over_by_the_holders_state(
-    world: World, monkeypatch: pytest.MonkeyPatch, state: str, hint: str
-) -> None:
+def test_claim_refuses_an_issue_another_session_holds(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
     held_by_another(world, monkeypatch)
-    if state == "active":
-        running("s-1")
-    if state == "dormant":
-        transcript("s-1")
-
-    result = world.run("start", "7", "other")
-
-    assert result["error"] == "claimed"
-    assert result["hint"].endswith(hint)
-
-
-@pytest.mark.parametrize("state", ["dormant", "gone"])
-def test_claim_takes_over_a_holder_that_does_not_run(world: World, monkeypatch: pytest.MonkeyPatch, state: str) -> None:
-    held_by_another(world, monkeypatch)
-    if state == "dormant":
-        transcript("s-1")
-
-    result = world.run("claim", "7")
-
-    assert result["ok"], result
-    assert (result["previous"]["session"], result["previous"]["state"]) == ("s-1", state)
-    assert result["claim"]["session"] == "s-2"
-    assert "warning" not in result
-
-
-def test_claim_refuses_an_active_holder_without_force(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
-    held_by_another(world, monkeypatch)
-    running("s-1")
     before = world.gh.bodies(7)
 
     result = world.run("claim", "7")
 
-    assert result["error"] == "claim_active"
+    assert result["error"] == "claimed"
     assert "s-1" in result["message"]
-    assert result["hint"] == "ask the user whether to take it over with caliper issue claim 7 --force"
+    assert result["hint"].endswith("caliper issue claim 7 --force")
     assert world.gh.bodies(7) == before
 
 
-def test_claim_with_force_takes_over_an_active_holder_and_warns(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_claim_with_force_takes_the_issue_over_and_warns(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
     held_by_another(world, monkeypatch)
-    running("s-1")
 
     result = world.run("claim", "7", "--force")
 
     assert result["ok"], result
-    assert (result["previous"]["session"], result["previous"]["state"]) == ("s-1", "active")
-    assert "s-1 still runs" in result["warning"]
+    assert (result["previous"]["session"], result["claim"]["session"]) == ("s-1", "s-2")
+    assert "session s-1 still runs" in result["warning"]
     assert "s-2" in world.gh.bodies(7)[0]
 
     again = world.run("claim", "7", "--force")  # now this session's: nothing to take over

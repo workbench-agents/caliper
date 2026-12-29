@@ -10,8 +10,8 @@ from caliper import cli
 from caliper.cli import COMMANDS, execute
 from tests.support import git, write_settings
 
-# Every test in this file is kept off the real git config and Claude Code folder.
-pytestmark = pytest.mark.usefixtures("isolated_git", "isolated_claude")
+# Every test in this file is kept off the real git config.
+pytestmark = pytest.mark.usefixtures("isolated_git")
 
 
 @pytest.fixture

@@ -9,7 +9,7 @@ from caliper.core import setup
 from caliper.core.setup import MARK, execute
 from tests.support import RELEASE, git, write_settings
 
-pytestmark = pytest.mark.usefixtures("isolated_git", "isolated_claude", "tagged")
+pytestmark = pytest.mark.usefixtures("isolated_git", "tagged")
 
 SHIPPED = {item.target for item in setup.shipped()}
 REAL_RESOLVE = setup.resolve

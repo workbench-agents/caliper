@@ -1,7 +1,7 @@
 {
   "id": "D010.01",
   "title": "status and list report claims and branches as they are now",
-  "statement": "caliper issue status <n> reports the claim, its holder's state and, looked up live, the issue's branches, worktrees and PRs. caliper issue list does the same for every open issue with a claim or a branch, reading all claims in one GraphQL query.",
-  "why": "The claim holds only what does not change; the rest is looked up, so it is never stale. A listing with states, as git worktree list gives (blueprint#98).",
+  "statement": "caliper issue status <n> reports the claim and, looked up live, the issue's branches, worktrees and PRs. caliper issue list does the same for every open issue with a claim or a branch, reading all claims in one GraphQL query.",
+  "why": "The claim holds only what does not change; the rest is looked up, so it is never stale (blueprint#98).",
   "topic": "interface"
 }
