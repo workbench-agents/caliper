@@ -6,43 +6,43 @@
       "file": "src/caliper/core/settings.py",
       "start": 32,
       "end": 32,
-      "name": "the tables core knows",
+      "name": "the tables core knows: core refuses a table it does not know",
       "fingerprint": "65dee5bf6aa265f9"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 70,
-      "end": 77,
-      "name": "a piece's table is handed over unchecked",
-      "fingerprint": "aac4dbf6a18d5832"
+      "start": 68,
+      "end": 68,
+      "name": "tables handed over unchecked: a piece's table is its own, and the piece checks it",
+      "fingerprint": "a5c489773850832e"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 96,
-      "end": 112,
-      "name": "core checks [caliper.repo]",
+      "start": 87,
+      "end": 103,
+      "name": "[caliper.repo]: core reads and checks [caliper] and [caliper.repo]",
       "fingerprint": "0f94950ffad4a8c8"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 146,
-      "end": 158,
-      "name": "core refuses a table it does not know, and needs [caliper.repo]",
-      "fingerprint": "324f949cda9a9ea5"
+      "start": 136,
+      "end": 150,
+      "name": "unknown tables refused: core refuses a table it does not know",
+      "fingerprint": "fcd574d687a1de48"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 182,
-      "end": 189,
-      "name": "core checks [caliper] version",
+      "start": 173,
+      "end": 180,
+      "name": "[caliper] version: core reads and checks [caliper] and [caliper.repo]",
       "fingerprint": "974496004d8956b9"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 118,
-      "end": 149,
-      "name": "releases checks [caliper.release]",
-      "fingerprint": "2228bfd608a5b6bb"
+      "start": 120,
+      "end": 156,
+      "name": "releases checks [caliper.release]: a piece's table is its own, and the piece checks it",
+      "fingerprint": "d6ef2d9aaa3ec1a1"
     }
   ],
   "proofs": [
@@ -50,29 +50,22 @@
       "file": "tests/core/test_settings.py",
       "start": 27,
       "end": 30,
-      "name": "a piece's table is handed over as it is",
-      "fingerprint": "a0f5afcbf99b54f8"
+      "name": "handed over as it is: a piece's table is its own, and the piece checks it",
+      "fingerprint": "80a0cd1223e342c4"
     },
     {
       "file": "tests/core/test_settings.py",
-      "start": 71,
-      "end": 103,
-      "name": "a bad [caliper] or [caliper.repo] setting, or an unknown table, is refused",
+      "start": 63,
+      "end": 95,
+      "name": "a bad setting is refused naming its key: core reads and checks [caliper] and [caliper.repo]; a bad setting is refused naming its key: core refuses a table it does not know",
       "fingerprint": "291de0e74e24ef6d"
-    },
-    {
-      "file": "tests/core/test_settings.py",
-      "start": 155,
-      "end": 161,
-      "name": "the example has every table core knows",
-      "fingerprint": "9db4943e0c5786a9"
     },
     {
       "file": "tests/releases/test_commits.py",
       "start": 599,
-      "end": 648,
-      "name": "a bad [caliper.release] is refused by releases",
-      "fingerprint": "3d4b81b75cad6bbf"
+      "end": 647,
+      "name": "a bad [caliper.release] is refused naming its key: a piece's table is its own, and the piece checks it",
+      "fingerprint": "3500b53d62ef1a06"
     }
   ],
   "references": {}

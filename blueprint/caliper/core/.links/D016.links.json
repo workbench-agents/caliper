@@ -6,49 +6,56 @@
       "file": "src/caliper/cli.py",
       "start": 117,
       "end": 136,
-      "name": "the file sits at the repo's root",
+      "name": "the root: the file is at the repo's root",
       "fingerprint": "fc321bf893cc31e5"
     },
     {
       "file": "src/caliper/core/settings.py",
       "start": 28,
       "end": 29,
-      "name": "the file .workbench.toml and caliper's section [caliper]",
+      "name": "the file and the section: each tool reads its own section and ignores the rest",
       "fingerprint": "61b3daf387384bdf"
     },
     {
       "file": "src/caliper/core/settings.py",
       "start": 32,
       "end": 32,
-      "name": "a table per piece that needs settings: repo, release",
+      "name": "repo, release: a table per piece that needs settings",
       "fingerprint": "65dee5bf6aa265f9"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 70,
-      "end": 77,
-      "name": "a piece's table handed to the piece that asks for it",
-      "fingerprint": "aac4dbf6a18d5832"
+      "start": 68,
+      "end": 68,
+      "name": "the pieces' tables: a table per piece that needs settings",
+      "fingerprint": "a5c489773850832e"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 96,
-      "end": 112,
-      "name": "[caliper.repo] owner and project, required with no default",
+      "start": 87,
+      "end": 103,
+      "name": "owner and project: [caliper] holds the version, [caliper.repo] owner and project, required",
       "fingerprint": "0f94950ffad4a8c8"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 139,
-      "end": 158,
-      "name": "reads only [caliper]: version, the known tables, [caliper.repo] required",
-      "fingerprint": "8c8c5acf5cbd0617"
+      "start": 130,
+      "end": 136,
+      "name": "reads only [caliper]: each tool reads its own section and ignores the rest",
+      "fingerprint": "2bdfd2079ef538b7"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 137,
+      "end": 150,
+      "name": "the known tables: [caliper] holds the version, [caliper.repo] owner and project, required",
+      "fingerprint": "525af756e71d1f9b"
     },
     {
       "file": "src/caliper/core/setup.py",
       "start": 109,
       "end": 137,
-      "name": "writes only its own pin, keeps the other tools' sections",
+      "name": "with_pin: caliper writes only its own section",
       "fingerprint": "7f3bc87ee20f8afb"
     }
   ],
@@ -57,49 +64,42 @@
       "file": "tests/core/test_settings.py",
       "start": 23,
       "end": 24,
-      "name": "the repo table is read",
+      "name": "the repo table is read: [caliper] holds the version, [caliper.repo] owner and project, required",
       "fingerprint": "a24fb08c2e503b0f"
     },
     {
       "file": "tests/core/test_settings.py",
       "start": 27,
       "end": 30,
-      "name": "a piece's table is handed over",
-      "fingerprint": "a0f5afcbf99b54f8"
+      "name": "handed over as it is: a table per piece that needs settings",
+      "fingerprint": "80a0cd1223e342c4"
     },
     {
       "file": "tests/core/test_settings.py",
-      "start": 33,
-      "end": 38,
-      "name": "a missing piece's table is refused",
-      "fingerprint": "9fad24650328ea56"
-    },
-    {
-      "file": "tests/core/test_settings.py",
-      "start": 71,
-      "end": 103,
-      "name": "unknown tables and keys, missing owner or project refused",
+      "start": 63,
+      "end": 95,
+      "name": "a bad setting is refused naming its key: [caliper] holds the version, [caliper.repo] owner and project, required",
       "fingerprint": "291de0e74e24ef6d"
     },
     {
       "file": "tests/core/test_settings.py",
-      "start": 145,
-      "end": 152,
-      "name": "other tools' sections are ignored",
+      "start": 137,
+      "end": 144,
+      "name": "other tools' sections are ignored: each tool reads its own section and ignores the rest",
       "fingerprint": "b7b10813d807b253"
     },
     {
       "file": "tests/core/test_setup.py",
       "start": 103,
       "end": 132,
-      "name": "only the pin changes in a file other tools share",
+      "name": "only the pin changes: caliper writes only its own section",
       "fingerprint": "93b6d272d59d9998"
     },
     {
       "file": "tests/test_cli.py",
       "start": 155,
       "end": 164,
-      "name": "a repo nested below the file is refused",
+      "name": "a repo nested below the file is refused: the file is at the repo's root",
       "fingerprint": "3dbf398d3df379b7"
     }
   ],
