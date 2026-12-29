@@ -523,7 +523,7 @@ def write_version(text: str, spec: VersionSpec, old: str, new: str) -> str:
     table[last] = new
     for found in re.finditer(rf"([\"']){re.escape(old)}\1", text):
         written = f"{text[: found.start() + 1]}{new}{text[found.end() - 1 :]}"
-        if commits.parse_file(written, spec) == wanted:
+        if repr(commits.parse_file(written, spec)) == repr(wanted):  # as text: a nan equals no other
             return written
     raise RefusalError(
         ErrorCode.VERSION_REWRITE,
@@ -753,7 +753,8 @@ def commit_version(worktree: Path, plan: Plan, spec: VersionSpec) -> None:
             hint=f"look at them, discard them with git -C {worktree} checkout -- ., then run this again",
         )
     path = worktree / spec.file
-    path.write_text(write_version(path.read_text(encoding="utf-8"), spec, plan.current, plan.version), encoding="utf-8")
+    text = path.read_bytes().decode("utf-8")  # as bytes, so the line endings stay as they are
+    path.write_bytes(write_version(text, spec, plan.current, plan.version).encode("utf-8"))
     work.git("add", spec.file)
     # A uv project records its own version in uv.lock, so the lock moves with it, or `uv run --locked` refuses.
     if spec.file == "pyproject.toml" and (worktree / "uv.lock").is_file():

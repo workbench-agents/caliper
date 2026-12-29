@@ -1519,6 +1519,19 @@ def test_a_toml_version_whose_old_value_comes_earlier_on_its_line_is_told_from_i
     assert shown == "project = { min = '0.1.0', version = '0.1.1' }  # not \"0.1.0\""
 
 
+def test_a_release_keeps_the_line_endings_and_takes_a_file_that_holds_a_nan(toml_world):
+    text = PYPROJECT.replace("[tool.x]", "[tool.y]\nz = nan\n\n[tool.x]").replace("\n", "\r\n")
+    (toml_world.dev / "pyproject.toml").write_bytes(text.encode())
+    toml_world.land("feat: a function (#2)", path="src/more.py")
+    hub = FakeHub(origin=toml_world.origin)
+
+    reply = execute(["--level", "minor"], toml_checkout(toml_world), hub)
+
+    assert reply["ok"] is True, reply
+    written = (Path(reply["worktree"]) / "pyproject.toml").read_bytes()
+    assert written == text.replace("0.1.0", "0.2.0").encode()
+
+
 def test_every_name_the_settings_take_is_a_tag_git_takes():
     for name in ("a", "a.b", "a-b_c", "A9", "x.lock"):
         found = release.commits.parse_release(
