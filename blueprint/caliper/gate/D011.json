@@ -1,0 +1,7 @@
+{
+  "id": "D011",
+  "title": "Code in another language is checked by a pytest test",
+  "statement": "A repo adds a pytest test that runs the other code's build, so a broken build fails the check tests. When CI lacks the build's tools, a workflow of the repo's own runs it, as a required check. A repo with no Python code still needs a uv project and one such test.",
+  "why": "It needs no change to the gate, and caliper goes on updating every file it wrote. ESP-IDF tests its firmware through pytest too. Tried on a C++ repo with caliper 0.16.0 (#280). Delegated.",
+  "topic": "scope"
+}

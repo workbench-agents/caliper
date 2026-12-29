@@ -70,6 +70,36 @@ The hooks and workflows run the pinned version through `uvx`, so each checkout r
 2. Under `[tool.coverage.run]` in `pyproject.toml`, set `patch = ["subprocess"]` and `parallel = true`, or the lines the tests run in those processes are not counted.
 3. The tests of one file may now run in several processes at once, in any order. Tests that share something, such as a port or a fixed path, break; `addopts = "--dist loadfile"` under `[tool.pytest.ini_options]` keeps each file's tests in one process. If they still break, take pytest-xdist and that `--dist` line out again: without the package, pytest refuses the option.
 
+## Code that is not Python
+
+The gate has tools for Python only. Code in another language is checked by a pytest test that runs its build, or its own tests:
+
+```python
+import subprocess
+from pathlib import Path
+
+FIRMWARE = Path(__file__).parent.parent / "firmware"
+
+
+def test_the_firmware_builds():
+    subprocess.run(["make", "-C", FIRMWARE], check=True)
+```
+
+A build that breaks fails this test, and with it the check `tests`. No file of caliper's changes, so it goes on updating them all.
+
+- It fails on the PR, not on the commit: the pre-commit hook runs no tests.
+- Coverage counts Python only, so it says nothing about the other code.
+- The build's tools must be on GitHub's `ubuntu-latest`, which has make, CMake and GCC, or among the repo's Python packages (`uv add --dev <package>`). When they are neither, run the build in a workflow of your own instead, on every PR, and add its check to the required ones in the ruleset `protect-main`. A broken build then fails that check, not `tests`, and a release does not wait for it.
+
+A repo with no Python code still needs a uv project and one such test, as the gate fails when pytest finds none. Make the project with `uv init --bare`, which adds no Python package, and have coverage count the tests themselves:
+
+```toml
+[tool.coverage.run]
+source = ["tests"]
+patch = ["subprocess"]
+parallel = true
+```
+
 ## Pieces
 
 | Piece | Commands | Rules |
