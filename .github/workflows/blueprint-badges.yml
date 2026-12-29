@@ -1,0 +1,75 @@
+# Blueprint wrote this file (blueprint badge setup); to keep your own copy, edit it and delete this line.
+# The badges of this repo's Blueprint records, drawn on each commit to main and written to the branch badges, where
+# the README's show them: units.svg, how many units are planned, implemented, verified and stale, and spec.svg, how much
+# of the code and the tests they cover, once [blueprint.coverage] in .workbench.toml names the code.
+name: Blueprint badges
+
+on:
+  push:
+    branches: ['main']
+
+permissions:
+  contents: read
+
+jobs:
+  # Runs the CLI, and so its dependencies, with no token that can write.
+  draw:
+    runs-on: ubuntu-latest
+    continue-on-error: true  # the job write then finds no badges and leaves them as they are
+    outputs:
+      badges: ${{ steps.badges.outputs.badges }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0  # where code that moved to another file went is read from the history
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          enable-cache: false  # nothing here is worth a cache, and a repo may hold no file to key one by
+      - id: badges
+        run: |
+          # The Blueprint release .workbench.toml pins now, so a move to another release needs no change here.
+          version=$(tr -d '\r' < .workbench.toml | awk '/^[ \t]*\[/ { inside = ($1 == "[blueprint]") } inside && /^version = "/ { split($0, part, "\""); print part[2]; exit }')
+          if [ -z "$version" ]; then echo "No Blueprint release is pinned in .workbench.toml."; exit 1; fi
+          source=https://github.com/workbench-agents/blueprint
+          blueprint() { BLUEPRINT_VERSION=$version uvx --quiet --from "git+$source@blueprint--v$version#subdirectory=plugin/cli" blueprint "$@"; }
+          reply=$(blueprint badge show) || { echo "$reply"; exit 1; }
+          echo "badges=$(jq -c '{units: .units.svg, spec: .spec.svg}' <<< "$reply")" >> "$GITHUB_OUTPUT"
+
+  # Writes the badges; it checks nothing out and runs no code of the repo.
+  write:
+    needs: draw
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    # A badge that fails to update never makes a check fail; its file is then left as it is.
+    continue-on-error: true
+    # One writer of the branch badges at a time, whatever workflow it is in: the group is the repo's, not the
+    # workflow's. queue: max keeps every waiting job, where the default would cancel all but the newest.
+    concurrency:
+      group: badges
+      queue: max
+    steps:
+      - name: Write units.svg and spec.svg to the branch badges
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BADGES: ${{ needs.draw.outputs.badges }}
+        run: |
+          if ! jq -e '.units | type == "string"' <<< "$BADGES" > /dev/null; then echo "The CLI drew no badges; they are left as they are."; exit 1; fi
+          git init -q -b badges badges && cd badges
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          # Only the tip of the branch writes, so a late or rerun run of an older commit cannot replace a newer number.
+          tip=$(git ls-remote "$url" "$GITHUB_REF" | cut -f1)
+          if [ "$tip" != "$GITHUB_SHA" ]; then echo "$GITHUB_SHA is not the tip of $GITHUB_REF_NAME ($tip); badges left as they are."; exit 0; fi
+          # The first run finds no branch and starts it; a fetch that fails otherwise ends in a refused push.
+          if git fetch -q --depth=1 "$url" badges; then git reset -q --hard FETCH_HEAD; fi
+          for name in units spec; do
+            if jq -e ".$name" <<< "$BADGES" > /dev/null; then jq -j ".$name" <<< "$BADGES" > "$name.svg"
+            else rm -f "$name.svg"; fi
+          done
+          git add -A
+          if git diff --cached --quiet; then echo "Badges unchanged."; exit 0; fi
+          git commit -q -m "ci: the badges at $GITHUB_SHA"
+          git push -q "$url" HEAD:badges
