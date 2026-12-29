@@ -1,27 +1,48 @@
 {
   "state": "implemented",
-  "wording": "983f7da4b0774e92",
+  "wording": "47547aec327ca58e",
   "anchors": [
     {
       "file": "src/caliper/cli.py",
       "start": 39,
-      "end": 66,
-      "name": "every noun and verb",
-      "fingerprint": "ef7ee85d603945e0"
+      "end": 65,
+      "name": "every noun and verb: no arguments lists every noun and verb, and the version",
+      "fingerprint": "3c8fd0ed19097e2c"
     },
     {
       "file": "src/caliper/cli.py",
       "start": 73,
-      "end": 84,
-      "name": "the list, and the usage refusal that carries it",
-      "fingerprint": "8816ba5aa4aa3cb0"
+      "end": 76,
+      "name": "listing: no arguments lists every noun and verb, and the version; listing: --help last lists those that start with the noun and the verb before it",
+      "fingerprint": "8d89227a09438aa4"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 159,
-      "end": 171,
-      "name": "no arguments: the list and the version; only a listed verb runs; an unknown command: refused with the list",
-      "fingerprint": "211df11b59be8142"
+      "start": 79,
+      "end": 86,
+      "name": "usage: an unknown command is refused with the whole list",
+      "fingerprint": "8775cf87196cd464"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 161,
+      "end": 162,
+      "name": "no arguments: no arguments lists every noun and verb, and the version",
+      "fingerprint": "05afc28179956e5d"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 163,
+      "end": 164,
+      "name": "a call for help: --help last lists those that start with the noun and the verb before it; a call for help: --help works in any folder and runs nothing",
+      "fingerprint": "57863c1f3545c3f7"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 172,
+      "end": 175,
+      "name": "an unknown command: an unknown command is refused with the whole list",
+      "fingerprint": "a43791a436a25094"
     }
   ],
   "proofs": [
@@ -29,15 +50,36 @@
       "file": "tests/test_cli.py",
       "start": 41,
       "end": 48,
-      "name": "test_no_arguments_lists_every_command_and_the_version",
+      "name": "test_no_arguments_lists_every_command_and_the_version: no arguments lists every noun and verb, and the version",
       "fingerprint": "68258330fac34db2"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 95,
-      "end": 117,
-      "name": "test_other_arguments_are_refused_with_the_list",
+      "start": 51,
+      "end": 52,
+      "name": "test_help_lists_every_command: --help last lists those that start with the noun and the verb before it",
+      "fingerprint": "6df35c0d6be468ee"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 55,
+      "end": 71,
+      "name": "test_help_after_a_command_gives_its_usage_in_any_folder: --help last lists those that start with the noun and the verb before it; test_help_after_a_command_gives_its_usage_in_any_folder: --help works in any folder and runs nothing",
+      "fingerprint": "f7a21f3cb3c1481d"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 118,
+      "end": 140,
+      "name": "test_other_arguments_are_refused_with_the_list: an unknown command is refused with the whole list",
       "fingerprint": "074f7666de6f2281"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 143,
+      "end": 148,
+      "name": "test_help_after_an_unknown_command_is_refused_with_the_list: an unknown command is refused with the whole list",
+      "fingerprint": "1062094dcf343a34"
     }
   ],
   "references": {}

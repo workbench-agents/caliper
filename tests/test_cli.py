@@ -48,6 +48,29 @@ def test_no_arguments_lists_every_command_and_the_version() -> None:
     assert len(result["commands"]) == sum(len(v) for v in COMMANDS.values())
 
 
+def test_help_lists_every_command() -> None:
+    assert execute(["--help"], Path()) == execute([], Path())
+
+
+@pytest.mark.parametrize(
+    ("words", "commands"),
+    [
+        (["phase"], ["caliper phase new [--before <phase>]", "caliper phase move <phase> [--before <phase>]"]),
+        (["issue", "start"], ["caliper issue start <n> <slug>"]),
+        (["issue", "start", "7", "work"], ["caliper issue start <n> <slug>"]),
+        (["repo", "setup"], ["caliper repo setup"]),
+        (["letter", "list"], ["caliper letter list <issue>", "caliper letter list --sent"]),
+    ],
+)
+def test_help_after_a_command_gives_its_usage_in_any_folder(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, words: list[str], commands: list[str]
+) -> None:
+    calls = recorder(monkeypatch, cli.issue)
+
+    assert execute([*words, "--help"], tmp_path) == {"ok": True, "version": cli.version(), "commands": commands}
+    assert calls == []
+
+
 @pytest.mark.parametrize(
     ("argv", "module", "sent"),
     [
@@ -115,6 +138,14 @@ def test_other_arguments_are_refused_with_the_list(
     assert result["hint"]
     assert result["commands"] == execute([], repo)["commands"]
     assert calls == []
+
+
+@pytest.mark.parametrize("words", [["nope"], ["nope", "start"], ["issue", "begin"]])
+def test_help_after_an_unknown_command_is_refused_with_the_list(words: list[str]) -> None:
+    result = execute([*words, "--help"], Path())
+
+    assert result["error"] == "usage"
+    assert result["commands"] == execute([], Path())["commands"]
 
 
 # the repo it acts on
