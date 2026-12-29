@@ -4,10 +4,10 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 162,
-      "end": 163,
+      "start": 165,
+      "end": 166,
       "name": "both obey the pin",
-      "fingerprint": "cbc16b652fa56f2c"
+      "fingerprint": "6b0cabcae6bde53f"
     },
     {
       "file": "src/caliper/core/contract.py",

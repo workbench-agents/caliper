@@ -1,41 +1,48 @@
 {
   "state": "implemented",
-  "wording": "7e2500358c18cbd0",
+  "wording": "f6a31724c68b88c5",
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 115,
-      "end": 139,
+      "start": 117,
+      "end": 136,
       "name": "the first folder upward with .workbench.toml; no_repo; nested_repo",
-      "fingerprint": "599cfd60f1f6bd44"
+      "fingerprint": "fc321bf893cc31e5"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 165,
-      "end": 167,
-      "name": "a refusal runs no command",
-      "fingerprint": "b19b7ce24a243c83"
+      "start": 162,
+      "end": 166,
+      "name": "a refusal runs no command; contract show needs no repo",
+      "fingerprint": "e5b7cf1b38b04920"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 124,
-      "end": 130,
+      "start": 123,
+      "end": 129,
       "name": "a command runs from any folder of the repo",
       "fingerprint": "fde58d3fbca21282"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 133,
-      "end": 141,
+      "start": 132,
+      "end": 140,
       "name": "no .workbench.toml: no_repo",
       "fingerprint": "cb55b49dbe69422a"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 144,
-      "end": 154,
+      "start": 143,
+      "end": 152,
+      "name": "contract show runs with none; the others refuse",
+      "fingerprint": "3dfeb5b90f5b95c2"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 155,
+      "end": 165,
       "name": "a git repo inside: nested_repo",
       "fingerprint": "cd8c1e60ac47e420"
     }

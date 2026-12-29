@@ -18,10 +18,10 @@
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 156,
-      "end": 168,
+      "start": 159,
+      "end": 171,
       "name": "no arguments: the list and the version; only a listed verb runs; an unknown command: refused with the list",
-      "fingerprint": "ee42e91f41799fb4"
+      "fingerprint": "211df11b59be8142"
     }
   ],
   "proofs": [

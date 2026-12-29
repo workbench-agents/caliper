@@ -39,10 +39,10 @@
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 154,
-      "end": 168,
+      "start": 157,
+      "end": 171,
       "name": "execute sends a noun and verb to its piece: the router stands beside the pieces",
-      "fingerprint": "701bf7ab8b98e81e"
+      "fingerprint": "5390a6c0154f4e0e"
     },
     {
       "file": "src/caliper/core/reply.py",
