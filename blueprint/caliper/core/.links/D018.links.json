@@ -5,9 +5,9 @@
     {
       "file": ".workbench.example.toml",
       "start": 1,
-      "end": 31,
+      "end": 32,
       "name": "the example: the example at the root lists every table and key with its meaning",
-      "fingerprint": "5c3fe297e23a99e9"
+      "fingerprint": "8a166ddb08650672"
     },
     {
       "file": "src/caliper/core/settings.py",
