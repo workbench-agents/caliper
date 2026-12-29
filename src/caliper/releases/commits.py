@@ -4,10 +4,11 @@
     caliper pr check <number>
 
 `message` judges a commit message (the hook .githooks/commit-msg). `pr` judges a pull request
-through the GitHub API (the check .github/workflows/commit-format.yml): its title, its commits,
-that a `feat` or `fix` PR changes the project, the paths `[caliper.release] paths` in .workbench.toml names, and
-that only a release PR, titled `chore(release): <version>`, changes the version in `[caliper.release] version`,
-and only to that version (E8).
+through the GitHub API (the check .github/workflows/commit-format.yml): its title, which is the
+commit the squash makes on main, that a `feat` or `fix` PR changes the project, the paths
+`[caliper.release] paths` in .workbench.toml names, and that only a release PR, titled
+`chore(release): <version>`, changes the version in `[caliper.release] version`, and only to that
+version (E8).
 
 This module also owns the table `[caliper.release]`, which release.py reads too:
 
@@ -23,7 +24,7 @@ refused for several reasons gives the first in that envelope and all of them und
 import json
 import re
 import tomllib
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from enum import StrEnum
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -63,9 +64,6 @@ SUBJECT = re.compile(r"(?P<type>[^\s():!]+)(\((?P<scope>[^()]*)\))?(?P<breaking>
 SCOPE = re.compile(r"[a-z0-9._/-]+")
 # The openings git gives a merge commit's message; any other subject is judged, `Merge the parsers` too.
 MERGE = re.compile(r"Merge (branch|branches|tag|tags|commit|commits|remote-tracking branch|remote-tracking branches) ")
-# A commit is judged only if its own tree has the hook: commits made before the rule cannot be reworded without a
-# force-push.
-HOOK = ".githooks/commit-msg"
 VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)")
 RELEASE_SCOPE = "release"
 USAGE = "Run `caliper commit check <file>` or `caliper pr check <number>`."
@@ -244,13 +242,6 @@ def check_message(path: Path) -> dict[str, Any]:
     return asdict(parse(first_line(path.read_text(encoding="utf-8", errors="replace"))))
 
 
-@dataclass(frozen=True)
-class Commit:
-    sha: str
-    message: str
-    parents: int
-
-
 # The pull requests of the current repository: gh takes it from GH_REPO, or else from the git remote.
 class GitHub:
     def _gh(self, *args: str) -> str:
@@ -262,10 +253,6 @@ class GitHub:
 
     def title(self, n: int) -> str:
         return json.loads(self._gh("api", f"repos/{{owner}}/{{repo}}/pulls/{n}", "--jq", "{title}"))["title"]
-
-    def commits(self, n: int) -> list[Commit]:
-        found = self._each(f"pulls/{n}/commits", "{sha, message: .commit.message, parents: (.parents | length)}")
-        return [Commit(c["sha"], c["message"], c["parents"]) for c in found]
 
     # A renamed file counts under its old name too: moving a file out of the project changes the project.
     def files(self, n: int) -> list[str]:
@@ -282,9 +269,6 @@ class GitHub:
             "-f", f"query={query}", "-f", f"expression={expression}",
         )  # fmt: skip
         return json.loads(out)["data"]["repository"]["object"]
-
-    def has_hook(self, sha: str) -> bool:
-        return self._object(f"{sha}:{HOOK}", "oid") is not None
 
     # The two ends of the PR's diff as GitHub shows it: the merge base with its base branch, and its head.
     def ends(self, n: int) -> tuple[str, str]:
@@ -319,47 +303,6 @@ def judge_title(n: int, title: str) -> Subject:
             f"Write it as {FORM}, {EXAMPLE}. The type is one of: {TYPES}. {edit_title(n)}",
         )
     return subject
-
-
-@dataclass
-class Commits:
-    judged: int = 0
-    merges: list[str] = field(default_factory=list)
-    before_rule: list[str] = field(default_factory=list)
-
-
-def judge_one_parent(message: str) -> None:
-    subject = first_line(message)
-    if parse(subject).merge:  # one parent, so not a merge, whatever its message says
-        raise RefusalError(
-            ErrorCode.NOT_CONVENTIONAL,
-            f"`{subject}` is not a Conventional Commit; a commit with one parent is not a merge.",
-            f"Write it as {FORM}, {EXAMPLE}. The type is one of: {TYPES}.",
-        )
-
-
-def judge_commits(gh: GitHub, n: int, problems: list[RefusalError]) -> Commits:
-    seen = Commits()
-    for commit in gh.commits(n):
-        if commit.parents > 1:
-            seen.merges.append(commit.sha)
-            continue
-        try:
-            judge_one_parent(commit.message)
-        except RefusalError as e:
-            if not gh.has_hook(commit.sha):  # only a failing commit is looked up
-                seen.before_rule.append(commit.sha)
-                continue
-            problems.append(
-                RefusalError(
-                    e.code,
-                    f"Commit {commit.sha[:7]}: {e.message}",
-                    f"{e.hint} A pushed commit is reworded only by a force-push, which the repo's way of working "
-                    "may forbid: ask the user how to go on.",
-                )
-            )
-        seen.judged += 1
-    return seen
 
 
 def judge_files(n: int, subject: Subject, files: list[str], release: ReleaseSettings) -> None:
@@ -436,7 +379,6 @@ def check_pr(gh: GitHub, n: int, release: ReleaseSettings) -> dict[str, Any]:
         subject = judge_title(n, gh.title(n))
     except RefusalError as e:
         problems.append(e)
-    commits = judge_commits(gh, n, problems)
     files = gh.files(n)
     if subject is not None:
         try:
@@ -450,7 +392,7 @@ def check_pr(gh: GitHub, n: int, release: ReleaseSettings) -> dict[str, Any]:
         problems.append(e)
     if problems or subject is None:
         raise ProblemsError(problems)
-    return {"pr": n, "title": asdict(subject), "commits": asdict(commits), "version": version}
+    return {"pr": n, "title": asdict(subject), "version": version}
 
 
 def dispatch(argv: list[str], cwd: Path, gh: GitHub | None) -> dict[str, Any]:
