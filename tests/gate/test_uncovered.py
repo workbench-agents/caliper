@@ -84,7 +84,7 @@ def test_the_script_prints_the_reply_and_exits_1_on_a_refusal(tmp_path):
 FAKE_UV = """#!/bin/sh
 # In place of the tests, prints the variables they would see.
 case "$*" in
-  *"coverage json"*) eval "report=\\${{$#}}"; echo '{{"files": {{}}}}' > "$report" ;;
+  *"coverage json"*) eval "report=\\${{$#}}"; cp report.json "$report" ;;
   *"import xdist"*) [ ! -e no-xdist ] || exit 1 ;;
   *"-m pytest"*) echo "$*" > pytest-args.txt
     echo "$XDG_CONFIG_HOME" > config-home.txt
@@ -104,6 +104,7 @@ def hooked(tmp_path: Path) -> Path:
     for name in ("pytest", "isolate.sh"):
         shutil.copy(FILES / "githooks" / name, repo / ".githooks" / name)
     subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    (repo / "report.json").write_text('{"files": {}}')
     (repo / ".workbench.toml").write_text('[caliper.repo]\nowner = "octocat"\nproject = 7\n')
     bin_dir = tmp_path / "bin"
     caliper_on_path(bin_dir)
@@ -145,6 +146,16 @@ def test_the_hook_runs_the_tests_one_at_a_time_in_a_repo_without_pytest_xdist(ho
 
     assert run_hook(hooked).returncode == 0
     assert (hooked / "pytest-args.txt").read_text().endswith("-m pytest\n")
+
+
+def test_the_hook_fails_when_a_source_file_was_never_run(hooked: Path) -> None:
+    files = {"new.py": {"summary": {"num_statements": 4, "covered_lines": 0}}}
+    (hooked / "report.json").write_text(json.dumps({"files": files}))
+
+    result = run_hook(hooked)
+
+    assert result.returncode == 1
+    assert json.loads(result.stdout[result.stdout.index("{") :])["uncovered"] == ["new.py"]
 
 
 # What the hooks delete when they end (#220): only the folder isolate.sh made.

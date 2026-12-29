@@ -149,7 +149,8 @@ def load(cwd: Path) -> Settings:
         elif name != "version":
             raise SettingsError(
                 message=f"{path} has {name!r} in [{SECTION}], which caliper does not know.",
-                hint=f"[{SECTION}] takes version and the tables {', '.join(f'[{SECTION}.{t}]' for t in TABLES)}.",
+                hint=f"Remove it, or correct its name: [{SECTION}] takes version and the tables "
+                f"{', '.join(f'[{SECTION}.{t}]' for t in TABLES)}.",
                 field=f"{SECTION}.{name}",
             )
     if "repo" not in section:
