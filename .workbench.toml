@@ -18,7 +18,7 @@ version = { file = "pyproject.toml", key = "project.version" }
 
 # The release of level this repo runs on; level repo setup writes it.
 [level]
-version = "0.7.0"
+version = "0.8.0"
 
 # The Blueprint release this repository uses: the blueprint command runs it, whatever release of the
 # plugin is installed. blueprint repo setup wrote it; a move to another release changes this line.
