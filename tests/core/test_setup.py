@@ -7,7 +7,7 @@ import pytest
 from caliper import cli
 from caliper.core import setup
 from caliper.core.setup import MARK, execute
-from tests.support import RELEASE, git, write_settings
+from tests.support import git, write_settings
 
 pytestmark = pytest.mark.usefixtures("isolated_git", "tagged")
 
@@ -49,7 +49,6 @@ def test_what_it_writes_covers_each_piece(repo: Path) -> None:
         ".githooks/pytest",
         ".githooks/isolate.sh",
         ".github/workflows/issue-link.yml",
-        ".github/workflows/release.yml",
         ".github/workflows/tests.yml",
         ".github/ISSUE_TEMPLATE/ask.yml",
         ".github/pull_request_template.md",
@@ -65,12 +64,11 @@ def test_a_hook_keeps_its_shebang_first_and_is_executable(repo: Path) -> None:
     assert os.access(hook, os.X_OK)
 
 
-def test_the_placeholders_are_filled_from_the_version_and_the_settings(repo: Path) -> None:
+def test_the_placeholders_are_filled_from_the_version(repo: Path) -> None:
     execute([], repo, "1.2.3")
 
-    release = (repo / ".github" / "workflows" / "release.yml").read_text()
-    assert 'paths: ["plugin/.claude-plugin/plugin.json"]' in release
-    assert f'uvx --from "git+https://github.com/workbench-agents/caliper@{COMMIT}" caliper release publish' in release
+    tests = (repo / ".github" / "workflows" / "tests.yml").read_text()
+    assert f'uvx --from "git+https://github.com/workbench-agents/caliper@{COMMIT}" caliper release publish' in tests
     for target in SHIPPED:
         assert "@caliper." not in (repo / target).read_text(), target
 
@@ -200,16 +198,6 @@ def test_arguments_are_refused(repo: Path) -> None:
     assert not (repo / ".githooks").exists()
 
 
-def test_settings_without_a_release_table_are_refused_before_anything_is_written(repo: Path) -> None:
-    (repo / ".workbench.toml").write_text('[caliper.repo]\nowner = "octocat"\nproject = 7\n')
-
-    result = execute([], repo, "1.2.3")
-
-    assert result["error"] == "bad_settings"
-    assert result["field"] == "caliper.release"
-    assert not (repo / ".githooks").exists()
-
-
 def test_a_crash_is_reported_as_internal(repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     def crash() -> list[setup.Shipped]:
         raise OSError("disk")
@@ -220,16 +208,6 @@ def test_a_crash_is_reported_as_internal(repo: Path, monkeypatch: pytest.MonkeyP
 
     assert result["error"] == "internal"
     assert "caliper" in result["hint"]
-
-
-def test_a_version_file_any_path_reads_as_itself_in_the_workflow(repo: Path) -> None:
-    version = '{ file = "my dir/v, #1].json", key = "v" }'
-    write_settings(repo, f'[caliper.release]\nname = "x"\npaths = ["p"]\nversion = {version}\n')
-
-    execute([], repo, "1.2.3")
-
-    release = (repo / ".github" / "workflows" / "release.yml").read_text()
-    assert 'paths: ["my dir/v, #1].json"]' in release
 
 
 def test_outside_a_git_repo_it_refuses_before_it_writes(tmp_path: Path) -> None:
@@ -258,22 +236,15 @@ def test_check_passes_right_after_setup(repo: Path) -> None:
 def test_check_names_a_missing_and_an_edited_marked_file(repo: Path) -> None:
     execute([], repo, "1.2.3")
     (repo / ".githooks" / "pytest").unlink()
-    release = repo / ".github" / "workflows" / "release.yml"
-    release.write_text(release.read_text().replace("plugin.json", "other.json"))
+    link = repo / ".github" / "workflows" / "issue-link.yml"
+    link.write_text(link.read_text().replace("ubuntu-latest", "macos-latest"))
 
     result = check(repo)
 
     assert result["error"] == "drift"
     assert result["missing"] == [".githooks/pytest"]
-    assert result["drifted"] == [".github/workflows/release.yml"]
+    assert result["drifted"] == [".github/workflows/issue-link.yml"]
     assert "caliper repo setup" in result["hint"]
-
-
-def test_check_finds_a_setting_that_moved_since_setup(repo: Path) -> None:
-    execute([], repo, "1.2.3")
-    write_settings(repo, RELEASE.replace("plugin.json", "manifest.json"))
-
-    assert check(repo)["drifted"] == [".github/workflows/release.yml"]
 
 
 def test_check_leaves_the_repos_own_files_alone(repo: Path) -> None:

@@ -79,7 +79,7 @@ With the user's yes, for `<owner>/<repo>`, in this order:
          {"context": "commit-format", "integration_id": 15368}, {"context": "tests", "integration_id": 15368}]}}]}
   ```
 
-- **The ruleset `protect-release-tags`**, so a release's tag never moves (the release workflow tags `<name>--v<version>`): `{"name": "protect-release-tags", "target": "tag", "enforcement": "active", "conditions": {"ref_name": {"include": ["refs/tags/<name>--v*"], "exclude": []}}, "rules": [{"type": "deletion"}, {"type": "update"}, {"type": "non_fast_forward"}]}`, with `<name>` from `[caliper.release] name`.
+- **The ruleset `protect-release-tags`**, so a release's tag never moves (the job `release` tags `<name>--v<version>`): `{"name": "protect-release-tags", "target": "tag", "enforcement": "active", "conditions": {"ref_name": {"include": ["refs/tags/<name>--v*"], "exclude": []}}, "rules": [{"type": "deletion"}, {"type": "update"}, {"type": "non_fast_forward"}]}`, with `<name>` from `[caliper.release] name`.
 
 ## 9. The first issue
 

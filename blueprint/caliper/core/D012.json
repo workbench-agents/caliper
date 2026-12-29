@@ -2,6 +2,6 @@
   "id": "D012.01",
   "title": "repo check refuses drift, and the pre-commit hook runs it",
   "statement": "repo check refuses with drift while a shipped file is missing, a marked one differs from what the pinned version writes, or a marked one is no longer shipped. The pre-commit hook runs it.",
-  "why": "A hand edit to a marked file went unnoticed until the next setup reverted it, and release.yml's path filter could drift from .workbench.toml (caliper#3).",
+  "why": "A hand edit to a marked file went unnoticed until the next setup reverted it (caliper#3).",
   "topic": "interface"
 }

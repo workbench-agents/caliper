@@ -23,7 +23,6 @@ from typing import Any
 
 from caliper.core import settings
 from caliper.core.reply import internal, refusal
-from caliper.releases import commits
 
 REPO_URL = "https://github.com/workbench-agents/caliper"
 MARK = "wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line."
@@ -177,7 +176,6 @@ def prepare(argv: list[str], cwd: Path, version: str, verb: str) -> Prepared | d
     try:
         path = settings.find(cwd.resolve())
         loaded = settings.load(path.parent)
-        release = commits.parse_release(loaded.table(commits.TABLE))
         # As bytes, so the line endings stay as they are.
         text = path.read_bytes().decode("utf-8")
         repinned = text if verb == "check" or loaded.pin == version else with_pin(text, version)
@@ -198,12 +196,7 @@ def prepare(argv: list[str], cwd: Path, version: str, verb: str) -> Prepared | d
             f"caliper {version} has no tag caliper--v{version} at {REPO_URL}, or GitHub cannot be reached.",
             f"Run a released caliper: uvx --from git+{REPO_URL}@caliper--v<version> caliper repo setup.",
         )
-    # The version file goes into a workflow's YAML; a JSON string is a YAML string, so a path never breaks it.
-    values = {
-        "version": version,
-        "source": f"git+{REPO_URL}@{commit}",
-        "release_version_file": json.dumps(release.version.file),
-    }
+    values = {"version": version, "source": f"git+{REPO_URL}@{commit}"}
     return Prepared(path, values, loaded.pin, repinned)
 
 
