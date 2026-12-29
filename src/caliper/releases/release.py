@@ -11,12 +11,11 @@ version line of the version file alone, pushes, and opens the draft PR `chore(re
 as the user, so its checks run. When a title since that tag is breaking (`!`), it refuses until <file> says
 what who upgrades must do; that text is the section "Upgrading" of the PR's body. Running it again after a failure
 finishes what the first run started.
-It alone writes a file, through `json` or `tomlkit`, and in a uv project whose version is in pyproject.toml it runs
+It alone writes a file, and in a uv project whose version is in pyproject.toml it runs
 `uv lock` so uv.lock follows.
 
-`publish` is run by .github/workflows/release.yml on a push to main: when the version in the version
-file differs between <sha> and <commit>, it waits for the run of the workflow `tests` on <commit> on
-main, and refuses, writing nothing, when that run fails or has not passed within TESTS_LIMIT. Then it
+`publish` is run by the job `release` of .github/workflows/tests.yml on a push to main, once the tests of that
+push have passed: when the version in the version file differs between <sha> and <commit>, it
 tags <commit> `<name>--v<version>`, fast-forwards the branch `release` to it, and replies with the
 release notes: the section "Upgrading" of the merged PR's body as it is then, without which a breaking release
 is refused, and the PR titles on main since the previous tag grouped by type (E7). It also gives the flags the GitHub
@@ -30,13 +29,10 @@ import json
 import os
 import re
 import subprocess
-import time
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
 from typing import Any
-
-import tomlkit
 
 from caliper.releases import commits
 from caliper.issues import claims, github, issue, worktrees
@@ -56,12 +52,8 @@ USAGE = (
     "and `--upgrading <file>` to say what a breaking release asks of who upgrades; or `caliper release publish "
     "<commit> --before <sha>`, each a full commit id."
 )
-RERUN = "Rerunning the workflow is harmless once that is fixed."
+RERUN = "Rerunning the job `release` is harmless once that is fixed."
 AGAIN = "Running `caliper release prepare` again finishes what this run started, given the same arguments."
-TESTS_WORKFLOW = "tests.yml"
-# A run of the tests takes one to two minutes; the rest is room for GitHub's queue of runners.
-TESTS_LIMIT = 30 * 60  # seconds
-TESTS_POLL = 20  # seconds between two looks at the run
 UPGRADING = "## Upgrading"
 HEADING = re.compile(r"##?(\s|$)")  # one of the section's level or above, which ends it
 # A line that opens or closes a code block, in a list item too.
@@ -90,9 +82,7 @@ class ErrorCode(StrEnum):
     NOTHING_TO_RELEASE = "nothing_to_release"
     LEVEL_NEEDED = "level_needed"
     TAG_EXISTS = "tag_exists"
-    TESTS_FAILED = "tests_failed"
     VERSION_REWRITE = "version_rewrite"
-    TESTS_UNFINISHED = "tests_unfinished"
     RELEASE_PR_OPEN = "release_pr_open"
     RELEASE_ISSUE_OPEN = "release_issue_open"
     COMMAND_FAILED = "command_failed"
@@ -281,60 +271,6 @@ def branch_action(repo: Repo, commit: str) -> Action:
     )
 
 
-@dataclass(frozen=True)
-class WorkflowRun:
-    id: int
-    status: str  # queued, in_progress, completed, ...
-    conclusion: str  # once completed: success, failure, cancelled, ...; empty before
-    url: str
-
-
-class Clock:
-    def now(self) -> float:
-        return time.monotonic()
-
-    def sleep(self, seconds: float) -> None:
-        time.sleep(seconds)
-
-
-# The tests run on every push to main (tests.yml, C4), so the release commit has a run of its own. A rerun of
-# the tests is a new attempt of the same run, whose status is the latest attempt's.
-def wait_for_tests(gh: "GitHub", commit: str, clock: Clock) -> WorkflowRun:
-    deadline = clock.now() + TESTS_LIMIT
-    rerun = "rerun this run of the Release workflow: it publishes once the tests have passed"
-    while True:
-        found = max(gh.tests_runs(commit), key=lambda r: r.id, default=None)
-        if found is not None and found.status == "completed":
-            if found.conclusion == "success":
-                return found
-            raise RefusalError(
-                ErrorCode.TESTS_FAILED,
-                f"The tests of {commit[:12]} on main ended `{found.conclusion}` ({found.url}), so nothing was tagged "
-                "or published.",
-                f"If the cause is not in the code (a flaky test, a runner that failed, a cancel), rerun them with "
-                f"`gh run rerun {found.id}`, and once they pass, {rerun}. If main is broken at this commit, this "
-                "version cannot be released from it: tell the user, who fixes main and then skips the version with a "
-                "PR titled `chore(release): <next version>` that sets the next version by hand.",
-            )
-        if clock.now() >= deadline:
-            minutes = TESTS_LIMIT // 60
-            if found is None:
-                raise RefusalError(
-                    ErrorCode.TESTS_UNFINISHED,
-                    f"No run of {TESTS_WORKFLOW} on main started for {commit[:12]} within {minutes} minutes, so "
-                    "nothing was tagged or published.",
-                    f"Check that {TESTS_WORKFLOW} still runs on a push to main and find why it did not run; once "
-                    f"a run of it has passed on this commit, {rerun}.",
-                )
-            raise RefusalError(
-                ErrorCode.TESTS_UNFINISHED,
-                f"The tests of {commit[:12]} on main ({found.url}) had not finished after {minutes} minutes, so "
-                "nothing was tagged or published.",
-                f"Wait for them (`gh run watch {found.id}`); once they pass, {rerun}.",
-            )
-        clock.sleep(TESTS_POLL)
-
-
 def upgrading_of(gh: "GitHub", commit: str, breaking: list[str]) -> str | None:
     """What the merged release PR says of upgrading, which a release with a breaking change must say."""
     if not breaking:
@@ -354,23 +290,19 @@ def upgrading_of(gh: "GitHub", commit: str, breaking: list[str]) -> str | None:
         ErrorCode.NO_UPGRADING,
         f"{what} the body of PR #{merged.number}, whose merge made the commit, has no {says}.",
         f"Write the section into that body, above the lists of titles (`gh pr edit {merged.number} --body-file <f>`; "
-        "a merged PR's body can be edited), then rerun this run of the Release workflow.",
+        "a merged PR's body can be edited), then rerun this run's job `release`.",
     )
 
 
-def publish(
-    repo: Repo, release: ReleaseSettings, commit_arg: str, before: str, gh: "GitHub", clock: Clock
-) -> dict[str, Any]:
+def publish(repo: Repo, release: ReleaseSettings, commit_arg: str, before: str, gh: "GitHub") -> dict[str, Any]:
     commit = resolve(repo, commit_arg)
     spec = release.version
-    # The path filter fires on any change to the version file; only a change of its version is a release.
+    # The job runs on every push to main; only one that changes the version is a release.
     new = repo.version_at(commit, spec)
     old = None if NO_COMMIT.fullmatch(before) else repo.version_at(resolve(repo, before), spec)
     if new == old:
         return {"version": new, "changed": False}
     version = check_version(new, old, commit, spec)
-    # Before anything is read from origin or written to it: a release never ships a commit whose tests fail.
-    tests = wait_for_tests(gh, commit, clock)
     # The state of origin as it is now, not as the checkout found it.
     repo.git("fetch", "--quiet", "--prune", "--tags", "origin")
     tag = f"{release.tag_prefix}{version}"
@@ -397,7 +329,6 @@ def publish(
         "title": release.title(version),
         "notes": notes,
         "release_flags": release_flags(version),
-        "tests_run": tests.url,
     }
 
 
@@ -424,14 +355,6 @@ class GitHub(github.GitHub):
         found = self._json("api", f"repos/{{owner}}/{{repo}}/commits/{sha}/pulls")
         made = next((p for p in found if p["merged_at"] and p["merge_commit_sha"] == sha), None)
         return MergedPR(made["number"], made["body"] or "") if made is not None else None
-
-    def tests_runs(self, sha: str) -> list[WorkflowRun]:
-        """The runs of the tests on the commit, from its push to main."""
-        found = self._json(
-            "run", "list", "--workflow", TESTS_WORKFLOW, "--commit", sha, "--branch", "main", "--event", "push",
-            "--json", "databaseId,status,conclusion,url",
-        )  # fmt: skip
-        return [WorkflowRun(r["databaseId"], r["status"], r["conclusion"] or "", r["url"]) for r in found]
 
     def open_issues(self) -> list[github.Issue]:
         found = self._json("issue", "list", "--state", "open", "--limit", "1000", "--json", "number,state,title")
@@ -514,45 +437,24 @@ def current_version(repo: Repo, main: str, spec: VersionSpec) -> tuple[str, tupl
     return version, number
 
 
-def set_key(data: Any, key: str, value: str) -> None:
-    *tables, last = key.split(".")
-    for part in tables:
-        data = data[part]
-    data[last] = value
-
-
-def json_indent(text: str) -> str | int | None:
-    lines = text.splitlines()
-    second = lines[1] if len(lines) > 1 else ""
-    indent = second[: len(second) - len(second.lstrip())]
-    return indent or None
-
-
-# The version file with its version set to `new`, written by a library so the result is valid; refused when the
-# library would change more of the file than the version's line, so a release commit changes that line alone.
+# The version file with its version set to `new`, every other character kept: `old` is replaced in the one place where
+# that changes the version and nothing else, which reading both texts tells.
 def write_version(text: str, spec: VersionSpec, old: str, new: str) -> str:
-    if spec.file.endswith(".json"):
-        data = json.loads(text)
-        set_key(data, spec.key, new)
-        ending = "\n" if text.endswith("\n") else ""
-        written = json.dumps(data, indent=json_indent(text), ensure_ascii=False) + ending
-    else:
-        document = tomlkit.parse(text)
-        set_key(document, spec.key, new)
-        written = tomlkit.dumps(document)
-    before, after = text.splitlines(keepends=True), written.splitlines(keepends=True)
-    changed = [i for i, (a, b) in enumerate(zip(before, after, strict=False)) if a != b]
-    if len(before) != len(after) or len(changed) != 1 or before[changed[0]].replace(old, new, 1) != after[changed[0]]:
-        raise RefusalError(
-            ErrorCode.VERSION_REWRITE,
-            f"Setting `{spec.key}` in {spec.file} to {new} would change more than the version in its line: the file "
-            f"is not laid out the way {'json' if spec.file.endswith('.json') else 'tomlkit'} writes it, or {old} "
-            "appears earlier on the version's line.",
-            f"Lay out {spec.file} on main the way that library writes it (for JSON: one key a line, the indent of "
-            f"the second line throughout, no trailing spaces), with the version alone on its line, in a PR of its "
-            "own, then run this again.",
-        )
-    return written
+    wanted = commits.parse_file(text, spec)
+    table = wanted
+    *tables, last = spec.key.split(".")
+    for part in tables:
+        table = table[part]
+    table[last] = new
+    for found in re.finditer(rf"([\"']){re.escape(old)}\1", text):
+        written = f"{text[: found.start() + 1]}{new}{text[found.end() - 1 :]}"
+        if repr(commits.parse_file(written, spec)) == repr(wanted):  # as text: a nan equals no other
+            return written
+    raise RefusalError(
+        ErrorCode.VERSION_REWRITE,
+        f"Where {spec.file} sets `{spec.key}` cannot be told: no quoted `{old}` in it is the version.",
+        f"Write it on main as a plain string, `{old}` in quotes, in a PR of its own, then run this again.",
+    )
 
 
 # The subject of the commit on main's first-parent line that set the version it has now.
@@ -578,10 +480,11 @@ def make_plan(repo: Repo, release: ReleaseSettings, main: str, chosen: Level | N
             ErrorCode.UNRELEASED_VERSION,
             f"main is at version {current}, set by the release commit `{setter}`, but has no tag {tag}: the "
             f"release of {current} was merged and not published.",
-            "Rerun the failed run of the Release workflow for that merge "
-            "(`gh run list --workflow release.yml`, then `gh run rerun <id>`), then run this again. If that run "
-            "refused `tests_failed` because main was broken at the release commit, a rerun cannot help: tell the "
-            "user, who skips the version with a PR titled `chore(release): <next version>` that sets it by hand.",
+            "Find the run of tests.yml for that merge (`gh run list --workflow tests.yml --branch main`). If the cause "
+            "is not in the code (a flaky test, a runner that failed), rerun what failed with "
+            "`gh run rerun <id> --failed`: the release follows once the tests pass; then run this again. If main was "
+            "broken at the release commit, a rerun cannot help: tell the user, who fixes main and then skips the "
+            "version with a PR titled `chore(release): <next version>` that sets it by hand.",
         )
     if not project_changed(repo, release.paths, previous, main):
         raise RefusalError(
@@ -754,7 +657,7 @@ def start_issue(starter: worktrees.Repo, gh: GitHub, n: int, slug: str) -> Path:
     # the steps of start after the worktree are done again, as they may not have been.
     holder = claims.held(claims.find_claim(gh, n))
     if holder is not None and holder.session != claims.this_session():
-        refused = claims.held_refusal(n, holder, claims.liveness(holder))
+        refused = claims.held_refusal(n, holder)
         refused.hint = f"{refused.hint}, then run this again"
         raise refused
     if holder is None:
@@ -776,7 +679,8 @@ def commit_version(worktree: Path, plan: Plan, spec: VersionSpec) -> None:
             hint=f"look at them, discard them with git -C {worktree} checkout -- ., then run this again",
         )
     path = worktree / spec.file
-    path.write_text(write_version(path.read_text(encoding="utf-8"), spec, plan.current, plan.version), encoding="utf-8")
+    text = path.read_bytes().decode("utf-8")  # as bytes, so the line endings stay as they are
+    path.write_bytes(write_version(text, spec, plan.current, plan.version).encode("utf-8"))
     work.git("add", spec.file)
     # A uv project records its own version in uv.lock, so the lock moves with it, or `uv run --locked` refuses.
     if spec.file == "pyproject.toml" and (worktree / "uv.lock").is_file():
@@ -831,7 +735,7 @@ def prepare(cwd: Path, gh: GitHub | None, chosen: Level | None, upgrading_file: 
     }
 
 
-def dispatch(argv: list[str], cwd: Path, gh: GitHub | None, clock: Clock | None) -> dict[str, Any]:
+def dispatch(argv: list[str], cwd: Path, gh: GitHub | None) -> dict[str, Any]:
     match argv:
         case []:
             return prepare(cwd, gh, None, None)
@@ -846,15 +750,15 @@ def dispatch(argv: list[str], cwd: Path, gh: GitHub | None, clock: Clock | None)
         ):
             loaded = settings.load(cwd)
             release = commits.parse_release(loaded.table(commits.TABLE))
-            return publish(Repo(cwd), release, commit, before, gh or GitHub(cwd, loaded.repo), clock or Clock())
+            return publish(Repo(cwd), release, commit, before, gh or GitHub(cwd, loaded.repo))
         case _:
             raise RefusalError(ErrorCode.USAGE, "Unknown arguments.", USAGE)
 
 
-def execute(argv: list[str], cwd: Path, gh: GitHub | None = None, clock: Clock | None = None) -> dict[str, Any]:
+def execute(argv: list[str], cwd: Path, gh: GitHub | None = None) -> dict[str, Any]:
     then = RERUN if argv[:1] == ["publish"] else AGAIN
     try:
-        return {"ok": True, **dispatch(argv, cwd, gh, clock)}
+        return {"ok": True, **dispatch(argv, cwd, gh)}
     except RefusalError as e:  # one from starting the release's issue may have no hint
         return {**e.envelope(), "hint": e.hint or f"Read the message. {then}"}
     except CommandFailedError as e:

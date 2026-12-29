@@ -16,8 +16,8 @@ from tests.support import (
 )
 
 
-# Every test in this file is kept off the real git config and Claude Code folder.
-pytestmark = pytest.mark.usefixtures("isolated_git", "isolated_claude")
+# Every test in this file is kept off the real git config.
+pytestmark = pytest.mark.usefixtures("isolated_git")
 
 
 def test_start_refuses_branch_moved_since_its_pr_closed(world: World) -> None:

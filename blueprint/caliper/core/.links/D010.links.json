@@ -18,15 +18,15 @@
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 200,
-      "end": 206,
+      "start": 195,
+      "end": 200,
       "name": "no tag for the version: no_release",
-      "fingerprint": "543d0f6c041a5596"
+      "fingerprint": "125842020a2b2c44"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 208,
-      "end": 212,
+      "start": 202,
+      "end": 206,
       "name": "the commit is the source written into the files",
       "fingerprint": "f8cafd4ab8ece54f"
     },
@@ -62,22 +62,22 @@
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 317,
-      "end": 324,
+      "start": 307,
+      "end": 314,
       "name": "test_a_version_without_a_tag_is_refused_before_it_writes",
       "fingerprint": "ea7c4e961f1158ae"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 337,
-      "end": 349,
+      "start": 327,
+      "end": 339,
       "name": "test_check_takes_the_commit_from_its_own_install_and_asks_no_network",
       "fingerprint": "9eb0179adf02d293"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 362,
-      "end": 371,
+      "start": 352,
+      "end": 361,
       "name": "test_resolve_reads_the_commit_of_the_versions_tag",
       "fingerprint": "7ed21b2040525aaa"
     }

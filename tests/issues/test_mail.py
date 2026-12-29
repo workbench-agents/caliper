@@ -6,8 +6,8 @@ from caliper.issues import issue, letters, sent
 from caliper.issues.github import Issue
 from tests.support import FakeMail, World, as_session, git, piece_merged, plan, split, started, write_settings
 
-# Every test in this file is kept off the real git config and Claude Code folder.
-pytestmark = pytest.mark.usefixtures("isolated_git", "isolated_claude")
+# Every test in this file is kept off the real git config.
+pytestmark = pytest.mark.usefixtures("isolated_git")
 
 URL = "https://github.com/octocat/blueprint/issues/{}#issuecomment-{}"
 
@@ -49,11 +49,11 @@ def test_a_parent_in_another_repo_is_not_looked_up(world: World) -> None:
     assert "letters" not in world.run("start", "7", "work")
 
 
-@pytest.mark.parametrize("argv", [["status", "7"], ["claim", "7"]])
+@pytest.mark.parametrize("argv", [["status", "7"], ["claim", "7", "--force"]])
 def test_status_and_claim_show_them_too(world: World, monkeypatch: pytest.MonkeyPatch, argv: list[str]) -> None:
     started(world)
     url = send(world, 7)
-    as_session(monkeypatch, "s-2")  # s-1 is gone
+    as_session(monkeypatch, "s-2")
 
     result = world.run(*argv)
 

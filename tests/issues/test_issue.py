@@ -10,7 +10,7 @@ import pytest
 
 from caliper.core.reply import CommandFailedError, RefusalError
 from caliper.issues import claims, github, issue
-from caliper.issues.github import REVIEWED, GitHub, Issue
+from caliper.issues.github import GitHub, Issue
 from caliper.issues.issue import Step, execute, run_steps
 from tests.support import (
     FILES,
@@ -23,15 +23,13 @@ from tests.support import (
     held_by_s1,
     piece_merged,
     plan,
-    running,
     split,
     started,
-    transcript,
 )
 
 
-# Every test in this file is kept off the real git config and Claude Code folder.
-pytestmark = pytest.mark.usefixtures("isolated_git", "isolated_claude")
+# Every test in this file is kept off the real git config.
+pytestmark = pytest.mark.usefixtures("isolated_git")
 
 
 def test_git_variables_from_the_caller_are_cleared(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -128,15 +126,14 @@ def test_a_claim_needs_a_session(world: World, monkeypatch: pytest.MonkeyPatch, 
 
 def test_start_refuses_an_issue_another_session_holds(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
     started(world)
-    transcript("s-1")
     as_session(monkeypatch, "s-2")
 
     result = world.run("start", "7", "other")
 
     assert result["error"] == "claimed"
     assert "session s-1" in result["message"]
-    assert "claude --resume s-1" in result["hint"]
-    assert "caliper issue claim 7" in result["hint"]
+    assert "caliper letter send 7" in result["hint"]
+    assert "caliper issue claim 7 --force" in result["hint"]
     assert world.branches() == (["7-work", "main"], ["7-work", "main"])
     assert len(world.gh.bodies(7)) == 1
 
@@ -160,7 +157,7 @@ def test_claim_moves_the_claim_to_this_session(world: World, monkeypatch: pytest
     started(world)
     as_session(monkeypatch, "s-2")
 
-    result = world.run("claim", "7")
+    result = world.run("claim", "7", "--force")
 
     assert result["ok"], result
     assert result["previous"]["session"] == "s-1"
@@ -200,7 +197,7 @@ def test_a_claim_whose_branch_is_gone_can_be_taken_over_and_started(
     as_session(monkeypatch, "s-2")
     assert world.run("start", "7", "again")["error"] == "claimed"
 
-    assert world.run("claim", "7")["previous"]["session"] == "s-1"
+    assert world.run("claim", "7", "--force")["previous"]["session"] == "s-1"
 
     assert world.run("start", "7", "again")["ok"]
     [body] = world.gh.bodies(7)  # start rewrote the claim it held, and left no second one open
@@ -259,65 +256,26 @@ def test_start_after_a_finished_claim_leaves_a_new_one(world: World, monkeypatch
     assert world.run("status", "7")["claim"]["session"] == "s-2"
 
 
-@pytest.mark.parametrize(
-    ("state", "hint"),
-    [
-        ("active", "ask the user whether to take it over with caliper issue claim 7 --force"),
-        ("dormant", "ask it with claude --resume s-1; or, if the user agrees, caliper issue claim 7"),
-        ("gone", "if the user agrees, caliper issue claim 7"),
-    ],
-)
-def test_start_says_how_to_take_over_by_the_holders_state(
-    world: World, monkeypatch: pytest.MonkeyPatch, state: str, hint: str
-) -> None:
+def test_claim_refuses_an_issue_another_session_holds(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
     held_by_another(world, monkeypatch)
-    if state == "active":
-        running("s-1")
-    if state == "dormant":
-        transcript("s-1")
-
-    result = world.run("start", "7", "other")
-
-    assert result["error"] == "claimed"
-    assert result["hint"].endswith(hint)
-
-
-@pytest.mark.parametrize("state", ["dormant", "gone"])
-def test_claim_takes_over_a_holder_that_does_not_run(world: World, monkeypatch: pytest.MonkeyPatch, state: str) -> None:
-    held_by_another(world, monkeypatch)
-    if state == "dormant":
-        transcript("s-1")
-
-    result = world.run("claim", "7")
-
-    assert result["ok"], result
-    assert (result["previous"]["session"], result["previous"]["state"]) == ("s-1", state)
-    assert result["claim"]["session"] == "s-2"
-    assert "warning" not in result
-
-
-def test_claim_refuses_an_active_holder_without_force(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
-    held_by_another(world, monkeypatch)
-    running("s-1")
     before = world.gh.bodies(7)
 
     result = world.run("claim", "7")
 
-    assert result["error"] == "claim_active"
+    assert result["error"] == "claimed"
     assert "s-1" in result["message"]
-    assert result["hint"] == "ask the user whether to take it over with caliper issue claim 7 --force"
+    assert result["hint"].endswith("caliper issue claim 7 --force")
     assert world.gh.bodies(7) == before
 
 
-def test_claim_with_force_takes_over_an_active_holder_and_warns(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_claim_with_force_takes_the_issue_over_and_warns(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
     held_by_another(world, monkeypatch)
-    running("s-1")
 
     result = world.run("claim", "7", "--force")
 
     assert result["ok"], result
-    assert (result["previous"]["session"], result["previous"]["state"]) == ("s-1", "active")
-    assert "s-1 still runs" in result["warning"]
+    assert (result["previous"]["session"], result["claim"]["session"]) == ("s-1", "s-2")
+    assert "session s-1 still runs" in result["warning"]
     assert "s-2" in world.gh.bodies(7)[0]
 
     again = world.run("claim", "7", "--force")  # now this session's: nothing to take over
@@ -781,14 +739,14 @@ def test_finish_with_main_not_checked_out_leaves_it(world: World) -> None:
 # ready and draft
 
 
-def test_ready_labels_the_pr_marks_it_ready_and_moves_the_issue_to_in_review(world: World) -> None:
+def test_ready_marks_the_pr_ready_and_moves_the_issue_to_in_review(world: World) -> None:
     pr = world.open_pr(started(world))
 
     result = world.run("ready", "7")
 
     assert result == {"ok": True, "issue": 7, "pr": pr.number, "status": "In Review"}
-    assert (pr.draft, pr.labels, world.gh.status[7]) == (False, {"pr:reviewed"}, "In Review")
-    assert world.gh.calls[-2:] == [f"reviewed {pr.number} True", f"draft {pr.number} False"]
+    assert (pr.draft, world.gh.status[7]) == (False, "In Review")
+    assert world.gh.calls[-1] == f"draft {pr.number} False"
 
 
 def test_ready_twice_leaves_the_pr_as_the_first_did(world: World) -> None:
@@ -796,7 +754,7 @@ def test_ready_twice_leaves_the_pr_as_the_first_did(world: World) -> None:
     first = world.run("ready", "7")
 
     assert world.run("ready", "7") == first
-    assert (pr.draft, pr.labels, world.gh.status[7]) == (False, {"pr:reviewed"}, "In Review")
+    assert (pr.draft, world.gh.status[7]) == (False, "In Review")
 
 
 def test_draft_undoes_ready(world: World) -> None:
@@ -806,8 +764,8 @@ def test_draft_undoes_ready(world: World) -> None:
     result = world.run("draft", "7")
 
     assert result == {"ok": True, "issue": 7, "pr": pr.number, "status": "In Progress"}
-    assert (pr.draft, pr.labels, world.gh.status[7]) == (True, set(), "In Progress")
-    assert world.gh.calls[-2:] == [f"draft {pr.number} True", f"reviewed {pr.number} False"]
+    assert (pr.draft, world.gh.status[7]) == (True, "In Progress")
+    assert world.gh.calls[-1] == f"draft {pr.number} True"
     assert world.run("draft", "7") == result  # a second draft is harmless
 
 
@@ -844,59 +802,7 @@ def test_ready_and_draft_refuse_a_pr_of_another_issue_that_also_closes_this_one(
 
     assert result["error"] == "no_open_pr"
     assert "8-other" in result["message"]
-    assert (pr.draft, pr.labels, world.gh.status[7]) == (True, set(), "In Progress")
-
-
-@pytest.mark.parametrize(
-    ("runs", "message", "hint"),
-    [
-        (["completed", "in_progress"], "has not finished", "gh run watch"),
-        ([], "has started", "conflicts with main"),
-    ],
-)
-def test_ready_refuses_while_the_labels_run_on_the_head_is_unfinished(
-    world: World, runs: list[str], message: str, hint: str
-) -> None:
-    pr = world.open_pr(started(world))
-    world.gh.runs[pr.head] = runs
-
-    result = world.run("ready", "7")
-
-    assert result["error"] == "labels_run_unfinished"
-    assert message in result["message"]
-    assert hint in result["hint"]
-    assert (pr.draft, pr.labels, world.gh.status[7]) == (True, set(), "In Progress")
-
-
-def test_ready_refuses_until_a_push_has_reached_the_pr(world: World) -> None:
-    pr = world.open_pr(started(world))
-    pushed = world.push_commit("7-work")  # GitHub still shows the PR at its old head
-
-    result = world.run("ready", "7")
-
-    assert result["error"] == "labels_run_unfinished"
-    assert "has not reached the PR" in result["message"]
-    assert (pr.draft, pr.labels) == (True, set())
-
-    pr.head = pushed
-    assert world.run("ready", "7")["ok"]
-
-
-def test_ready_is_not_stopped_by_a_branch_that_gave_way_to_one_under_its_name(world: World) -> None:
-    world.open_pr(started(world))
-    git(world.origin, "branch", "topic", "main")
-    git(world.main, "fetch", "-q", "origin")
-    git(world.origin, "branch", "-D", "topic")
-    git(world.origin, "branch", "topic/part", "main")  # git cannot store it while the checkout still has topic
-
-    assert world.run("ready", "7")["ok"]
-
-
-def test_draft_does_not_wait_for_the_labels_run(world: World) -> None:
-    pr = world.open_pr(started(world))
-    world.gh.runs[pr.head] = ["in_progress"]
-
-    assert world.run("draft", "7")["ok"]
+    assert (pr.draft, world.gh.status[7]) == (True, "In Progress")
 
 
 @pytest.mark.parametrize("command", ["ready", "draft"])
@@ -909,7 +815,7 @@ def test_ready_and_draft_refuse_an_issue_another_session_holds(
     result = world.run(command, "7")
 
     assert result["error"] == "claimed"
-    assert (pr.draft, pr.labels, world.gh.status[7]) == (True, set(), "In Progress")
+    assert (pr.draft, world.gh.status[7]) == (True, "In Progress")
 
 
 @pytest.mark.parametrize("command", ["ready", "draft"])
@@ -1073,30 +979,20 @@ def test_a_bad_argument_is_refused_before_the_settings_are_read(tmp_path: Path) 
     assert reply["error"] == "usage"
 
 
-def test_the_label_workflow_removes_the_label_ready_adds() -> None:
-    workflow = (Path(__file__).parents[2] / "src/caliper/files/workflows/pr-labels.yml").read_text()
-    assert f"--remove-label {REVIEWED}" in workflow
-
-
-# issue-link and issue-recheck, run as GitHub runs them, with bash -e, against a gh that applies --jq with jq
+# issue-link, run as GitHub runs it, with bash -e, against a gh that applies --jq with jq
 
 HERE, THERE = "https://github.com/o/r/issues", "https://github.com/o/other/issues"
 needs_jq = pytest.mark.skipif(shutil.which("jq") is None, reason="the fake gh runs --jq through jq")
 
 
-def run_issue_workflow(
-    tmp: Path, name: str, closes: dict[int, list[str]], **event: str
-) -> tuple[subprocess.CompletedProcess[str], list[str]]:
-    """Run the workflow's one step on a repo o/r whose open PRs close the issues named by URL.
-
-    Returns how it ended, and the runs it reran: the run of PR n is n."""
-    workflow = (FILES / "workflows" / name).read_text()
+def run_issue_link(tmp: Path, closes: dict[int, list[str]], **event: str) -> subprocess.CompletedProcess[str]:
+    """Run the workflow's one step on a repo o/r whose open PRs close the issues named by URL."""
+    workflow = (FILES / "workflows" / "issue-link.yml").read_text()
     [script] = re.findall(r"^        run: \|\n((?:          .*\n|\n)+)", workflow, re.MULTILINE)
     [issues] = re.findall(r"^      ISSUES: (.+)$", workflow, re.MULTILINE)
     prs = [
         {
             "number": n,
-            "headRefOid": f"sha{n}",
             "closingIssuesReferences": [{"number": int(u.rsplit("/", 1)[1]), "url": u} for u in urls],
         }
         for n, urls in closes.items()
@@ -1104,14 +1000,10 @@ def run_issue_workflow(
     (tmp / "list.json").write_text(json.dumps(prs))
     for pr in prs:
         (tmp / f"view-{pr['number']}.json").write_text(json.dumps(pr))
-        (tmp / f"run-{pr['headRefOid']}.json").write_text(json.dumps([{"databaseId": pr["number"]}]))
-    log = tmp / "gh.log"
-    log.write_text("")
     gh = tmp / "gh"
     gh.write_text(
         f'#!/bin/bash\ncd "{tmp}"\nfilter="${{@: -1}}"\ncase "$1 $2" in\n"pr view") jq -r "$filter" "view-$3.json" ;;\n'
-        '"pr list") jq -r "$filter" list.json ;;\n"issue view") echo OPEN ;;\n'
-        '"run list") jq -r "$filter" "run-$6.json" ;;\n"run rerun") echo "$3" >>gh.log ;;\n*) exit 9 ;;\nesac\n'
+        '"pr list") jq -r "$filter" list.json ;;\n"issue view") echo OPEN ;;\n*) exit 9 ;;\nesac\n'
     )
     gh.chmod(0o755)
     env = {
@@ -1121,10 +1013,9 @@ def run_issue_workflow(
         ),
         **event,
     }  # fmt: skip
-    proc = subprocess.run(
+    return subprocess.run(
         ["bash", "-e", "-c", textwrap.dedent(script)], env=env, capture_output=True, text=True, check=False
     )
-    return proc, log.read_text().split()
 
 
 @needs_jq
@@ -1142,19 +1033,7 @@ def run_issue_workflow(
 def test_issue_link_counts_only_the_issues_of_this_repo(
     tmp_path: Path, closes: dict[int, list[str]], says: str | None
 ) -> None:
-    proc, _ = run_issue_workflow(tmp_path, "issue-link.yml", closes, PR="5", BRANCH="12-work")
+    proc = run_issue_link(tmp_path, closes, PR="5", BRANCH="12-work")
 
     assert (proc.returncode == 0) == (says is None), proc.stdout + proc.stderr
     assert (says or "is its only open PR") in proc.stdout
-
-
-@needs_jq
-def test_issue_recheck_reruns_only_the_prs_of_this_repos_issues(tmp_path: Path) -> None:
-    closes = {5: [f"{HERE}/12", f"{THERE}/13"], 6: [f"{HERE}/12"], 7: [f"{THERE}/12"], 8: [f"{HERE}/13"]}
-
-    # A PR closed: the open PRs of the issues of this repo it closes.
-    proc, reran = run_issue_workflow(tmp_path, "issue-recheck.yml", closes, PR="5", ISSUE="")
-    assert (proc.returncode, reran) == (0, ["5", "6"]), proc.stderr
-    # An issue closed or reopened.
-    proc, reran = run_issue_workflow(tmp_path, "issue-recheck.yml", closes, PR="", ISSUE="13")
-    assert (proc.returncode, reran) == (0, ["8"]), proc.stderr

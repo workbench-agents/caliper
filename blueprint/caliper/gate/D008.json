@@ -1,7 +1,7 @@
 {
   "id": "D008.01",
   "title": "The tools' config lives in pyproject.toml",
-  "statement": "ruff, ty, pytest and coverage are configured in pyproject.toml and nowhere else; .python-version sets the oldest Python the repo supports, and required-version the uv. [caliper.gate] unset in .workbench.toml names the repo's own variables the tests must not see.",
-  "why": "One home for the config, read alike by the hooks and CI (C4).",
+  "statement": "ruff, ty, pytest and coverage are configured in pyproject.toml and nowhere else; .python-version sets the oldest Python the repo supports, and required-version the uv.",
+  "why": "One home for the config, read alike by the hooks and CI (C4). A setting of caliper's that named variables to clear before the tests was empty in three of four repos (#249).",
   "topic": "data"
 }

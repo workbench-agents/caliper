@@ -1,4 +1,7 @@
 import json
+import os
+import shutil
+import stat
 import subprocess
 import sys
 from pathlib import Path
@@ -6,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from caliper.gate.uncovered import execute
-from tests.support import git, write_settings
+from tests.support import FILES, caliper_on_path, git, user_home, write_settings
 
 
 def report(tmp_path: Path, files: dict[str, tuple[int, int]]) -> str:
@@ -74,3 +77,111 @@ def test_the_script_prints_the_reply_and_exits_1_on_a_refusal(tmp_path):
     )
     assert done.returncode == 1
     assert json.loads(done.stdout)["uncovered"] == ["a.py"]
+
+
+# .githooks/pytest, the script that runs the tests and then `caliper gate uncovered`.
+
+FAKE_UV = """#!/bin/sh
+# In place of the tests, prints the variables they would see.
+case "$*" in
+  *"coverage json"*) eval "report=\\${{$#}}"; cp report.json "$report" ;;
+  *"import xdist"*) [ ! -e no-xdist ] || exit 1 ;;
+  *"-m pytest"*) echo "$*" > pytest-args.txt
+    echo "$XDG_CONFIG_HOME" > config-home.txt
+    env | grep -E '^(KEPT|PYTEST_(ADDOPTS|DISABLE_PLUGIN_AUTOLOAD|XDIST_AUTO_NUM_WORKERS))=' \\
+      > seen.txt ;;
+esac
+exit 0
+"""
+
+
+@pytest.fixture
+def hooked(tmp_path: Path) -> Path:
+    """A git repo with the .githooks/pytest caliper ships, caliper on the PATH, and a uv that stands in for the
+    tools; the report the stand-in leaves is empty, so the coverage check passes."""
+    repo = tmp_path / "repo"
+    (repo / ".githooks").mkdir(parents=True)
+    for name in ("pytest", "isolate.sh"):
+        shutil.copy(FILES / "githooks" / name, repo / ".githooks" / name)
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    (repo / "report.json").write_text('{"files": {}}')
+    (repo / ".workbench.toml").write_text('[caliper.repo]\nowner = "octocat"\nproject = 7\n')
+    bin_dir = tmp_path / "bin"
+    caliper_on_path(bin_dir)
+    uv = bin_dir / "uv"
+    uv.write_text(FAKE_UV.format(python=sys.executable))
+    uv.chmod(uv.stat().st_mode | stat.S_IEXEC)
+    return repo
+
+
+def run_hook(repo: Path) -> subprocess.CompletedProcess[str]:
+    home = user_home(repo.parent)
+    env = {
+        **os.environ,
+        **home,
+        "caliper_scratch": home["XDG_CONFIG_HOME"],  # the name of the folder the hook removes, set by someone else
+        "PATH": f"{repo.parent / 'bin'}{os.pathsep}{os.environ['PATH']}",
+        "KEPT": "1",
+        "PYTEST_ADDOPTS": "-x",
+        "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
+        "PYTEST_XDIST_AUTO_NUM_WORKERS": "1",
+    }
+    return subprocess.run(["sh", ".githooks/pytest"], cwd=repo, env=env, check=False, capture_output=True, text=True)
+
+
+def test_the_hook_clears_pytests_variables_and_keeps_the_rest(hooked: Path) -> None:
+    result = run_hook(hooked)
+
+    assert result.returncode == 0, result.stderr
+    assert (hooked / "seen.txt").read_text().split() == ["KEPT=1"]
+
+
+def test_the_hook_runs_the_tests_in_parallel_where_the_repo_has_pytest_xdist(hooked: Path) -> None:
+    assert run_hook(hooked).returncode == 0
+    assert (hooked / "pytest-args.txt").read_text().endswith("-m pytest -n auto\n")
+
+
+def test_the_hook_runs_the_tests_one_at_a_time_in_a_repo_without_pytest_xdist(hooked: Path) -> None:
+    (hooked / "no-xdist").touch()
+
+    assert run_hook(hooked).returncode == 0
+    assert (hooked / "pytest-args.txt").read_text().endswith("-m pytest\n")
+
+
+def test_the_hook_fails_when_a_source_file_was_never_run(hooked: Path) -> None:
+    files = {"new.py": {"summary": {"num_statements": 4, "covered_lines": 0}}}
+    (hooked / "report.json").write_text(json.dumps({"files": files}))
+
+    result = run_hook(hooked)
+
+    assert result.returncode == 1
+    assert json.loads(result.stdout[result.stdout.index("{") :])["uncovered"] == ["new.py"]
+
+
+# What the hooks delete when they end (#220): only the folder isolate.sh made.
+
+ISOLATE = (FILES / "githooks" / "isolate.sh").read_text().splitlines()
+
+
+def test_the_hook_removes_its_config_home_and_keeps_the_users(hooked: Path) -> None:
+    assert run_hook(hooked).returncode == 0
+    config_home = Path((hooked / "config-home.txt").read_text().strip())
+    assert config_home != hooked.parent / "home" / ".config"
+    assert not config_home.exists()
+    assert (hooked.parent / "home" / ".config" / "kept").exists()
+
+
+@pytest.mark.parametrize(
+    "dropped",
+    [
+        pytest.param([line for line in ISOLATE if "XDG" in line], id="every line that names XDG"),
+        *(pytest.param([line], id=line[:40]) for line in ISOLATE if not line.startswith("#")),
+    ],
+)
+def test_the_hook_keeps_the_users_config_whatever_line_of_isolate_is_gone(hooked: Path, dropped: list[str]) -> None:
+    kept = [line for line in ISOLATE if line not in dropped]
+    (hooked / ".githooks" / "isolate.sh").write_text("\n".join(kept) + "\n")
+
+    run_hook(hooked)
+
+    assert (hooked.parent / "home" / ".config" / "kept").exists()

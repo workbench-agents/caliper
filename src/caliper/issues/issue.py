@@ -14,8 +14,7 @@ and the finish of its last open sub-issue closes it and removes its branch.
 
 Only issues and comments by people with write access to the repo count as phases and claims.
 
-A claim names the Claude Code session that holds it, which is active (running on this machine),
-dormant (not running, but its transcript is here, so it can be resumed) or gone (no transcript here).
+A claim names the Claude Code session that holds the issue; --force takes the issue over from another.
 
 Prints one JSON object: {"ok": true, ...} or {"ok": false, "error", "message", "hint"?, ...}.
 """
@@ -35,15 +34,13 @@ from caliper.issues import letters, mail
 from caliper.issues.claims import (
     SESSION_ID,
     Claim,
-    SessionState,
     find_claim,
     held,
     held_refusal,
-    liveness,
     now,
     this_session,
 )
-from caliper.issues.github import LABELS_WORKFLOW, PR, GitHub, Issue
+from caliper.issues.github import PR, GitHub, Issue
 from caliper.issues.planning import next_issue
 from caliper.issues.status import list_held, status
 from caliper.issues.worktrees import Repo
@@ -54,13 +51,11 @@ class ErrorCode(StrEnum):
     ISSUE_NOT_OPEN = "issue_not_open"
     OPEN_PR = "open_pr"
     NO_OPEN_PR = "no_open_pr"
-    LABELS_RUN_UNFINISHED = "labels_run_unfinished"
     BRANCH_WITHOUT_PR = "branch_without_pr"
     PATH_EXISTS = "path_exists"
     NO_MERGED_PR = "no_merged_pr"
     OPEN_SUB_ISSUES = "open_sub_issues"
     SUB_ISSUES_CLOSED = "sub_issues_closed"
-    CLAIM_ACTIVE = "claim_active"
     NO_SESSION = "no_session"
     NOT_STARTED = "not_started"
 
@@ -152,11 +147,11 @@ def no_other_session_holds_it(c: HeldContext) -> None:
     c.found = find_claim(c.gh, c.n)
     c.holder = held(c.found)
     if c.holder is not None and c.holder.session != this_session():
-        raise held_refusal(c.n, c.holder, liveness(c.holder))
+        raise held_refusal(c.n, c.holder)
 
 
 def in_a_session(c: Context) -> None:
-    # A claim names the session that holds it, so it can be asked, resumed and told from a gone one.
+    # A claim names the session that holds it, so another one knows it is held, and the user can resume it.
     if this_session() is None:
         raise RefusalError(
             ErrorCode.NO_SESSION,
@@ -289,8 +284,6 @@ def start(repo: Repo, gh: GitHub, n: int, slug: str) -> dict[str, Any]:
 @dataclass
 class ReviewContext(HeldContext):
     pr: int = 0
-    branch: str = ""
-    head: str = ""
 
 
 def has_one_open_pr(c: ReviewContext) -> None:
@@ -308,51 +301,15 @@ def has_one_open_pr(c: ReviewContext) -> None:
             hint=f"close all but one, or take the closing link to #{c.n} out of the others (E1), then rerun",
         )
     c.pr = prs[0]
-    c.branch, c.head = c.gh.pr_head(c.pr)
+    branch = c.gh.pr_branch(c.pr)
     # A PR can link more issues than its own (E1 checks only the one its branch names).
-    if not c.branch.startswith(f"{c.n}-"):
+    if not branch.startswith(f"{c.n}-"):
         raise RefusalError(
             ErrorCode.NO_OPEN_PR,
-            f"PR #{c.pr} closes issue #{c.n} but is on branch {c.branch}, which is not a branch of that issue",
+            f"PR #{c.pr} closes issue #{c.n} but is on branch {branch}, which is not a branch of that issue",
             hint=f"run this for the issue the branch names, or take the closing link to #{c.n} out of PR #{c.pr}",
         )
     c.result["pr"] = c.pr
-
-
-def labels_run_is_finished(c: ReviewContext) -> None:
-    # A run still going would remove the label this command is about to add.
-    # GitHub moves a PR's head a moment after a push; until then the run to wait for cannot be found.
-    c.repo.git("fetch", "-q", "--prune", "origin")
-    tip = c.repo.oid(f"refs/remotes/origin/{c.branch}")
-    if tip != c.head:
-        raise RefusalError(
-            ErrorCode.LABELS_RUN_UNFINISHED,
-            f"PR #{c.pr} is at {c.head[:7]} on GitHub, but its branch {c.branch} is at "
-            f"{tip[:7] if tip else 'no commit'}: the last push has not reached the PR",
-            hint="rerun in a few seconds",
-        )
-    runs = c.gh.labels_runs(c.head)
-    if not runs:
-        raise RefusalError(
-            ErrorCode.LABELS_RUN_UNFINISHED,
-            f"no run of {LABELS_WORKFLOW} on {c.head[:7]}, the head of PR #{c.pr}, has started",
-            hint="rerun in a few seconds; a head that conflicts with main gets no run until main is merged into it",
-        )
-    if any(status != "completed" for status in runs):
-        raise RefusalError(
-            ErrorCode.LABELS_RUN_UNFINISHED,
-            f"the run of {LABELS_WORKFLOW} on {c.head[:7]}, the head of PR #{c.pr}, has not finished",
-            hint=f"wait for it (gh run list --workflow {LABELS_WORKFLOW} --commit {c.head}, then gh run watch <id>) "
-            f"and rerun",
-        )
-
-
-def add_reviewed_label(c: ReviewContext) -> None:
-    c.gh.set_reviewed(c.pr, reviewed=True)
-
-
-def remove_reviewed_label(c: ReviewContext) -> None:
-    c.gh.set_reviewed(c.pr, reviewed=False)
 
 
 def mark_ready(c: ReviewContext) -> None:
@@ -368,14 +325,12 @@ def set_in_review(c: ReviewContext) -> None:
     c.result["status"] = "In Review"
 
 
-# In Review means the PR's review is settled and it waits for its merge (E5): it is ready and labelled.
+# In Review means the PR's review is settled and it waits for its merge (E5): it is ready.
 READY: list[Step[ReviewContext]] = [
     Step("the issue is open", check=issue_is_open),
     Step("no other session holds it", check=no_other_session_holds_it),
     Step("letters", check=letters_are_closed),
     Step("pull request", check=has_one_open_pr),
-    Step("labels run", check=labels_run_is_finished),
-    Step("label", apply=add_reviewed_label),
     Step("ready", apply=mark_ready),
     Step("status", apply=set_in_review),
 ]
@@ -385,7 +340,6 @@ DRAFT: list[Step[ReviewContext]] = [
     Step("no other session holds it", check=no_other_session_holds_it),
     Step("pull request", check=has_one_open_pr),
     Step("draft", apply=mark_draft),
-    Step("label", apply=remove_reviewed_label),
     Step("status", apply=set_in_progress),
 ]
 
@@ -399,41 +353,31 @@ def review(steps: list[Step[ReviewContext]], repo: Repo, gh: GitHub, n: int) -> 
 @dataclass
 class ClaimContext(HeldContext):
     force: bool = field(default=False, kw_only=True)
-    state: dict[str, Any] | None = field(default=None, kw_only=True)
 
 
 def has_a_branch_or_a_claim(c: ClaimContext) -> None:
     c.found = find_claim(c.gh, c.n)
     c.holder = held(c.found)
-    # A held claim can be taken over even when its branch is gone: start refuses it, so claim must not.
+    # A claim can be taken over even when its branch is gone: start refuses the issue, so claim must not.
     if c.holder is None and not c.repo.issue_branches(c.n):
         raise RefusalError(
             ErrorCode.NOT_STARTED,
             f"issue #{c.n} has no branch and no claim to take over",
             hint=f"caliper issue start {c.n} <slug>",
         )
-    if c.holder is None or c.holder.session == this_session():
-        return
-    # A running session is not pushed aside unless the user said so: it would go on working on the issue.
-    c.state = liveness(c.holder)
-    if c.state["state"] == SessionState.ACTIVE and not c.force:
-        raise RefusalError(
-            ErrorCode.CLAIM_ACTIVE,
-            f"issue #{c.n} is held by session {c.holder.session}, running on this machine, since {c.holder.since}",
-            hint=f"ask the user whether to take it over with caliper issue claim {c.n} --force",
-        )
+    # Another session is not pushed aside unless the user said so: it may go on working on the issue.
+    if c.holder is not None and c.holder.session != this_session() and not c.force:
+        raise held_refusal(c.n, c.holder)
 
 
 def move_claim(c: ClaimContext) -> None:
     if c.found is not None and c.holder is not None and c.holder.session == this_session():
         c.result.update(claim=asdict(c.holder), previous=None)
         return
-    previous = {**asdict(c.holder), **(c.state or {})} if c.holder else None
-    c.result.update(claim=write_claim(c), previous=previous)
-    if c.holder is not None and c.state is not None and c.state["state"] == SessionState.ACTIVE:
-        c.result["warning"] = (
-            f"session {c.holder.session} still runs and may go on working in the issue's worktree; stop it"
-        )
+    c.result.update(claim=write_claim(c), previous=asdict(c.holder) if c.holder else None)
+    if c.holder is not None:
+        session = f"session {c.holder.session}" if c.holder.session else "the session that held it"
+        c.result["warning"] = f"if {session} still runs, it may go on working in the issue's worktree; stop it"
 
 
 CLAIM: list[Step[ClaimContext]] = [

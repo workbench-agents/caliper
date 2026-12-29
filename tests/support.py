@@ -5,7 +5,6 @@ import stat
 import subprocess
 import sys
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
 from functools import cached_property
 from pathlib import Path
 from typing import Any
@@ -16,7 +15,7 @@ from caliper.core import settings
 from caliper.core import github as core_github
 from caliper.core.github import Author
 from caliper.core.reply import CommandFailedError, RefusalError
-from caliper.issues.github import PR, REVIEWED, Comment, GitHub, Issue, OpenIssue
+from caliper.issues.github import PR, Comment, GitHub, Issue, OpenIssue
 from caliper.issues import letter, letters
 from caliper.issues.issue import execute
 
@@ -103,7 +102,6 @@ class FakePR:
     title: str = ""
     body: str = ""
     draft: bool = True
-    labels: set[str] = field(default_factory=set)
 
 
 @dataclass
@@ -119,7 +117,6 @@ class FakeGitHub(KnownPeople, GitHub):
     titles: dict[int, str] = field(default_factory=dict)
     subs: dict[int, list[int]] = field(default_factory=dict)  # each parent's sub-issues, in order
     blocked_by: dict[int, list[int]] = field(default_factory=dict)
-    runs: dict[str, list[str]] = field(default_factory=dict)  # a head's labels runs, when not one finished run
     mail_fails: dict[int, str] = field(default_factory=dict)  # what gh says when it fails to read a letter, by its id
     comment_reads: list[int] = field(default_factory=list)  # each issue whose comments were read on their own
     priorities: dict[int, str] = field(default_factory=dict)  # an issue's Priority on the project
@@ -147,15 +144,8 @@ class FakeGitHub(KnownPeople, GitHub):
     def pr(self, number: int) -> FakePR:
         return next(p for p in self.prs if p.number == number)
 
-    def pr_head(self, pr: int) -> tuple[str, str]:
-        return self.pr(pr).branch, self.pr(pr).head
-
-    def labels_runs(self, sha: str) -> list[str]:
-        return self.runs.get(sha, ["completed"])
-
-    def set_reviewed(self, pr: int, *, reviewed: bool) -> None:
-        self.calls.append(f"reviewed {pr} {reviewed}")
-        (self.pr(pr).labels.add if reviewed else self.pr(pr).labels.discard)(REVIEWED)
+    def pr_branch(self, pr: int) -> str:
+        return self.pr(pr).branch
 
     def set_draft(self, pr: int, *, draft: bool) -> None:
         self.calls.append(f"draft {pr} {draft}")
@@ -330,32 +320,6 @@ def as_session(monkeypatch: pytest.MonkeyPatch, session: str | None) -> None:
         monkeypatch.delenv("CLAUDE_CODE_SESSION_ID", raising=False)
     else:
         monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", session)
-
-
-def claude_folder() -> Path:
-    return Path(os.environ["CLAUDE_CONFIG_DIR"])
-
-
-def lstart(pid: int) -> str:
-    """The process's start as Claude Code writes procStart: ps -o lstart= in English and UTC, padding kept."""
-    env = {**os.environ, "LC_ALL": "C", "TZ": "UTC"}
-    argv = ["ps", "-p", str(pid), "-o", "lstart="]
-    return subprocess.run(argv, check=True, capture_output=True, text=True, env=env).stdout.strip()
-
-
-def running(session: str, *, pid: int | None = None, started: str | None = None, version: str = "2.1.335") -> None:
-    """A file of Claude Code's for a running session; by default the process is this test's."""
-    pid = pid or os.getpid()
-    facts = {"pid": pid, "sessionId": session, "procStart": started or lstart(pid), "version": version}
-    (claude_folder() / "sessions" / f"{session}.json").write_text(json.dumps(facts))
-
-
-def transcript(session: str, folder: str = "-repo", when: str = "2026-12-01T10:00:00Z") -> None:
-    path = claude_folder() / "projects" / folder / f"{session}.jsonl"
-    path.parent.mkdir(exist_ok=True)
-    path.write_text("{}\n")
-    t = datetime.strptime(when, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC).timestamp()
-    os.utime(path, (t, t))
 
 
 def held_by_another(world: World, monkeypatch: pytest.MonkeyPatch) -> None:

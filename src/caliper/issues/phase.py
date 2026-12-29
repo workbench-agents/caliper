@@ -6,11 +6,10 @@
 
 <phase> is the phase's issue number. A phase goes last, or before the one named. The open phases keep the
 numbers they have between them, the <n> of their titles, dealt out in the new order, so a phase that is in its
-place is not renamed; each is then blocked by the one before it and by no other open phase. Closed phases are
-left as they are. No two open phases share a number at any moment, so `caliper issue next` reads a valid plan
-even while a command runs. Both commands change only what differs: one that was cut short is finished by what
-its refusal's hint names, in the order asked for, though the numbers may then skip one: they order the phases,
-and count nothing.
+place is not renamed. Closed phases are left as they are. No two open phases share a number at any moment, so
+`caliper issue next` reads a valid plan even while a command runs. Both commands change only what differs: one
+that was cut short is finished by what its refusal's hint names, in the order asked for, though the numbers may
+then skip one: they order the phases, and count nothing.
 
 Only phases filed by people with write access count: another's issue labelled phase is never read as one.
 
@@ -43,7 +42,6 @@ class ErrorCode(StrEnum):
     BAD_INPUT = "bad_input"
     NOT_A_PHASE = "not_a_phase"
     PHASE_EXISTS = "phase_exists"
-    TOO_MANY_BLOCKERS = "too_many_blockers"
     BAD_PHASE_TITLE = "bad_phase_title"
     COMMAND_FAILED = "command_failed"
 
@@ -64,7 +62,6 @@ class Phase:
     title: str
     is_open: bool
     author: Author
-    blockers: tuple[str, ...]  # the node ids of the issues it is blocked by, of whatever repo
 
     @property
     def ordinal(self) -> int:
@@ -87,7 +84,6 @@ query($owner: String!, $name: String!, $endCursor: String) {{
     issues(labels: ["{PHASE_LABEL}"], first: 100, after: $endCursor) {{
       nodes {{
         number id title state authorAssociation author {{ login }}
-        blockedBy(first: 100) {{ totalCount nodes {{ id }} }}
       }}
       pageInfo {{ hasNextPage endCursor }}
     }}
@@ -95,40 +91,13 @@ query($owner: String!, $name: String!, $endCursor: String) {{
 }}
 """
 
-BLOCK = """
-mutation($issue: ID!, $blocker: ID!) {
-  addBlockedBy(input: {issueId: $issue, blockingIssueId: $blocker}) { clientMutationId }
-}
-"""
-
-UNBLOCK = """
-mutation($issue: ID!, $blocker: ID!) {
-  removeBlockedBy(input: {issueId: $issue, blockingIssueId: $blocker}) { clientMutationId }
-}
-"""
-
 
 class GitHub(BaseGitHub):
     def phases(self) -> list[Phase]:
         """Every issue labelled phase, open or closed, whoever filed it."""
-        found = []
-        for node in self._issues(PHASES):
-            blockers = node["blockedBy"]
-            # One page is read; a longer list would be cut short without saying so.
-            if blockers["totalCount"] > len(blockers["nodes"]):
-                raise RefusalError(
-                    ErrorCode.TOO_MANY_BLOCKERS,
-                    f"issue #{node['number']} is blocked by {blockers['totalCount']} issues, more than one page "
-                    f"({len(blockers['nodes'])})",
-                    hint="remove the links it no longer needs, then rerun",
-                )
-            found.append(
-                Phase(
-                    node["number"], node["id"], node["title"], node["state"] == "OPEN", Author.of(node),
-                    tuple(b["id"] for b in blockers["nodes"] if b),  # None: an issue the token cannot read
-                )
-            )  # fmt: skip
-        return found
+        return [
+            Phase(n["number"], n["id"], n["title"], n["state"] == "OPEN", Author.of(n)) for n in self._issues(PHASES)
+        ]
 
     def create(self, title: str, body: str) -> tuple[int, str]:
         """File the issue; returns its number and its URL."""
@@ -145,12 +114,6 @@ class GitHub(BaseGitHub):
 
     def retitle(self, number: int, title: str) -> None:
         self._gh("issue", "edit", str(number), "--title", title)
-
-    def block(self, phase: Phase, blocker: Phase) -> None:
-        self._graphql(BLOCK, {"issue": phase.id, "blocker": blocker.id})
-
-    def unblock(self, phase: Phase, blocker: Phase) -> None:
-        self._graphql(UNBLOCK, {"issue": phase.id, "blocker": blocker.id})
 
 
 class Titled(Protocol):
@@ -231,30 +194,15 @@ def renames(order: list[Phase], phase: Phase, top: int) -> list[tuple[Phase, int
 
 
 def arrange(gh: GitHub, phases: list[Phase], order: list[Phase], phase: Phase) -> dict[str, Any]:
-    """Number the open phases as `order` has them and chain them, changing only what differs."""
-    steps = renames(order, phase, max(p.ordinal for p in phases))
-    renamed, linked, unlinked = [], [], []
+    """Number the open phases as `order` has them, changing only what differs."""
+    renamed = []
     title = {p.number: p.title for p in order}
-    for p, n in steps:
-        gh.retitle(p.number, f"Phase {n}: {p.name}")
-        renamed.append({"number": p.number, "from": title[p.number], "to": f"Phase {n}: {p.name}"})
-        title[p.number] = f"Phase {n}: {p.name}"
-    theirs = {p.id: p for p in order}  # a link to a closed phase blocks nothing, and is kept
-    for before, p in zip([None, *order], order, strict=False):
-        for b in p.blockers:
-            # Its links to issues that are not open phases are the user's own, and are kept.
-            if b in theirs and (before is None or b != before.id):
-                gh.unblock(p, theirs[b])
-                unlinked.append({"phase": p.number, "blocked_by": theirs[b].number})
-        if before is not None and before.id not in p.blockers:
-            gh.block(p, before)
-            linked.append({"phase": p.number, "blocked_by": before.number})
-    return {
-        "phases": [{"number": p.number, "title": title[p.number]} for p in order],
-        "renamed": renamed,
-        "linked": linked,
-        "unlinked": unlinked,
-    }
+    for p, n in renames(order, phase, max(p.ordinal for p in phases)):
+        to = f"Phase {n}: {p.name}"
+        gh.retitle(p.number, to)
+        renamed.append({"number": p.number, "from": title[p.number], "to": to})
+        title[p.number] = to
+    return {"phases": [{"number": p.number, "title": title[p.number]} for p in order], "renamed": renamed}
 
 
 @contextmanager

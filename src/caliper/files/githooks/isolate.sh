@@ -10,7 +10,7 @@ caliper_scratch=$(mktemp -d); trap 'rm -rf "$caliper_scratch"' EXIT
 # An empty config home: no user-level ruff, ty or uv config (ty would merge ~/.config/ty/ty.toml).
 mkdir "$caliper_scratch/config"
 export XDG_CONFIG_HOME="$caliper_scratch/config"
-# No local pytest options. .githooks/pytest also clears the repo's own variables, `[caliper.gate] unset` in .workbench.toml.
+# No local pytest options.
 unset PYTEST_ADDOPTS PYTEST_DISABLE_PLUGIN_AUTOLOAD PYTEST_XDIST_AUTO_NUM_WORKERS
 # The caliper the repo pins, run for this checkout alone, so two worktrees on different pins never meet
 # (caliper's contract setup, E10). It is pinned by commit, so uvx fetches it once and then runs it from uv's cache.

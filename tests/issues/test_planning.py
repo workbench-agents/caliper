@@ -8,15 +8,13 @@ from tests.support import (
     git,
     held_by_s1,
     plan,
-    running,
     split,
     started,
-    transcript,
 )
 
 
-# Every test in this file is kept off the real git config and Claude Code folder.
-pytestmark = pytest.mark.usefixtures("isolated_git", "isolated_claude")
+# Every test in this file is kept off the real git config.
+pytestmark = pytest.mark.usefixtures("isolated_git")
 
 
 def only(world: World, *open_issues: int) -> None:
@@ -70,25 +68,6 @@ def test_next_skips_an_issue_another_session_holds_and_writes_nothing(
     assert skip["branches"] == [{"branch": "7-work", "worktree": str(world.worktree("7-work")), "pr": None}]
     assert result["next"]["number"] == 8
     assert (world.branches(), world.gh.bodies(7), world.gh.status, world.gh.calls) == before
-
-
-@pytest.mark.parametrize("state", ["active", "dormant", "gone"])
-def test_next_names_the_state_of_a_holder_and_how_to_take_over_a_gone_one(
-    world: World, monkeypatch: pytest.MonkeyPatch, state: str
-) -> None:
-    plan(world, 30, "Phase 1: first", [7, 8])
-    held_by_s1(world, monkeypatch)
-    if state == "active":
-        running("s-1")
-    if state == "dormant":
-        transcript("s-1")
-
-    [skip] = world.run("next")["skipped"]
-
-    assert (skip["reason"], skip["claim"]["state"]) == ("held", state)
-    assert ("hint" in skip) == (state == "gone")
-    if state == "gone":
-        assert skip["hint"].endswith("if the user agrees, caliper issue claim 7")
 
 
 def test_next_takes_a_branch_without_a_claim_as_held(world: World) -> None:
@@ -272,7 +251,7 @@ def test_a_p0_comes_before_the_phases_wherever_it_is(world: World) -> None:
 def test_a_p0_of_a_later_phase_does_not_wait_for_the_phases_before(world: World) -> None:
     plan(world, 30, "Phase 1: first", [31])
     plan(world, 40, "Phase 2: later", [41])
-    world.gh.blocked_by[40] = [30]  # as caliper phase chains them
+    world.gh.blocked_by[40] = [30]  # a link someone set by hand
     world.gh.priorities = {41: "P0"}
 
     assert world.run("next")["next"] == {"number": 41, "title": "issue 41", "from": "urgent"}

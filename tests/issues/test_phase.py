@@ -23,7 +23,6 @@ class FakePhases(KnownPeople, GitHub):
     titles: dict[int, str] = field(default_factory=dict)
     closed: set[int] = field(default_factory=set)
     authors: dict[int, str] = field(default_factory=dict)  # who filed an issue, as author() takes it, when not OWNER
-    blocked_by: dict[int, list[int]] = field(default_factory=dict)
     bodies: dict[int, str] = field(default_factory=dict)
     calls: list[str] = field(default_factory=list)  # every write
     last: int = 100  # the number of the issue filed last
@@ -52,7 +51,6 @@ class FakePhases(KnownPeople, GitHub):
                 title,
                 n not in self.closed,
                 author(self.authors[n]),
-                tuple(f"I{b}" for b in self.blocked_by.get(n, [])),
             )
             for n, title in self.titles.items()
             if not (self.listed_late and n == self.last)
@@ -86,29 +84,20 @@ class FakePhases(KnownPeople, GitHub):
         if len(set(self.numbers())) < len(self.numbers()):
             self.doubled.append(self.numbers())
 
-    def block(self, phase: Phase, blocker: Phase) -> None:
-        self.write(f"block {phase.number} by {blocker.number}")
-        self.blocked_by.setdefault(phase.number, []).append(blocker.number)
-
-    def unblock(self, phase: Phase, blocker: Phase) -> None:
-        self.write(f"unblock {phase.number} by {blocker.number}")
-        self.blocked_by[phase.number].remove(blocker.number)
-
-    def chain(self) -> list[tuple[int, str, list[int]]]:
-        """The open phases in the order of their titles, each with what blocks it."""
+    def order(self) -> list[tuple[int, str]]:
+        """The open phases in the order of their titles."""
         return sorted(
-            ((n, t, self.blocked_by.get(n, [])) for n, t in self.titles.items() if n not in self.closed),
+            ((n, t) for n, t in self.titles.items() if n not in self.closed),
             key=lambda found: int(found[1].split(":")[0].split()[1]),
         )
 
 
 def three() -> FakePhases:
-    """Three open phases, chained."""
+    """Three open phases."""
     gh = FakePhases()
     gh.add(1, "Phase 1: First")
     gh.add(2, "Phase 2: Second")
     gh.add(3, "Phase 3: Third")
-    gh.blocked_by = {2: [1], 3: [2]}
     return gh
 
 
@@ -134,34 +123,31 @@ def test_the_first_phase_is_number_one_with_the_forms_headings() -> None:
         "phase": 101,
         "phases": [{"number": 101, "title": "Phase 1: Foundations"}],
         "renamed": [],
-        "linked": [],
-        "unlinked": [],
         "board": {"ok": True, "moved": 2},
     }
     assert gh.titles == {101: "Phase 1: Foundations"}
     assert gh.bodies[101] == "### Goal\n\nIt works.\n\n### Done when\n\n- Every sub-issue is closed.\n"
 
 
-def test_a_new_phase_goes_last_blocked_by_the_one_before() -> None:
+def test_a_new_phase_goes_last() -> None:
     gh = three()
 
-    result = run(gh, "new", stdin={"name": "Fourth", **GOAL})
+    run(gh, "new", stdin={"name": "Fourth", **GOAL})
 
-    assert gh.chain()[-1] == (101, "Phase 4: Fourth", [3])
-    assert result["linked"] == [{"phase": 101, "blocked_by": 3}]
-    assert gh.calls == ["create 101", "board 101", "block 101 by 3"]  # the phases before it are left as they are
+    assert gh.order()[-1] == (101, "Phase 4: Fourth")
+    assert gh.calls == ["create 101", "board 101"]  # the phases before it are left as they are
 
 
-def test_a_new_phase_before_another_renumbers_the_ones_after_and_relinks_the_chain() -> None:
+def test_a_new_phase_before_another_renumbers_the_ones_after() -> None:
     gh = three()
 
     result = run(gh, "new", "--before", "2", stdin={"name": "Wedge", **GOAL})
 
-    assert gh.chain() == [
-        (1, "Phase 1: First", []),
-        (101, "Phase 2: Wedge", [1]),
-        (2, "Phase 3: Second", [101]),
-        (3, "Phase 4: Third", [2]),
+    assert gh.order() == [
+        (1, "Phase 1: First"),
+        (101, "Phase 2: Wedge"),
+        (2, "Phase 3: Second"),
+        (3, "Phase 4: Third"),
     ]
     assert result["phases"] == [
         {"number": 1, "title": "Phase 1: First"},
@@ -176,7 +162,6 @@ def test_a_new_phase_before_another_renumbers_the_ones_after_and_relinks_the_cha
         (101, "Phase 2: Wedge"),
     ]
     assert gh.doubled == []
-    assert result["unlinked"] == [{"phase": 2, "blocked_by": 1}]
 
 
 def test_a_new_phase_before_the_first_takes_its_number() -> None:
@@ -184,25 +169,22 @@ def test_a_new_phase_before_the_first_takes_its_number() -> None:
 
     run(gh, "new", "--before", "1", stdin={"name": "Zero", **GOAL})
 
-    assert [(n, t) for n, t, _ in gh.chain()] == [
+    assert gh.order() == [
         (101, "Phase 1: Zero"),
         (1, "Phase 2: First"),
         (2, "Phase 3: Second"),
         (3, "Phase 4: Third"),
     ]
-    assert gh.blocked_by[1] == [101]
 
 
-def test_closed_phases_are_left_alone_and_a_link_to_one_is_kept() -> None:
+def test_closed_phases_are_left_alone() -> None:
     gh = FakePhases()
     gh.add(1, "Phase 1: Done", closed=True)
     gh.add(2, "Phase 2: Now")
-    gh.blocked_by = {2: [1]}
 
     run(gh, "new", "--before", "2", stdin={"name": "Sooner", **GOAL})
 
     assert gh.titles == {1: "Phase 1: Done", 2: "Phase 3: Now", 101: "Phase 2: Sooner"}
-    assert gh.blocked_by == {2: [1, 101]}  # its link to the closed phase blocks nothing
 
 
 def test_a_closed_phase_numbered_among_the_open_ones_renames_none_of_them() -> None:
@@ -211,14 +193,13 @@ def test_a_closed_phase_numbered_among_the_open_ones_renames_none_of_them() -> N
     gh.add(2, "Phase 2: Dropped", closed=True)
     gh.add(3, "Phase 3: Third")
     gh.add(4, "Phase 9: Dropped late", closed=True)
-    gh.blocked_by = {3: [1]}
 
     assert run(gh, "move", "3")["renamed"] == []
     result = run(gh, "new", stdin={"name": "Last", **GOAL})
 
     assert result["renamed"] == []
     assert gh.titles[101] == "Phase 10: Last"  # after every phase, closed ones too
-    assert gh.calls == ["create 101", "board 101", "block 101 by 3"]
+    assert gh.calls == ["create 101", "board 101"]
 
 
 def test_a_closed_issue_labelled_phase_under_another_title_is_passed_over() -> None:
@@ -226,31 +207,6 @@ def test_a_closed_issue_labelled_phase_under_another_title_is_passed_over() -> N
     gh.add(4, "Someday", closed=True)
 
     assert run(gh, "move", "1")["ok"] is True
-
-
-def test_a_link_to_another_repos_issue_of_a_phases_number_is_not_taken_for_the_phase() -> None:
-    gh = three()
-    real = gh.phases
-
-    def with_a_foreign_link() -> list[Phase]:  # phase 3 is blocked by other/repo#1, and no longer by phase 2
-        return [Phase(p.number, p.id, p.title, p.is_open, p.author, ("X1",) if p.number == 3 else p.blockers)
-                for p in real()]  # fmt: skip
-
-    gh.phases = with_a_foreign_link
-
-    result = run(gh, "move", "3")
-
-    assert result["linked"] == [{"phase": 3, "blocked_by": 2}]
-    assert result["unlinked"] == []
-
-
-def test_a_link_to_an_issue_that_is_no_phase_is_kept() -> None:
-    gh = three()
-    gh.blocked_by[3] = [2, 50]
-
-    run(gh, "move", "3", "--before", "1")
-
-    assert gh.blocked_by == {1: [3], 2: [1], 3: [50]}
 
 
 def test_a_phase_of_that_name_is_not_filed_twice() -> None:
@@ -332,7 +288,7 @@ def test_a_phase_github_does_not_list_yet_is_finished_by_move() -> None:
     assert result["hint"] == "once gh issue view 101 shows it, finish with caliper phase move 101 --before 1"
     gh.listed_late = False
     assert run(gh, "move", "101", "--before", "1")["ok"] is True
-    assert [n for n, _, _ in gh.chain()] == [101, 1, 2, 3]
+    assert [n for n, _ in gh.order()] == [101, 1, 2, 3]
 
 
 # phase move
@@ -343,10 +299,8 @@ def test_a_phase_moves_before_another() -> None:
 
     result = run(gh, "move", "3", "--before", "1")
 
-    assert gh.chain() == [(3, "Phase 1: Third", []), (1, "Phase 2: First", [3]), (2, "Phase 3: Second", [1])]
+    assert gh.order() == [(3, "Phase 1: Third"), (1, "Phase 2: First"), (2, "Phase 3: Second")]
     assert result["phase"] == 3
-    assert result["unlinked"] == [{"phase": 3, "blocked_by": 2}]
-    assert result["linked"] == [{"phase": 1, "blocked_by": 3}]
 
 
 def test_a_phase_moves_last() -> None:
@@ -354,7 +308,7 @@ def test_a_phase_moves_last() -> None:
 
     run(gh, "move", "1")
 
-    assert gh.chain() == [(2, "Phase 1: Second", []), (3, "Phase 2: Third", [2]), (1, "Phase 3: First", [3])]
+    assert gh.order() == [(2, "Phase 1: Second"), (3, "Phase 2: Third"), (1, "Phase 3: First")]
 
 
 def test_a_move_to_where_it_is_changes_nothing() -> None:
@@ -362,7 +316,7 @@ def test_a_move_to_where_it_is_changes_nothing() -> None:
 
     result = run(gh, "move", "2", "--before", "3")
 
-    assert (result["renamed"], result["linked"], result["unlinked"]) == ([], [], [])
+    assert result["renamed"] == []
     assert gh.calls == []
 
 
@@ -383,7 +337,7 @@ def test_a_run_cut_short_anywhere_leaves_a_valid_plan_and_names_the_move_that_fi
 ) -> None:
     whole = three()
     run(whole, *argv, stdin={"name": "New", **GOAL})
-    assert [n for n, _, _ in whole.chain()] == order
+    assert [n for n, _ in whole.order()] == order
     assert whole.doubled == []
     for cut in range(len(whole.calls)):
         gh = three()
@@ -399,13 +353,12 @@ def test_a_run_cut_short_anywhere_leaves_a_valid_plan_and_names_the_move_that_fi
             continue
         # The plan reads as before or as asked for, or as before with the phase being placed last.
         moved = int(argv[1]) if argv[0] == "move" else 101
-        rest = [n for n, _, _ in gh.chain() if n != moved]
+        rest = [n for n, _ in gh.order() if n != moved]
         assert rest == [n for n in order if n != moved]
         finish = result["hint"].rpartition("finish with caliper phase ")[2].split()
         assert finish[0] == "move"
         assert run(gh, *finish)["ok"] is True
-        assert [n for n, _, _ in gh.chain()] == order
-        assert [blockers for _, _, blockers in gh.chain()] == [[], *([n] for n in order[:-1])]
+        assert [n for n, _ in gh.order()] == order
 
 
 def test_a_cut_may_leave_a_number_out_and_the_order_holds() -> None:
@@ -416,7 +369,7 @@ def test_a_cut_may_leave_a_number_out_and_the_order_holds() -> None:
 
     run(gh, "move", "3", "--before", "1")
 
-    assert [(n, t) for n, t, _ in gh.chain()] == [(3, "Phase 1: Third"), (1, "Phase 2: First"), (2, "Phase 4: Second")]
+    assert gh.order() == [(3, "Phase 1: Third"), (1, "Phase 2: First"), (2, "Phase 4: Second")]
 
 
 def test_a_gap_in_the_numbers_is_kept() -> None:
@@ -428,7 +381,6 @@ def test_a_gap_in_the_numbers_is_kept() -> None:
 
     assert gh.titles == {2: "Phase 2: Second", 1: "Phase 5: First"}
     assert result["renamed"][0] == {"number": 1, "from": "Phase 2: First", "to": "Phase 6: First"}
-    assert gh.blocked_by == {1: [2]}
 
 
 def test_two_open_phases_of_one_number_are_refused_as_next_refuses_them() -> None:
@@ -502,8 +454,7 @@ def test_an_outsiders_phase_is_not_a_phase(who: str) -> None:
     assert run(gh, "move", "7")["error"] == "not_a_phase"
     assert run(gh, "move", "3", "--before", "7")["error"] == "not_a_phase"
     run(gh, "new", "--before", "1", stdin={"name": "Zero", **GOAL})
-    assert gh.titles[7] == "Phase 1: Mine first"  # never renamed, and no phase is linked to it
-    assert all(7 not in blockers for blockers in gh.blocked_by.values())
+    assert gh.titles[7] == "Phase 1: Mine first"  # never renamed
 
 
 @pytest.mark.parametrize("who", MAY_WRITE)
@@ -662,26 +613,24 @@ def test_an_interrupt_is_reported(monkeypatch: pytest.MonkeyPatch) -> None:
 
 # gh itself
 
+READ = "number id title state"  # of the query that reads the phases
 
-def node(number: int, title: str, blockers: list[int], **more: Any) -> dict[str, Any]:
-    blocked_by = {"totalCount": len(blockers), "nodes": [{"id": f"I{b}"} for b in blockers]}
+
+def node(number: int, title: str) -> dict[str, Any]:
     return {
         "number": number, "id": f"I{number}", "title": title, "state": "OPEN",
         "authorAssociation": "OWNER", "author": {"login": "octocat"},
-        "blockedBy": blocked_by, **more,
     }  # fmt: skip
 
 
 def test_the_command_runs_against_gh(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    before = [node(1, "Phase 1: First", []), node(2, "Phase 2: Second", [1])]
-    after = [*before, node(9, "Phase 3: Wedge", []), node(5, "Old", []) | {"state": "CLOSED"}]
+    before = [node(1, "Phase 1: First"), node(2, "Phase 2: Second")]
+    after = [*before, node(9, "Phase 3: Wedge"), node(5, "Old") | {"state": "CLOSED"}]
     log = fake_gh(
         tmp_path,
         monkeypatch,
         {
-            "addBlockedBy": {"data": {}},
-            "removeBlockedBy": {"data": {}},
-            "blockedBy(first": ["\n".join(map(json.dumps, before)), "\n".join(map(json.dumps, after))],
+            READ: ["\n".join(map(json.dumps, before)), "\n".join(map(json.dumps, after))],
             "project item-add": {"id": "PVTI_9"},
             "issue create": "https://github.com/octocat/repo/issues/9\n",
             "issue edit": "",
@@ -710,35 +659,10 @@ def test_the_command_runs_against_gh(tmp_path: Path, monkeypatch: pytest.MonkeyP
         ["2", "--title", "Phase 3: Second"],
         ["9", "--title", "Phase 2: Wedge"],
     ]
-    mutations = [json.loads(stdin) for _, stdin in calls if "BlockedBy(input" in stdin]
-    assert [("removeBlockedBy" in m["query"], m["variables"]) for m in mutations] == [
-        (False, {"issue": "I9", "blocker": "I1"}),
-        (True, {"issue": "I2", "blocker": "I1"}),
-        (False, {"issue": "I2", "blocker": "I9"}),
-    ]
-    # GitHub's issueId is the issue that is blocked.
-    assert all("{issueId: $issue, blockingIssueId: $blocker}" in m["query"] for m in mutations)
-    read = next(argv for argv, _ in calls if "blockedBy(first" in " ".join(argv))
+    read = next(argv for argv, _ in calls if READ in " ".join(argv))
     assert "--paginate" in read
     assert {"owner={owner}", "name={repo}"} <= set(read)  # gh fills in the repo it runs in
     assert "states:" not in " ".join(read)  # closed phases too
-
-
-def test_more_blockers_than_one_page_is_refused(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    cut = node(1, "Phase 1: First", []) | {"blockedBy": {"totalCount": 101, "nodes": []}}
-    fake_gh(tmp_path, monkeypatch, {"blockedBy(first": json.dumps(cut)})
-
-    reply = json.loads(caliper(tmp_path, "phase", "move", "1").stdout)
-
-    assert reply["error"] == "too_many_blockers"
-    assert "101 issues" in reply["message"]
-
-
-def test_a_blocker_the_token_cannot_read_is_passed_over(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    hidden = node(1, "Phase 1: First", []) | {"blockedBy": {"totalCount": 1, "nodes": [None]}}
-    fake_gh(tmp_path, monkeypatch, {"blockedBy(first": json.dumps(hidden)})
-
-    assert json.loads(caliper(tmp_path, "phase", "move", "1").stdout)["ok"] is True
 
 
 def test_a_closed_standard_input_is_refused(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

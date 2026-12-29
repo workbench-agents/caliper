@@ -1,7 +1,7 @@
 {
   "id": "D010.01",
   "title": "A failed release run is handled by hand",
-  "statement": "When the tests of a release commit fail, nothing is tagged, and the hint gives two ways out: rerun once the cause, outside the code, is gone, or, when main is broken, fix main and skip the version with a PR titled chore(release): <next version>.",
+  "statement": "When the tests of a release commit fail, nothing is tagged. There are two ways out: rerun them once the cause, outside the code, is gone, or, when main is broken, fix main and skip the version with a PR titled chore(release): <next version>. The hint of the next release prepare names both.",
   "why": "It is rare, so no automatic way out is built; the user deals with the failed run (blueprint#238, the review of blueprint PR 240).",
   "topic": "interface",
   "section": "failure"

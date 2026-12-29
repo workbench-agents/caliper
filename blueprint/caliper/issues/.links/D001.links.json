@@ -76,10 +76,10 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1130,
-      "end": 1148,
+      "start": 1120,
+      "end": 1138,
       "name": "issue-link passes only a PR linked to its issue",
-      "fingerprint": "1246d7d8d86046bb"
+      "fingerprint": "8a12572ba9cceca4"
     }
   ],
   "references": {}
