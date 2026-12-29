@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 
@@ -311,6 +312,41 @@ def test_a_version_without_a_tag_is_refused_before_it_writes(repo: Path, monkeyp
     assert result["error"] == "no_release"
     assert "caliper--v9.9.9" in result["message"]
     assert not (repo / ".githooks").exists()
+
+
+class Installed:
+    """caliper's metadata, as an install leaves it."""
+
+    def __init__(self, recorded: str | None) -> None:
+        self.recorded = recorded
+
+    def read_text(self, name: str) -> str | None:
+        return self.recorded if name == "direct_url.json" else None
+
+
+def test_check_takes_the_commit_from_its_own_install_and_asks_no_network(
+    repo: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    execute([], repo, "1.2.3")
+    monkeypatch.setattr(setup, "resolve", lambda _version: None)  # GitHub cannot be reached
+    recorded = json.dumps({"vcs_info": {"vcs": "git", "commit_id": COMMIT}})
+    monkeypatch.setattr(setup, "distribution", lambda _name: Installed(recorded))
+
+    assert check(repo)["ok"] is True
+
+    other = recorded.replace(COMMIT, "d" * 40)
+    monkeypatch.setattr(setup, "distribution", lambda _name: Installed(other))
+    assert ".githooks/isolate.sh" in check(repo)["drifted"]
+
+
+@pytest.mark.parametrize("recorded", [None, '{"url": "file:///caliper", "dir_info": {"editable": true}}'])
+def test_check_of_a_caliper_installed_from_a_folder_looks_the_tag_up(
+    repo: Path, monkeypatch: pytest.MonkeyPatch, recorded: str | None
+) -> None:
+    execute([], repo, "1.2.3")
+    monkeypatch.setattr(setup, "distribution", lambda _name: Installed(recorded))
+
+    assert check(repo)["ok"] is True
 
 
 def test_resolve_reads_the_commit_of_the_versions_tag(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

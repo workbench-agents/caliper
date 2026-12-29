@@ -1,20 +1,20 @@
 {
   "state": "implemented",
-  "wording": "48199a2a2df426a4",
+  "wording": "741e234954320601",
   "anchors": [
     {
       "file": "plugin/lib/pin.sh",
       "start": 8,
       "end": 15,
       "name": "the shell reads only [caliper] on its line and version = \"x.y.z\" below it",
-      "fingerprint": "a6e0eb04ec8be222"
+      "fingerprint": "ee6234cfd02c66f3"
     },
     {
       "file": "src/caliper/core/settings.py",
       "start": 38,
       "end": 50,
       "name": "the same form, found where the shell finds it",
-      "fingerprint": "7d000896f1582cd6"
+      "fingerprint": "49009bf896ada2c6"
     },
     {
       "file": "src/caliper/core/settings.py",
@@ -25,8 +25,8 @@
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 106,
-      "end": 117,
+      "start": 114,
+      "end": 125,
       "name": "the form repo setup writes",
       "fingerprint": "56fc055d4454c856"
     }
@@ -34,15 +34,15 @@
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 77,
-      "end": 83,
+      "start": 78,
+      "end": 84,
       "name": "repo setup writes [caliper] and version below it",
       "fingerprint": "83f1657e3c7f9f39"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 136,
-      "end": 155,
+      "start": 137,
+      "end": 156,
       "name": "a file whose pin cannot be placed is refused",
       "fingerprint": "0c977d9a0a3694aa"
     },

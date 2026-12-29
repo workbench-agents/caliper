@@ -1,25 +1,25 @@
 {
   "state": "implemented",
-  "wording": "ab173fbba9184002",
+  "wording": "b93275301b416e4b",
   "anchors": [
     {
       "file": "src/caliper/core/setup.py",
-      "start": 151,
-      "end": 155,
+      "start": 159,
+      "end": 163,
       "name": "a file where a folder goes crashes into internal",
       "fingerprint": "f5eef0d701c845e7"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 179,
-      "end": 185,
+      "start": 187,
+      "end": 193,
       "name": "outside a git repo: no_git",
       "fingerprint": "7c34361e0b05b9c4"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 203,
-      "end": 205,
+      "start": 211,
+      "end": 213,
       "name": "prepare's refusals come before any write or pin",
       "fingerprint": "a4dd163c2ed8fc2b"
     }
@@ -27,8 +27,8 @@
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 234,
-      "end": 241,
+      "start": 235,
+      "end": 242,
       "name": "test_outside_a_git_repo_it_refuses_before_it_writes",
       "fingerprint": "4b4c2b7db8f94b0c"
     }
