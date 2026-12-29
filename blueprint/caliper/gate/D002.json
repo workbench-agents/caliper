@@ -1,7 +1,7 @@
 {
   "id": "D002",
   "title": "The gate is for Python repos, CI on Linux",
-  "statement": "The gate checks Python with ruff, ty, pytest and coverage. CI runs on ubuntu-latest only; macOS is checked by the author's use; Windows is not supported.",
+  "statement": "The gate checks Python with ruff, ty, pytest and coverage; code in another language goes through pytest ([[D011]]). CI runs on ubuntu-latest only; macOS is checked by the author's use; Windows is not supported.",
   "why": "Its tools are Python's (C4). Linux alone keeps CI simple for the start; a macOS job can be added later (blueprint#197).",
   "topic": "scope"
 }

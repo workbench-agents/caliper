@@ -36,7 +36,7 @@ caliper is a Claude Code plugin that gives your agent a fixed path from an issue
 - **Releases**: merge the release PR, and the tag and the GitHub release are made.
 - **[Rules for your agent](src/caliper/files/contracts/)**, loaded into every session by the plugin, with no copy in your repo.
 
-Needs macOS or Linux, [uv](https://docs.astral.sh/uv/), git and the GitHub CLI. Your repo must be a Python project on GitHub.
+Needs macOS or Linux, [uv](https://docs.astral.sh/uv/), git and the GitHub CLI. Your repo must be on GitHub and a uv project: the checks are Python's, and [code in another language](docs/setup.md#code-that-is-not-python) is checked by a test that builds it.
 
 ## More
 
