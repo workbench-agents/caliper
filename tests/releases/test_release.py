@@ -1451,31 +1451,32 @@ def test_publish_reads_a_toml_version_and_tags_with_the_name(toml_world):
 @pytest.mark.parametrize(
     "text",
     [
-        '{"name":"blueprint","version":"0.1.0"}\n',  # no spaces: json would add its own
-        '{\n  "name": "blueprint",\n  "keywords": ["a", "b"],\n  "version": "0.1.0"\n}\n',  # a list on one line
-        '{\n  "version" : "0.1.0"\n}\n',  # a space before the colon
+        '{"name":"blueprint","version":"0.1.0"}\n',
+        '{\n    "name": "blueprint",\n    "keywords": ["a", "b"],\n    "version" : "0.1.0"\n}\n',
+        '{"min": "0.1.0", "version": "0.1.0", "about": "since \\"0.1.0\\""}\n',  # the same text elsewhere
     ],
 )
-def test_a_json_version_file_json_would_lay_out_otherwise_is_refused_before_anything_is_written(world, hub, text):
+def test_a_release_changes_the_version_alone_however_the_file_is_laid_out(world, hub, text):
     (world.dev / MANIFEST).write_text(text)
     world.land("chore: lay it out (#5)", path="plugin/x.py")
+
+    reply = prepare(world, hub, "--level", "patch")
+
+    assert reply["ok"] is True, reply
+    shown = git(world.origin, "show", f"{reply['branch']}:{MANIFEST}")
+    before, _, after = text.strip().rpartition('"version"')
+    assert shown == before + '"version"' + after.replace("0.1.0", "0.1.1", 1)
+
+
+def test_a_version_that_is_not_written_plainly_is_refused_before_anything_is_written(world, hub):
+    (world.dev / MANIFEST).write_text('{"version": "\\u0030.1.0"}\n')
+    world.land("chore: escape it (#5)", path="plugin/x.py")
 
     reply = prepare(world, hub, "--level", "patch")
 
     assert reply["error"] == "version_rewrite", reply
     assert MANIFEST in reply["message"]
     assert hub.calls == []
-
-
-def test_a_json_version_file_keeps_its_own_indent(world, hub):
-    (world.dev / MANIFEST).write_text('{\n    "name": "blueprint",\n    "version": "0.1.0"\n}\n')
-    world.land("chore: four spaces (#5)", path="plugin/x.py")
-
-    reply = prepare(world, hub, "--level", "patch")
-
-    assert reply["ok"] is True, reply
-    shown = git(world.origin, "show", f"{reply['branch']}:{MANIFEST}")
-    assert shown == '{\n    "name": "blueprint",\n    "version": "0.1.1"\n}'
 
 
 def test_the_release_issue_is_filed_on_the_board_by_its_own_title(monkeypatch):
@@ -1506,16 +1507,16 @@ def test_the_release_workflow_may_read_the_release_pr():
     assert "\n      pull-requests: read" in (FILES / "workflows" / "release.yml").read_text()
 
 
-def test_a_toml_version_whose_old_value_comes_earlier_on_its_line_is_refused(toml_world):
-    (toml_world.dev / "pyproject.toml").write_text('project = { min = "0.1.0", version = "0.1.0" }\n')
+def test_a_toml_version_whose_old_value_comes_earlier_on_its_line_is_told_from_it(toml_world):
+    (toml_world.dev / "pyproject.toml").write_text("project = { min = '0.1.0', version = '0.1.0' }  # not \"0.1.0\"\n")
     toml_world.land("chore: an inline table (#2)", path="src/more.py")
     hub = FakeHub(origin=toml_world.origin)
 
     reply = execute(["--level", "patch"], toml_checkout(toml_world), hub)
 
-    assert reply["error"] == "version_rewrite", reply
-    assert "appears earlier" in reply["message"]
-    assert hub.calls == []
+    assert reply["ok"] is True, reply
+    shown = git(toml_world.origin, "show", f"{reply['branch']}:pyproject.toml")
+    assert shown == "project = { min = '0.1.0', version = '0.1.1' }  # not \"0.1.0\""
 
 
 def test_every_name_the_settings_take_is_a_tag_git_takes():
