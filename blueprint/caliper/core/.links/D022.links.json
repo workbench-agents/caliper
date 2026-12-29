@@ -19,9 +19,9 @@
     {
       "file": "src/caliper/core/settings.py",
       "start": 160,
-      "end": 173,
+      "end": 168,
       "name": "caliper refuses a pin the shell would not read the same",
-      "fingerprint": "92de1fcc6b5df067"
+      "fingerprint": "eb580a0101cb1bf8"
     },
     {
       "file": "src/caliper/core/setup.py",
@@ -59,13 +59,6 @@
       "end": 197,
       "name": "a form the shell does not follow is refused",
       "fingerprint": "750f3f405df78f9a"
-    },
-    {
-      "file": "tests/plugin/bin/test_caliper.py",
-      "start": 200,
-      "end": 206,
-      "name": "a pin only the shell reads is refused",
-      "fingerprint": "2c35a1e393550ece"
     }
   ],
   "references": {}

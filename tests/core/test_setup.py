@@ -241,16 +241,6 @@ def test_outside_a_git_repo_it_refuses_before_it_writes(tmp_path: Path) -> None:
     assert "[caliper]" not in (tmp_path / ".workbench.toml").read_text()
 
 
-def test_a_folder_where_a_file_goes_is_refused_before_it_writes(repo: Path) -> None:
-    (repo / ".githooks" / "pytest").mkdir(parents=True)
-
-    result = execute([], repo, "1.2.3")
-
-    assert result["error"] == "not_a_file"
-    assert ".githooks/pytest" in result["message"]
-    assert not (repo / ".githooks" / "pre-commit").exists()
-
-
 # repo check
 
 

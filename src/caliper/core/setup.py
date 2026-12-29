@@ -183,12 +183,6 @@ def prepare(argv: list[str], cwd: Path, version: str, verb: str) -> Prepared | d
             f"{root} holds {settings.FILE} but is not a git repo.",
             "Run `git init` there first, or run it in a git repo.",
         )
-    if folders := [i.target for i in shipped() if (root / i.target).is_dir()]:
-        return refusal(
-            "not_a_file",
-            f"{folders[0]} is a folder, where caliper writes a file.",
-            "Move the folder away, then run the command again.",
-        )
     commit = resolve(version)
     if commit is None:
         return refusal(

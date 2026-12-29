@@ -159,12 +159,6 @@ def load(cwd: Path) -> Settings:
     tables = {name: value for name, value in section.items() if name not in {"repo", "version"}}
     pin = parse_version(section["version"]) if "version" in section else None
     _, line = find_pin(text)
-    if pin is None and line is not None:
-        raise SettingsError(
-            message=f"{path} pins no version, but the plugin takes a line inside a string for [{SECTION}] version.",
-            hint=f"Change that string, so that no line of it is [{SECTION}].",
-            field=f"{SECTION}.version",
-        )
     if pin is not None and (line is None or line[1] != pin):
         raise SettingsError(
             message=f"{path} sets [{SECTION}] version in a form the plugin cannot read.",
