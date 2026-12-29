@@ -152,7 +152,7 @@ def no_other_session_holds_it(c: HeldContext) -> None:
 
 
 def in_a_session(c: Context) -> None:
-    # A claim names the session that holds it, so it can be asked, resumed and told from a gone one.
+    # A claim names the session that holds it, so another one knows it is held, and the user can resume it.
     if this_session() is None:
         raise RefusalError(
             ErrorCode.NO_SESSION,
@@ -418,9 +418,8 @@ def move_claim(c: ClaimContext) -> None:
         return
     c.result.update(claim=write_claim(c), previous=asdict(c.holder) if c.holder else None)
     if c.holder is not None:
-        c.result["warning"] = (
-            f"if session {c.holder.session} still runs, it may go on working in the issue's worktree; stop it"
-        )
+        session = f"session {c.holder.session}" if c.holder.session else "the session that held it"
+        c.result["warning"] = f"if {session} still runs, it may go on working in the issue's worktree; stop it"
 
 
 CLAIM: list[Step[ClaimContext]] = [

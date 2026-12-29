@@ -41,7 +41,7 @@ class Claim:
         else:
             text = f"**In progress** since {self.since}, held by {who}."
             if self.session:
-                text += f"\n\nAsk that session: `claude --resume {self.session}`"
+                text += f"\n\nLeave it a letter with `caliper letter send`; `claude --resume {self.session}` opens it."
         return f"{CLAIM_MARK}{facts} -->\n{text}"
 
 
