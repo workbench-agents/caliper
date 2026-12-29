@@ -1,4 +1,4 @@
-# caliper 0.16.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# caliper 0.17.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
 # The repo's tests and checks (caliper's contract gate, C4), required by the ruleset protect-main.
 # Runs on every PR, not only ones touching Python: a required check that never runs blocks the merge.
 # Runs on every commit to main too (workbench-agents/blueprint#197): protect-main does not require a PR to be up to date
@@ -110,7 +110,7 @@ jobs:
           fetch-depth: 0  # all of main's history and every tag: the notes and the checks read them
       # This job's token can push. setup-uv, pinned by commit, takes it as its default github-token to fetch uv;
       # it reads no cache a PR's run could have written, and GH_TOKEN reaches only the steps below that call gh.
-      # caliper 0.16.0 runs at the commit of its tag, which caliper's ruleset protect-release-tags
+      # caliper 0.17.0 runs at the commit of its tag, which caliper's ruleset protect-release-tags
       # keeps from moving.
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
@@ -118,7 +118,7 @@ jobs:
       - name: check, tag, fast-forward release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: uvx --from "git+https://github.com/workbench-agents/caliper@84484c9f0a11d63af57846c51b7f7a4167d86d54" caliper release publish "$AFTER" --before "$BEFORE" | tee "$RUNNER_TEMP/release.json"
+        run: uvx --from "git+https://github.com/workbench-agents/caliper@d1c815820adfbf6f4e08aa0346ef38e0612cc7de" caliper release publish "$AFTER" --before "$BEFORE" | tee "$RUNNER_TEMP/release.json"
       # Text from PR titles reaches gh only through a file and quoted variables, never as shell code.
       - name: create the GitHub release
         env:

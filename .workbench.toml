@@ -3,7 +3,7 @@
 
 # The release of caliper the repo runs on; caliper repo setup writes it.
 [caliper]
-version = "0.16.0"
+version = "0.17.0"
 
 # The facts several pieces of the tooling read.
 [caliper.repo]
@@ -18,12 +18,12 @@ version = { file = "pyproject.toml", key = "project.version" }
 
 # The release of level this repo runs on; level repo setup writes it.
 [level]
-version = "0.8.0"
+version = "0.9.0"
 
 # The Blueprint release this repository uses: the blueprint command runs it, whatever release of the
 # plugin is installed. blueprint repo setup wrote it; a move to another release changes this line.
 [blueprint]
-version = "0.18.0"
+version = "0.19.0"
 
 # What `blueprint coverage show` counts, and the README's badge of it shows (blueprint-badges.yml).
 [blueprint.coverage]

@@ -1,8 +1,9 @@
-# caliper 0.16.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# caliper 0.17.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
 # The required check of caliper's contract releases, E7 and E8, set in the ruleset protect-main: the PR title,
 # which is the commit the squash makes on main, that a feat or fix PR changes the project (`[caliper.release] paths`
 # in .workbench.toml), and that only a release PR (titled chore(release): <version>) changes the version in
-# `[caliper.release] version`, and only to that version.
+# `[caliper.release] version`, and only to that version. In a repo without that table, which releases nothing, the title
+# alone.
 # pull_request_target runs this file as it is on main, and the step runs main's copy of
 # caliper pr check, the release main's workflow pins, with main's .workbench.toml, so a PR cannot edit its own check. It never checks out or runs
 # the PR's code: the script reads the PR through the GitHub API, so its title, file names and the
@@ -32,7 +33,7 @@ jobs:
       - name: title, feat or fix changes the project, version only in a release PR
         run: |
           reply=$RUNNER_TEMP/reply.json
-          uvx --from "git+https://github.com/workbench-agents/caliper@84484c9f0a11d63af57846c51b7f7a4167d86d54" caliper pr check "$PR" >"$reply" && status=0 || status=$?
+          uvx --from "git+https://github.com/workbench-agents/caliper@d1c815820adfbf6f4e08aa0346ef38e0612cc7de" caliper pr check "$PR" >"$reply" && status=0 || status=$?
           cat "$reply"
           [[ -s $reply ]] || { echo "::error::caliper pr check gave no reply (exit $status)"; exit 1; }
           # One annotation per problem. %, CR and LF are escaped as workflow commands require, so text
