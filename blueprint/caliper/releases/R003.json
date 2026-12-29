@@ -1,0 +1,7 @@
+{
+  "id": "R003",
+  "title": "A version for each project in one repo",
+  "statement": "caliper would release several projects of one repo, each with its own name, version and tags. Not built for now: a repo has one release, which its projects share, or none.",
+  "why": "The user's decision (#286): no repo is known to need it, and a repo whose projects are not released works without a release ([[D015]]).",
+  "of": "D002"
+}
