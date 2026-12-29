@@ -33,21 +33,21 @@
     {
       "file": "src/caliper/core/settings.py",
       "start": 115,
-      "end": 174,
+      "end": 168,
       "name": "core finds and reads [caliper] in .workbench.toml",
-      "fingerprint": "6187338c64b258e3"
+      "fingerprint": "820f87bd26abf3e0"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 208,
-      "end": 226,
+      "start": 202,
+      "end": 220,
       "name": "core writes the files a repo holds (repo setup)",
       "fingerprint": "ab110c19514803eb"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 254,
-      "end": 276,
+      "start": 248,
+      "end": 270,
       "name": "core checks the files a repo holds (repo check)",
       "fingerprint": "728efb3883b1785b"
     }

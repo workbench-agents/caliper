@@ -27,7 +27,7 @@ class FakeIssues(GitHub):
 
     def phases(self) -> list[Phase]:
         return [
-            Phase(n, f"I{n}", title, n not in self.closed, author("NONE" if n in self.outsiders else "OWNER"), ())
+            Phase(n, f"I{n}", title, n not in self.closed, author("NONE" if n in self.outsiders else "OWNER"))
             for n, title in self.phase_titles.items()
         ]
 
@@ -276,7 +276,6 @@ def answers(subs: list[dict[str, Any] | None], parent: dict[str, Any] | None = N
     first = {
         "number": 1, "id": "I1", "title": "Phase 1: First", "state": "OPEN",
         "authorAssociation": "OWNER", "author": {"login": "octocat"},
-        "blockedBy": {"totalCount": 0, "nodes": []},
     }  # fmt: skip
     repo = {
         "nameWithOwner": "octocat/repo",
@@ -288,7 +287,7 @@ def answers(subs: list[dict[str, Any] | None], parent: dict[str, Any] | None = N
         "addSubIssue": {"data": {"addSubIssue": {"issue": {"subIssues": added}}}},
         "reprioritizeSubIssue": {"data": {"reprioritizeSubIssue": {}}},
         "phase: issue(": {"data": {"repository": repo}},
-        "blockedBy(first": json.dumps(first),
+        "number id title state authorAssociation": json.dumps(first),
     }
 
 

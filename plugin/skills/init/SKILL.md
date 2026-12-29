@@ -33,7 +33,6 @@ Write it at the repo's root, or add to the one that is there, which the workbenc
 
 - `[caliper.repo]`: the Project's owner and number.
 - `[caliper.release]`: the project's name (tags are `<name>--v<version>`), the paths that ship (what a `feat` or `fix` must change), and the file and key of the version, such as `pyproject.toml` and `project.version`.
-- `[caliper.gate]`: environment variables the tests must not see, often none: `unset = []`.
 
 ## 5. `caliper repo setup`
 
@@ -57,13 +56,13 @@ With the user's yes, for `<owner>/<repo>`, in this order:
 
 - **Labels** the forms and the flow use: `gh label create <name> --repo <owner>/<repo> --color <hex> --description "<what>" --force` for `ask`, `chore`, `phase`, `proposal`, `bug` and `pr:contract-change`.
 - **Merges**: squash only, branches deleted on merge: `gh repo edit <owner>/<repo> --enable-squash-merge --enable-merge-commit=false --enable-rebase-merge=false --delete-branch-on-merge`. Then make the squash take the title of the PR, which the release reads: `gh api -X PATCH repos/<owner>/<repo> -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=COMMIT_MESSAGES`. By default GitHub gives a PR of one commit the message of that commit.
-- **On a public repo**, GitHub blocks `pull_request_target` by default, and `issue-link`, `commit-format` and `issue-recheck` run on it; none of them runs code from the PR. Allow it for those three workflows only: `gh api -X POST repos/<owner>/<repo>/actions/policies --input <file>`, from
+- **On a public repo**, GitHub blocks `pull_request_target` by default, and `issue-link` and `commit-format` run on it; neither runs code from the PR. Allow it for those two workflows only: `gh api -X POST repos/<owner>/<repo>/actions/policies --input <file>`, from
 
   ```json
-  {"name": "pull_request_target for the three checks that never run PR code", "enforcement": "active",
-   "conditions": {"workflow_path": {"include": [".github/workflows/commit-format.yml", ".github/workflows/issue-link.yml",
-     ".github/workflows/issue-recheck.yml"], "exclude": []}},
-   "rules": [{"type": "restrict_action_events", "parameters": {"allowed_events": ["pull_request_target", "issues"]}}]}
+  {"name": "pull_request_target for the two checks that never run PR code", "enforcement": "active",
+   "conditions": {"workflow_path": {"include": [".github/workflows/commit-format.yml", ".github/workflows/issue-link.yml"],
+     "exclude": []}},
+   "rules": [{"type": "restrict_action_events", "parameters": {"allowed_events": ["pull_request_target"]}}]}
   ```
 
 - **The ruleset `protect-main`**, last: no deletion, no force push, changes only through a squash-merged pull request, and the checks `issue-link`, `commit-format` and `tests` required, from GitHub Actions. `gh api -X POST repos/<owner>/<repo>/rulesets --input <file>`, from
