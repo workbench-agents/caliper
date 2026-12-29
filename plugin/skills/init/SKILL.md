@@ -54,7 +54,7 @@ Then `caliper project sync` sets the board's fields and views, and lists what on
 
 With the user's yes, for `<owner>/<repo>`, in this order:
 
-- **Labels** the forms and the flow use: `gh label create <name> --repo <owner>/<repo> --color <hex> --description "<what>" --force` for `ask`, `chore`, `phase`, `proposal`, `bug`, `pr:reviewed` and `pr:contract-change`.
+- **Labels** the forms and the flow use: `gh label create <name> --repo <owner>/<repo> --color <hex> --description "<what>" --force` for `ask`, `chore`, `phase`, `proposal`, `bug` and `pr:contract-change`.
 - **Merges**: squash only, branches deleted on merge: `gh repo edit <owner>/<repo> --enable-squash-merge --enable-merge-commit=false --enable-rebase-merge=false --delete-branch-on-merge`. Then make the squash take the title of the PR, which the release reads: `gh api -X PATCH repos/<owner>/<repo> -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=COMMIT_MESSAGES`. By default GitHub gives a PR of one commit the message of that commit.
 - **On a public repo**, GitHub blocks `pull_request_target` by default, and `issue-link` and `commit-format` run on it; neither runs code from the PR. Allow it for those two workflows only: `gh api -X POST repos/<owner>/<repo>/actions/policies --input <file>`, from
 

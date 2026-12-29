@@ -10,7 +10,7 @@ import pytest
 
 from caliper.core.reply import CommandFailedError, RefusalError
 from caliper.issues import claims, github, issue
-from caliper.issues.github import REVIEWED, GitHub, Issue
+from caliper.issues.github import GitHub, Issue
 from caliper.issues.issue import Step, execute, run_steps
 from tests.support import (
     FILES,
@@ -781,14 +781,14 @@ def test_finish_with_main_not_checked_out_leaves_it(world: World) -> None:
 # ready and draft
 
 
-def test_ready_labels_the_pr_marks_it_ready_and_moves_the_issue_to_in_review(world: World) -> None:
+def test_ready_marks_the_pr_ready_and_moves_the_issue_to_in_review(world: World) -> None:
     pr = world.open_pr(started(world))
 
     result = world.run("ready", "7")
 
     assert result == {"ok": True, "issue": 7, "pr": pr.number, "status": "In Review"}
-    assert (pr.draft, pr.labels, world.gh.status[7]) == (False, {"pr:reviewed"}, "In Review")
-    assert world.gh.calls[-2:] == [f"reviewed {pr.number} True", f"draft {pr.number} False"]
+    assert (pr.draft, world.gh.status[7]) == (False, "In Review")
+    assert world.gh.calls[-1] == f"draft {pr.number} False"
 
 
 def test_ready_twice_leaves_the_pr_as_the_first_did(world: World) -> None:
@@ -796,7 +796,7 @@ def test_ready_twice_leaves_the_pr_as_the_first_did(world: World) -> None:
     first = world.run("ready", "7")
 
     assert world.run("ready", "7") == first
-    assert (pr.draft, pr.labels, world.gh.status[7]) == (False, {"pr:reviewed"}, "In Review")
+    assert (pr.draft, world.gh.status[7]) == (False, "In Review")
 
 
 def test_draft_undoes_ready(world: World) -> None:
@@ -806,8 +806,8 @@ def test_draft_undoes_ready(world: World) -> None:
     result = world.run("draft", "7")
 
     assert result == {"ok": True, "issue": 7, "pr": pr.number, "status": "In Progress"}
-    assert (pr.draft, pr.labels, world.gh.status[7]) == (True, set(), "In Progress")
-    assert world.gh.calls[-2:] == [f"draft {pr.number} True", f"reviewed {pr.number} False"]
+    assert (pr.draft, world.gh.status[7]) == (True, "In Progress")
+    assert world.gh.calls[-1] == f"draft {pr.number} True"
     assert world.run("draft", "7") == result  # a second draft is harmless
 
 
@@ -844,59 +844,7 @@ def test_ready_and_draft_refuse_a_pr_of_another_issue_that_also_closes_this_one(
 
     assert result["error"] == "no_open_pr"
     assert "8-other" in result["message"]
-    assert (pr.draft, pr.labels, world.gh.status[7]) == (True, set(), "In Progress")
-
-
-@pytest.mark.parametrize(
-    ("runs", "message", "hint"),
-    [
-        (["completed", "in_progress"], "has not finished", "gh run watch"),
-        ([], "has started", "conflicts with main"),
-    ],
-)
-def test_ready_refuses_while_the_labels_run_on_the_head_is_unfinished(
-    world: World, runs: list[str], message: str, hint: str
-) -> None:
-    pr = world.open_pr(started(world))
-    world.gh.runs[pr.head] = runs
-
-    result = world.run("ready", "7")
-
-    assert result["error"] == "labels_run_unfinished"
-    assert message in result["message"]
-    assert hint in result["hint"]
-    assert (pr.draft, pr.labels, world.gh.status[7]) == (True, set(), "In Progress")
-
-
-def test_ready_refuses_until_a_push_has_reached_the_pr(world: World) -> None:
-    pr = world.open_pr(started(world))
-    pushed = world.push_commit("7-work")  # GitHub still shows the PR at its old head
-
-    result = world.run("ready", "7")
-
-    assert result["error"] == "labels_run_unfinished"
-    assert "has not reached the PR" in result["message"]
-    assert (pr.draft, pr.labels) == (True, set())
-
-    pr.head = pushed
-    assert world.run("ready", "7")["ok"]
-
-
-def test_ready_is_not_stopped_by_a_branch_that_gave_way_to_one_under_its_name(world: World) -> None:
-    world.open_pr(started(world))
-    git(world.origin, "branch", "topic", "main")
-    git(world.main, "fetch", "-q", "origin")
-    git(world.origin, "branch", "-D", "topic")
-    git(world.origin, "branch", "topic/part", "main")  # git cannot store it while the checkout still has topic
-
-    assert world.run("ready", "7")["ok"]
-
-
-def test_draft_does_not_wait_for_the_labels_run(world: World) -> None:
-    pr = world.open_pr(started(world))
-    world.gh.runs[pr.head] = ["in_progress"]
-
-    assert world.run("draft", "7")["ok"]
+    assert (pr.draft, world.gh.status[7]) == (True, "In Progress")
 
 
 @pytest.mark.parametrize("command", ["ready", "draft"])
@@ -909,7 +857,7 @@ def test_ready_and_draft_refuse_an_issue_another_session_holds(
     result = world.run(command, "7")
 
     assert result["error"] == "claimed"
-    assert (pr.draft, pr.labels, world.gh.status[7]) == (True, set(), "In Progress")
+    assert (pr.draft, world.gh.status[7]) == (True, "In Progress")
 
 
 @pytest.mark.parametrize("command", ["ready", "draft"])
@@ -1071,11 +1019,6 @@ def test_a_bad_argument_is_refused_before_the_settings_are_read(tmp_path: Path) 
     reply = execute(["status", "abc"], tmp_path)
 
     assert reply["error"] == "usage"
-
-
-def test_the_label_workflow_removes_the_label_ready_adds() -> None:
-    workflow = (Path(__file__).parents[2] / "src/caliper/files/workflows/pr-labels.yml").read_text()
-    assert f"--remove-label {REVIEWED}" in workflow
 
 
 # issue-link, run as GitHub runs it, with bash -e, against a gh that applies --jq with jq
