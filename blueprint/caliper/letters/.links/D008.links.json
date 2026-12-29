@@ -12,9 +12,9 @@
     {
       "file": "src/caliper/issues/issue.py",
       "start": 329,
-      "end": 329,
+      "end": 336,
       "name": "ready checks the letters",
-      "fingerprint": "f3af1d7b5a58a8e1"
+      "fingerprint": "d6e41e31bc9443e0"
     },
     {
       "file": "src/caliper/issues/issue.py",

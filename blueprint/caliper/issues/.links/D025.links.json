@@ -19,16 +19,16 @@
     {
       "file": "src/caliper/issues/issue.py",
       "start": 329,
-      "end": 329,
+      "end": 336,
       "name": "ready: checks, then writes",
-      "fingerprint": "f3af1d7b5a58a8e1"
+      "fingerprint": "d6e41e31bc9443e0"
     },
     {
       "file": "src/caliper/issues/issue.py",
       "start": 338,
-      "end": 338,
+      "end": 344,
       "name": "draft: checks, then writes",
-      "fingerprint": "bb9e22a19f2b5687"
+      "fingerprint": "7e7fded14c5450b7"
     }
   ],
   "proofs": [
@@ -45,6 +45,13 @@
       "end": 769,
       "name": "a second draft is harmless",
       "fingerprint": "d3b84e6629307de0"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 782,
+      "end": 791,
+      "name": "a refused ready or draft writes nothing",
+      "fingerprint": "eaf585d5e070013c"
     },
     {
       "file": "tests/issues/test_issue.py",

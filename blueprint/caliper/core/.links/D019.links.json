@@ -64,7 +64,7 @@
       "file": "tests/core/test_contract.py",
       "start": 73,
       "end": 82,
-      "name": "write and show obey the pin",
+      "name": "part and show obey the pin",
       "fingerprint": "b060f28ce3bc6a95"
     }
   ],

@@ -20,7 +20,7 @@
       "file": "src/caliper/issues/status.py",
       "start": 12,
       "end": 16,
-      "name": "claim_report: the held claim with its holder's state",
+      "name": "claim_report: the held claim, and whether it is yours",
       "fingerprint": "8436a29f0a1704d8"
     },
     {

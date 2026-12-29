@@ -5,9 +5,9 @@
     {
       "file": "plugin/hooks/hooks.json",
       "start": 3,
-      "end": 13,
+      "end": 118,
       "name": "the plugin's hooks on Claude Code's events: the plugin is how caliper reaches Claude Code",
-      "fingerprint": "8f310f8702be5861"
+      "fingerprint": "fd2c4680cfe8fbd5"
     },
     {
       "file": "src/caliper/cli.py",

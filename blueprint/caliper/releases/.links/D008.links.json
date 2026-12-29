@@ -64,14 +64,14 @@
       "file": "tests/releases/test_release.py",
       "start": 284,
       "end": 292,
-      "name": "no version change, no release and no wait",
+      "name": "no version change, no release",
       "fingerprint": "50f2fb1350829a0b"
     },
     {
       "file": "tests/releases/test_release.py",
       "start": 546,
       "end": 555,
-      "name": "publish asks gh for main's push run of tests.yml on the commit",
+      "name": "publish runs as the workflow runs it, and asks GitHub nothing for a release that breaks nothing",
       "fingerprint": "690fda702e5e00a7"
     },
     {

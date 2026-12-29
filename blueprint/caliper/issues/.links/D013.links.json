@@ -12,16 +12,16 @@
     {
       "file": "src/caliper/issues/issue.py",
       "start": 329,
-      "end": 329,
+      "end": 336,
       "name": "READY: mark ready, In Review",
-      "fingerprint": "f3af1d7b5a58a8e1"
+      "fingerprint": "d6e41e31bc9443e0"
     },
     {
       "file": "src/caliper/issues/issue.py",
       "start": 338,
-      "end": 338,
+      "end": 344,
       "name": "DRAFT: draft, In Progress",
-      "fingerprint": "bb9e22a19f2b5687"
+      "fingerprint": "7e7fded14c5450b7"
     },
     {
       "file": "src/caliper/issues/issue.py",

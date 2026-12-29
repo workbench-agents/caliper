@@ -27,6 +27,13 @@
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 92,
+      "end": 98,
+      "name": "every hook has 60 seconds",
+      "fingerprint": "840153f38ab0712c"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
       "start": 127,
       "end": 143,
       "name": "test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up",

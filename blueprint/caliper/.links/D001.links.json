@@ -36,7 +36,7 @@
       "file": "tests/core/test_contract.py",
       "start": 20,
       "end": 28,
-      "name": "the index and contracts written are the package's: it gives contracts",
+      "name": "the parts hold the package's index and contracts: it gives contracts",
       "fingerprint": "22e41b3e8cdaf7af"
     },
     {

@@ -20,7 +20,7 @@
       "file": "src/caliper/issues/issue.py",
       "start": 373,
       "end": 380,
-      "name": "move_claim: moves the claim, warns that an active holder still runs",
+      "name": "move_claim: moves the claim, warns that the other session may still run",
       "fingerprint": "4a6b9de17ecb51ec"
     },
     {

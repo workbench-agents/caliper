@@ -11,17 +11,17 @@
     },
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 21,
-      "end": 67,
+      "start": 16,
+      "end": 65,
       "name": "a SessionStart hook for each part",
-      "fingerprint": "b47d21e3c85b5a09"
+      "fingerprint": "77ce0053299f3c79"
     },
     {
       "file": "plugin/hooks/hooks.json",
       "start": 67,
-      "end": 76,
+      "end": 117,
       "name": "a SubagentStart hook for each part",
-      "fingerprint": "d0288f4217aaed84"
+      "fingerprint": "ba3a2eb1947a5cb9"
     },
     {
       "file": "src/caliper/core/contract.py",

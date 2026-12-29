@@ -11,10 +11,10 @@
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 484,
-      "end": 486,
+      "start": 483,
+      "end": 487,
       "name": "prepare's hint for a merged, unpublished version: rerun, or fix main and skip it",
-      "fingerprint": "23807dfd60f767b1"
+      "fingerprint": "f4c0d144602bf45c"
     }
   ],
   "proofs": [

@@ -6,7 +6,7 @@
       "file": "src/caliper/core/setup.py",
       "start": 92,
       "end": 99,
-      "name": "render: fills in version and settings, adds the mark",
+      "name": "render: fills in the version and the source, adds the mark",
       "fingerprint": "a8d1ddc667864f90"
     },
     {
