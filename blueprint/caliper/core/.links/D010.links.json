@@ -1,25 +1,32 @@
 {
   "state": "implemented",
-  "wording": "f1f105a8e65fe2f2",
+  "wording": "1bfc9448b60e1e8c",
   "anchors": [
     {
       "file": "src/caliper/core/setup.py",
-      "start": 45,
-      "end": 52,
+      "start": 46,
+      "end": 53,
       "name": "resolve: the tag to its commit",
       "fingerprint": "5e71bacd0c20c2b2"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 192,
-      "end": 198,
-      "name": "no tag for the version: no_release",
-      "fingerprint": "1d2e08f366588ddf"
+      "start": 56,
+      "end": 60,
+      "name": "the commit of this install, for repo check",
+      "fingerprint": "e922e70f6ce4c805"
     },
     {
       "file": "src/caliper/core/setup.py",
       "start": 200,
-      "end": 204,
+      "end": 206,
+      "name": "no tag for the version: no_release",
+      "fingerprint": "543d0f6c041a5596"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 208,
+      "end": 212,
       "name": "the commit is the source written into the files",
       "fingerprint": "f8cafd4ab8ece54f"
     },
@@ -48,22 +55,29 @@
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 67,
-      "end": 74,
+      "start": 68,
+      "end": 75,
       "name": "test_the_placeholders_are_filled_from_the_version_and_the_settings",
       "fingerprint": "c05c5004a03656da"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 316,
-      "end": 323,
+      "start": 317,
+      "end": 324,
       "name": "test_a_version_without_a_tag_is_refused_before_it_writes",
       "fingerprint": "ea7c4e961f1158ae"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 326,
-      "end": 335,
+      "start": 337,
+      "end": 349,
+      "name": "test_check_takes_the_commit_from_its_own_install_and_asks_no_network",
+      "fingerprint": "9eb0179adf02d293"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 362,
+      "end": 371,
       "name": "test_resolve_reads_the_commit_of_the_versions_tag",
       "fingerprint": "7ed21b2040525aaa"
     }
