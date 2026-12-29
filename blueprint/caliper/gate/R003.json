@@ -2,6 +2,6 @@
   "id": "R003",
   "title": "A setting that lists the repo's own checks",
   "statement": "A key in .workbench.toml would name commands, such as a firmware build, that the gate runs beside its own.",
-  "why": "A pytest test already runs any command, and the gate's one setting was removed as nearly every repo left it empty (#249).",
+  "why": "A pytest test already runs any command, and the gate's one setting was removed as three of four repos left it empty (#249).",
   "of": "D011"
 }

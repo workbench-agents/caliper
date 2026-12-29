@@ -1,20 +1,20 @@
 {
   "state": "implemented",
-  "wording": "3803f04de1878962",
+  "wording": "7c6c973bc4db25fc",
   "anchors": [
     {
       "file": "docs/setup.md",
       "start": 73,
-      "end": 94,
+      "end": 101,
       "name": "how a repo adds the test, and what it costs",
-      "fingerprint": "701338f206657f2a"
+      "fingerprint": "dc60b6ba573fbd0c"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 24,
       "end": 24,
       "name": "init has the repo add the test",
-      "fingerprint": "a0fe10bef0b554a7"
+      "fingerprint": "8f74d58130403904"
     }
   ],
   "proofs": [],
