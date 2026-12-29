@@ -1,0 +1,72 @@
+{
+  "state": "implemented",
+  "wording": "35e278c592eea5ce",
+  "anchors": [
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 154,
+      "end": 156,
+      "name": "release_in: no [caliper.release] means the repo releases nothing",
+      "fingerprint": "1437a7cbf43fbb48"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 156,
+      "end": 156,
+      "name": "a table that is there is parsed: an empty table is refused",
+      "fingerprint": "75c4d4b8244a9d09"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 386,
+      "end": 396,
+      "name": "files and version judged only with a table: pr check judges the title's form alone",
+      "fingerprint": "297736d441559a22"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 712,
+      "end": 719,
+      "name": "prepare refuses: prepare refuses with no_releases",
+      "fingerprint": "0eecbceffa28acae"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 762,
+      "end": 764,
+      "name": "publish: publish finds nothing changed, so the job release passes",
+      "fingerprint": "6e4b8a29b220aac2"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 650,
+      "end": 653,
+      "name": "an empty table is refused: an empty table is refused",
+      "fingerprint": "bf53aa5663dc5458"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 656,
+      "end": 665,
+      "name": "the title alone is judged: pr check judges the title's form alone",
+      "fingerprint": "a7e400ee562bf009"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 558,
+      "end": 566,
+      "name": "the workflow's publish passes: publish finds nothing changed, so the job release passes",
+      "fingerprint": "55efc373cd6a350d"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 635,
+      "end": 643,
+      "name": "prepare refuses and files nothing: prepare refuses with no_releases",
+      "fingerprint": "0ae63fa9080a3016"
+    }
+  ],
+  "references": {}
+}
