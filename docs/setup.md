@@ -8,9 +8,9 @@ The short way is the plugin and `/caliper:init`, as the [README](../README.md) s
 |---|---|
 | `caliper issue next` | The next issue: a P0 first, then the phases in order, then what is in none. |
 | `caliper issue start 12 fix-login` | A branch, a worktree, and the issue In Progress, claimed by your session. |
-| `caliper issue ready 12` | The PR marked reviewed and ready to merge, and the issue In Review. |
+| `caliper issue ready 12` | The PR marked ready to merge, and the issue In Review. |
 | `caliper issue finish 12` | The branch and worktree removed, and the issue closed. |
-| `caliper release prepare` | A release PR, its version computed from the commits on `main`. |
+| `caliper release prepare` | A release PR, its version computed from the PR titles on `main`. |
 
 `caliper` alone lists every command. Each replies with one JSON object, and a refusal carries a hint that says what to do instead.
 

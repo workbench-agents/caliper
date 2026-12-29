@@ -1,17 +1,10 @@
 #!/bin/sh
-# caliper 0.15.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# caliper 0.16.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
 # The tests, as the check `tests` runs them in CI (caliper's contract gate, C4); run it by hand the same way.
 # Not a hook: git never runs a file of this name.
 # The tests run under coverage (issue workbench-agents/blueprint#81): the total must reach fail_under in pyproject.toml, and no source file may
 # be left at 0%, which coverage itself does not check (caliper gate uncovered).
 . "$(dirname "$0")/isolate.sh"
-# The repo's own variables to clear, `[caliper.gate] unset` in .workbench.toml, such as one that turns on a test run by hand only.
-# caliper gate unset prints each name on a line of its own, quoted, and checks that it is a plain variable name.
-reply=$(caliper gate unset) || {
-  printf '%s\n' "$reply" >&2
-  exit 1
-}
-for name in $(printf '%s\n' "$reply" | sed -n 's/^ *"\([A-Za-z_][A-Za-z0-9_]*\)",\{0,1\}$/\1/p'); do unset "$name"; done
 report="$caliper_scratch/coverage.json"
 uv run --locked coverage erase
 # In parallel, a process for each core, in a repo that has pytest-xdist; one test at a time in a repo that does not.
