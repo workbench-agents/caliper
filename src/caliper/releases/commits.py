@@ -17,6 +17,8 @@ This module also owns the table `[caliper.release]`, which release.py reads too:
     paths = ["plugin"]   # the project: what a feat or fix changes, and what a release needs a change in
     version = { file = "plugin/.claude-plugin/plugin.json", key = "version" }  # JSON or TOML; a dotted key
 
+A repo without the table releases nothing: `pr` judges the title's form alone.
+
 Prints one JSON object: {"ok": true, ...} or {"ok": false, "error", "message", "hint"}. A PR
 refused for several reasons gives the first in that envelope and all of them under `problems`.
 """
@@ -149,8 +151,9 @@ def parse_release(values: dict[str, Any]) -> ReleaseSettings:
     return ReleaseSettings(name, tuple(p for p in found if p is not None), VersionSpec(file, key))
 
 
-def load_release(cwd: Path) -> ReleaseSettings:
-    return parse_release(settings.load(cwd).table(TABLE))
+def release_in(loaded: settings.Settings) -> ReleaseSettings | None:
+    """What the repo releases, or None: a repo without the table releases nothing."""
+    return parse_release(loaded.tables[TABLE]) if TABLE in loaded.tables else None
 
 
 class UnreadableVersionError(Exception):
@@ -372,24 +375,25 @@ def judge_version(
     )
 
 
-def check_pr(gh: GitHub, n: int, release: ReleaseSettings) -> dict[str, Any]:
+def check_pr(gh: GitHub, n: int, release: ReleaseSettings | None) -> dict[str, Any]:
     problems: list[RefusalError] = []
     subject: Subject | None = None
     try:
         subject = judge_title(n, gh.title(n))
     except RefusalError as e:
         problems.append(e)
-    files = gh.files(n)
-    if subject is not None:
+    version = None
+    if release is not None:  # else there is no project to change, and no version to guard
+        files = gh.files(n)
+        if subject is not None:
+            try:
+                judge_files(n, subject, files, release)
+            except RefusalError as e:
+                problems.append(e)
         try:
-            judge_files(n, subject, files, release)
+            version = judge_version(gh, n, subject, files, release.version)
         except RefusalError as e:
             problems.append(e)
-    version = None
-    try:
-        version = judge_version(gh, n, subject, files, release.version)
-    except RefusalError as e:
-        problems.append(e)
     if problems or subject is None:
         raise ProblemsError(problems)
     return {"pr": n, "title": asdict(subject), "version": version}
@@ -400,7 +404,7 @@ def dispatch(argv: list[str], cwd: Path, gh: GitHub | None) -> dict[str, Any]:
         case ["message", path]:
             return check_message(Path(path))
         case ["pr", n] if re.fullmatch(r"[1-9][0-9]*", n):
-            return check_pr(gh or GitHub(), int(n), load_release(cwd))
+            return check_pr(gh or GitHub(), int(n), release_in(settings.load(cwd)))
         case _:
             raise RefusalError(ErrorCode.USAGE, "Unknown arguments.", USAGE)
 

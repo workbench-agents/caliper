@@ -27,15 +27,7 @@ def test_the_repo_table_is_read(tmp_path: Path) -> None:
 def test_a_pieces_table_is_handed_over_as_it_is(tmp_path: Path) -> None:
     loaded = load(write(tmp_path, GOOD + '[caliper.release]\nname = "x"\n'))
 
-    assert loaded.table("release") == {"name": "x"}
-
-
-def test_a_missing_pieces_table_is_refused_when_the_piece_asks_for_it(tmp_path: Path) -> None:
-    with pytest.raises(SettingsError) as e:
-        load(write(tmp_path, GOOD)).table("release")
-
-    assert e.value.field == "caliper.release"
-    assert ".workbench.example.toml" in e.value.envelope()["hint"]
+    assert loaded.tables == {"release": {"name": "x"}}
 
 
 def test_the_file_is_found_from_a_folder_below_it(tmp_path: Path) -> None:

@@ -32,7 +32,7 @@ Issues live on a GitHub Project of the repo's own owner, a user or an organizati
 Write it at the repo's root, or add to the one that is there, which the workbench's tools share, using https://github.com/workbench-agents/caliper/blob/main/.workbench.example.toml as the guide to its keys, with the user's answers. Leave out the table `[caliper]` itself, which holds only the pin: `repo setup` writes it, at its own version.
 
 - `[caliper.repo]`: the Project's owner and number.
-- `[caliper.release]`: the project's name (tags are `<name>--v<version>`), the paths that ship (what a `feat` or `fix` must change), and the file and key of the version, such as `pyproject.toml` and `project.version`.
+- `[caliper.release]`: the project's name (tags are `<name>--v<version>`), the paths that ship (what a `feat` or `fix` must change), and the file and key of the version, such as `pyproject.toml` and `project.version`. A repo that releases nothing leaves the table out; ask the user.
 
 ## 5. `caliper repo setup`
 
@@ -79,7 +79,7 @@ With the user's yes, for `<owner>/<repo>`, in this order:
          {"context": "commit-format", "integration_id": 15368}, {"context": "tests", "integration_id": 15368}]}}]}
   ```
 
-- **The ruleset `protect-release-tags`**, so a release's tag never moves (the job `release` tags `<name>--v<version>`): `{"name": "protect-release-tags", "target": "tag", "enforcement": "active", "conditions": {"ref_name": {"include": ["refs/tags/<name>--v*"], "exclude": []}}, "rules": [{"type": "deletion"}, {"type": "update"}, {"type": "non_fast_forward"}]}`, with `<name>` from `[caliper.release] name`.
+- **The ruleset `protect-release-tags`**, in a repo that releases, so a release's tag never moves (the job `release` tags `<name>--v<version>`): `{"name": "protect-release-tags", "target": "tag", "enforcement": "active", "conditions": {"ref_name": {"include": ["refs/tags/<name>--v*"], "exclude": []}}, "rules": [{"type": "deletion"}, {"type": "update"}, {"type": "non_fast_forward"}]}`, with `<name>` from `[caliper.release] name`.
 
 ## 9. The first issue
 
