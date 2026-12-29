@@ -1,5 +1,5 @@
 {
-  "id": "D025.01",
+  "id": "D025",
   "title": "ready and draft check first, and a rerun finishes them",
   "statement": "ready and draft run every check before their first write, and each write is safe to repeat, so a second run is harmless and a rerun finishes one that failed halfway.",
   "why": "A command that stops between marking the PR and moving the issue would otherwise leave the PR and the board apart (blueprint PR 157).",

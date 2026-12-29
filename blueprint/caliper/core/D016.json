@@ -1,5 +1,5 @@
 {
-  "id": "D016.01",
+  "id": "D016",
   "title": "[caliper] in .workbench.toml holds a repo's settings",
   "statement": ".workbench.toml at the repo's root has a section per workbench tool; each reads and writes its own and ignores the rest. [caliper] holds the version, [caliper.repo] owner and project, required with no default, and a table per piece that needs settings.",
   "why": "Facts about the repo in one file, read as pyproject.toml, uv and ruff are, let caliper serve another repo with no change to its code (blueprint#338). One file for all the tools, and no migration path, are the user's decisions (#88).",

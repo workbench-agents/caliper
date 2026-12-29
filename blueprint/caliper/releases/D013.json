@@ -1,5 +1,5 @@
 {
-  "id": "D013.01",
+  "id": "D013",
   "title": "A breaking release says in its PR how to upgrade",
   "statement": "When a title since the last release has !, prepare refuses until --upgrading <file> gives the section Upgrading of the PR body. publish copies that section into the notes from the merged PR as it is then, and refuses without one. A first release needs none. Delegated (U4).",
   "why": "The titles say that something breaks, not what to do (#45). The PR body is reviewed with the release and can still be edited after the merge, so a refused release is repaired by an edit and a rerun; a commit body is lost in the squash.",

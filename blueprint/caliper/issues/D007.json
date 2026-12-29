@@ -1,5 +1,5 @@
 {
-  "id": "D007.01",
+  "id": "D007",
   "title": "A claim on the issue says which session holds it",
   "statement": "start posts one comment with the start time and the session's id (CLAUDE_CODE_SESSION_ID); start refuses outside a Claude Code session (no_session) and on an issue another session holds, naming the holder and how to take it over.",
   "why": "Two sessions on one issue repeat or overwrite each other's work, and a claim says whom to ask (E4, blueprint PR 75); no_session came with blueprint#98.",

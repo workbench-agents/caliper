@@ -1,5 +1,5 @@
 {
-  "id": "D014.01",
+  "id": "D014",
   "title": "An agent considers a letter at three moments",
   "statement": "An agent asks whether another issue should know when a decision is settled, when a review finds something that belongs elsewhere, and before a merge. Delegated (U4).",
   "why": "A letter helps only if its sender thinks of writing it, and most notes left by hand came from these. An effect its sender cannot see is missed; finding those is blueprint#468.",

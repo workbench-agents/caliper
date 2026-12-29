@@ -1,5 +1,5 @@
 {
-  "id": "D009.01",
+  "id": "D009",
   "title": "The issue commands show the open letters",
   "statement": "caliper issue start, claim, status, ready and finish show the open letters of the issue and of its parents in this repo, phases included. While the issue has one, start refuses if it would remove the branch of a PR closed unmerged; its hint: claim the issue, or close the letter. Delegated (U4).",
   "why": "An agent sees a letter when it takes the issue or hands it over, without having to know of it. The letter may be a hand-off that names the branch, as on issue 77, where start would have removed it.",

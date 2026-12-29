@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "Help fix a missing requirement first",
   "statement": "When the session-start note says something caliper needs is missing, the skill has the agent help the user fix it before anything else; a newer release is told to the user, and moved to only on their word.",
   "why": "A command run without what it needs fails halfway; a move to a new version is a PR of its own the user decides on (caliper#24, caliper#43).",

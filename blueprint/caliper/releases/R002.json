@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "release-please opens the release PR",
   "statement": "A bot, release-please, would keep a release PR open and up to date.",
   "why": "A PR opened by a workflow's token starts no checks, so it would need a stored token, and a release PR without an issue would need an exemption from issue-link (blueprint#77).",

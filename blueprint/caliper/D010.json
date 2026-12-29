@@ -1,5 +1,5 @@
 {
-  "id": "D010.01",
+  "id": "D010",
   "title": "The records hold the decisions; the contracts implement them",
   "statement": "caliper's records hold the decisions behind the rules caliper ships. The contracts, with the code, implement them: a unit names the rule or issue it comes from, such as (E4), and each rule's Record line names its units, linked on caliper's main. Delegated (U4).",
   "why": "The user's decision (#65): the records keep the why apart from the wording each version ships. The way-of-working rules that move to level (#56) are left out.",

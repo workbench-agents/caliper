@@ -1,5 +1,5 @@
 {
-  "id": "D011.01",
+  "id": "D011",
   "title": "A closed issue takes no new letter",
   "statement": "caliper letter send refuses a closed issue, and says to file an issue or to write to an open one. A letter already there can still be answered and closed. Delegated (U4).",
   "why": "Nobody starts a closed issue, so nobody would read the letter.",

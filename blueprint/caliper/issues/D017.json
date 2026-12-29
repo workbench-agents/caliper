@@ -1,5 +1,5 @@
 {
-  "id": "D017.01",
+  "id": "D017",
   "title": "Issues follow the shipped forms",
   "statement": "caliper ships the forms Ask, Chore, Phase, Proposal and Bug report, and the PR template. It ships no config.yml, so each repo decides whether blank issues are off. An issue filed from the CLI uses its form's headings in order and its label. Delegated (U4).",
   "why": "Issues read the same whoever filed them, and can later be linted. A config.yml also holds contact links, which differ from repo to repo (I2, issue 74).",

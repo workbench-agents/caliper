@@ -1,5 +1,5 @@
 {
-  "id": "D009.01",
+  "id": "D009",
   "title": "The files a repo must hold ship in caliper, marked",
   "statement": "Hooks, workflows, issue forms and the PR template ship in caliper; repo setup writes them into the repo with a mark at the top, after a script's shebang. Each version rewrites a marked file; a file without the mark is the repo's own. The contracts are not written: the plugin loads them.",
   "why": "git and GitHub read these files from the repo, so they are reviewed and committed there, as Copier's are; un-marking gives a repo a way out (E2, blueprint#337). Nothing needs the contracts there (#140).",

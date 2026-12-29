@@ -1,5 +1,5 @@
 {
-  "id": "D002.01",
+  "id": "D002",
   "title": "caliper ships only rules about what its tooling does",
   "statement": "The contracts caliper ships describe what its commands, hooks, checks, workflows and forms do. Rules that are a matter of taste, how the author likes work done, are not caliper's: they go to level.",
   "why": "caliper should not impose its author's way of working on its users; a repo that wants those rules loads them from level (the user's decision, #56).",

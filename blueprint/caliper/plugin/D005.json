@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "Which part of the plugin does what",
   "statement": "launcher: run the pinned caliper and check at session start what it needs. skill-caliper: how to work in a repo that uses caliper. skill-init: how to set a repo up for it, with the user.",
   "why": "Setting up a repo is done once and needs its own steps; the main skill points at init instead of holding them (caliper#32).",

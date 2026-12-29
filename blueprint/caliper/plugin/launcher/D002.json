@@ -1,5 +1,5 @@
 {
-  "id": "D002.01",
+  "id": "D002",
   "title": "With no pin, the latest release",
   "statement": "When no pin is read, in a repo with no .workbench.toml or one whose [caliper] has no version before the first repo setup, the launcher runs the latest release, the branch release.",
   "why": "The first repo setup writes the pin, at its own version, so there is none to read before it (caliper#21, caliper#33).",

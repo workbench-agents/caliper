@@ -1,5 +1,5 @@
 {
-  "id": "D020.01",
+  "id": "D020",
   "title": "A rate limit is refused clearly, without a retry",
   "statement": "A caliper issue, letter, project or phase command that GitHub turns down for its rate limit refuses with rate_limited; its hint says when to rerun: when the spent budget resets, or in a minute for a secondary limit.",
   "why": "The budget is shared by every session and tool, and GitHub may block a client that keeps sending while limited; gh's text alone said nothing about when to rerun (E4, caliper#39).",

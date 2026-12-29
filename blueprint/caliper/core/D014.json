@@ -1,5 +1,5 @@
 {
-  "id": "D014.01",
+  "id": "D014",
   "title": "repo setup refuses before it writes anything",
   "statement": "repo setup checks that it runs in a git repo (no_git) before it writes or pins anything. A folder that stands where it writes a file, or a file where it needs a folder, is answered internal, by repo check too, and setup may have written some files by then.",
   "why": "A refusal leaves the repo as it was; 0.1.0 wrote and pinned before it found it was outside a git repo (caliper#3). A folder in the way has not happened, and its check covered only one of the two cases (#253).",

@@ -1,5 +1,5 @@
 {
-  "id": "D007.01",
+  "id": "D007",
   "title": "init leaves the way of working to the repo, and names level",
   "statement": "/caliper:init sets up only caliper's tooling. It tells the user that how the agent decides, reviews and splits work is not caliper's, and that level holds a set of rules for it.",
   "why": "caliper ships only rules about its own tooling (caliper:D002); a user who wants the author's way of working finds it in level (#56).",

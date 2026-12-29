@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "bin/caliper runs the release the repo pins, by its commit",
   "statement": "bin/caliper, on the agent's PATH, reads [caliper] version from the first .workbench.toml up and runs that release through uvx by the commit of its tag, looked up once per version with git ls-remote and cached; by the tag name when the lookup finds no commit.",
   "why": "Every repo runs its own pin; uv fetches a tag on every run and a commit once, so caliper runs offline after the first run (E2, caliper#21).",

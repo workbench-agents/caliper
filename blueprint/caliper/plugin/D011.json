@@ -1,5 +1,5 @@
 {
-  "id": "D011.01",
+  "id": "D011",
   "title": "A session whose contracts cannot load is told so",
   "statement": "With no valid pin the first part's hook says the contracts were not loaded. When the pinned caliper does not print a part, as when it is too old to know the command or its first download hangs, that part's hook says so, with caliper's reply. Each has the agent tell the user. Delegated (U4).",
   "why": "Loading needs uv, and the network once for each version. The hooks run caliper apart, so one can fail alone; a session that went on without a rule in silence would break it unnoticed (#140).",

@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "caliper issue start makes the branch, worktree and claim",
   "statement": "start <n> <slug> creates the linked branch <n>-<slug> and its worktree at ../<repo>-worktrees/<repo>-<n>-<slug>, points git at .githooks/, leaves a claim and moves the issue to In Progress, after removing what closed or merged PRs of the issue left.",
   "why": "Each issue's work is isolated in its own worktree, and starting is one command, so no step is skipped (E4).",

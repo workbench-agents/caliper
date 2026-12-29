@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "A Makefile or task runner as the way in",
   "statement": "The repo's commands would be Makefile targets or task-runner tasks.",
   "why": "A target replies in free text and is not tested through its reply; one CLI with JSON replies is (E2, blueprint#327).",

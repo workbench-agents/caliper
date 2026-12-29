@@ -1,5 +1,5 @@
 {
-  "id": "D024.01",
+  "id": "D024",
   "title": "Moving an issue reads only its own items",
   "statement": "Moving an issue on the board reads that issue's projectItems and the Status field in one query of about one point, never the whole board.",
   "why": "gh's listing of a board's items costs about 400 GraphQL points a call, and ran out the hourly budget of 5,000 shared by every session (caliper#39).",

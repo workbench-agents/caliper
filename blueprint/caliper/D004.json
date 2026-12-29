@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "What caliper talks to",
   "statement": "caliper reads and writes the repo's git state and GitHub's issues, PRs, labels and Project through gh, and runs its pinned release through uvx. Blueprint and other repos run on it.",
   "why": "Standard tools are used as they are, and caliper only orders the steps between them (E2).",

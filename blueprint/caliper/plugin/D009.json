@@ -1,5 +1,5 @@
 {
-  "id": "D009.01",
+  "id": "D009",
   "title": "A repo that uses caliper is assumed to have its plugin",
   "statement": "Without the plugin the contracts are not loaded and bind nothing; the commands still run through uvx.",
   "why": "The user's decision (#75, #140): a repo that uses caliper uses its plugin.",

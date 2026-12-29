@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "caliper is a repo's tooling for work done by an AI coding agent",
   "statement": "caliper gives a repo the commands, git hooks, CI workflows, issue forms and contracts that take work from an issue to a merged PR and a released version on GitHub, for a repo worked by Claude Code.",
   "why": "It began as Blueprint's own tooling and was made repo-agnostic so another repo can use it (blueprint#337, blueprint#141). The steps an agent skips are what fail, so they are commands and checks.",

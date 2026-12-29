@@ -1,5 +1,5 @@
 {
-  "id": "D015.01",
+  "id": "D015",
   "title": "caliper project sync sets the board from a script",
   "statement": "caliper project sync sets the Project's Status, Priority and Size fields, its views and the order of its items, changing only what differs; a repeat changes nothing. What the API cannot set, such as a view's grouping, it lists as steps in the web UI.",
   "why": "A new issue lands at the bottom and reordering sub-issues moves no row, so an order kept by hand drifts from the order next follows (E3, blueprint#149).",

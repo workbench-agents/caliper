@@ -1,5 +1,5 @@
 {
-  "id": "D008.01",
+  "id": "D008",
   "title": "Merging the release PR tags and publishes, once main's tests pass",
   "statement": "On a push to main, the job release of tests.yml runs once the job tests has passed. When the push changed the version, caliper release publish tags the commit <name>--v<version> and moves the branch release to it, and the job creates the GitHub release. On failed tests nothing is published.",
   "why": "A release is never cut from a commit whose tests failed, and a rerun of the tests that passes goes on to it (E8, blueprint PR 240). A workflow of its own had to look every 20 seconds, for up to 30 minutes, whether the tests had ended (#252).",

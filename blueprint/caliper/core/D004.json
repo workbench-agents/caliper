@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "The contracts' index is a shipped file, not generated",
   "statement": "The index CONTRACTS.md ships like the contracts it names: it says which load in every session and which are read on demand. No setting chooses which contracts load.",
   "why": "Delegated. Once #56 moves the way-of-working rules out, every shipped rule describes caliper's own tooling, so all stay on and there is nothing to choose.",

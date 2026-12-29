@@ -1,5 +1,5 @@
 {
-  "id": "D003.01",
+  "id": "D003",
   "title": "GitHub, git, uv and Claude Code, on macOS and Linux",
   "statement": "caliper works with a repo on GitHub, through git and gh, run with uv, by an agent in Claude Code. CI runs on Linux; macOS is checked by the author's own use; Windows is not supported.",
   "why": "CI checks one OS, and the author's own machine the other; nothing checks Windows (C4).",

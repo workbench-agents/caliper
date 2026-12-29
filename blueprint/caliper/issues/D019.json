@@ -1,5 +1,5 @@
 {
-  "id": "D019.01",
+  "id": "D019",
   "title": "The commands check before they delete",
   "statement": "start and finish delete nothing unless every branch matches the head its merged or closed PR recorded and every worktree they would remove is clean. The one exception: finish removes a split parent's branch, which has no PR, and names the head it removed.",
   "why": "Work on a branch is not lost to a cleanup by mistake; a parent's work was carried into its sub-issues by content (E4, E9, blueprint PRs 12, 144).",
