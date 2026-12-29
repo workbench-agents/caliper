@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "The contracts kept in the user's cache",
   "statement": "The first session on a version would have caliper write its contracts into ~/.cache/caliper/contracts/, and every hook would read them there, with no Python to start.",
   "why": "It was so until #243. It took a repair of damaged copies, a note of failed fetches and a race between hooks, to save a start of under a second; uv keeps the version already.",

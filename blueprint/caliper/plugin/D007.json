@@ -1,5 +1,5 @@
 {
-  "id": "D007.01",
+  "id": "D007",
   "title": "The plugin needs only the shell and POSIX tools",
   "statement": "The launcher and the hook are POSIX sh, run with the system's tools, uv, git and gh; they never need Python to start.",
   "why": "They run on every session start and on every command, on macOS and Linux as they come; a dependency there is a delay and a failure point (caliper#27).",

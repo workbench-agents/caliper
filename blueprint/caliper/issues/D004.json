@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "issue-link runs as it is on main",
   "statement": "issue-link runs on pull_request_target, so GitHub uses the copy on main; it never checks out the PR and only calls the API. A Dependabot PR from a dependabot/ branch passes.",
   "why": "A PR cannot edit its own check (blueprint PR 12). Dependabot proposes updates on its own schedule; an issue for each would be noise (E1).",

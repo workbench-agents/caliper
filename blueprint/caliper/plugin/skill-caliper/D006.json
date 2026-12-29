@@ -1,5 +1,5 @@
 {
-  "id": "D006.01",
+  "id": "D006",
   "title": "next, start, draft PR, ready, finish",
   "statement": "The flow is caliper issue next, then start <n> <slug> and work in its worktree, a draft PR with Closes #<n>, ready after the review, and finish after the merge, from the main checkout; claim only on the user's word.",
   "why": "The order is the one the commands check, and a held issue is never taken over unasked (E4, E5).",

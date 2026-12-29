@@ -1,5 +1,5 @@
 {
-  "id": "D027.01",
+  "id": "D027",
   "title": "Each worktree has its own .venv",
   "statement": "A worktree's first uv run of the project's tools creates its own .venv (in practice the pre-commit hook's), and caliper issue finish removes it with the worktree; worktrees never share one through a symlink (E4).",
   "why": "The hooks run uv run --locked, which syncs the .venv to the worktree's uv.lock, so worktrees sharing one .venv with different locks would swap tool versions under each other.",

@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "The plugin is how caliper reaches Claude Code",
   "statement": "caliper installs as a Claude Code plugin from the marketplace workbench-agents/workbench, beside Blueprint. It puts a caliper launcher on the agent's PATH, checks at session start what caliper needs, and carries two skills.",
   "why": "A new project adds caliper the way it adds Blueprint, and can start with both (the user's ask, caliper#16; the marketplace, caliper#21).",

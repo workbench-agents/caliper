@@ -1,5 +1,5 @@
 {
-  "id": "D005.01",
+  "id": "D005",
   "title": "The note goes to the user and to Claude",
   "statement": "Each note is shown to the user as a systemMessage and told to Claude as additionalContext; the newer-release note has its own heading, as information.",
   "why": "The user sees what is wrong, and Claude can help fix it or answer a question about it (caliper#24, caliper#43).",

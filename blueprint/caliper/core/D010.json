@@ -1,5 +1,5 @@
 {
-  "id": "D010.01",
+  "id": "D010",
   "title": "Hooks and workflows run the pin through uvx, by its commit",
   "statement": "repo setup resolves the pinned tag to its commit and writes it into the hooks and workflows, which run uvx --from <that commit> caliper. No release for the pin: no_release. repo check takes the commit from caliper's own install, with no network.",
   "why": "Each checkout runs its own pin, so two worktrees on different pins never meet; uv fetches a tag on every run and a commit once, so it runs offline after the first (caliper#3).",

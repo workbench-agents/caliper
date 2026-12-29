@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "Hooks call the caliper on the PATH",
   "statement": "The hooks would call whatever caliper is installed on the PATH, as 0.1.0 did.",
   "why": "There is one on a machine and a pin per checkout, so moving one worktree to a new version broke commits in the others (caliper#3).",

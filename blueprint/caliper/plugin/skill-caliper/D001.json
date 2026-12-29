@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "The skill caliper says how to work in a caliper repo",
   "statement": "/caliper:caliper tells the agent how to work the issue flow, cut a release on request, sync the board and move to another version, all through the caliper command, and to follow the contracts the plugin loads.",
   "why": "An agent in a repo that uses caliper needs the commands and their order before it files or starts an issue, opens or finishes a PR (caliper#21).",

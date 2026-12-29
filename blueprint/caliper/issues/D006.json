@@ -1,5 +1,5 @@
 {
-  "id": "D006.01",
+  "id": "D006",
   "title": "caliper issue finish cleans up and closes",
   "statement": "finish <n> [--not-planned], from the main checkout, first fast-forwards main when it is checked out there, removes the issue's worktrees and branches, closes the issue with the right reason and marks the claim finished. A remote branch GitHub already deleted counts as removed.",
   "why": "A finished issue leaves no stale branch, worktree or card behind; fast-forwarding first gives the checkout what the PR merged (E4, blueprint PR 80).",

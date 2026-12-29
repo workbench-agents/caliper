@@ -1,5 +1,5 @@
 {
-  "id": "D015.01",
+  "id": "D015",
   "title": "A bad setting is refused with bad_settings and the key",
   "statement": "A table or key caliper does not know, a missing key and a value of the wrong type are refused with bad_settings, whose field names the key's path, such as caliper.repo.project, and whose hint says what to write.",
   "why": "One code for a bad file, with the key named, tells the agent exactly what to fix (blueprint#338).",

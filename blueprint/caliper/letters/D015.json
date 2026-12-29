@@ -1,5 +1,5 @@
 {
-  "id": "D015.01",
+  "id": "D015",
   "title": "A letter's facts are JSON in HTML comments",
   "statement": "The first line is an HTML comment with JSON: the sender, when it was sent, whether it is open, and its outcome. Each answer opens with one of its own: who and when. The rest is for people. <, > and & are escaped in the JSON, and <!-- in a text. Delegated (U4).",
   "why": "It is the form of a claim ([[issues:D022]]), so one way of reading serves both, and the letter reads well on GitHub. The escaping keeps a title from ending the comment, and a text from passing for an answer.",

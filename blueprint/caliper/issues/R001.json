@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "A heartbeat or an expiry for claims",
   "statement": "A claim would be refreshed by a heartbeat, or expire after a time, as some locks do.",
   "why": "Settled in blueprint#98 as no heartbeat, local machine only: a session that exited can still be resumed, so its age does not make it abandoned (E4).",

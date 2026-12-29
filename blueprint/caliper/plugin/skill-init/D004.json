@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "Nothing on GitHub changes without the user's yes",
   "statement": "Each step says what it does before it runs; anything that changes GitHub (a Project, labels, settings, a policy, a ruleset) waits for the user's yes. A hook that fails is fixed, never skipped.",
   "why": "GitHub settings reach beyond the repo's files and some are hard to undo; the user sees each before it lands (caliper#33).",

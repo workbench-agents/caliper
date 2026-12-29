@@ -1,5 +1,5 @@
 {
-  "id": "D007.01",
+  "id": "D007",
   "title": "No uv tool install beside the plugin",
   "statement": "The skill says not to install caliper with uv tool install beside the plugin.",
   "why": "The PATH finds that caliper first, and every repo pinned to another version then refuses with version_mismatch (caliper#21).",

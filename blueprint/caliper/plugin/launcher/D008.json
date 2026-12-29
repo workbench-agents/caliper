@@ -1,5 +1,5 @@
 {
-  "id": "D008.01",
+  "id": "D008",
   "title": "Network answers are cached a day",
   "statement": "The token-scope check, unless it finds the scope missing, and the newest release are asked at most once a day, cached in the user's cache folder; a failed ask counts as the day's and keeps the last known version. The release is never asked from a folder that cannot be written.",
   "why": "A session start does not wait on the network each time; git ls-remote spends none of the GitHub API budget every session shares (caliper#27, caliper#44).",

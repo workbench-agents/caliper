@@ -1,5 +1,5 @@
 {
-  "id": "D019.01",
+  "id": "D019",
   "title": "contract part prints the contracts for the hooks; contract show prints one",
   "statement": "caliper contract part <number> replies with one part of the index and the contracts it imports, cut where a rule starts, and with an empty text past the last part. caliper contract show <name> replies with one contract's text. Both obey the pin. Delegated (U4).",
   "why": "Claude Code caps a hook's text, so each hook asks for its part; the version that has the rules also cuts them, and its tests check that they fit. A contract read on demand has no file in the repo to open (#140).",

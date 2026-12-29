@@ -1,5 +1,5 @@
 {
-  "id": "D007.01",
+  "id": "D007",
   "title": "caliper acts on the repo it is run in",
   "statement": "caliper acts on the first folder from where it runs, upward, that holds .workbench.toml. With none it refuses no_repo; when that folder is not the root of the git repo, nested_repo.",
   "why": "A refusal runs nothing, so caliper never acts on a repo it was not made for; repos do not nest (E2).",

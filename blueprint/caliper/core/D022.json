@@ -1,5 +1,5 @@
 {
-  "id": "D022.01",
+  "id": "D022",
   "title": "The pin has one form, which the plugin's shell can read",
   "statement": "The shell reads a pin only where [caliper] is a line of its own and a line below it starts version = \"<x.y.z>\", as repo setup writes them. caliper reads the file as TOML, and refuses a pin the shell would not read the same. caliper, level and Blueprint share the shell file.",
   "why": "The launcher and the hooks read the pin before any Python runs. Following all of TOML took a parser in the shell and a second one in Python, in each of the three tools; refusing the rare other forms takes a few lines.",

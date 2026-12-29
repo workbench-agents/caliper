@@ -1,5 +1,5 @@
 {
-  "id": "D012.01",
+  "id": "D012",
   "title": "A command's paths are proven by tests",
   "statement": "Each command, its refusals and cleanup paths included, is tested through the command against a temporary git repo and a fake GitHub.",
   "why": "A sequence of steps that is one command can be driven by a test, so its refusal and cleanup paths are proven there, not by throwaway issues and PRs on GitHub (E2).",

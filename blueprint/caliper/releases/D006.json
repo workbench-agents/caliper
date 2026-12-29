@@ -1,5 +1,5 @@
 {
-  "id": "D006.01",
+  "id": "D006",
   "title": "History moves forward; no Revert commits",
   "statement": "A change is undone by a new commit in the Conventional form that says what it puts back, never by a Revert \"\u2026\" commit.",
   "why": "A Revert title is not in the form, so the release could not read what it does (E7).",

@@ -1,5 +1,5 @@
 {
-  "id": "D013.01",
+  "id": "D013",
   "title": "A crash is answered as internal",
   "statement": "The CLI catches a crash in any piece and answers it as internal, in the reply's shape, with no traceback.",
   "why": "Even a bug leaves the agent a reply it can read, not a traceback (caliper#3); the shape of a refusal is caliper:D007.",

@@ -1,5 +1,5 @@
 {
-  "id": "D009.01",
+  "id": "D009",
   "title": "claim --force takes an issue over from another session",
   "statement": "caliper issue claim <n> moves the claim to the running session and keeps the branch and worktree. An issue another session holds is taken over only with --force, on the user's word, and the reply warns that the other session may still run.",
   "why": "An issue whose session is not coming back can be taken over without editing a comment by hand, and never without the user's go-ahead (blueprint#98, #244).",

@@ -1,5 +1,5 @@
 {
-  "id": "D006.01",
+  "id": "D006",
   "title": "Coverage has a total and no file at 0%",
   "statement": "Coverage counts the lines of source the tests run, processes they start included. The total must reach fail_under, and caliper gate uncovered refuses a source file of which no statement ran.",
   "why": "The user chose the common total threshold; a total alone lets a new file no test runs hide behind the others, as a review found (blueprint#81).",

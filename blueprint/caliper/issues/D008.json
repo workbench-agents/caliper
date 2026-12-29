@@ -1,5 +1,5 @@
 {
-  "id": "D008.01",
+  "id": "D008",
   "title": "Whether a claim's holder still runs is not known",
   "statement": "A claim says which session holds the issue and since when, and caliper does not look whether that session runs. To ask it something, an agent leaves a letter on the issue and looks for the answer later.",
   "why": "The user's decision (#244), as work moves to the cloud: the check knew only sessions on this machine, from files Claude Code does not document, and past sessions met a held issue once. It reverses blueprint#98.",

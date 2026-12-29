@@ -1,5 +1,5 @@
 {
-  "id": "D008.01",
+  "id": "D008",
   "title": "caliper with no arguments lists its commands",
   "statement": "caliper with no arguments lists every noun and verb, and its own version; an unknown command is refused with that list.",
   "why": "One way in keeps the repo's commands short and in one list (E2, blueprint#327).",

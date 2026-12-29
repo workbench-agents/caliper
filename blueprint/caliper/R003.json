@@ -1,5 +1,5 @@
 {
-  "id": "R003.01",
+  "id": "R003",
   "title": "A template copied once",
   "statement": "A repo would copy a template of the files once and own them from then on, as blueprint#141 first asked for a reusable template repo.",
   "why": "Replaced by a released tooling repo whose versions rewrite their marked files, so a fix reaches every repo at its next version (E2, blueprint#141).",

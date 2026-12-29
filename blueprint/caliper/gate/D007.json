@@ -1,5 +1,5 @@
 {
-  "id": "D007.01",
+  "id": "D007",
   "title": "A hook is never skipped",
   "statement": "A hook is never skipped with --no-verify, and a line no test can reach is marked # pragma: no cover - <reason>. How other findings are handled is the repo's way of working (level's W6).",
   "why": "A skipped hook leaves nothing to review; an unreachable line marked with its reason is reviewed with the line (C4).",

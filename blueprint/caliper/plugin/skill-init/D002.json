@@ -1,5 +1,5 @@
 {
-  "id": "D002.01",
+  "id": "D002",
   "title": "init sets up; the skill caliper takes it from there",
   "statement": "init covers a repo from nothing to its first issue, and skips a step the repo already meets. Daily work is left to the skill caliper.",
   "why": "Setup is done once, so its steps do not belong in the skill every session reads (caliper#32).",

@@ -1,5 +1,5 @@
 {
-  "id": "D009.01",
+  "id": "D009",
   "title": "The update note names each release past the pin",
   "statement": "The start-of-session note lists every release after the pinned one, up to the newest, oldest first, and has the agent read the notes of each and follow their sections Upgrading before it runs the new setup. The cache keeps all releases, not only the newest. Delegated (U4).",
   "why": "A repo that skips releases still has to do what each of them asks (#45).",

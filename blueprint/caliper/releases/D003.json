@@ -1,5 +1,5 @@
 {
-  "id": "D003.01",
+  "id": "D003",
   "title": "Every commit and PR title is a Conventional Commit",
   "statement": "<type>(<scope>)!: <subject>, the type one of feat, fix, refactor, docs, test, ci, chore, the scope optional and lowercase, ! a breaking change; a merge commit is exempt. The commit-msg hook refuses any other commit, and the required check commit-format any other PR title.",
   "why": "The release reads the titles on main; a title in free text is read as nothing changed (E7, blueprint#77).",

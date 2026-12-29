@@ -1,5 +1,5 @@
 {
-  "id": "D022.01",
+  "id": "D022",
   "title": "A claim is a comment with JSON on its first line",
   "statement": "A claim is one comment on the issue: JSON in an HTML comment on its first line with the session, since and finished, then lines for people. finish marks it finished, so the history stays on the issue.",
   "why": "The issue is where anyone looks, and the claim stays readable after the session ends (blueprint PR 75).",

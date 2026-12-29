@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "The gate is the checks a change must pass",
   "statement": "The gate runs ruff format, ruff check, ty, pytest and coverage on a Python repo, locally through .githooks/ and in CI through the required check tests, and caliper gate uncovered.",
   "why": "Done means the checks pass in CI, the same way they run on a laptop (C4).",

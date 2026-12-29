@@ -1,5 +1,5 @@
 {
-  "id": "D003.01",
+  "id": "D003",
   "title": "The skill runs before work on an issue, a PR or a release",
   "statement": "It is for a repo with [caliper] in the .workbench.toml at its root: before the agent files or starts an issue, opens or finishes a PR, makes a release, or works out which caliper command to run.",
   "why": "Those are the steps a command does in order, and where an agent that guesses skips one (E2).",

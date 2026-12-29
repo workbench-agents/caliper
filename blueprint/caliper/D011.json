@@ -1,5 +1,5 @@
 {
-  "id": "D011.01",
+  "id": "D011",
   "title": "No backward compatibility while caliper is young",
   "statement": "A change may break the files and replies an earlier version made, with no migration path, and such a break is not a breaking change in E7's sense, until the user says otherwise.",
   "why": "caliper has one user, its author, and a handful of repos, moved by hand; migration code carried in every release costs more (the user's decision, CLAUDE.md, #38).",

@@ -1,5 +1,5 @@
 {
-  "id": "D003.01",
+  "id": "D003",
   "title": "init runs when a repo starts with caliper",
   "statement": "It runs when the user wants to start using caliper in a repo, or a repo's caliper setup is incomplete.",
   "why": "A setup left halfway, such as a missing label or ruleset, is finished by the same steps, which skip what the repo already meets.",

@@ -1,5 +1,5 @@
 {
-  "id": "D003.01",
+  "id": "D003",
   "title": "The short checks run on each commit; the tests in CI",
   "statement": ".githooks/pre-commit runs ruff format --check, ruff check, ty check and caliper repo check. pytest runs only in CI, through .githooks/pytest, or by hand; a push runs no check.",
   "why": "Findings of the short checks arrive before the code is called finished; the tests can take minutes, so a failing test may arrive later (the user's decision, retrospective of 2026-11-25, blueprint#97).",

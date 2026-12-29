@@ -1,5 +1,5 @@
 {
-  "id": "D001.01",
+  "id": "D001",
   "title": "Commits say what changed, and a release is made from them",
   "statement": "The releases piece checks the form of commits and PR titles (caliper commit check, caliper pr check, commit-format) and makes a release from the titles on main (caliper release prepare and publish, the job release of tests.yml).",
   "why": "The titles on main choose the next version and list what changed, so they must be in a form a script can read (E7, E8).",

@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "A folder for a repo's own rules named by caliper",
   "statement": "Keeping agent-contracts/ (or a folder under .caliper/) as the place for a repo's own rules, which setup and check would leave alone.",
   "why": "Rejected by the user: it prescribes where a repo keeps its rules, and a folder under .caliper/ reads as caliper's.",

@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "A check that each module has a test file",
   "statement": "A stdlib check would require a mirrored test file for each module, without a coverage tool.",
   "why": "It shows a test exists, not that it runs the code (blueprint#81).",

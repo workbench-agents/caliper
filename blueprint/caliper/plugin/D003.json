@@ -1,5 +1,5 @@
 {
-  "id": "D003.01",
+  "id": "D003",
   "title": "The plugin talks to Claude Code, uv, git and GitHub",
   "statement": "Claude Code loads the plugin and runs its SessionStart hook. The launcher runs uvx and git ls-remote; the hook calls git, gh, git ls-remote on caliper's repo, and a caliper it finds on the PATH.",
   "why": "Each is a tool caliper itself needs (caliper#21, caliper#27, caliper#44).",

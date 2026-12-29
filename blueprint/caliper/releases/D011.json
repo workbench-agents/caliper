@@ -1,5 +1,5 @@
 {
-  "id": "D011.01",
+  "id": "D011",
   "title": "No changelog file; the GitHub release holds the notes",
   "statement": "A release's notes are on its GitHub release, built from the titles since the last one. The repo keeps no CHANGELOG.md.",
   "why": "The titles already say what changed, and one home for the notes keeps them from drifting (blueprint#77).",

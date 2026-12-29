@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "feat and fix only for what the project's users get",
   "statement": "feat and fix describe the project, the paths [caliper.release] paths names; commit-format refuses a feat or fix PR that changes none of them. A change that ships to no one is never feat or fix.",
   "why": "Only a change users get may move the version; repo tooling, workflows and contracts would otherwise release nothing under a new number (E7, blueprint#77).",

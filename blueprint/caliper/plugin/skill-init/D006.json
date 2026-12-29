@@ -1,5 +1,5 @@
 {
-  "id": "D006.01",
+  "id": "D006",
   "title": "pull_request_target only for the checks that run no PR code",
   "statement": "On a public repo, init allows pull_request_target, which GitHub blocks by default, only for issue-link and commit-format, neither of which runs code from the PR.",
   "why": "Those checks must run as on main so a PR cannot edit them; allowing the event for any other workflow would let a PR's code run with write access (caliper#33).",

@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "A pre-push hook that runs the tests",
   "statement": ".githooks/pre-push would run the whole test suite before each push.",
   "why": "About 65 seconds on every push, then CI ran it again (blueprint#97).",

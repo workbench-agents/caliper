@@ -1,5 +1,5 @@
 {
-  "id": "R003.01",
+  "id": "R003",
   "title": "Stacked PRs for one large issue",
   "statement": "A large issue would be worked as a stack of PRs, each on the one before.",
   "why": "GitHub links a PR to an issue only when it targets main, so the stack could be neither linked nor checked by issue-link (blueprint PR 144).",

@@ -1,5 +1,5 @@
 {
-  "id": "D010.01",
+  "id": "D010",
   "title": "status and list report claims and branches as they are now",
   "statement": "caliper issue status <n> reports the claim and, looked up live, the issue's branches, worktrees and PRs. caliper issue list does the same for every open issue with a claim or a branch, reading all claims in one GraphQL query.",
   "why": "The claim holds only what does not change; the rest is looked up, so it is never stale (blueprint#98).",

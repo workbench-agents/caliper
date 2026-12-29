@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "Each script run by its own path",
   "statement": "Each script would be run as uv run scripts/<name>.py, as before blueprint#327.",
   "why": "Commands were long, and a script that moved broke every caller; a noun points to its script, so it can move (blueprint#327).",

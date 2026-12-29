@@ -1,5 +1,5 @@
 {
-  "id": "D006.01",
+  "id": "D006",
   "title": "core owns [caliper] and [caliper.repo]; each piece checks its own table",
   "statement": "core reads and checks [caliper] and [caliper.repo], and refuses a table it does not know. A piece that needs settings has a table of its own, which it checks, as [caliper.release] does.",
   "why": "The shape pyproject.toml has, which ruff and uv use: one shared table for facts several pieces read, one per piece for the rest (blueprint#338).",

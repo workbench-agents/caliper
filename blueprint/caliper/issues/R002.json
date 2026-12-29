@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "A release command for a claim",
   "statement": "A command would release a claim, leaving the issue free.",
   "why": "The issue's branch would keep it held, and nobody asked for one (blueprint#98).",

@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "The session start says when a newer release is out",
   "statement": "In a repo pinned behind the newest caliper--v* tag, the user sees one line, and the agent the steps to move: a chore issue, the new version's repo setup in its worktree, and a PR quoting each changed rule, only on the user's yes and without setting aside the session's task.",
   "why": "A pinned repo would not hear of a release; the move is a PR of its own, and the user's yes covers its issue, commit, push and PR (caliper#43, caliper#44).",

@@ -1,5 +1,5 @@
 {
-  "id": "D028.01",
+  "id": "D028",
   "title": "Phases are filed and reordered by caliper phase new and phase move",
   "statement": "phase new files a phase from JSON on stdin, last or before a named one; phase move moves one. Open phases keep their numbers between them, dealt in the new order, none alike meanwhile. Only what differs changes; the board is synced, a new phase placed by its item's id.",
   "why": "Putting a phase before others means renaming each later one; done by hand a missed step makes next plan the wrong phase (E2, I3, issue 105). The phases were also linked, each blocked by the one before, which no command read (#250).",

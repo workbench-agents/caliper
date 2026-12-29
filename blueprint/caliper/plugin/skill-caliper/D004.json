@@ -1,5 +1,5 @@
 {
-  "id": "D004.01",
+  "id": "D004",
   "title": "Follow the hint of a refusal",
   "statement": "The skill tells the agent that every command prints one JSON object, and to follow a refusal's hint.",
   "why": "The hint says what to do instead, so the agent recovers without guessing (E2).",

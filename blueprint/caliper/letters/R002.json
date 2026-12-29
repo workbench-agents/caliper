@@ -1,5 +1,5 @@
 {
-  "id": "R002.01",
+  "id": "R002",
   "title": "One log per issue for all its letters",
   "statement": "One comment on the issue would be edited as the log of every message left there.",
   "why": "An edit replaces the whole comment, so agents that write at once would erase each other's lines more often, and an open matter would be buried under finished ones.",

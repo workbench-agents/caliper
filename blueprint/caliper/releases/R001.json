@@ -1,5 +1,5 @@
 {
-  "id": "R001.01",
+  "id": "R001",
   "title": "A version bump in every PR",
   "statement": "Each PR that changes the project would bump the version one step above main's, checked by a required check that reruns when main moves.",
   "why": "Withdrawn by the user for a release PR (blueprint#77), once asked what other repos do.",
