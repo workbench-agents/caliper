@@ -5,9 +5,9 @@
     {
       "file": ".workbench.example.toml",
       "start": 1,
-      "end": 37,
+      "end": 30,
       "name": "every table and key of caliper's, with what it means",
-      "fingerprint": "d297ac1d112bc46d"
+      "fingerprint": "e6e52528207b040e"
     },
     {
       "file": "src/caliper/core/settings.py",
@@ -48,29 +48,22 @@
     },
     {
       "file": "tests/core/test_settings.py",
-      "start": 159,
-      "end": 165,
+      "start": 155,
+      "end": 161,
       "name": "the example is valid and has every table",
       "fingerprint": "9db4943e0c5786a9"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 358,
-      "end": 361,
+      "start": 355,
+      "end": 358,
       "name": "repo setup writes nothing at the root",
       "fingerprint": "964c27fecfbc4fc5"
     },
     {
-      "file": "tests/gate/test_gate.py",
-      "start": 82,
-      "end": 85,
-      "name": "the example's gate key is valid",
-      "fingerprint": "56d85eaeaf36ebd4"
-    },
-    {
       "file": "tests/releases/test_commits.py",
-      "start": 666,
-      "end": 672,
+      "start": 579,
+      "end": 585,
       "name": "the example's release keys are complete and valid",
       "fingerprint": "0faa0fe677eed29b"
     }

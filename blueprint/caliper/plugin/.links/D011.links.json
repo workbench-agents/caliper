@@ -1,43 +1,43 @@
 {
   "state": "implemented",
-  "wording": "16d92f92ef35fc3b",
+  "wording": "b3b292649944c6da",
   "anchors": [
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 36,
-      "end": 44,
-      "name": "fail: only slot 1 speaks, ending Tell the user: it says the agent tells the user, and the other slots say nothing",
-      "fingerprint": "ee16d12b615d13c9"
+      "start": 30,
+      "end": 34,
+      "name": "says what was not loaded and why, and to tell the user",
+      "fingerprint": "c3ac2cdc149b4b72"
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 63,
-      "end": 64,
-      "name": "no pin the plugin can read fails: with no valid pin the first slot says the contracts were not loaded",
-      "fingerprint": "a90b4fdab59cd30f"
+      "start": 38,
+      "end": 40,
+      "name": "no pin: told once",
+      "fingerprint": "9c3d5f1502bc4a1d"
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 76,
-      "end": 83,
-      "name": "the reason, with what caliper printed: when the pinned caliper cannot write them, it says so with caliper's reply",
-      "fingerprint": "a444f0fdb0695009"
+      "start": 47,
+      "end": 50,
+      "name": "a part caliper did not print: told by its own hook, with the reply",
+      "fingerprint": "9ffdb9473bb0e4c1"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 168,
-      "end": 176,
-      "name": "when caliper cannot write them the first slot says so: when the pinned caliper cannot write them, it says so with caliper's reply; when caliper cannot write them the first slot alone says so: it says the agent tells the user, and the other slots say nothing",
-      "fingerprint": "3cc8e2cfc45e6382"
+      "start": 105,
+      "end": 124,
+      "name": "test_a_part_caliper_does_not_print_is_told_with_the_reason",
+      "fingerprint": "a66365cd8eae5ee9"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 337,
-      "end": 340,
-      "name": "with no pin the first slot alone says so: with no valid pin the first slot says the contracts were not loaded",
-      "fingerprint": "4d8bcfbee1fdfc3b"
+      "start": 150,
+      "end": 155,
+      "name": "test_with_no_pin_the_first_part_alone_says_so",
+      "fingerprint": "72627629bd35e7eb"
     }
   ],
   "references": {}

@@ -1,155 +1,85 @@
 {
   "state": "implemented",
-  "wording": "e99a1b78d797e18f",
+  "wording": "a8f1d1e75395c454",
   "anchors": [
     {
-      "file": "src/caliper/files/workflows/release.yml",
-      "start": 12,
-      "end": 15,
-      "name": "release.yml runs on a push to main that changes the version file",
-      "fingerprint": "0c51a943943c8680"
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 85,
+      "end": 88,
+      "name": "the job release, after the tests of a push to main",
+      "fingerprint": "ac954e5532f884dc"
     },
     {
-      "file": "src/caliper/files/workflows/release.yml",
-      "start": 26,
-      "end": 28,
-      "name": "bash -eo pipefail: a refused publish fails the step, so the GitHub release is not created",
-      "fingerprint": "827286bf31ad2ddd"
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 117,
+      "end": 120,
+      "name": "the job runs caliper release publish first",
+      "fingerprint": "fc2d0de9e86007a2"
     },
     {
-      "file": "src/caliper/files/workflows/release.yml",
-      "start": 57,
-      "end": 60,
-      "name": "the workflow runs caliper release publish first",
-      "fingerprint": "1ec452018319e303"
-    },
-    {
-      "file": "src/caliper/files/workflows/release.yml",
-      "start": 62,
-      "end": 82,
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 122,
+      "end": 142,
       "name": "then creates the GitHub release from publish's reply",
       "fingerprint": "45c7623bc8de23b3"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 90,
-      "end": 92,
+      "start": 88,
+      "end": 90,
       "name": "the tag prefix <name>--v",
       "fingerprint": "f106e44a32768c34"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 63,
-      "end": 63,
-      "name": "the wait is 30 minutes",
-      "fingerprint": "7530bb077c5cc060"
-    },
-    {
-      "file": "src/caliper/releases/release.py",
-      "start": 302,
-      "end": 335,
-      "name": "wait_for_tests: refuses on a failed run or past the limit, writing nothing",
-      "fingerprint": "9b7afe94bcc34ac3"
-    },
-    {
-      "file": "src/caliper/releases/release.py",
-      "start": 366,
-      "end": 370,
+      "start": 301,
+      "end": 304,
       "name": "only a change of the version is a release",
-      "fingerprint": "5ab8bdf451d7f3a8"
+      "fingerprint": "a4969814312ec4e9"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 372,
-      "end": 373,
-      "name": "waits for the tests before anything is read or written",
-      "fingerprint": "dd7d6273e3e174ed"
-    },
-    {
-      "file": "src/caliper/releases/release.py",
-      "start": 376,
-      "end": 388,
+      "start": 308,
+      "end": 320,
       "name": "tags <name>--v<version> and moves the branch release, in one atomic push",
       "fingerprint": "fbeb441cacf7aa8d"
-    },
-    {
-      "file": "src/caliper/releases/release.py",
-      "start": 428,
-      "end": 434,
-      "name": "tests_runs: the tests run of that commit, on main, from its push",
-      "fingerprint": "994d1d3e7f8f6153"
     }
   ],
   "proofs": [
     {
       "file": "tests/releases/test_release.py",
-      "start": 142,
-      "end": 165,
+      "start": 120,
+      "end": 143,
       "name": "a release tags <name>--v<version> and creates the branch release",
       "fingerprint": "0fbb116b2a08e7e6"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 168,
-      "end": 191,
+      "start": 146,
+      "end": 167,
       "name": "the next release fast-forwards release",
-      "fingerprint": "0ca988e04dda0221"
+      "fingerprint": "a01c76b823bdc114"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 308,
-      "end": 317,
-      "name": "no version change, no release and no wait",
-      "fingerprint": "cfcab15549dbc0a6"
+      "start": 284,
+      "end": 292,
+      "name": "no version change, no release",
+      "fingerprint": "50f2fb1350829a0b"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 320,
-      "end": 331,
-      "name": "waits for the tests run of its commit",
-      "fingerprint": "4707a9bffbf2e04b"
+      "start": 546,
+      "end": 555,
+      "name": "publish runs as the workflow runs it, and asks GitHub nothing for a release that breaks nothing",
+      "fingerprint": "690fda702e5e00a7"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 334,
-      "end": 349,
-      "name": "failed tests: nothing tagged or moved",
-      "fingerprint": "40edc4ca6509c72b"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 352,
-      "end": 366,
-      "name": "tests unfinished after 30 minutes: nothing published",
-      "fingerprint": "a73d54b6ab3e531b"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 369,
-      "end": 381,
-      "name": "no tests run by the limit: nothing published",
-      "fingerprint": "ca98560bdbd90850"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 662,
-      "end": 675,
-      "name": "publish asks gh for main's push run of tests.yml on the commit",
-      "fingerprint": "182d75eee93d842b"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 678,
-      "end": 689,
-      "name": "run as the workflow runs it, failed tests exit non-zero",
-      "fingerprint": "982964042a959a2e"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 1496,
-      "end": 1501,
-      "name": "the workflow fires on the version file",
-      "fingerprint": "3ad5823a22bdedf8"
+      "start": 1369,
+      "end": 1373,
+      "name": "test_a_release_is_made_only_after_the_tests_of_a_push_to_main",
+      "fingerprint": "e70bdc45481eecfd"
     }
   ],
   "references": {}

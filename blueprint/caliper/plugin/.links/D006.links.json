@@ -11,8 +11,8 @@
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 384,
-      "end": 388,
+      "start": 316,
+      "end": 320,
       "name": "publish pushes the tag and the branch release together: the branch release moves only when caliper releases",
       "fingerprint": "99e27016eb279083"
     }
@@ -20,10 +20,10 @@
   "proofs": [
     {
       "file": "tests/releases/test_release.py",
-      "start": 168,
-      "end": 191,
+      "start": 146,
+      "end": 167,
       "name": "a release fast-forwards release: the branch release moves only when caliper releases",
-      "fingerprint": "0ca988e04dda0221"
+      "fingerprint": "a01c76b823bdc114"
     }
   ],
   "references": {}

@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "69f45e98fda5d6b7",
+  "wording": "44ebecaa6cb2ed2f",
   "anchors": [
     {
       "file": "src/caliper/files/githooks/commit-msg",
@@ -14,49 +14,35 @@
       "start": 31,
       "end": 41,
       "name": "commit-format runs caliper pr check",
-      "fingerprint": "cc789b5ba0577d48"
+      "fingerprint": "293327bfd87b8a8a"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 35,
-      "end": 42,
+      "start": 36,
+      "end": 43,
       "name": "the seven types",
       "fingerprint": "3a794331edae19d6"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 62,
-      "end": 65,
+      "start": 63,
+      "end": 66,
       "name": "the form, a lowercase scope, a merge's message",
       "fingerprint": "524e2657a28ae21d"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 66,
-      "end": 68,
-      "name": "a commit is judged only once its tree has the hook",
-      "fingerprint": "42646db91e683e8f"
-    },
-    {
-      "file": "src/caliper/releases/commits.py",
-      "start": 215,
-      "end": 238,
+      "start": 213,
+      "end": 236,
       "name": "parse: merge exempt, form, type, scope, !",
       "fingerprint": "c62e9613f13264b4"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 310,
-      "end": 321,
+      "start": 294,
+      "end": 305,
       "name": "a PR title is judged and never exempt as a merge",
       "fingerprint": "bde4ae0bf234ef83"
-    },
-    {
-      "file": "src/caliper/releases/commits.py",
-      "start": 331,
-      "end": 362,
-      "name": "a PR's commits: merges exempt, before the hook skipped, others judged",
-      "fingerprint": "9802110c2f1951b5"
     }
   ],
   "proofs": [
@@ -125,38 +111,24 @@
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 406,
-      "end": 421,
+      "start": 342,
+      "end": 351,
+      "name": "test_a_pr_whose_title_is_conventional_passes_whatever_its_commits_say",
+      "fingerprint": "dcdc816f7c74510f"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 368,
+      "end": 383,
       "name": "test_a_bad_title_is_refused_with_the_code_of_what_is_wrong",
       "fingerprint": "651d95024e5830c5"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 424,
-      "end": 431,
+      "start": 386,
+      "end": 393,
       "name": "test_a_title_that_reads_like_a_merge_is_not_exempt",
       "fingerprint": "c73a5fbe3b74a28e"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 434,
-      "end": 452,
-      "name": "test_a_commit_made_under_the_rule_is_judged",
-      "fingerprint": "f96956d8176d3998"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 455,
-      "end": 461,
-      "name": "test_a_free_text_commit_from_before_the_rule_is_skipped_and_reported",
-      "fingerprint": "b3a6e80655cefe7f"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 464,
-      "end": 478,
-      "name": "test_once_main_brings_the_rule_in_the_next_commits_are_judged",
-      "fingerprint": "8641fa345ad06764"
     }
   ],
   "references": {}

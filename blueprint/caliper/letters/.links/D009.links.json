@@ -4,43 +4,43 @@
   "anchors": [
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 130,
-      "end": 138,
+      "start": 125,
+      "end": 133,
       "name": "read once and shown",
       "fingerprint": "bdc5ec22266ffa85"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 203,
-      "end": 214,
+      "start": 198,
+      "end": 209,
       "name": "start keeps a closed-unmerged branch; hint: claim or close",
       "fingerprint": "27e02f6b0b107589"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 259,
-      "end": 286,
+      "start": 254,
+      "end": 281,
       "name": "start shows them",
       "fingerprint": "c74e7d38998778b4"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 372,
-      "end": 381,
+      "start": 329,
+      "end": 336,
       "name": "ready shows them",
-      "fingerprint": "49faa606d9c6a554"
+      "fingerprint": "d6e41e31bc9443e0"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 439,
-      "end": 445,
+      "start": 383,
+      "end": 389,
       "name": "claim shows them",
       "fingerprint": "3a0a2b24fe9722ca"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 586,
-      "end": 594,
+      "start": 530,
+      "end": 538,
       "name": "finish shows them",
       "fingerprint": "4622f17f861779a0"
     },
@@ -86,7 +86,7 @@
       "start": 52,
       "end": 61,
       "name": "status and claim",
-      "fingerprint": "677763b4c6452d84"
+      "fingerprint": "07a4cc68c977e7dd"
     },
     {
       "file": "tests/issues/test_mail.py",

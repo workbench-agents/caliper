@@ -1,60 +1,60 @@
 {
   "state": "implemented",
-  "wording": "d5002c8cc5682fbe",
+  "wording": "1defa06f58df28f2",
   "anchors": [
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 139,
-      "end": 144,
+      "start": 108,
+      "end": 113,
       "name": "a new phase's item id",
       "fingerprint": "8425aa58dae5fbbf"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 210,
-      "end": 230,
+      "start": 173,
+      "end": 193,
       "name": "numbers kept, dealt in the new order, none alike meanwhile",
       "fingerprint": "f5073e2296469a23"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 233,
-      "end": 257,
-      "name": "each chained to the one before; only what differs",
-      "fingerprint": "99f33ed3a695b5c4"
+      "start": 196,
+      "end": 205,
+      "name": "each keeps its place; only what differs is written",
+      "fingerprint": "aaa8c3840b09a816"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 279,
-      "end": 282,
+      "start": 227,
+      "end": 230,
       "name": "last, or before the named one",
       "fingerprint": "716364d295c6f838"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 285,
-      "end": 328,
+      "start": 233,
+      "end": 276,
       "name": "phase new reads the phase as JSON on stdin",
       "fingerprint": "7d058e79e204d377"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 331,
-      "end": 365,
+      "start": 279,
+      "end": 313,
       "name": "phase new files it and puts it in its place",
       "fingerprint": "977545b65b45268c"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 368,
-      "end": 374,
+      "start": 316,
+      "end": 322,
       "name": "phase move moves one",
       "fingerprint": "a27629906244429c"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 409,
-      "end": 421,
+      "start": 357,
+      "end": 369,
       "name": "the board is synced",
       "fingerprint": "a5cccafab4053001"
     },
@@ -69,64 +69,64 @@
   "proofs": [
     {
       "file": "tests/issues/test_phase.py",
-      "start": 127,
-      "end": 142,
+      "start": 116,
+      "end": 129,
       "name": "phase new from JSON, with the form's headings",
-      "fingerprint": "64b150664cf8cb7a"
+      "fingerprint": "51b7fbced074d41b"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 145,
-      "end": 152,
-      "name": "a new phase goes last, chained",
-      "fingerprint": "91ee796332ca9f55"
+      "start": 132,
+      "end": 138,
+      "name": "a new phase goes last",
+      "fingerprint": "540247572c517ee7"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 155,
-      "end": 179,
-      "name": "before another: renumbered, none alike, chain relinked",
-      "fingerprint": "4b6111289b6b8cf2"
+      "start": 141,
+      "end": 164,
+      "name": "before another: renumbered, none alike",
+      "fingerprint": "ed080828df88097a"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 341,
-      "end": 349,
+      "start": 297,
+      "end": 303,
       "name": "a phase moves before another",
-      "fingerprint": "e2fdd43daff30378"
+      "fingerprint": "2663c4fcff474cfa"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 352,
-      "end": 357,
+      "start": 306,
+      "end": 311,
       "name": "a phase moves last",
-      "fingerprint": "22ceecc94eba373e"
+      "fingerprint": "2d5fb8057b2f195a"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 360,
-      "end": 366,
+      "start": 314,
+      "end": 320,
       "name": "a move to where it is changes nothing",
-      "fingerprint": "a456cdf2cee76a9e"
+      "fingerprint": "7da1aa0c48f9d873"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 379,
-      "end": 408,
+      "start": 333,
+      "end": 361,
       "name": "a run cut short never leaves two alike",
-      "fingerprint": "9a12ed0e131e431f"
+      "fingerprint": "816bad48dafe7a22"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 568,
-      "end": 578,
+      "start": 519,
+      "end": 529,
       "name": "the board is synced by project sync",
       "fingerprint": "9e1e0e004aa64bdd"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 581,
-      "end": 592,
+      "start": 532,
+      "end": 543,
       "name": "the sync is told of the new phase's item",
       "fingerprint": "20b73f6f124982c3"
     },

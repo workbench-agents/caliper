@@ -1,32 +1,32 @@
 {
   "state": "implemented",
-  "wording": "4fc7fac800e96fd9",
+  "wording": "34cf7a7e67ab3f02",
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 59,
-      "end": 59,
+      "start": 58,
+      "end": 58,
       "name": "init: squash only, and the squash takes the PR's title",
       "fingerprint": "5ce654b6bf1c74be"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 69,
-      "end": 69,
+      "start": 68,
+      "end": 68,
       "name": "init: protect-main lets main change only by a squash-merged PR",
       "fingerprint": "574f669ef1baba0f"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 77,
-      "end": 77,
+      "start": 76,
+      "end": 76,
       "name": "protect-main: squash the only merge method",
       "fingerprint": "7b99bd6a1b9441e2"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 230,
-      "end": 233,
+      "start": 220,
+      "end": 223,
       "name": "the release reads the subject of each commit on main's first-parent line",
       "fingerprint": "563ab5d3e68e9971"
     }
@@ -34,8 +34,8 @@
   "proofs": [
     {
       "file": "tests/releases/test_release.py",
-      "start": 142,
-      "end": 165,
+      "start": 120,
+      "end": 143,
       "name": "test_a_first_release_tags_the_commit_creates_release_and_lists_every_title",
       "fingerprint": "0fbb116b2a08e7e6"
     }

@@ -18,26 +18,26 @@
     },
     {
       "file": "src/caliper/files/githooks/pytest",
-      "start": 14,
-      "end": 14,
+      "start": 7,
+      "end": 7,
       "name": "the coverage report goes in it",
       "fingerprint": "02fc1138b78dad3d"
     }
   ],
   "proofs": [
     {
-      "file": "tests/gate/test_gate.py",
-      "start": 177,
-      "end": 184,
+      "file": "tests/gate/test_uncovered.py",
+      "start": 166,
+      "end": 171,
       "name": "its config home is removed, the user's kept",
-      "fingerprint": "ce4fa420f91f8e1d"
+      "fingerprint": "8f1413fe18554a62"
     },
     {
-      "file": "tests/gate/test_gate.py",
-      "start": 187,
-      "end": 201,
+      "file": "tests/gate/test_uncovered.py",
+      "start": 174,
+      "end": 187,
       "name": "the user's config survives any line of isolate.sh gone",
-      "fingerprint": "0b16069f89fc9c77"
+      "fingerprint": "fef065a3d8498760"
     }
   ],
   "references": {}

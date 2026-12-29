@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "323f9f4ca2e3b3f1",
+  "wording": "a9c68d73c9770554",
   "anchors": [
     {
       "file": "src/caliper/files/githooks/commit-msg",
@@ -50,57 +50,22 @@
       "end": 6,
       "name": "pytest sources isolate.sh",
       "fingerprint": "1b0666f20afc2359"
-    },
-    {
-      "file": "src/caliper/files/githooks/pytest",
-      "start": 9,
-      "end": 13,
-      "name": "pytest clears [caliper.gate] unset",
-      "fingerprint": "67cbe389b260923f"
-    },
-    {
-      "file": "src/caliper/gate/gate.py",
-      "start": 29,
-      "end": 47,
-      "name": "caliper gate unset reads [caliper.gate] unset",
-      "fingerprint": "62d6a09727897fea"
     }
   ],
   "proofs": [
     {
-      "file": "tests/gate/test_gate.py",
-      "start": 26,
-      "end": 29,
-      "name": "unset names the table's variables",
-      "fingerprint": "6a2619d9ca129ce1"
+      "file": "tests/gate/test_uncovered.py",
+      "start": 132,
+      "end": 136,
+      "name": "test_the_hook_clears_pytests_variables_and_keeps_the_rest",
+      "fingerprint": "a611adb9cb700393"
     },
     {
-      "file": "tests/gate/test_gate.py",
-      "start": 43,
-      "end": 60,
-      "name": "a bad unset table is refused",
-      "fingerprint": "0e8740a835332f9a"
-    },
-    {
-      "file": "tests/gate/test_gate.py",
-      "start": 138,
-      "end": 144,
-      "name": "PYTEST_ variables and the unset ones cleared, others kept",
-      "fingerprint": "5344df7c1194a3e9"
-    },
-    {
-      "file": "tests/gate/test_gate.py",
-      "start": 162,
-      "end": 169,
-      "name": "a bad unset table stops before the tests",
-      "fingerprint": "a284a0bc381c7741"
-    },
-    {
-      "file": "tests/gate/test_gate.py",
-      "start": 177,
-      "end": 184,
-      "name": "config home is not the user's",
-      "fingerprint": "ce4fa420f91f8e1d"
+      "file": "tests/gate/test_uncovered.py",
+      "start": 166,
+      "end": 171,
+      "name": "test_the_hook_removes_its_config_home_and_keeps_the_users",
+      "fingerprint": "8f1413fe18554a62"
     }
   ],
   "references": {}

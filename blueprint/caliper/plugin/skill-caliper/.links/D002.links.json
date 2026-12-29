@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "a7b11655b84e71a5",
+  "wording": "67c4c2301c4fac54",
   "anchors": [
     {
       "file": "plugin/skills/caliper/SKILL.md",
@@ -21,14 +21,14 @@
       "start": 10,
       "end": 10,
       "name": "details in the reply and hint; no arguments lists the commands",
-      "fingerprint": "138a14d3df03f26c"
+      "fingerprint": "b995652a7599f4a1"
     },
     {
       "file": "plugin/skills/caliper/SKILL.md",
       "start": 14,
       "end": 23,
       "name": "the commands and when to run them",
-      "fingerprint": "72cc172a7add93f6"
+      "fingerprint": "e9e7041f261988c6"
     },
     {
       "file": "plugin/skills/caliper/SKILL.md",

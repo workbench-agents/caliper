@@ -7,14 +7,14 @@
       "start": 33,
       "end": 37,
       "name": "the router, beside the pieces, imports them all",
-      "fingerprint": "8dc7acce1c51fbab"
+      "fingerprint": "d0c38afba9e1c351"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 99,
-      "end": 112,
+      "start": 93,
+      "end": 106,
       "name": "the router sends caliper <noun> <verb> to its piece",
-      "fingerprint": "df3e85de0c5bd5ee"
+      "fingerprint": "f275ad005522d1e3"
     },
     {
       "file": "src/caliper/core/github.py",
@@ -32,22 +32,22 @@
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 115,
-      "end": 168,
+      "start": 125,
+      "end": 169,
       "name": "core finds and reads [caliper] in .workbench.toml",
-      "fingerprint": "820f87bd26abf3e0"
+      "fingerprint": "0fb5ff490ad55c46"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 202,
-      "end": 220,
+      "start": 203,
+      "end": 221,
       "name": "core writes the files a repo holds (repo setup)",
       "fingerprint": "ab110c19514803eb"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 248,
-      "end": 270,
+      "start": 249,
+      "end": 271,
       "name": "core checks the files a repo holds (repo check)",
       "fingerprint": "728efb3883b1785b"
     }
@@ -56,9 +56,9 @@
     {
       "file": "tests/test_cli.py",
       "start": 51,
-      "end": 93,
+      "end": 92,
       "name": "test_a_command_goes_to_its_piece",
-      "fingerprint": "cbbbac0e81393470"
+      "fingerprint": "d4cd70d0a3a69313"
     }
   ],
   "references": {}

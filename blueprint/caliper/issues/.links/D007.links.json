@@ -4,50 +4,50 @@
   "anchors": [
     {
       "file": "src/caliper/issues/claims.py",
-      "start": 35,
-      "end": 50,
+      "start": 30,
+      "end": 45,
       "name": "the claim comment: start time and session id",
-      "fingerprint": "f10b941473eb4503"
+      "fingerprint": "dcb51c3cd178480f"
     },
     {
       "file": "src/caliper/issues/claims.py",
-      "start": 53,
-      "end": 58,
+      "start": 48,
+      "end": 53,
       "name": "the time, and CLAUDE_CODE_SESSION_ID",
       "fingerprint": "0678753de2741114"
     },
     {
       "file": "src/caliper/issues/claims.py",
-      "start": 187,
-      "end": 210,
+      "start": 59,
+      "end": 67,
       "name": "names the holder and how to take it over",
-      "fingerprint": "a57aa1cb5ddb4900"
+      "fingerprint": "34a42eb916359167"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 151,
-      "end": 155,
+      "start": 146,
+      "end": 150,
       "name": "refuses an issue another session holds",
-      "fingerprint": "5a334bd340e9ebc1"
+      "fingerprint": "70a566f7c843c8b8"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 158,
-      "end": 165,
+      "start": 153,
+      "end": 160,
       "name": "refuses outside a session: no_session",
-      "fingerprint": "42a76855a614b843"
+      "fingerprint": "9b953a9669b7ea16"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 235,
-      "end": 246,
+      "start": 230,
+      "end": 241,
       "name": "start posts one claim comment",
       "fingerprint": "7a77e53773f0808a"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 259,
-      "end": 272,
+      "start": 254,
+      "end": 267,
       "name": "the checks of start",
       "fingerprint": "9b06062b40dad633"
     }
@@ -55,31 +55,24 @@
   "proofs": [
     {
       "file": "tests/issues/test_claims.py",
-      "start": 28,
-      "end": 34,
+      "start": 19,
+      "end": 25,
       "name": "the comment names the session and the time",
       "fingerprint": "dbb8e725833bbebd"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 118,
-      "end": 126,
+      "start": 116,
+      "end": 124,
       "name": "no_session",
       "fingerprint": "166cf58ed51ce42d"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 129,
-      "end": 141,
+      "start": 127,
+      "end": 138,
       "name": "refuses a held issue, naming the holder",
-      "fingerprint": "e67e08fe9ed62252"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 262,
-      "end": 282,
-      "name": "how to take over, by the holder's state",
-      "fingerprint": "0f299d488ece5d06"
+      "fingerprint": "a19be48e40207035"
     }
   ],
   "references": {}

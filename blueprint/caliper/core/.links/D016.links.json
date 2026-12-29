@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 123,
-      "end": 139,
+      "start": 117,
+      "end": 133,
       "name": "the file sits at the repo's root",
       "fingerprint": "5f30acd5b1484686"
     },
@@ -20,8 +20,8 @@
       "file": "src/caliper/core/settings.py",
       "start": 32,
       "end": 32,
-      "name": "a table per piece that needs settings: repo, release, gate",
-      "fingerprint": "0073a1f6bb60ea95"
+      "name": "a table per piece that needs settings: repo, release",
+      "fingerprint": "65dee5bf6aa265f9"
     },
     {
       "file": "src/caliper/core/settings.py",
@@ -40,14 +40,14 @@
     {
       "file": "src/caliper/core/settings.py",
       "start": 139,
-      "end": 159,
+      "end": 158,
       "name": "reads only [caliper]: version, the known tables, [caliper.repo] required",
-      "fingerprint": "72fcbe01e2a8b5d0"
+      "fingerprint": "8c8c5acf5cbd0617"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 102,
-      "end": 130,
+      "start": 109,
+      "end": 137,
       "name": "writes only its own pin, keeps the other tools' sections",
       "fingerprint": "7f3bc87ee20f8afb"
     }
@@ -83,22 +83,22 @@
     },
     {
       "file": "tests/core/test_settings.py",
-      "start": 149,
-      "end": 156,
+      "start": 145,
+      "end": 152,
       "name": "other tools' sections are ignored",
       "fingerprint": "b7b10813d807b253"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 104,
-      "end": 133,
+      "start": 103,
+      "end": 132,
       "name": "only the pin changes in a file other tools share",
       "fingerprint": "93b6d272d59d9998"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 144,
-      "end": 153,
+      "start": 143,
+      "end": 152,
       "name": "a repo nested below the file is refused",
       "fingerprint": "3dbf398d3df379b7"
     }

@@ -3,23 +3,23 @@
   "wording": "7c87513d1e2eb5d2",
   "anchors": [
     {
-      "file": "src/caliper/files/workflows/release.yml",
-      "start": 76,
-      "end": 82,
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 136,
+      "end": 142,
       "name": "the notes go on the GitHub release",
       "fingerprint": "edaa30877bc31bcd"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 218,
-      "end": 233,
+      "start": 208,
+      "end": 223,
       "name": "the notes are built from the titles on main since the previous tag",
       "fingerprint": "ec1ecf47b9ef2477"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 379,
-      "end": 381,
+      "start": 311,
+      "end": 313,
       "name": "publish builds the notes from the titles since the previous release",
       "fingerprint": "55fac032e54ed92b"
     }
@@ -27,22 +27,22 @@
   "proofs": [
     {
       "file": "tests/releases/test_release.py",
-      "start": 142,
-      "end": 165,
+      "start": 120,
+      "end": 143,
       "name": "a first release's notes list every title",
       "fingerprint": "0fbb116b2a08e7e6"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 168,
-      "end": 191,
+      "start": 146,
+      "end": 167,
       "name": "the next release's notes list the titles since the previous tag",
-      "fingerprint": "0ca988e04dda0221"
+      "fingerprint": "a01c76b823bdc114"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 286,
-      "end": 301,
+      "start": 262,
+      "end": 277,
       "name": "the notes group the titles by type",
       "fingerprint": "55128486c839521d"
     }

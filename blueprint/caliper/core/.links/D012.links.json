@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "src/caliper/core/setup.py",
-      "start": 254,
-      "end": 276,
+      "start": 249,
+      "end": 271,
       "name": "compare: drift on missing, differing or stale marked files",
       "fingerprint": "728efb3883b1785b"
     },
@@ -20,22 +20,22 @@
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 261,
-      "end": 264,
+      "start": 230,
+      "end": 233,
       "name": "test_check_passes_right_after_setup",
       "fingerprint": "b3858522aa7111a3"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 267,
-      "end": 278,
+      "start": 236,
+      "end": 247,
       "name": "test_check_names_a_missing_and_an_edited_marked_file",
-      "fingerprint": "a661615813fa9e39"
+      "fingerprint": "5d16b04b21456b4a"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 338,
-      "end": 355,
+      "start": 335,
+      "end": 352,
       "name": "test_setup_removes_a_marked_file_this_version_no_longer_ships (check reports stale)",
       "fingerprint": "7497a433765883fe"
     }

@@ -17,37 +17,37 @@
       "fingerprint": "fe094b5e8b42c354"
     },
     {
-      "file": "src/caliper/files/workflows/release.yml",
-      "start": 78,
-      "end": 82,
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 138,
+      "end": 142,
       "name": "the GitHub release takes those flags, failing closed without them",
       "fingerprint": "fc4e7644acb9f50b"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 406,
-      "end": 429,
+      "start": 349,
+      "end": 372,
       "name": "the version changes only in a release PR",
       "fingerprint": "c931733993f26091"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 366,
-      "end": 370,
+      "start": 301,
+      "end": 304,
       "name": "release moves only when the version changes",
-      "fingerprint": "5ab8bdf451d7f3a8"
+      "fingerprint": "a4969814312ec4e9"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 385,
-      "end": 388,
+      "start": 317,
+      "end": 320,
       "name": "publish moves the branch release with the tag",
       "fingerprint": "0e48737968044824"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 404,
-      "end": 409,
+      "start": 335,
+      "end": 340,
       "name": "before 1.0.0: --prerelease --latest=false",
       "fingerprint": "c28e64cc85becb87"
     }
@@ -76,31 +76,31 @@
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 555,
-      "end": 562,
+      "start": 458,
+      "end": 465,
       "name": "a release PR may change the version",
       "fingerprint": "bf829175237ebcbe"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 564,
-      "end": 581,
+      "start": 467,
+      "end": 484,
       "name": "a version change outside a release PR fails",
       "fingerprint": "d56474ff18998a1d"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 267,
-      "end": 283,
+      "start": 243,
+      "end": 259,
       "name": "before 1.0.0 a pre-release, never Latest; from 1.0.0 neither flag",
       "fingerprint": "b74d040c25dc4728"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 308,
-      "end": 317,
+      "start": 284,
+      "end": 292,
       "name": "no version change: release is not moved",
-      "fingerprint": "cfcab15549dbc0a6"
+      "fingerprint": "50f2fb1350829a0b"
     }
   ],
   "references": {}

@@ -4,22 +4,22 @@
   "anchors": [
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 63,
-      "end": 66,
-      "name": "the plugin's hook loads the pinned version's contracts from the cache",
-      "fingerprint": "b59799d4c6621cdd"
+      "start": 41,
+      "end": 45,
+      "name": "the plugin's hook loads what the pinned version prints",
+      "fingerprint": "74f9609df5509034"
     },
     {
       "file": "src/caliper/core/contract.py",
-      "start": 18,
-      "end": 26,
+      "start": 19,
+      "end": 27,
       "name": "the contracts and the index are read from caliper's package",
       "fingerprint": "71460c3785fa8ba6"
     },
     {
       "file": "src/caliper/core/contract.py",
-      "start": 82,
-      "end": 88,
+      "start": 50,
+      "end": 56,
       "name": "caliper contract show prints one contract",
       "fingerprint": "19d44d4ad6cce0a8"
     },
@@ -32,8 +32,8 @@
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 102,
-      "end": 130,
+      "start": 109,
+      "end": 137,
       "name": "the repo names its version in .workbench.toml: [caliper] version",
       "fingerprint": "7f3bc87ee20f8afb"
     }
@@ -41,38 +41,38 @@
   "proofs": [
     {
       "file": "tests/core/test_contract.py",
-      "start": 17,
-      "end": 29,
-      "name": "the index and contracts written are those of the package",
-      "fingerprint": "d9b979af2891f893"
+      "start": 20,
+      "end": 28,
+      "name": "the contracts printed are those of the package",
+      "fingerprint": "22e41b3e8cdaf7af"
     },
     {
       "file": "tests/core/test_contract.py",
-      "start": 90,
-      "end": 94,
+      "start": 48,
+      "end": 52,
       "name": "contract show replies with a contract's text",
-      "fingerprint": "f4006fa1a24fdcb7"
+      "fingerprint": "b6772b71f6ccd44b"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 77,
-      "end": 84,
+      "start": 76,
+      "end": 83,
       "name": "setup pins its version in .workbench.toml",
       "fingerprint": "2e98a74e20b9fe34"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 358,
-      "end": 361,
+      "start": 355,
+      "end": 358,
       "name": "setup writes no contracts folder at the root",
       "fingerprint": "964c27fecfbc4fc5"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 151,
-      "end": 158,
-      "name": "the pinned contracts load from the cache, with no copy in the repo",
-      "fingerprint": "f0e32280cb9e1662"
+      "start": 78,
+      "end": 89,
+      "name": "the pinned version prints them, with no copy in the repo",
+      "fingerprint": "7bedb362f002c54d"
     }
   ],
   "references": {}

@@ -1,92 +1,50 @@
 {
   "state": "implemented",
-  "wording": "38e71cc726135f66",
+  "wording": "4b42ce04e56700b1",
   "anchors": [
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 20,
-      "end": 20,
-      "name": "FETCH_SECONDS: stopped after 45 of the hook's 60 seconds",
-      "fingerprint": "89b60dd53ada103c"
+      "start": 11,
+      "end": 11,
+      "name": "stopped after 45 of the hook's 60 seconds",
+      "fingerprint": "d91e01b95e6a9d38"
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 48,
-      "end": 53,
-      "name": "complete: every named file there and not empty: when a file is missing or empty, the pinned caliper's contract write fills it",
-      "fingerprint": "04d9801987e693f5"
-    },
-    {
-      "file": "plugin/hooks/contracts.sh",
-      "start": 65,
-      "end": 66,
-      "name": "the version's folder in the cache: a version's contracts are in ~/.cache/caliper/contracts/caliper--v<version>/, or under XDG_CACHE_HOME when absolute",
-      "fingerprint": "bd68b00b145f6f4b"
-    },
-    {
-      "file": "plugin/hooks/contracts.sh",
-      "start": 68,
-      "end": 73,
-      "name": "an incomplete cache is written by the launcher's contract write: when a file is missing or empty, the pinned caliper's contract write fills it",
-      "fingerprint": "e5c2ea44a0be1943"
-    },
-    {
-      "file": "plugin/hooks/contracts.sh",
-      "start": 72,
-      "end": 72,
-      "name": "the write, bounded by FETCH_SECONDS: stopped after 45 of the hook's 60 seconds",
-      "fingerprint": "95406de82a377679"
-    },
-    {
-      "file": "plugin/lib/pin.sh",
-      "start": 30,
-      "end": 35,
-      "name": "cache_dir: XDG_CACHE_HOME when absolute, else ~/.cache: a version's contracts are in ~/.cache/caliper/contracts/caliper--v<version>/, or under XDG_CACHE_HOME when absolute",
-      "fingerprint": "f696540b2f95c06d"
+      "start": 41,
+      "end": 45,
+      "name": "the pinned caliper's contract part, through the launcher, into the context",
+      "fingerprint": "74f9609df5509034"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 151,
-      "end": 158,
-      "name": "the contracts load from the cache: a version's contracts are in ~/.cache/caliper/contracts/caliper--v<version>/, or under XDG_CACHE_HOME when absolute",
-      "fingerprint": "f0e32280cb9e1662"
+      "start": 78,
+      "end": 89,
+      "name": "each start runs caliper, and keeps nothing",
+      "fingerprint": "7bedb362f002c54d"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 161,
-      "end": 165,
-      "name": "with no absolute XDG_CACHE_HOME the cache is under home: a version's contracts are in ~/.cache/caliper/contracts/caliper--v<version>/, or under XDG_CACHE_HOME when absolute",
-      "fingerprint": "90d2c10373ed0371"
+      "start": 92,
+      "end": 98,
+      "name": "every hook has 60 seconds",
+      "fingerprint": "840153f38ab0712c"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 263,
-      "end": 285,
-      "name": "a launcher that never answers is given up on in time: stopped after 45 of the hook's 60 seconds",
-      "fingerprint": "d7226b4f102a8298"
+      "start": 127,
+      "end": 143,
+      "name": "test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up",
+      "fingerprint": "d2c862ce4e51a2ec"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 288,
-      "end": 294,
-      "name": "a cache with a missing file is written again: when a file is missing or empty, the pinned caliper's contract write fills it",
-      "fingerprint": "9f89a0337cc61f4d"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 297,
-      "end": 305,
-      "name": "a cache with an empty file is written again: when a file is missing or empty, the pinned caliper's contract write fills it",
-      "fingerprint": "e645dcea535bd269"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 367,
-      "end": 370,
-      "name": "every slot has 60 seconds: stopped after 45 of the hook's 60 seconds",
-      "fingerprint": "4a593fbbed2e9126"
+      "start": 146,
+      "end": 147,
+      "name": "test_the_hook_runs_the_plugin_s_own_launcher",
+      "fingerprint": "eb46b94b5d5d4feb"
     }
   ],
   "references": {}

@@ -1,78 +1,64 @@
 {
   "state": "implemented",
-  "wording": "9af3b0bf5a1cc547",
+  "wording": "76e3ef1bfdf3418a",
   "anchors": [
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 19,
-      "end": 19,
-      "name": "a part's budget: in five slots of under 9,500 characters, cut at a rule's boundary",
-      "fingerprint": "1266d86360ed55c3"
-    },
-    {
-      "file": "plugin/hooks/contracts.sh",
-      "start": 63,
-      "end": 66,
-      "name": "the pinned version's folder and index: the pinned version's index and the files it imports are loaded",
-      "fingerprint": "b59799d4c6621cdd"
-    },
-    {
-      "file": "plugin/hooks/contracts.sh",
-      "start": 106,
-      "end": 120,
-      "name": "each @ line replaced by its file: the pinned version's index and the files it imports are loaded",
-      "fingerprint": "b87de70675b9b533"
-    },
-    {
-      "file": "plugin/hooks/contracts.sh",
-      "start": 122,
-      "end": 149,
-      "name": "the text cut into parts at rules, one per slot: in five slots of under 9,500 characters, cut at a rule's boundary",
-      "fingerprint": "f6bee7206e953440"
+      "start": 41,
+      "end": 45,
+      "name": "the pinned version's text goes into the context",
+      "fingerprint": "74f9609df5509034"
     },
     {
       "file": "plugin/hooks/hooks.json",
       "start": 16,
-      "end": 70,
-      "name": "the five contracts slots on SessionStart: a SessionStart hook on startup, resume, clear, compact and fork loads the contracts",
-      "fingerprint": "c6f8623d441eba00"
+      "end": 65,
+      "name": "a SessionStart hook for each part",
+      "fingerprint": "77ce0053299f3c79"
     },
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 72,
-      "end": 127,
-      "name": "the five contracts slots on SubagentStart: a SubagentStart hook loads them too",
-      "fingerprint": "8ed5aac8b16d1e70"
+      "start": 67,
+      "end": 117,
+      "name": "a SubagentStart hook for each part",
+      "fingerprint": "ba3a2eb1947a5cb9"
+    },
+    {
+      "file": "src/caliper/core/contract.py",
+      "start": 14,
+      "end": 16,
+      "name": "up to five parts, and how large",
+      "fingerprint": "45c205aeda18059c"
+    },
+    {
+      "file": "src/caliper/core/contract.py",
+      "start": 30,
+      "end": 40,
+      "name": "the index and the files it imports, cut where a rule starts",
+      "fingerprint": "380ca8469395af0e"
     }
   ],
   "proofs": [
     {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 72,
-      "end": 82,
-      "name": "the contracts load whole, for a subagent: a SubagentStart hook loads them too; the contracts load whole: the pinned version's index and the files it imports are loaded",
-      "fingerprint": "9fb48f50d8e359ff"
+      "file": "tests/core/test_contract.py",
+      "start": 31,
+      "end": 40,
+      "name": "under 9,500 characters, cut where a rule starts",
+      "fingerprint": "0f42b5e8ae681935"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 85,
-      "end": 90,
-      "name": "large contracts are cut at rules under the cap: in five slots of under 9,500 characters, cut at a rule's boundary",
-      "fingerprint": "035a0353af393294"
+      "start": 78,
+      "end": 89,
+      "name": "test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo",
+      "fingerprint": "7bedb362f002c54d"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 117,
-      "end": 122,
-      "name": "every slot runs for sessions and subagents: a SessionStart hook on startup, resume, clear, compact and fork loads the contracts; every slot runs for sessions and subagents: a SubagentStart hook loads them too",
-      "fingerprint": "7be92bb579ab0491"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 358,
-      "end": 364,
-      "name": "the shipped contracts fit the slots: in five slots of under 9,500 characters, cut at a rule's boundary",
-      "fingerprint": "79abc9f8c26f74ed"
+      "start": 92,
+      "end": 98,
+      "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents",
+      "fingerprint": "840153f38ab0712c"
     }
   ],
   "references": {}

@@ -3,60 +3,60 @@
   "wording": "d4f424221f9d1dfc",
   "anchors": [
     {
-      "file": "src/caliper/issues/github.py",
-      "start": 190,
-      "end": 196,
-      "name": "label made with --force; label and draft writes safe to repeat",
-      "fingerprint": "0b1cb2d763f27061"
-    },
-    {
       "file": "src/caliper/issues/issue.py",
-      "start": 99,
-      "end": 107,
+      "start": 94,
+      "end": 102,
       "name": "every check runs before the first write",
       "fingerprint": "e36af5c74670a547"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 350,
-      "end": 368,
-      "name": "the writes: label, ready or draft, status",
-      "fingerprint": "745c098891eb1318"
+      "start": 315,
+      "end": 324,
+      "name": "the writes: ready or draft, then the status",
+      "fingerprint": "28bb25cb55cdf5e9"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 372,
-      "end": 390,
-      "name": "ready and draft: checks, then writes",
-      "fingerprint": "06ccd4971ce0119f"
+      "start": 329,
+      "end": 336,
+      "name": "ready: checks, then writes",
+      "fingerprint": "d6e41e31bc9443e0"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 338,
+      "end": 344,
+      "name": "draft: checks, then writes",
+      "fingerprint": "7e7fded14c5450b7"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_issue.py",
-      "start": 794,
-      "end": 799,
+      "start": 752,
+      "end": 757,
       "name": "ready twice leaves the PR as the first did",
-      "fingerprint": "a0bc281b211c55f4"
+      "fingerprint": "e52f87fd2d3b6812"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 802,
-      "end": 811,
+      "start": 760,
+      "end": 769,
       "name": "a second draft is harmless",
-      "fingerprint": "3a3f2de5499266b9"
+      "fingerprint": "d3b84e6629307de0"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 850,
-      "end": 868,
-      "name": "a refused ready writes nothing",
-      "fingerprint": "b59d7ebe18b8c61a"
+      "start": 782,
+      "end": 791,
+      "name": "a refused ready or draft writes nothing",
+      "fingerprint": "eaf585d5e070013c"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 923,
-      "end": 937,
+      "start": 829,
+      "end": 843,
       "name": "a rerun finishes a ready that failed halfway",
       "fingerprint": "b4e64ab539456140"
     }

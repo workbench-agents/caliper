@@ -39,17 +39,17 @@
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 156,
-      "end": 163,
+      "start": 153,
+      "end": 160,
       "name": "a claim refuses outside a Claude Code session: by an agent in Claude Code",
-      "fingerprint": "472b009998716dba"
+      "fingerprint": "9b953a9669b7ea16"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_issue.py",
-      "start": 118,
-      "end": 126,
+      "start": 116,
+      "end": 124,
       "name": "start and claim need a session: by an agent in Claude Code",
       "fingerprint": "166cf58ed51ce42d"
     },

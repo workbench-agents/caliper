@@ -7,7 +7,7 @@
       "start": 39,
       "end": 66,
       "name": "every noun and verb",
-      "fingerprint": "ded92d1a1ce58882"
+      "fingerprint": "ef7ee85d603945e0"
     },
     {
       "file": "src/caliper/cli.py",
@@ -18,8 +18,8 @@
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 162,
-      "end": 174,
+      "start": 156,
+      "end": 168,
       "name": "no arguments: the list and the version; only a listed verb runs; an unknown command: refused with the list",
       "fingerprint": "ee42e91f41799fb4"
     }
@@ -34,8 +34,8 @@
     },
     {
       "file": "tests/test_cli.py",
-      "start": 96,
-      "end": 118,
+      "start": 95,
+      "end": 117,
       "name": "test_other_arguments_are_refused_with_the_list",
       "fingerprint": "074f7666de6f2281"
     }

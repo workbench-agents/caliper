@@ -46,38 +46,38 @@
     },
     {
       "file": "src/caliper/files/workflows/pr-labels.yml",
-      "start": 1,
+      "start": 2,
       "end": 6,
       "name": "the check pr-labels",
-      "fingerprint": "f17807990cfe9dee"
+      "fingerprint": "48ae34fae75d46eb"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 228,
-      "end": 232,
+      "start": 223,
+      "end": 227,
       "name": "worked on its own branch and worktree",
       "fingerprint": "4e95e52452071edd"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 371,
-      "end": 381,
-      "name": "lands through a reviewed PR: ready labels it reviewed",
-      "fingerprint": "1e1f09938105b750"
+      "start": 329,
+      "end": 336,
+      "name": "lands through a reviewed PR: ready says it was reviewed",
+      "fingerprint": "d6e41e31bc9443e0"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_issue.py",
-      "start": 47,
-      "end": 60,
+      "start": 45,
+      "end": 58,
       "name": "start makes the issue's branch and worktree",
       "fingerprint": "c998740648d9d5a1"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1120,
-      "end": 1138,
+      "start": 1021,
+      "end": 1039,
       "name": "issue-link passes only a PR linked to its issue",
       "fingerprint": "8a12572ba9cceca4"
     }

@@ -1,39 +1,32 @@
 {
   "state": "implemented",
-  "wording": "a812c4e6448fa60e",
+  "wording": "c61b2102a0fad02e",
   "anchors": [
     {
       "file": "src/caliper/issues/github.py",
-      "start": 190,
-      "end": 196,
-      "name": "set_reviewed and set_draft",
-      "fingerprint": "0b1cb2d763f27061"
+      "start": 180,
+      "end": 181,
+      "name": "set_draft: gh pr ready, or --undo",
+      "fingerprint": "e5f3d5c267e9ba66"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 322,
-      "end": 347,
-      "name": "labels_run_is_finished: refuses until that push's run has finished",
-      "fingerprint": "0cd09089f75232f4"
+      "start": 329,
+      "end": 336,
+      "name": "READY: mark ready, In Review",
+      "fingerprint": "d6e41e31bc9443e0"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 372,
-      "end": 381,
-      "name": "READY: label, mark ready, In Review, after the labels run",
-      "fingerprint": "49faa606d9c6a554"
+      "start": 338,
+      "end": 344,
+      "name": "DRAFT: draft, In Progress",
+      "fingerprint": "7e7fded14c5450b7"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 383,
-      "end": 390,
-      "name": "DRAFT: draft, remove label, In Progress",
-      "fingerprint": "6c01cdd42c5b0c86"
-    },
-    {
-      "file": "src/caliper/issues/issue.py",
-      "start": 665,
-      "end": 670,
+      "start": 609,
+      "end": 614,
       "name": "caliper issue ready <n> | draft <n>",
       "fingerprint": "6216741dae7dd063"
     }
@@ -42,37 +35,23 @@
     {
       "file": "tests/issues/test_github.py",
       "start": 22,
-      "end": 47,
-      "name": "test_github_marks_a_pr_reviewed_and_ready",
-      "fingerprint": "2d6271516aabfad1"
+      "end": 33,
+      "name": "test_github_marks_a_pr_ready_and_draft",
+      "fingerprint": "5037bab083977f3a"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 784,
-      "end": 791,
-      "name": "test_ready_labels_the_pr_marks_it_ready_and_moves_the_issue_to_in_review",
-      "fingerprint": "4d2ebfec00717397"
+      "start": 742,
+      "end": 749,
+      "name": "test_ready_marks_the_pr_ready_and_moves_the_issue_to_in_review",
+      "fingerprint": "f60b2c2100aeff31"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 802,
-      "end": 812,
+      "start": 760,
+      "end": 769,
       "name": "test_draft_undoes_ready",
-      "fingerprint": "4756f5f937df6ee8"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 850,
-      "end": 868,
-      "name": "test_ready_refuses_while_the_labels_run_on_the_head_is_unfinished",
-      "fingerprint": "b59d7ebe18b8c61a"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 871,
-      "end": 882,
-      "name": "test_ready_refuses_until_a_push_has_reached_the_pr",
-      "fingerprint": "d6653dd188eb06cb"
+      "fingerprint": "d3b84e6629307de0"
     }
   ],
   "references": {}

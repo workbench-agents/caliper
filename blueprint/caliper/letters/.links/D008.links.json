@@ -4,36 +4,36 @@
   "anchors": [
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 141,
-      "end": 142,
+      "start": 136,
+      "end": 137,
       "name": "refuse on the issue's own letters",
       "fingerprint": "b4f86671498a45e7"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 372,
-      "end": 381,
+      "start": 329,
+      "end": 336,
       "name": "ready checks the letters",
-      "fingerprint": "49faa606d9c6a554"
+      "fingerprint": "d6e41e31bc9443e0"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 553,
-      "end": 555,
+      "start": 497,
+      "end": 499,
       "name": "a parent with an open letter is left open",
       "fingerprint": "1544f24e01bc736d"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 574,
-      "end": 575,
+      "start": 518,
+      "end": 519,
       "name": "finish names that parent",
       "fingerprint": "a33175fbd170c120"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 586,
-      "end": 594,
+      "start": 530,
+      "end": 538,
       "name": "finish checks the letters",
       "fingerprint": "4622f17f861779a0"
     },
