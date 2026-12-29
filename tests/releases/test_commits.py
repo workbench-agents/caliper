@@ -673,7 +673,8 @@ def test_the_example_files_release_table_is_valid():
 
 
 def test_the_repos_own_release_table_names_its_version_file():
-    found = commits.load_release(REPO)
+    # The table alone: the caliper the repo pins reads the whole file, on every commit.
+    found = commits.parse_release(tomllib.loads((REPO / ".workbench.toml").read_text())["caliper"]["release"])
 
     assert (REPO / found.version.file).is_file()
     assert found.paths == ("src", "plugin")

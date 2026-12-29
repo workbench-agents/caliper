@@ -74,7 +74,6 @@ def test_no_arguments_lists_every_command_and_the_version() -> None:
             "release",
             ["publish", "a" * 40, "--before", "b" * 40],
         ),
-        (["gate", "unset"], "gate", ["unset"]),
         (["gate", "uncovered", "c.json"], "uncovered", ["c.json"]),
         (["repo", "setup"], "setup", []),
         (["repo", "check"], "setup", []),
