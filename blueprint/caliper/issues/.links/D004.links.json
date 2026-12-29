@@ -34,10 +34,10 @@
   "proofs": [
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1130,
-      "end": 1148,
+      "start": 1120,
+      "end": 1138,
       "name": "the step runs against gh alone",
-      "fingerprint": "1246d7d8d86046bb"
+      "fingerprint": "8a12572ba9cceca4"
     }
   ],
   "references": {}

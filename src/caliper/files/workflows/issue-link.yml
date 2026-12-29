@@ -3,8 +3,8 @@
 # Dependabot opened passes with no issue (E1): its author is dependabot[bot], which no person can be, it comes from
 # this repo, not a fork, and its branch is dependabot/... (github.actor is not used: it is whoever acted last).
 # pull_request_target runs this file as it is on main, so a PR cannot edit its own check.
-# It never checks out the PR; it only reads the GitHub API. A result is a snapshot;
-# issue-recheck.yml reruns it when a PR or the issue closes.
+# It never checks out the PR; it only reads the GitHub API. A result is a snapshot:
+# when another PR or the issue closes or reopens, it is rerun by hand.
 name: Issue link
 on:
   pull_request_target:
