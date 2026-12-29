@@ -1,0 +1,7 @@
+{
+  "id": "R002.01",
+  "title": "The contracts shipped in the plugin",
+  "statement": "The plugin would hold the contracts of its own version, and the hooks would print them from there.",
+  "why": "One plugin serves every repo on the machine, so a repo pinned to another version would get rules that name commands it does not have (the user, #243).",
+  "of": "D010"
+}
