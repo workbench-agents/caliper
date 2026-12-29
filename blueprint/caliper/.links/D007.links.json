@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 154,
-      "end": 168,
+      "start": 157,
+      "end": 171,
       "name": "execute routes noun and verb, refusing the rest: every multi-step sequence is a command of one CLI, caliper <noun> <verb>",
-      "fingerprint": "701bf7ab8b98e81e"
+      "fingerprint": "5390a6c0154f4e0e"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 171,
-      "end": 177,
+      "start": 174,
+      "end": 180,
       "name": "main prints one JSON object, a crash included: every command prints one JSON object",
       "fingerprint": "55798a53d493f9a6"
     },
@@ -55,15 +55,15 @@
     },
     {
       "file": "tests/test_cli.py",
-      "start": 214,
-      "end": 220,
+      "start": 226,
+      "end": 232,
       "name": "the module prints one JSON object: every command prints one JSON object",
       "fingerprint": "f55569f5b7cf900e"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 223,
-      "end": 232,
+      "start": 235,
+      "end": 244,
       "name": "a crash is answered as internal: every command prints one JSON object",
       "fingerprint": "1930078aefaa010d"
     }

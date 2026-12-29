@@ -1,0 +1,7 @@
+{
+  "id": "R004",
+  "title": "An own copy of tests.yml that installs the build's tools",
+  "statement": "A repo whose build tools are not on CI's machine would delete caliper's mark from tests.yml and add a step that installs them.",
+  "why": "The file also holds the release job, which runs caliper at a fixed commit: a kept copy refuses with version_mismatch once the repo moves to another version (#280).",
+  "of": "D011"
+}

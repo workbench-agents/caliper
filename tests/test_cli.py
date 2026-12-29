@@ -171,6 +171,18 @@ def test_outside_a_repo_that_uses_caliper_it_refuses(monkeypatch: pytest.MonkeyP
     assert calls == []
 
 
+def test_contract_show_runs_where_no_repo_uses_caliper_and_says_its_version(tmp_path: Path) -> None:
+    result = execute(["contract", "show", "setup"], tmp_path)
+
+    assert (result["ok"], result["version"], result["name"]) == (True, cli.version(), "setup")
+    assert "## E10." in result["text"]
+
+
+@pytest.mark.parametrize("argv", [["contract", "part", "1"], ["repo", "setup"], ["repo", "check"]])
+def test_every_other_command_refuses_where_no_repo_uses_caliper(tmp_path: Path, argv: list[str]) -> None:
+    assert execute(argv, tmp_path)["error"] == "no_repo"
+
+
 def test_a_git_repo_inside_a_marked_repo_is_refused(monkeypatch: pytest.MonkeyPatch, repo: Path) -> None:
     calls = recorder(monkeypatch, cli.issue)
     inner = repo / "inner"

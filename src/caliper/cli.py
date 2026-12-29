@@ -15,8 +15,8 @@
     caliper repo check                    caliper.core.setup: those files are as the pinned version writes them
 
 caliper acts on the repo it is run in: the first folder from here up that holds .workbench.toml, which must be the
-root of the git repo it is run in. When .workbench.toml pins `[caliper] version`, every command but `repo setup`
-refuses to run as another version.
+root of the git repo it is run in. `contract show` acts on no repo, so it also runs where there is none. When
+.workbench.toml pins `[caliper] version`, every command but `repo setup` refuses to run as another version.
 
 Prints one JSON object: {"ok": true, ...} or {"ok": false, "error", "message", "hint"?, ...}.
 """
@@ -116,10 +116,13 @@ def git_top(cwd: Path) -> Path | None:
     return Path(result.stdout.strip()).resolve() if result.returncode == 0 else None
 
 
-def find_root(cwd: Path) -> Path | dict[str, Any]:
+def find_root(cwd: Path, *, needed: bool = True) -> Path | dict[str, Any] | None:
+    """The root of the repo caliper acts on, or a refusal; None when there is none and it is not needed."""
     here = cwd.resolve()
     root = next((d for d in [here, *here.parents] if (d / settings.FILE).is_file()), None)
     if root is None:
+        if not needed:
+            return None
         return refusal(
             "no_repo",
             f"{here} is not in a repo caliper acts on: no {settings.FILE} in it or any folder above.",
@@ -160,10 +163,10 @@ def execute(argv: list[str], cwd: Path) -> dict[str, Any]:
         case [*words, "--help"] if commands := listing(*words[:2]):
             return {"ok": True, "version": version(), "commands": commands}
         case [noun, verb, *rest] if verb in {v.split()[0] for v in COMMANDS.get(noun, [])}:
-            root = find_root(cwd)
+            root = find_root(cwd, needed=[noun, verb] != ["contract", "show"])
             if isinstance(root, dict):
                 return root
-            if [noun, verb] != ["repo", "setup"] and (refused := pinned(root)):
+            if root is not None and [noun, verb] != ["repo", "setup"] and (refused := pinned(root)):
                 return refused
             return ROUTES[noun](verb, rest, cwd)
         case [noun, *_] if noun in COMMANDS:

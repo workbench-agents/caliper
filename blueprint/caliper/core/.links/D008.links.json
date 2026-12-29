@@ -25,22 +25,22 @@
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 158,
-      "end": 159,
+      "start": 161,
+      "end": 162,
       "name": "no arguments: no arguments lists every noun and verb, and the version",
       "fingerprint": "05afc28179956e5d"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 160,
-      "end": 161,
+      "start": 163,
+      "end": 164,
       "name": "a call for help: --help last lists those that start with the noun and the verb before it; a call for help: --help works in any folder and runs nothing",
       "fingerprint": "57863c1f3545c3f7"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 169,
-      "end": 172,
+      "start": 172,
+      "end": 175,
       "name": "an unknown command: an unknown command is refused with the whole list",
       "fingerprint": "a43791a436a25094"
     }
@@ -63,21 +63,21 @@
     {
       "file": "tests/test_cli.py",
       "start": 55,
-      "end": 70,
+      "end": 71,
       "name": "test_help_after_a_command_gives_its_usage_in_any_folder: --help last lists those that start with the noun and the verb before it; test_help_after_a_command_gives_its_usage_in_any_folder: --help works in any folder and runs nothing",
-      "fingerprint": "f40794172311d492"
+      "fingerprint": "f7a21f3cb3c1481d"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 117,
-      "end": 139,
+      "start": 118,
+      "end": 140,
       "name": "test_other_arguments_are_refused_with_the_list: an unknown command is refused with the whole list",
       "fingerprint": "074f7666de6f2281"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 142,
-      "end": 147,
+      "start": 143,
+      "end": 148,
       "name": "test_help_after_an_unknown_command_is_refused_with_the_list: an unknown command is refused with the whole list",
       "fingerprint": "1062094dcf343a34"
     }

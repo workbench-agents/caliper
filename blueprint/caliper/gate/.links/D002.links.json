@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "51d6f64a248131bc",
+  "wording": "4b15078317f98c0c",
   "anchors": [
     {
       "file": "src/caliper/files/githooks/pre-commit",
@@ -11,8 +11,8 @@
     },
     {
       "file": "src/caliper/files/githooks/pytest",
-      "start": 23,
-      "end": 24,
+      "start": 16,
+      "end": 17,
       "name": "Python tools: pytest under coverage",
       "fingerprint": "5ca8409cc35bcdcd"
     },
@@ -25,5 +25,7 @@
     }
   ],
   "proofs": [],
-  "references": {}
+  "references": {
+    "gate:D011": "7c6c973bc4db25fc"
+  }
 }

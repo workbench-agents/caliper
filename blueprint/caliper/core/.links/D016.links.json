@@ -5,9 +5,9 @@
     {
       "file": "src/caliper/cli.py",
       "start": 117,
-      "end": 133,
+      "end": 136,
       "name": "the file sits at the repo's root",
-      "fingerprint": "5f30acd5b1484686"
+      "fingerprint": "fc321bf893cc31e5"
     },
     {
       "file": "src/caliper/core/settings.py",
@@ -97,8 +97,8 @@
     },
     {
       "file": "tests/test_cli.py",
-      "start": 143,
-      "end": 152,
+      "start": 155,
+      "end": 164,
       "name": "a repo nested below the file is refused",
       "fingerprint": "3dbf398d3df379b7"
     }

@@ -14,6 +14,7 @@ from caliper.issues.project import (
     CREATE_VIEW,
     ITEMS_QUERY,
     MOVE,
+    OPEN_ISSUES_QUERY,
     PHASES_QUERY,
     PROJECT_QUERY,
     SELECTS,
@@ -71,6 +72,7 @@ class FakeBoard(KnownPeople, GitHub):
     phase_issues: list[dict[str, Any]] = field(default_factory=list)  # number, title, who filed it
     subs: dict[int, list[int]] = field(default_factory=dict)
     calls: list[str] = field(default_factory=list)
+    off: set[int] = field(default_factory=set)  # open issues that are not on the project
     late: set[int] = field(default_factory=set)  # issues on the project that GitHub does not list yet
     foreign: set[int] = field(default_factory=set)  # sub-issues that are another repo's
     owner_known: bool = True  # False: GitHub has no account of the owner's name
@@ -122,6 +124,9 @@ class FakeBoard(KnownPeople, GitHub):
                 for i in self.items
                 if i["number"] not in self.late
             ]
+        if query is OPEN_ISSUES_QUERY:
+            on = {i["number"] for i in self.items if i["repo"] == NAME and i["state"] == "OPEN"}
+            return [{"number": n} for n in sorted(on | self.off, reverse=True)]
         assert query is PHASES_QUERY
         return [
             {"number": p["number"], "title": p["title"], "authorAssociation": author(p["who"]).association}
@@ -369,6 +374,41 @@ def test_a_sub_issue_not_on_the_project_is_named() -> None:
     assert any("item-add" in step for step in result["manual"])
 
 
+def test_an_open_issue_in_no_phase_that_is_not_on_the_project_is_named() -> None:
+    board = FakeBoard()
+    board.add(1, 3)
+    board.add(4, state="CLOSED")
+    board.phase(1, "Phase 1: First", [6, 3])
+    board.off = {5, 2, 6}
+
+    result = sync(board)
+
+    assert result["not_on_project"] == [6, 2, 5]  # those of a phase first, each once
+    assert any("rerun caliper project sync" in step and "item-add" in step for step in result["manual"])
+
+
+def test_an_issue_the_project_lists_late_is_named_until_it_does() -> None:
+    board = FakeBoard()
+    board.add(1, 2)
+    board.late = {1, 2}
+
+    result = sync(board)
+
+    assert (result["items"], result["not_on_project"]) == (0, [1, 2])
+    board.late = set()
+    again = sync(board)
+    assert (again["items"], again["not_on_project"]) == (2, [])
+    assert not any("item-add" in step for step in again["manual"])
+
+
+def test_another_repos_issue_of_the_same_number_does_not_stand_in_for_one_off_the_project() -> None:
+    board = FakeBoard()
+    board.add(2, repo="someone/else")
+    board.off = {2}
+
+    assert sync(board)["not_on_project"] == [2]
+
+
 @pytest.mark.parametrize(
     ("current", "target", "stay"),
     [
@@ -577,6 +617,7 @@ def test_the_script_runs_as_a_file_against_gh(tmp_path: Path, monkeypatch: pytes
             "repo view": NAME,
             "items(first": "\n".join(json.dumps(n) for n in pages["items(first"]),
             "labels:": "\n".join(json.dumps(n) for n in pages["labels:"]),
+            "issues(states": "\n".join(json.dumps({"number": n}) for n in (3, 2, 1)),
             "viewId": {"data": {}},
             "updateProjectV2ItemPosition": {"data": {}},
             "issue(number": {"data": board._graphql(SUB_ISSUES_QUERY, {"number": 2})},
@@ -713,12 +754,13 @@ def test_a_view_of_an_unknown_field_is_refused_before_anything_is_written() -> N
     assert board.calls == []
 
 
-def test_an_outsiders_phase_off_the_project_is_not_named_missing() -> None:
+def test_an_outsiders_phase_off_the_project_is_named_as_an_open_issue_and_its_sub_issues_are_not_followed() -> None:
     board = FakeBoard()
     board.add(1)
     board.phase(2, "Phase 1: Proposed", [3], who="NONE")
+    board.off = {2}  # 3 is closed
 
-    assert sync(board)["not_on_project"] == []
+    assert sync(board)["not_on_project"] == [2]
 
 
 # priority and size

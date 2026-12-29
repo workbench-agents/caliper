@@ -39,10 +39,10 @@
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 156,
-      "end": 172,
+      "start": 159,
+      "end": 175,
       "name": "execute: the router stands beside the pieces",
-      "fingerprint": "c425dbf773039db2"
+      "fingerprint": "10d2bab4ac67c831"
     },
     {
       "file": "src/caliper/core/reply.py",
