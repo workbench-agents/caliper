@@ -5,7 +5,7 @@ description = "A repo's own tooling for work with an AI agent: issues, a board, 
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.12"
-dependencies = ["tomlkit>=0.15,<0.16"]
+dependencies = []
 
 [project.scripts]
 caliper = "caliper.cli:main"

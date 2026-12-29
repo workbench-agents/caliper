@@ -251,7 +251,7 @@ def test_a_p0_comes_before_the_phases_wherever_it_is(world: World) -> None:
 def test_a_p0_of_a_later_phase_does_not_wait_for_the_phases_before(world: World) -> None:
     plan(world, 30, "Phase 1: first", [31])
     plan(world, 40, "Phase 2: later", [41])
-    world.gh.blocked_by[40] = [30]  # as caliper phase chains them
+    world.gh.blocked_by[40] = [30]  # a link someone set by hand
     world.gh.priorities = {41: "P0"}
 
     assert world.run("next")["next"] == {"number": 41, "title": "issue 41", "from": "urgent"}

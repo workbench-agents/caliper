@@ -13,8 +13,8 @@ needs settings of its own, which that piece checks. The core finds the file, rea
     owner = "octocat"      # the account, a user or an organization, the GitHub Project belongs to
     project = 3            # the number of that Project
 
-The tables of the pieces are handed over as they are read; each piece checks its own (`[caliper.release]`: commits.py;
-`[caliper.gate]`: gate.py). caliper's .workbench.example.toml (EXAMPLE) lists every table and key.
+The table of a piece is handed over as it is read, and the piece checks it (`[caliper.release]`: commits.py). caliper's
+.workbench.example.toml (EXAMPLE) lists every table and key.
 """
 
 import re
@@ -29,7 +29,7 @@ FILE = ".workbench.toml"
 SECTION = "caliper"
 EXAMPLE = "https://github.com/workbench-agents/caliper/blob/main/.workbench.example.toml"  # every table and key
 ERROR = "bad_settings"
-TABLES = ("repo", "release", "gate")
+TABLES = ("repo", "release")
 REPO = f"{SECTION}.repo"
 LOGIN = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?")  # a GitHub account name
 INT_MAX = 2**31 - 1  # GraphQL's Int
@@ -43,7 +43,7 @@ VERSION_LINE = re.compile(r'^version = "([0-9]+\.[0-9]+\.[0-9]+)"', re.MULTILINE
 
 def find_pin(text: str) -> tuple[re.Match[str] | None, re.Match[str] | None]:
     """The [caliper] header and its version line, where the plugin's pin.sh reads them. Neither knows TOML, so a header
-    inside a string misleads both; what is read here is only trusted when tomllib reads the same."""
+    inside a string misleads both; a pin is only trusted when tomllib reads the same."""
     if (header := HEADER.search(text)) is None:
         return None, None
     after = TABLE.search(text, header.end())
@@ -149,7 +149,8 @@ def load(cwd: Path) -> Settings:
         elif name != "version":
             raise SettingsError(
                 message=f"{path} has {name!r} in [{SECTION}], which caliper does not know.",
-                hint=f"[{SECTION}] takes version and the tables {', '.join(f'[{SECTION}.{t}]' for t in TABLES)}.",
+                hint=f"Remove it, or correct its name: [{SECTION}] takes version and the tables "
+                f"{', '.join(f'[{SECTION}.{t}]' for t in TABLES)}.",
                 field=f"{SECTION}.{name}",
             )
     if "repo" not in section:
@@ -159,12 +160,6 @@ def load(cwd: Path) -> Settings:
     tables = {name: value for name, value in section.items() if name not in {"repo", "version"}}
     pin = parse_version(section["version"]) if "version" in section else None
     _, line = find_pin(text)
-    if pin is None and line is not None:
-        raise SettingsError(
-            message=f"{path} pins no version, but the plugin takes a line inside a string for [{SECTION}] version.",
-            hint=f"Change that string, so that no line of it is [{SECTION}].",
-            field=f"{SECTION}.version",
-        )
     if pin is not None and (line is None or line[1] != pin):
         raise SettingsError(
             message=f"{path} sets [{SECTION}] version in a form the plugin cannot read.",

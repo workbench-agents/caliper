@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 from caliper.releases import commits
-from caliper.releases.commits import HOOK, Commit, CommandFailedError, GitHub, Type, execute
+from caliper.releases.commits import CommandFailedError, GitHub, Type, execute
 from tests.support import EXAMPLE, FILES, MANIFEST, caliper_on_path, copy_repos, user_home, write_settings
 
 REPO = Path(__file__).parents[2]
@@ -261,30 +261,14 @@ class FakeGitHub(GitHub):
 
     repo: Path
     pr_title: str = "chore: tidy"
-    looked_up: list[str] = field(default_factory=list)
     read: list[str] = field(default_factory=list)
 
     def title(self, n: int) -> str:
         assert n == 1
         return self.pr_title
 
-    def commits(self, n: int) -> list[Commit]:
-        shas = git(self.repo, "rev-list", "--reverse", "main..work").stdout.split()
-        return [
-            Commit(
-                sha,
-                git(self.repo, "show", "-s", "--format=%B", sha).stdout,
-                len(git(self.repo, "rev-list", "--parents", "-n", "1", sha).stdout.split()) - 1,
-            )
-            for sha in shas
-        ]
-
     def files(self, n: int) -> list[str]:
         return git(self.repo, "diff", "--name-only", "--no-renames", "main...work").stdout.splitlines()
-
-    def has_hook(self, sha: str) -> bool:
-        self.looked_up.append(sha)
-        return git(self.repo, "cat-file", "-e", f"{sha}:{HOOK}").returncode == 0
 
     def ends(self, n: int) -> tuple[str, str]:
         assert n == 1
@@ -327,10 +311,6 @@ class World:
     def switch(self, branch: str, *, new: bool = False) -> None:
         assert git(self.repo, "switch", "-q", *(["-c"] if new else []), branch).returncode == 0
 
-    def merge_main(self, message: str) -> str:
-        assert git(self.repo, "merge", "-q", "--no-ff", "-m", message, "main").returncode == 0
-        return git(self.repo, "rev-parse", "HEAD").stdout.strip()
-
     def check(self, title: str | None = None) -> dict:
         if title is not None:
             self.gh.pr_title = title
@@ -348,45 +328,27 @@ def new_world(root: Path) -> World:
 def world_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
     w = new_world(tmp_path_factory.mktemp("world"))
     w.commit("chore: start", "README")
-    w.commit("chore: the rule", HOOK)
     w.switch("work", new=True)
     return w.repo
 
 
 @pytest.fixture
 def world(world_repo: Path, tmp_path: Path) -> World:
-    """main has the rule (the hook is in its tree); `work` branches off it."""
+    """`work` branches off main."""
     copy_repos(world_repo, tmp_path)
     return World(tmp_path)
 
 
-@pytest.fixture(scope="module")
-def old_world_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    w = new_world(tmp_path_factory.mktemp("old_world"))
-    w.commit("Start", "README")
-    w.switch("work", new=True)
-    return w.repo
-
-
-@pytest.fixture
-def old_world(old_world_repo: Path, tmp_path: Path) -> World:
-    """`work` branched off main before main had the rule, as the branch of issue 47 did."""
-    copy_repos(old_world_repo, tmp_path)
-    return World(tmp_path)
-
-
-def test_a_pr_whose_title_and_commits_are_conventional_passes(world):
-    world.commit("chore: one")
-    world.commit("test(commits): two")
+def test_a_pr_whose_title_is_conventional_passes_whatever_its_commits_say(world):
+    world.commit("wip")  # the squash drops it
+    world.commit("Merge branch of anything, with one parent")
 
     assert world.check("chore(commits.py): the pr mode") == {
         "ok": True,
         "pr": 1,
         "title": {"merge": False, "type": "chore", "scope": "commits.py", "breaking": False, "subject": "the pr mode"},
-        "commits": {"judged": 2, "merges": [], "before_rule": []},
         "version": None,
     }
-    assert world.gh.looked_up == []  # a commit that passes needs no look at its tree
 
 
 def test_a_free_text_title_fails_and_passes_once_the_title_is_edited_with_no_push(world):
@@ -431,53 +393,6 @@ def test_a_title_that_reads_like_a_merge_is_not_exempt(world):
     assert "<type>(<scope>)!: <subject>" in reply["hint"]
 
 
-@pytest.mark.parametrize(
-    ("message", "error"),
-    [
-        ("Add the checker", "not_conventional"),
-        ("perf: faster", "unknown_type"),
-        ("", "no_message"),
-        ("Merge branch of anything, with one parent", "not_conventional"),
-    ],
-)
-def test_a_commit_made_under_the_rule_is_judged(world, message, error):
-    world.commit("chore: one")
-    sha = world.commit(message)
-
-    reply = world.check()
-
-    assert reply["error"] == error
-    assert sha[:7] in reply["message"]
-    assert "force-push" in reply["hint"]
-    assert world.gh.looked_up == [sha]
-
-
-def test_a_free_text_commit_from_before_the_rule_is_skipped_and_reported(old_world):
-    old = old_world.commit("Design log: decision 66")
-
-    reply = old_world.check()
-
-    assert reply["ok"] is True
-    assert reply["commits"] == {"judged": 0, "merges": [], "before_rule": [old]}
-
-
-def test_once_main_brings_the_rule_in_the_next_commits_are_judged(old_world):
-    old = old_world.commit("Design log: decision 66")
-    old_world.switch("main")
-    old_world.commit("chore: the rule", HOOK)
-    old_world.switch("work")
-    merge = old_world.merge_main("Bring in main")  # any message: a commit with two parents is a merge
-    good = old_world.commit("docs: decision 67")
-
-    assert old_world.check()["commits"] == {"judged": 1, "merges": [merge], "before_rule": [old]}
-
-    bad = old_world.commit("Design log: decision 68")
-    reply = old_world.check()
-    assert reply["error"] == "not_conventional"
-    assert bad[:7] in reply["message"]
-    assert good != bad
-
-
 @pytest.mark.parametrize("title", ["feat: a command", "fix: a crash", "feat(cli)!: a new reply", "fix(unit): x"])
 def test_a_feat_or_fix_pr_that_changes_nothing_under_the_paths_fails(world, title):
     world.commit("chore: one", "scripts/x.py", "plugins.md", "docs/plugin/x.md")
@@ -508,17 +423,6 @@ def test_deleting_a_file_under_the_paths_changes_them(world):
     assert world.check("fix: drop the old file")["ok"] is True
 
 
-def test_every_problem_is_listed_and_the_first_is_the_reply(world):
-    sha = world.commit("Add the checker")
-
-    reply = world.check("feature: the pr mode")
-
-    assert reply["error"] == "unknown_type"
-    assert [p["error"] for p in reply["problems"]] == ["unknown_type", "not_conventional"]
-    assert sha[:7] in reply["problems"][1]["message"]
-    assert all(set(p) == {"error", "message", "hint"} for p in reply["problems"])
-
-
 def test_a_failed_read_of_github_is_command_failed(world):
     class Down(FakeGitHub):
         def title(self, n: int) -> str:
@@ -539,7 +443,6 @@ def test_a_failed_read_of_github_is_command_failed(world):
 def released_world_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
     w = new_world(tmp_path_factory.mktemp("released_world"))
     w.commit("chore: start", "README")
-    w.commit("chore: the rule", HOOK)
     w.set_version("chore: the plugin", "0.1.0")
     w.switch("work", new=True)
     return w.repo
@@ -547,7 +450,7 @@ def released_world_repo(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 @pytest.fixture
 def released_world(released_world_repo: Path, tmp_path: Path) -> World:
-    """main has the rule and the plugin at 0.1.0; `work` branches off it."""
+    """main has the plugin at 0.1.0; `work` branches off it."""
     copy_repos(released_world_repo, tmp_path)
     return World(tmp_path)
 
@@ -578,6 +481,16 @@ def test_a_version_change_outside_a_release_pr_fails(released_world, title):
     assert "only a release PR" in problem["message"]
     assert "caliper release prepare" in problem["hint"]
     assert "E8" in problem["hint"]
+
+
+def test_every_problem_is_listed_and_the_first_is_the_reply(released_world):
+    released_world.set_version("chore: bump", "0.2.0")
+
+    reply = released_world.check("feature: the pr mode")
+
+    assert reply["error"] == "unknown_type"
+    assert [p["error"] for p in reply["problems"]] == ["unknown_type", "version_change"]
+    assert all(set(p) == {"error", "message", "hint"} for p in reply["problems"])
 
 
 def test_a_release_pr_that_changes_the_version_to_another_one_fails(released_world):
@@ -673,7 +586,8 @@ def test_the_example_files_release_table_is_valid():
 
 
 def test_the_repos_own_release_table_names_its_version_file():
-    found = commits.load_release(REPO)
+    # The table alone: the caliper the repo pins reads the whole file, on every commit.
+    found = commits.parse_release(tomllib.loads((REPO / ".workbench.toml").read_text())["caliper"]["release"])
 
     assert (REPO / found.version.file).is_file()
     assert found.paths == ("src", "plugin")
@@ -766,7 +680,6 @@ def toml_world(tmp_path: Path) -> World:
     w = new_world(tmp_path)
     write_settings(tmp_path, f'[caliper.release]\nname = "x"\npaths = ["src"]\nversion = {PYPROJECT}\n')
     w.commit("chore: start", "README")
-    w.commit("chore: the rule", HOOK)
     set_pyproject(w, "chore: the package", "0.1.0")
     w.switch("work", new=True)
     return w

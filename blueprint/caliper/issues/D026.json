@@ -1,7 +1,0 @@
-{
-  "id": "D026.01",
-  "title": "The review label says the PR's current commits were reviewed",
-  "statement": "The label ready adds is pr:reviewed. It says the PR's current commits were reviewed, not who reviewed them: how a PR is reviewed is the repo's way of working.",
-  "why": "Its old name, pr:ai-reviewed, claimed a review by an AI agent that caliper no longer asks for, once the reviewer rule moved to level (delegated in #56).",
-  "of": "D013"
-}

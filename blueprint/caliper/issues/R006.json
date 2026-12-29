@@ -1,7 +1,7 @@
 {
   "id": "R006.01",
-  "title": "A holder that is active, dormant or gone",
-  "statement": "caliper would read Claude Code's own files to tell a holder that runs on this machine, one that can be resumed here, and one with no transcript here; only the first would need --force.",
-  "why": "It was built (blueprint#98) and dropped (#244). The files are not documented and could change with any version of Claude Code, and taking over needs the user's word whatever the state.",
-  "of": "D008"
+  "title": "A label that says a PR's commits were reviewed",
+  "statement": "ready would add the label pr:reviewed, and a workflow would remove it whenever new commits arrive.",
+  "why": "It said what ready and the status In Review say, and ready had to wait for the workflow's run, which would have removed the label again. The user dropped it (#245).",
+  "of": "D013"
 }

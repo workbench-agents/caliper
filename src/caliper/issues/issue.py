@@ -40,7 +40,7 @@ from caliper.issues.claims import (
     now,
     this_session,
 )
-from caliper.issues.github import LABELS_WORKFLOW, PR, GitHub, Issue
+from caliper.issues.github import PR, GitHub, Issue
 from caliper.issues.planning import next_issue
 from caliper.issues.status import list_held, status
 from caliper.issues.worktrees import Repo
@@ -51,7 +51,6 @@ class ErrorCode(StrEnum):
     ISSUE_NOT_OPEN = "issue_not_open"
     OPEN_PR = "open_pr"
     NO_OPEN_PR = "no_open_pr"
-    LABELS_RUN_UNFINISHED = "labels_run_unfinished"
     BRANCH_WITHOUT_PR = "branch_without_pr"
     PATH_EXISTS = "path_exists"
     NO_MERGED_PR = "no_merged_pr"
@@ -285,8 +284,6 @@ def start(repo: Repo, gh: GitHub, n: int, slug: str) -> dict[str, Any]:
 @dataclass
 class ReviewContext(HeldContext):
     pr: int = 0
-    branch: str = ""
-    head: str = ""
 
 
 def has_one_open_pr(c: ReviewContext) -> None:
@@ -304,51 +301,15 @@ def has_one_open_pr(c: ReviewContext) -> None:
             hint=f"close all but one, or take the closing link to #{c.n} out of the others (E1), then rerun",
         )
     c.pr = prs[0]
-    c.branch, c.head = c.gh.pr_head(c.pr)
+    branch = c.gh.pr_branch(c.pr)
     # A PR can link more issues than its own (E1 checks only the one its branch names).
-    if not c.branch.startswith(f"{c.n}-"):
+    if not branch.startswith(f"{c.n}-"):
         raise RefusalError(
             ErrorCode.NO_OPEN_PR,
-            f"PR #{c.pr} closes issue #{c.n} but is on branch {c.branch}, which is not a branch of that issue",
+            f"PR #{c.pr} closes issue #{c.n} but is on branch {branch}, which is not a branch of that issue",
             hint=f"run this for the issue the branch names, or take the closing link to #{c.n} out of PR #{c.pr}",
         )
     c.result["pr"] = c.pr
-
-
-def labels_run_is_finished(c: ReviewContext) -> None:
-    # A run still going would remove the label this command is about to add.
-    # GitHub moves a PR's head a moment after a push; until then the run to wait for cannot be found.
-    c.repo.git("fetch", "-q", "--prune", "origin")
-    tip = c.repo.oid(f"refs/remotes/origin/{c.branch}")
-    if tip != c.head:
-        raise RefusalError(
-            ErrorCode.LABELS_RUN_UNFINISHED,
-            f"PR #{c.pr} is at {c.head[:7]} on GitHub, but its branch {c.branch} is at "
-            f"{tip[:7] if tip else 'no commit'}: the last push has not reached the PR",
-            hint="rerun in a few seconds",
-        )
-    runs = c.gh.labels_runs(c.head)
-    if not runs:
-        raise RefusalError(
-            ErrorCode.LABELS_RUN_UNFINISHED,
-            f"no run of {LABELS_WORKFLOW} on {c.head[:7]}, the head of PR #{c.pr}, has started",
-            hint="rerun in a few seconds; a head that conflicts with main gets no run until main is merged into it",
-        )
-    if any(status != "completed" for status in runs):
-        raise RefusalError(
-            ErrorCode.LABELS_RUN_UNFINISHED,
-            f"the run of {LABELS_WORKFLOW} on {c.head[:7]}, the head of PR #{c.pr}, has not finished",
-            hint=f"wait for it (gh run list --workflow {LABELS_WORKFLOW} --commit {c.head}, then gh run watch <id>) "
-            f"and rerun",
-        )
-
-
-def add_reviewed_label(c: ReviewContext) -> None:
-    c.gh.set_reviewed(c.pr, reviewed=True)
-
-
-def remove_reviewed_label(c: ReviewContext) -> None:
-    c.gh.set_reviewed(c.pr, reviewed=False)
 
 
 def mark_ready(c: ReviewContext) -> None:
@@ -364,14 +325,12 @@ def set_in_review(c: ReviewContext) -> None:
     c.result["status"] = "In Review"
 
 
-# In Review means the PR's review is settled and it waits for its merge (E5): it is ready and labelled.
+# In Review means the PR's review is settled and it waits for its merge (E5): it is ready.
 READY: list[Step[ReviewContext]] = [
     Step("the issue is open", check=issue_is_open),
     Step("no other session holds it", check=no_other_session_holds_it),
     Step("letters", check=letters_are_closed),
     Step("pull request", check=has_one_open_pr),
-    Step("labels run", check=labels_run_is_finished),
-    Step("label", apply=add_reviewed_label),
     Step("ready", apply=mark_ready),
     Step("status", apply=set_in_review),
 ]
@@ -381,7 +340,6 @@ DRAFT: list[Step[ReviewContext]] = [
     Step("no other session holds it", check=no_other_session_holds_it),
     Step("pull request", check=has_one_open_pr),
     Step("draft", apply=mark_draft),
-    Step("label", apply=remove_reviewed_label),
     Step("status", apply=set_in_progress),
 ]
 

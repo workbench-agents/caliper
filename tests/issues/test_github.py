@@ -19,38 +19,18 @@ from tests.support import (
 pytestmark = pytest.mark.usefixtures("isolated_git")
 
 
-def test_github_marks_a_pr_reviewed_and_ready(monkeypatch: pytest.MonkeyPatch) -> None:
-    calls = recorded_gh(
-        monkeypatch,
-        {
-            "pr view": '{"headRefName": "12-work", "headRefOid": "f39d0b8"}',
-            "run list": '[{"status": "completed"}, {"status": "in_progress"}]',
-        },
-    )
+def test_github_marks_a_pr_ready_and_draft(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = recorded_gh(monkeypatch, {"pr view": '{"headRefName": "12-work"}'})
     gh = GitHub(Path(), SETTINGS)
 
-    assert gh.pr_head(12) == ("12-work", "f39d0b8")
-    assert gh.labels_runs("f39d0b8") == ["completed", "in_progress"]
-    gh.set_reviewed(12, reviewed=True)
-    gh.set_reviewed(12, reviewed=False)
+    assert gh.pr_branch(12) == "12-work"
     gh.set_draft(12, draft=False)
     gh.set_draft(12, draft=True)
     assert calls == [
-        ["gh", "pr", "view", "12", "--json", "headRefName,headRefOid"],
-        ["gh", "run", "list", "--workflow", "pr-labels.yml", "--commit", "f39d0b8", "--json", "status"],
-        LABEL,
-        ["gh", "pr", "edit", "12", "--add-label", "pr:reviewed"],
-        LABEL,
-        ["gh", "pr", "edit", "12", "--remove-label", "pr:reviewed"],
+        ["gh", "pr", "view", "12", "--json", "headRefName"],
         ["gh", "pr", "ready", "12"],
         ["gh", "pr", "ready", "12", "--undo"],
     ]
-
-
-LABEL = [
-    "gh", "label", "create", "pr:reviewed", "--color", "5319E7",
-    "--description", "PR: its current commits were reviewed; ready to merge", "--force",
-]  # fmt: skip
 
 
 def ref(n: int, repo: str = "octocat/repo") -> str:

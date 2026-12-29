@@ -1,0 +1,7 @@
+{
+  "id": "R007.01",
+  "title": "A holder that is active, dormant or gone",
+  "statement": "caliper would read Claude Code's own files to tell a holder that runs on this machine, one that can be resumed here, and one with no transcript here; only the first would need --force.",
+  "why": "It was built (blueprint#98) and dropped (#244). The files are not documented and could change with any version of Claude Code, and taking over needs the user's word whatever the state.",
+  "of": "D008"
+}

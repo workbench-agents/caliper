@@ -15,7 +15,7 @@ from caliper.core import settings
 from caliper.core import github as core_github
 from caliper.core.github import Author
 from caliper.core.reply import CommandFailedError, RefusalError
-from caliper.issues.github import PR, REVIEWED, Comment, GitHub, Issue, OpenIssue
+from caliper.issues.github import PR, Comment, GitHub, Issue, OpenIssue
 from caliper.issues import letter, letters
 from caliper.issues.issue import execute
 
@@ -102,7 +102,6 @@ class FakePR:
     title: str = ""
     body: str = ""
     draft: bool = True
-    labels: set[str] = field(default_factory=set)
 
 
 @dataclass
@@ -118,7 +117,6 @@ class FakeGitHub(KnownPeople, GitHub):
     titles: dict[int, str] = field(default_factory=dict)
     subs: dict[int, list[int]] = field(default_factory=dict)  # each parent's sub-issues, in order
     blocked_by: dict[int, list[int]] = field(default_factory=dict)
-    runs: dict[str, list[str]] = field(default_factory=dict)  # a head's labels runs, when not one finished run
     mail_fails: dict[int, str] = field(default_factory=dict)  # what gh says when it fails to read a letter, by its id
     comment_reads: list[int] = field(default_factory=list)  # each issue whose comments were read on their own
     priorities: dict[int, str] = field(default_factory=dict)  # an issue's Priority on the project
@@ -146,15 +144,8 @@ class FakeGitHub(KnownPeople, GitHub):
     def pr(self, number: int) -> FakePR:
         return next(p for p in self.prs if p.number == number)
 
-    def pr_head(self, pr: int) -> tuple[str, str]:
-        return self.pr(pr).branch, self.pr(pr).head
-
-    def labels_runs(self, sha: str) -> list[str]:
-        return self.runs.get(sha, ["completed"])
-
-    def set_reviewed(self, pr: int, *, reviewed: bool) -> None:
-        self.calls.append(f"reviewed {pr} {reviewed}")
-        (self.pr(pr).labels.add if reviewed else self.pr(pr).labels.discard)(REVIEWED)
+    def pr_branch(self, pr: int) -> str:
+        return self.pr(pr).branch
 
     def set_draft(self, pr: int, *, draft: bool) -> None:
         self.calls.append(f"draft {pr} {draft}")
