@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "d223b7195a48bd5d",
   "anchors": [
     {
@@ -7,7 +7,7 @@
       "start": 40,
       "end": 66,
       "name": "COMMANDS: no arguments lists every noun and verb, and the version",
-      "fingerprint": "3c8fd0ed19097e2c"
+      "fingerprint": "21b365b01a6a5882"
     },
     {
       "file": "src/caliper/cli.py",
@@ -93,7 +93,7 @@
       "start": 43,
       "end": 51,
       "name": "test_no_arguments_lists_every_command_and_the_version: no arguments lists every noun and verb, and the version; test_no_arguments_lists_every_command_and_the_version: the JSON form of those that read any",
-      "fingerprint": "8232b2c8810c1d29"
+      "fingerprint": "b01393cc2d96b3d7"
     },
     {
       "file": "tests/test_cli.py",
@@ -107,7 +107,7 @@
       "start": 58,
       "end": 76,
       "name": "test_help_after_a_command_gives_its_usage_in_any_folder: --help last lists those that start with the noun and the verb before it; test_help_after_a_command_gives_its_usage_in_any_folder: --help works in any folder and runs nothing",
-      "fingerprint": "56b9889a493688ee"
+      "fingerprint": "f2c39752cdef64a1"
     },
     {
       "file": "tests/test_cli.py",

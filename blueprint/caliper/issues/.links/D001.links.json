@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "825d9fc1b13d8911",
   "anchors": [
     {
@@ -14,7 +14,7 @@
       "start": 41,
       "end": 60,
       "name": "The flow is the commands caliper issue, letter, project and phase",
-      "fingerprint": "c75cd5344aa3b335"
+      "fingerprint": "871bf02f1c8b8647"
     },
     {
       "file": "src/caliper/cli.py",
@@ -74,8 +74,8 @@
     },
     {
       "file": "src/caliper/files/contracts/issues.md",
-      "start": 44,
-      "end": 44,
+      "start": 45,
+      "end": 45,
       "name": "Every change lands through a reviewed PR",
       "fingerprint": "924ee5c0b341c637"
     },
@@ -102,8 +102,8 @@
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 223,
-      "end": 227,
+      "start": 247,
+      "end": 251,
       "name": "create_worktree: Each is worked on its own branch and worktree",
       "fingerprint": "4e95e52452071edd"
     }
@@ -132,36 +132,36 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1139,
-      "end": 1157,
+      "start": 1196,
+      "end": 1214,
       "name": "test_issue_link_counts_only_the_issues_of_this_repo: Every change but Dependabot's starts from an issue",
       "fingerprint": "8a12572ba9cceca4"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1207,
-      "end": 1217,
+      "start": 1264,
+      "end": 1274,
       "name": "only Dependabot's needs none: Every change but Dependabot's starts from an issue",
       "fingerprint": "aba7169c6b340e7b"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1220,
-      "end": 1228,
+      "start": 1277,
+      "end": 1285,
       "name": "when issue-link runs: The checks issue-link and pr-labels",
       "fingerprint": "5efd2b19fa7cc5bd"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1234,
-      "end": 1259,
+      "start": 1291,
+      "end": 1316,
       "name": "what pr-labels does: The checks issue-link and pr-labels",
       "fingerprint": "3e28206567412b88"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1262,
-      "end": 1266,
+      "start": 1319,
+      "end": 1323,
       "name": "when pr-labels runs: The checks issue-link and pr-labels",
       "fingerprint": "44d0373070efdb12"
     },
@@ -177,7 +177,7 @@
       "start": 58,
       "end": 76,
       "name": "test_help_after_a_command_gives_its_usage_in_any_folder: The flow is the commands caliper issue, letter, project and phase",
-      "fingerprint": "56b9889a493688ee"
+      "fingerprint": "f2c39752cdef64a1"
     },
     {
       "file": "tests/test_cli.py",

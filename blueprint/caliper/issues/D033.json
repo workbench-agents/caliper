@@ -1,0 +1,7 @@
+{
+  "id": "D033",
+  "title": "An issue that needs another's unmerged work waits for it",
+  "statement": "start refuses with blocked while the issue, or one it is a piece of, has an open blocker. A blocked phase holds nothing up. --blocked, for when the user wants it started now, starts it from main as always; the agent then merges the other branch in and keeps the PR a draft until that one merged.",
+  "why": "The user's decision (#300). Other issues are mostly free meanwhile, and each PR shows its own change alone. It refuses rather than warns, as a warning comes once the issue is claimed and has its branch. next passes over a blocked issue the same way (I3).",
+  "topic": "interface"
+}

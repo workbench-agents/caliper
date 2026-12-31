@@ -39,7 +39,7 @@ from caliper.releases import commits, release
 
 COMMANDS = {
     "issue": [
-        "start <n> <slug>",
+        "start <n> <slug> [--blocked]",
         "status <n>",
         "claim <n> [--force]",
         "next",

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "cfb76fb727647ca4",
   "anchors": [
     {
@@ -151,15 +151,15 @@
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 277,
-      "end": 277,
+      "start": 302,
+      "end": 302,
       "name": "the path in the reply of start: every command prints one JSON object",
       "fingerprint": "ed793c662883c7f7"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 648,
-      "end": 648,
+      "start": 673,
+      "end": 673,
       "name": "the result of issue: a result has ok true",
       "fingerprint": "b3fc6a0e8f18c28b"
     },
@@ -314,8 +314,8 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 109,
-      "end": 124,
+      "start": 166,
+      "end": 181,
       "name": "test_start_removes_closed_pr_branch_and_reuses_its_slug: every command prints one JSON object",
       "fingerprint": "905935c45f87d1e7"
     },
@@ -415,7 +415,7 @@
       "start": 43,
       "end": 51,
       "name": "test_no_arguments_lists_every_command_and_the_version: a result has ok true",
-      "fingerprint": "8232b2c8810c1d29"
+      "fingerprint": "b01393cc2d96b3d7"
     },
     {
       "file": "tests/test_cli.py",

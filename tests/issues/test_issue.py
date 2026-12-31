@@ -79,6 +79,63 @@ def test_start_refuses_closed_issue(world: World) -> None:
     assert world.gh.calls == []
 
 
+def test_start_refuses_an_issue_that_waits_for_others_and_names_only_the_open_ones(world: World) -> None:
+    world.gh.issues |= {8: ("OPEN", ""), 9: ("CLOSED", "COMPLETED"), 10: ("OPEN", "")}
+    world.gh.blocked_by[7] = [8, 9, 10]
+
+    result = world.run("start", "7", "work")
+
+    assert result["error"] == "blocked"
+    assert "#8, #10, still open" in result["message"]
+    assert "caliper issue start 7 <slug> --blocked" in result["hint"]
+    assert world.gh.calls == []
+    assert world.branches() == (["main"], ["main"])
+
+
+def test_start_takes_an_issue_once_what_blocked_it_is_closed(world: World) -> None:
+    world.gh.issues |= {8: ("CLOSED", "COMPLETED"), 9: ("CLOSED", "COMPLETED")}
+    world.gh.blocked_by[7] = [8, 9]
+
+    assert world.run("start", "7", "work")["ok"]
+
+
+def test_start_blocked_starts_an_issue_that_waits_from_main(world: World) -> None:
+    world.gh.issues[8] = ("OPEN", "")
+    world.gh.blocked_by[7] = [8]
+
+    result = world.run("start", "7", "work", "--blocked")
+
+    assert result["ok"], result
+    assert git(world.worktree("7-work"), "rev-parse", "HEAD") == git(world.main, "rev-parse", "HEAD")
+
+
+def test_start_blocked_lifts_no_other_refusal(world: World) -> None:
+    world.open_pr(started(world))
+
+    assert world.run("start", "7", "other", "--blocked")["error"] == "open_pr"
+
+
+def test_start_refuses_a_piece_of_a_blocked_issue_at_any_depth(world: World) -> None:
+    world.gh.issues |= dict.fromkeys((8, 50, 60), ("OPEN", ""))
+    world.gh.subs |= {60: [50], 50: [7]}
+    world.gh.blocked_by[60] = [8]
+
+    result = world.run("start", "7", "work")
+
+    assert result["error"] == "blocked"
+    assert "issue #7 is a piece of #60, which is blocked by #8" in result["message"]
+    assert world.gh.calls == []
+
+
+def test_start_takes_an_issue_of_a_blocked_phase(world: World) -> None:
+    world.gh.issues |= {8: ("OPEN", ""), 40: ("OPEN", "")}
+    world.gh.titles[40] = "Phase 1: First"
+    world.gh.subs[40] = [7]
+    world.gh.blocked_by[40] = [8]
+
+    assert world.run("start", "7", "work")["ok"]
+
+
 def test_start_refuses_while_issue_has_open_pr(world: World) -> None:
     world.open_pr(started(world))
 

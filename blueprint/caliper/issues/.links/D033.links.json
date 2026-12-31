@@ -1,0 +1,79 @@
+{
+  "state": "implemented",
+  "wording": "70508593c39495f7",
+  "anchors": [
+    {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 26,
+      "end": 26,
+      "name": "waits; --blocked for when the user wants it now; merges the other branch in; a draft until that one merged",
+      "fingerprint": "fa507d414bcff3f7"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 174,
+      "end": 191,
+      "name": "refuses with blocked while it, or one it is a piece of, has an open blocker; a blocked phase holds nothing up; --blocked lifts it",
+      "fingerprint": "20e78e6d8bdb4a9b"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 284,
+      "end": 284,
+      "name": "checked before anything is written",
+      "fingerprint": "979f644503e327a1"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 615,
+      "end": 623,
+      "name": "the argument --blocked",
+      "fingerprint": "292b70732115d104"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 82,
+      "end": 92,
+      "name": "refused with an open blocker, nothing written",
+      "fingerprint": "fa066972651cfc81"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 95,
+      "end": 99,
+      "name": "not refused once the blockers are closed",
+      "fingerprint": "93d5c5284c03b99f"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 102,
+      "end": 109,
+      "name": "--blocked starts it from main",
+      "fingerprint": "bc2da02c6c168e4a"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 112,
+      "end": 115,
+      "name": "--blocked lifts no other refusal",
+      "fingerprint": "b36177bd482fe28b"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 118,
+      "end": 127,
+      "name": "a piece waits as the issue it is a piece of",
+      "fingerprint": "b7010711c533dc19"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 130,
+      "end": 136,
+      "name": "a blocked phase holds nothing up",
+      "fingerprint": "ffb569042ae71d6f"
+    }
+  ],
+  "references": {}
+}

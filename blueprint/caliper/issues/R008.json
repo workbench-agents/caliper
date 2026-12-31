@@ -1,0 +1,7 @@
+{
+  "id": "R008",
+  "title": "Merging the other issue's branch in as the usual way",
+  "statement": "An issue that needs another's unmerged work would start at once, with that issue's branch merged into its own.",
+  "why": "Its PR shows the other's changes too until that one merges, and as PRs are squash-merged, bringing main in afterwards can conflict (#300).",
+  "of": "D033"
+}

@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "8046ca1a6b727a6a",
   "anchors": [
     {
@@ -7,7 +7,7 @@
       "start": 40,
       "end": 67,
       "name": "the commands: caliper gives a repo commands that take work from an issue to a merged PR and a release",
-      "fingerprint": "ef7ee85d603945e0"
+      "fingerprint": "b193f535163d7075"
     },
     {
       "file": "src/caliper/core/contract.py",
@@ -25,8 +25,8 @@
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 153,
-      "end": 160,
+      "start": 156,
+      "end": 163,
       "name": "in_a_session: a claim refuses outside a Claude Code session: it is for a repo worked by Claude Code",
       "fingerprint": "9b953a9669b7ea16"
     }
@@ -55,8 +55,8 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 143,
-      "end": 151,
+      "start": 200,
+      "end": 208,
       "name": "start and claim need a session: it is for a repo worked by Claude Code",
       "fingerprint": "166cf58ed51ce42d"
     },

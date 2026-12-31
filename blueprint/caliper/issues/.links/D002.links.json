@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "7b6c404920df8ef4",
   "anchors": [
     {
@@ -7,7 +7,7 @@
       "start": 41,
       "end": 51,
       "name": "caliper issue: It covers issues and the board",
-      "fingerprint": "52c3cddd072bbfdf"
+      "fingerprint": "4cfdbbb32d08f02a"
     },
     {
       "file": "src/caliper/cli.py",
@@ -32,15 +32,15 @@
     },
     {
       "file": "src/caliper/files/contracts/issues.md",
-      "start": 44,
-      "end": 44,
+      "start": 45,
+      "end": 45,
       "name": "reviewing: How a session discusses, reviews or splits work is left to the way-of-working rules",
       "fingerprint": "924ee5c0b341c637"
     },
     {
       "file": "src/caliper/files/contracts/issues.md",
-      "start": 53,
-      "end": 53,
+      "start": 54,
+      "end": 54,
       "name": "splitting: How a session discusses, reviews or splits work is left to the way-of-working rules",
       "fingerprint": "8d5632789d776d5a"
     },
@@ -60,15 +60,15 @@
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 223,
-      "end": 227,
+      "start": 247,
+      "end": 251,
       "name": "create_worktree: It covers branches and worktrees",
       "fingerprint": "4e95e52452071edd"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 230,
-      "end": 241,
+      "start": 254,
+      "end": 265,
       "name": "write_claim: It covers claims",
       "fingerprint": "7a77e53773f0808a"
     }
@@ -90,15 +90,15 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1234,
-      "end": 1259,
+      "start": 1291,
+      "end": 1316,
       "name": "the label is set or removed: It covers PR labels",
       "fingerprint": "3e28206567412b88"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1262,
-      "end": 1266,
+      "start": 1319,
+      "end": 1323,
       "name": "when: It covers PR labels",
       "fingerprint": "44d0373070efdb12"
     },
@@ -107,7 +107,7 @@
       "start": 58,
       "end": 76,
       "name": "test_help_after_a_command_gives_its_usage_in_any_folder: It covers letters",
-      "fingerprint": "56b9889a493688ee"
+      "fingerprint": "f2c39752cdef64a1"
     },
     {
       "file": "tests/test_cli.py",

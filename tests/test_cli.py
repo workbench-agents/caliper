@@ -45,7 +45,7 @@ def test_no_arguments_lists_every_command_and_the_version() -> None:
 
     assert result["ok"] is True
     assert result["version"] == cli.version()
-    assert "caliper issue start <n> <slug>" in result["commands"]
+    assert "caliper issue start <n> <slug> [--blocked]" in result["commands"]
     assert "caliper repo setup" in result["commands"]
     assert len(result["commands"]) == sum(len(v) for v in COMMANDS.values())
     assert set(result["stdin"]) == {f"caliper {name}" for name in cli.STDIN}
@@ -59,8 +59,8 @@ def test_help_lists_every_command() -> None:
     ("words", "commands"),
     [
         (["phase"], ["caliper phase new [--before <phase>]", "caliper phase move <phase> [--before <phase>]"]),
-        (["issue", "start"], ["caliper issue start <n> <slug>"]),
-        (["issue", "start", "7", "work"], ["caliper issue start <n> <slug>"]),
+        (["issue", "start"], ["caliper issue start <n> <slug> [--blocked]"]),
+        (["issue", "start", "7", "work"], ["caliper issue start <n> <slug> [--blocked]"]),
         (["repo", "setup"], ["caliper repo setup"]),
         (["letter", "list"], ["caliper letter list <issue>", "caliper letter list --sent"]),
     ],
