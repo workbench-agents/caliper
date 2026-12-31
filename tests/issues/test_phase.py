@@ -665,6 +665,12 @@ def test_the_command_runs_against_gh(tmp_path: Path, monkeypatch: pytest.MonkeyP
     assert "states:" not in " ".join(read)  # closed phases too
 
 
+def test_new_takes_the_form_that_is_shown() -> None:
+    shown = json.loads(phase.INPUT.replace(", ...]", "]"))
+
+    assert run(FakePhases(), "new", stdin=shown)["ok"]
+
+
 @pytest.mark.parametrize(
     "path", ["src/caliper/files/contracts/issue-forms.md", "plugin/skills/caliper/SKILL.md"], ids=["I3", "skill"]
 )

@@ -94,8 +94,7 @@ def parse_letter(arg: str) -> Place:
 
 
 def parse_input(text: str | None, keys: tuple[str, ...]) -> dict[str, str]:
-    example = json.dumps(dict.fromkeys(keys, "..."))
-    hint = f"pass {example} on standard input"
+    hint = f"pass {SEND_INPUT if 'title' in keys else TEXT_INPUT} on standard input"
     try:
         data = json.loads(text or "")
     except ValueError as e:

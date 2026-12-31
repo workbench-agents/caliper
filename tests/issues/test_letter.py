@@ -767,3 +767,28 @@ def test_a_permission_is_looked_up_in_the_letter_s_own_repo(checkout: Path, monk
         "repos/{owner}/{repo}/collaborators/writer/permission",
         f"repos/{THERE}/collaborators/writer/permission",
     ]
+
+
+def test_each_command_takes_the_form_that_is_shown(desk: Desk) -> None:
+    text = json.loads(letter.TEXT_INPUT)
+
+    assert desk.run("send", "7", stdin=json.loads(letter.SEND_INPUT))["ok"]
+    assert desk.run("reply", "1", stdin=text)["ok"]
+    assert desk.run("close", "1", "--as", "done", stdin=text)["ok"]
+
+
+@pytest.mark.parametrize(
+    ("argv", "form"),
+    [
+        (["send", "7"], letter.SEND_INPUT),
+        (["reply", "1"], letter.TEXT_INPUT),
+        (["close", "1", "--as", "done"], letter.TEXT_INPUT),
+    ],
+)
+def test_input_of_another_shape_is_refused_with_the_form(desk: Desk, argv: list[str], form: str) -> None:
+    desk.send()
+
+    result = desk.run(*argv, stdin={"body": "x"})
+
+    assert result["error"] == "bad_input"
+    assert form in result["hint"]
