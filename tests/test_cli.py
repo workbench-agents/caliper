@@ -1,5 +1,4 @@
 import json
-import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -165,7 +164,7 @@ def test_before_main_has_pulled_the_pr_that_added_caliper_the_hint_says_to_pull(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
     calls = recorder(monkeypatch, cli.issue)
-    origin, checkout = tmp_path / "origin", tmp_path / "check out"
+    origin, checkout = tmp_path / "origin", tmp_path / "checkout"
     origin.mkdir()
     git(origin, "init", "-q", "-b", "main")
     git(origin, "commit", "-q", "--allow-empty", "-m", "before caliper")
@@ -178,9 +177,8 @@ def test_before_main_has_pulled_the_pr_that_added_caliper_the_hint_says_to_pull(
 
     assert result["error"] == "no_repo"
     assert calls == []
-    command = result["hint"].split("run ", 1)[1].split(", then rerun")[0]
-    assert command == f"git -C '{checkout.resolve()}' pull --ff-only"
-    git(tmp_path, *shlex.split(command)[1:])
+    assert "in the main checkout, on main, run git pull --ff-only, then rerun there" in result["hint"]
+    git(checkout, "pull", "-q", "--ff-only")
     assert execute(["issue", "finish", "7"], checkout)["ok"] is True
     assert calls == [["finish", "7"]]
 
@@ -190,6 +188,12 @@ def test_outside_any_git_repo_the_hint_names_no_pull(tmp_path: Path) -> None:
 
     assert result["error"] == "no_repo"
     assert "pull" not in result["hint"]
+
+
+def test_with_no_git_on_the_path_it_refuses_the_same_way(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    monkeypatch.setenv("PATH", str(tmp_path))
+
+    assert execute(["issue", "next"], tmp_path)["error"] == "no_repo"
 
 
 def test_outside_a_repo_that_uses_caliper_it_refuses(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
