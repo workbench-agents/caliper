@@ -4,46 +4,123 @@
   "anchors": [
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 84,
+      "start": 72,
+      "end": 73,
+      "name": "TABLE: [caliper.release] names the release's name",
+      "fingerprint": "b5d9f8039607a82e"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 90,
+      "end": 95,
+      "name": "tag_prefix, title: [caliper.release] names the release's name",
+      "fingerprint": "d8c26078ceb94589"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 97,
       "end": 98,
-      "name": "ReleaseSettings: [caliper.release] names the name, the paths, and the version's file and key",
-      "fingerprint": "77c34638b7099eb8"
+      "name": "covers: it names the paths that are the project",
+      "fingerprint": "971a5c1d345a48b7"
     },
     {
       "file": "src/caliper/releases/commits.py",
       "start": 120,
+      "end": 128,
+      "name": "the name: [caliper.release] names the release's name",
+      "fingerprint": "56e22daeb5e714af"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 129,
+      "end": 136,
+      "name": "the paths: it names the paths that are the project",
+      "fingerprint": "2df8b42f6efac8c5"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 137,
+      "end": 151,
+      "name": "the version: it names the file and key that hold the version",
+      "fingerprint": "3bdfc739d9f2d29e"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 154,
       "end": 156,
-      "name": "parse_release and release_in: [caliper.release] names the name, the paths, and the version's file and key",
-      "fingerprint": "d6ef2d9aaa3ec1a1"
+      "name": "release_in: [caliper.release] names the release's name",
+      "fingerprint": "1437a7cbf43fbb48"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 163,
+      "end": 181,
+      "name": "parse_file, read_version: it names the file and key that hold the version",
+      "fingerprint": "9f245321dddc58ca"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 427,
+      "end": 430,
+      "name": "project_changed: it names the paths that are the project",
+      "fingerprint": "bebc138105ba7dd1"
     }
   ],
   "proofs": [
     {
       "file": "tests/releases/test_commits.py",
-      "start": 579,
-      "end": 585,
-      "name": "the example's table is valid: [caliper.release] names the name, the paths, and the version's file and key",
+      "start": 537,
+      "end": 543,
+      "name": "test_a_release_pr_that_changes_the_version_to_the_one_its_title_names_passes: it names the file and key that hold the version",
+      "fingerprint": "63c04670d2a6a3d8"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 679,
+      "end": 685,
+      "name": "test_the_example_files_release_table_is_valid: it names the file and key that hold the version",
       "fingerprint": "0faa0fe677eed29b"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 599,
-      "end": 647,
-      "name": "a bad [caliper.release] is refused naming its key: [caliper.release] names the name, the paths, and the version's file and key",
+      "start": 699,
+      "end": 747,
+      "name": "test_a_bad_release_table_is_refused_naming_its_key: [caliper.release] names the release's name; test_a_bad_release_table_is_refused_naming_its_key: it names the paths that are the project; test_a_bad_release_table_is_refused_naming_its_key: it names the file and key that hold the version",
       "fingerprint": "3500b53d62ef1a06"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 668,
-      "end": 674,
-      "name": "the paths decide what a feat must change: [caliper.release] names the name, the paths, and the version's file and key",
+      "start": 788,
+      "end": 794,
+      "name": "test_the_paths_decide_what_a_feat_must_change: it names the paths that are the project",
       "fingerprint": "9150e7098a753ec7"
     },
     {
+      "file": "tests/releases/test_commits.py",
+      "start": 825,
+      "end": 829,
+      "name": "test_a_version_in_a_toml_file_is_guarded_like_one_in_json: it names the file and key that hold the version",
+      "fingerprint": "a590d8d877d26072"
+    },
+    {
       "file": "tests/releases/test_release.py",
-      "start": 1325,
-      "end": 1336,
-      "name": "a toml version, tagged with the name: nothing about one repo is in the code",
+      "start": 1366,
+      "end": 1374,
+      "name": "test_a_change_outside_the_paths_is_nothing_to_release: it names the paths that are the project",
+      "fingerprint": "2fb12bb6b9bf3343"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1377,
+      "end": 1385,
+      "name": "test_a_first_release_with_nothing_under_the_paths_is_refused: it names the paths that are the project",
+      "fingerprint": "fd15aa79b70ed6d9"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1388,
+      "end": 1399,
+      "name": "test_publish_reads_a_toml_version_and_tags_with_the_name: [caliper.release] names the release's name; test_publish_reads_a_toml_version_and_tags_with_the_name: it names the file and key that hold the version",
       "fingerprint": "fce5ab3a1261d794"
     }
   ],

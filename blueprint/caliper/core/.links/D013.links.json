@@ -4,32 +4,53 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 177,
-      "end": 183,
-      "name": "main catches any crash and prints the envelope",
-      "fingerprint": "55798a53d493f9a6"
+      "start": 187,
+      "end": 195,
+      "name": "main: a crash in any piece is caught",
+      "fingerprint": "319265a02c29b41c"
+    },
+    {
+      "file": "src/caliper/core/github.py",
+      "start": 141,
+      "end": 142,
+      "name": "failure, for the pieces that ask GitHub: it is answered as internal, in the reply's shape, with no traceback",
+      "fingerprint": "7e248459765f70f6"
     },
     {
       "file": "src/caliper/core/reply.py",
       "start": 39,
       "end": 41,
-      "name": "internal: the reply's shape, no traceback",
-      "fingerprint": "3ea3ddefd07078d2"
+      "name": "internal: it is answered as internal, in the reply's shape, with no traceback",
+      "fingerprint": "d97e8f187796f33f"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 212,
-      "end": 221,
-      "name": "test_a_crash_is_reported_as_internal",
+      "start": 248,
+      "end": 257,
+      "name": "test_a_crash_is_reported_as_internal: it is answered as internal, in the reply's shape, with no traceback",
       "fingerprint": "0bc479d3bdadae6b"
     },
     {
+      "file": "tests/issues/test_phase.py",
+      "start": 619,
+      "end": 630,
+      "name": "test_a_crash_is_reported_as_internal: it is answered as internal, in the reply's shape, with no traceback",
+      "fingerprint": "6d72aaba5213b1ed"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 570,
+      "end": 581,
+      "name": "test_a_crash_is_reported_as_internal: it is answered as internal, in the reply's shape, with no traceback",
+      "fingerprint": "f7c602551f339325"
+    },
+    {
       "file": "tests/test_cli.py",
-      "start": 224,
-      "end": 233,
-      "name": "test_a_crash_outside_the_pieces_is_answered_as_internal",
+      "start": 375,
+      "end": 384,
+      "name": "test_a_crash_outside_the_pieces_is_answered_as_internal: a crash in any piece is caught",
       "fingerprint": "1930078aefaa010d"
     }
   ],

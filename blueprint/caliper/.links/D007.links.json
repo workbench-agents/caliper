@@ -1,34 +1,76 @@
 {
   "state": "implemented",
-  "wording": "2290c2a8323d3467",
+  "wording": "cfb76fb727647ca4",
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 175,
-      "end": 191,
-      "name": "execute: every multi-step sequence is a command of one CLI, caliper <noun> <verb>",
-      "fingerprint": "b1693d0d9420b5fb"
+      "start": 168,
+      "end": 184,
+      "name": "execute: every sequence of steps that must run in order is a command of one CLI, caliper <noun> <verb>",
+      "fingerprint": "10d2bab4ac67c831"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 194,
-      "end": 200,
+      "start": 187,
+      "end": 195,
       "name": "main: every command prints one JSON object",
-      "fingerprint": "55798a53d493f9a6"
+      "fingerprint": "319265a02c29b41c"
+    },
+    {
+      "file": "src/caliper/core/contract.py",
+      "start": 47,
+      "end": 47,
+      "name": "the result of contract part: a result has ok true",
+      "fingerprint": "648e89a53946ca00"
+    },
+    {
+      "file": "src/caliper/core/contract.py",
+      "start": 56,
+      "end": 56,
+      "name": "the result of contract show: a result has ok true",
+      "fingerprint": "10008e0984b4d050"
+    },
+    {
+      "file": "src/caliper/core/github.py",
+      "start": 139,
+      "end": 140,
+      "name": "the reply to an interrupt: every command prints one JSON object",
+      "fingerprint": "efabca23767602bc"
+    },
+    {
+      "file": "src/caliper/core/reply.py",
+      "start": 19,
+      "end": 25,
+      "name": "a refusal raised in a piece: a refusal has error, message and usually a hint",
+      "fingerprint": "f007c4b197cd8c3e"
     },
     {
       "file": "src/caliper/core/reply.py",
       "start": 35,
       "end": 36,
-      "name": "refusal: a result has ok true; a refusal has error, message and hint",
+      "name": "refusal: a refusal has error, message and usually a hint",
       "fingerprint": "3775a1a44564e6f6"
     },
     {
       "file": "src/caliper/core/reply.py",
       "start": 39,
       "end": 41,
-      "name": "internal: a result has ok true; a refusal has error, message and hint",
-      "fingerprint": "3ea3ddefd07078d2"
+      "name": "internal: a refusal has error, message and usually a hint",
+      "fingerprint": "d97e8f187796f33f"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 220,
+      "end": 220,
+      "name": "the result of repo setup: a result has ok true",
+      "fingerprint": "30fa4f8a238dac9b"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 273,
+      "end": 273,
+      "name": "the result of repo check: a result has ok true",
+      "fingerprint": "b279f5af03f51f8b"
     },
     {
       "file": "src/caliper/files/contracts/core.md",
@@ -36,36 +78,225 @@
       "end": 7,
       "name": "E2: git and gh are run as-is: git and gh are run as they are",
       "fingerprint": "c1405add0356e493"
+    },
+    {
+      "file": "src/caliper/files/contracts/core.md",
+      "start": 8,
+      "end": 8,
+      "name": "E2: a sequence is one command: every sequence of steps that must run in order is a command of one CLI, caliper <noun> <verb>",
+      "fingerprint": "6c32ace5e79f85a5"
+    },
+    {
+      "file": "src/caliper/gate/uncovered.py",
+      "start": 66,
+      "end": 66,
+      "name": "the result of gate: a result has ok true",
+      "fingerprint": "23c30b3ab43c3b35"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 648,
+      "end": 648,
+      "name": "the result of issue: a result has ok true",
+      "fingerprint": "b3fc6a0e8f18c28b"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 383,
+      "end": 383,
+      "name": "the result of letter: a result has ok true",
+      "fingerprint": "8ea5b8f67c2bc850"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 380,
+      "end": 380,
+      "name": "the result of phase and place: a result has ok true",
+      "fingerprint": "d185cd3b7e121c22"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 507,
+      "end": 507,
+      "name": "the result of project: a result has ok true",
+      "fingerprint": "c1060ad08b5e985a"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 416,
+      "end": 416,
+      "name": "the result of commit and pr: a result has ok true",
+      "fingerprint": "f9489f297c157bc7"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 776,
+      "end": 776,
+      "name": "the result of release: a result has ok true",
+      "fingerprint": "f9489f297c157bc7"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 781,
+      "end": 782,
+      "name": "an interrupted release: every command prints one JSON object",
+      "fingerprint": "ae363f95e3de1827"
     }
   ],
   "proofs": [
     {
+      "file": "tests/core/test_contract.py",
+      "start": 31,
+      "end": 40,
+      "name": "the result of contract part: a result has ok true",
+      "fingerprint": "0f42b5e8ae681935"
+    },
+    {
+      "file": "tests/core/test_contract.py",
+      "start": 73,
+      "end": 82,
+      "name": "contract part goes to its piece: every sequence of steps that must run in order is a command of one CLI, caliper <noun> <verb>",
+      "fingerprint": "b060f28ce3bc6a95"
+    },
+    {
+      "file": "tests/core/test_settings.py",
+      "start": 142,
+      "end": 152,
+      "name": "the envelope of a refusal: a refusal has error, message and usually a hint",
+      "fingerprint": "e6185e85bbae98c8"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 36,
+      "end": 42,
+      "name": "the result of repo setup: a result has ok true",
+      "fingerprint": "8a591d2b0c9a6aeb"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 290,
+      "end": 293,
+      "name": "the result of repo check: a result has ok true",
+      "fingerprint": "b3858522aa7111a3"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 360,
+      "end": 367,
+      "name": "the message of a refusal: a refusal has error, message and usually a hint",
+      "fingerprint": "ea7c4e961f1158ae"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 27,
+      "end": 28,
+      "name": "the result of gate: a result has ok true",
+      "fingerprint": "bd6dc73c4cb8a539"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 790,
+      "end": 811,
+      "name": "letter goes to its piece: every sequence of steps that must run in order is a command of one CLI, caliper <noun> <verb>; letter goes to its piece: a result has ok true",
+      "fingerprint": "8221cfb74e6b5c14"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 127,
+      "end": 141,
+      "name": "the result of phase and place: a result has ok true",
+      "fingerprint": "fb4b250e37234762"
+    },
+    {
+      "file": "tests/issues/test_place.py",
+      "start": 249,
+      "end": 265,
+      "name": "a refusal with no hint: a refusal has error, message and usually a hint",
+      "fingerprint": "a3ee483d9b02d6a3"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 622,
+      "end": 656,
+      "name": "the board is read and written: a result has ok true",
+      "fingerprint": "6e74d03b7ce5d414"
+    },
+    {
+      "file": "tests/issues/test_status.py",
+      "start": 18,
+      "end": 41,
+      "name": "the result of issue: a result has ok true",
+      "fingerprint": "6d7d967697b0f6fb"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 34,
+      "end": 44,
+      "name": "the result of commit and pr: a result has ok true",
+      "fingerprint": "93aba143a87e1e5c"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 993,
+      "end": 1006,
+      "name": "an interrupted release says how to go on: every command prints one JSON object",
+      "fingerprint": "d25e8294f11bcf58"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1009,
+      "end": 1027,
+      "name": "the result of release: a result has ok true",
+      "fingerprint": "47e696731ea453b3"
+    },
+    {
       "file": "tests/test_cli.py",
-      "start": 96,
-      "end": 137,
-      "name": "test_a_command_goes_to_its_piece: every multi-step sequence is a command of one CLI, caliper <noun> <verb>",
+      "start": 76,
+      "end": 117,
+      "name": "each command goes to its piece: every sequence of steps that must run in order is a command of one CLI, caliper <noun> <verb>",
       "fingerprint": "d4cd70d0a3a69313"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 140,
-      "end": 162,
-      "name": "test_other_arguments_are_refused_with_the_list: every multi-step sequence is a command of one CLI, caliper <noun> <verb>; test_other_arguments_are_refused_with_the_list: a result has ok true; a refusal has error, message and hint",
+      "start": 120,
+      "end": 140,
+      "name": "the other issue and letter commands go to their piece: every sequence of steps that must run in order is a command of one CLI, caliper <noun> <verb>",
+      "fingerprint": "a1a8cf60bd4e7b85"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 143,
+      "end": 165,
+      "name": "anything else is refused: every sequence of steps that must run in order is a command of one CLI, caliper <noun> <verb>; a refusal has a hint: a refusal has error, message and usually a hint",
       "fingerprint": "074f7666de6f2281"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 279,
-      "end": 285,
-      "name": "test_the_module_prints_one_json_object_and_exits_by_its_status: every command prints one JSON object",
+      "start": 235,
+      "end": 239,
+      "name": "contract goes to its piece: every sequence of steps that must run in order is a command of one CLI, caliper <noun> <verb>; contract goes to its piece: a result has ok true",
+      "fingerprint": "000e41ea0504e55d"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 366,
+      "end": 372,
+      "name": "the process prints one object: every command prints one JSON object",
       "fingerprint": "f55569f5b7cf900e"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 288,
-      "end": 297,
-      "name": "test_a_crash_outside_the_pieces_is_answered_as_internal: every command prints one JSON object",
+      "start": 375,
+      "end": 384,
+      "name": "a crash too: every command prints one JSON object",
       "fingerprint": "1930078aefaa010d"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 387,
+      "end": 415,
+      "name": "an interrupted command too: every command prints one JSON object",
+      "fingerprint": "c2a4183d4d719fda"
     }
   ],
   "references": {}

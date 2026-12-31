@@ -6,91 +6,91 @@
       "file": "plugin/skills/init/SKILL.md",
       "start": 8,
       "end": 8,
-      "name": "in order; rulesets last: the steps come in this order, the rulesets last",
+      "name": "the steps come in order, the rulesets last",
       "fingerprint": "7455f4b3fc4aae6f"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 10,
       "end": 10,
-      "name": "1 requirements: the steps come in this order, the rulesets last",
+      "name": "requirements",
       "fingerprint": "d457ed880b6ff0bb"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 17,
       "end": 17,
-      "name": "2 uv project: the steps come in this order, the rulesets last",
+      "name": "a uv project with a first test",
       "fingerprint": "2b66f8af539933f2"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 23,
       "end": 23,
-      "name": "2 a first test: the steps come in this order, the rulesets last",
+      "name": "the first test: a uv project with a first test",
       "fingerprint": "f2d36933f41f701c"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 27,
       "end": 27,
-      "name": "3 GitHub Project: the steps come in this order, the rulesets last",
+      "name": "a GitHub Project",
       "fingerprint": "39f91034cf1b70f1"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 31,
       "end": 33,
-      "name": "4 .workbench.toml without the pin: the steps come in this order, the rulesets last",
+      "name": ".workbench.toml without the version",
       "fingerprint": "a80180919dd7b582"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 38,
       "end": 38,
-      "name": "5 repo setup: the steps come in this order, the rulesets last",
+      "name": "repo setup",
       "fingerprint": "6f0da6ba07929825"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 42,
       "end": 42,
-      "name": "6 contracts load: the steps come in this order, the rulesets last",
+      "name": "the check that the contracts load",
       "fingerprint": "60e539a0c81b335d"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 48,
       "end": 52,
-      "name": "7 first commit, push of main, project sync: the steps come in this order, the rulesets last",
+      "name": "the first commit and push of main, then project sync",
       "fingerprint": "ccb8467e0d08ea49"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 58,
-      "end": 66,
-      "name": "8 labels, merges, Actions policy: the steps come in this order, the rulesets last",
-      "fingerprint": "846e38edfea5e8d2"
+      "start": 56,
+      "end": 60,
+      "name": "labels, merge settings, the Actions policy, in this order",
+      "fingerprint": "a4a68b5f15ad3859"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 69,
       "end": 69,
-      "name": "8 protect-main, last: the steps come in this order, the rulesets last",
+      "name": "protect-main: the rulesets",
       "fingerprint": "574f669ef1baba0f"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 83,
       "end": 83,
-      "name": "8 protect-release-tags: the steps come in this order, the rulesets last",
+      "name": "protect-release-tags: the rulesets",
       "fingerprint": "429eb70fb64dea0b"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 85,
-      "end": 85,
-      "name": "9 first issue: the steps come in this order, the rulesets last",
+      "start": 86,
+      "end": 86,
+      "name": "the first issue",
       "fingerprint": "d8a3e616320fc8c5"
     }
   ],

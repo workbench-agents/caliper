@@ -4,39 +4,46 @@
   "anchors": [
     {
       "file": "src/caliper/core/setup.py",
-      "start": 95,
-      "end": 99,
-      "name": "changes: the GitHub comparison of the two tags",
+      "start": 102,
+      "end": 106,
+      "name": "changes: changes is the GitHub comparison of the two tags",
       "fingerprint": "72e923cb82f0c866"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 222,
-      "end": 226,
-      "name": "a move from another pin replies with changes",
+      "start": 217,
+      "end": 221,
+      "name": "run: setup's reply has changes when it moves the pin from another version",
       "fingerprint": "2d6b6b9c788aec93"
     },
     {
       "file": "src/caliper/files/contracts/setup.md",
       "start": 13,
       "end": 13,
-      "name": "the agent reads the changed rules there and quotes them with the link in the PR body",
+      "name": "E10: the agent reads the changed rules there and quotes them, with the link, in the PR's body",
       "fingerprint": "6c82b1b939e3869b"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 386,
-      "end": 389,
-      "name": "the older version comes first",
+      "start": 123,
+      "end": 130,
+      "name": "test_it_pins_its_version_and_points_git_at_the_hooks: setup's reply has changes when it moves the pin from another version",
+      "fingerprint": "2e98a74e20b9fe34"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 512,
+      "end": 515,
+      "name": "test_a_move_down_links_the_older_version_first: changes is the GitHub comparison of the two tags",
       "fingerprint": "f8f6f097e7e7b6c1"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 392,
-      "end": 400,
-      "name": "only a move from another pin replies with changes",
+      "start": 518,
+      "end": 526,
+      "name": "test_a_move_to_another_version_says_where_to_read_what_changed: changes is the GitHub comparison of the two tags; test_a_move_to_another_version_says_where_to_read_what_changed: setup's reply has changes when it moves the pin from another version",
       "fingerprint": "3e42f0ec435ca6cd"
     }
   ],

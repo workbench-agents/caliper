@@ -6,59 +6,101 @@
       "file": "plugin/skills/init/SKILL.md",
       "start": 69,
       "end": 69,
-      "name": "protect-main requires the check tests",
+      "name": "protect-main requires the check tests: in CI through the required check tests",
       "fingerprint": "574f669ef1baba0f"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 80,
+      "end": 80,
+      "name": "tests among the required checks: in CI through the required check tests",
+      "fingerprint": "331bcabe392de900"
+    },
+    {
+      "file": "src/caliper/files/githooks/isolate.sh",
+      "start": 2,
+      "end": 2,
+      "name": "a change must pass them: the first that fails ends the hook",
+      "fingerprint": "aa90afd8f163fe0b"
     },
     {
       "file": "src/caliper/files/githooks/pre-commit",
       "start": 4,
       "end": 9,
-      "name": "locally: ruff format, ruff check, ty on each commit",
+      "name": "ruff format, ruff check and ty run locally through .githooks/",
       "fingerprint": "8b22f86e1041a97f"
     },
     {
       "file": "src/caliper/files/githooks/pytest",
-      "start": 23,
-      "end": 27,
-      "name": "pytest under coverage, total checked",
+      "start": 16,
+      "end": 20,
+      "name": "pytest runs under coverage, whose total is checked",
       "fingerprint": "32c8169b6df7865b"
     },
     {
       "file": "src/caliper/files/githooks/pytest",
-      "start": 29,
-      "end": 31,
-      "name": "caliper gate uncovered on the report",
+      "start": 22,
+      "end": 24,
+      "name": "caliper gate uncovered runs on the report",
       "fingerprint": "3a496f688d0fdd61"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
       "start": 30,
       "end": 31,
-      "name": "in CI: the check tests runs the same hooks",
+      "name": "in CI through the required check tests",
       "fingerprint": "7a2c0925e60ecf34"
     },
     {
       "file": "src/caliper/gate/uncovered.py",
       "start": 55,
       "end": 66,
-      "name": "caliper gate uncovered",
+      "name": "caliper gate uncovered runs on the report",
       "fingerprint": "12fbfe4fabb2d9fe"
     }
   ],
   "proofs": [
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 30,
-      "end": 35,
-      "name": "uncovered names each file at 0%",
-      "fingerprint": "b1841bcb30b205cf"
+      "start": 159,
+      "end": 161,
+      "name": "test_the_hook_runs_the_tests_in_parallel_where_the_repo_has_pytest_xdist: pytest runs under coverage, whose total is checked",
+      "fingerprint": "bb809af49d340625"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 62,
-      "end": 76,
-      "name": "caliper gate uncovered exits 1 on a refusal",
-      "fingerprint": "dc50070a16353052"
+      "start": 179,
+      "end": 186,
+      "name": "test_pre_commit_runs_the_short_checks: ruff format, ruff check and ty run locally through .githooks/",
+      "fingerprint": "223ddc68c51d3be5"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 189,
+      "end": 206,
+      "name": "test_a_check_that_fails_is_shown_and_fails_the_script: a change must pass them: the first that fails ends the hook; test_a_check_that_fails_is_shown_and_fails_the_script: pytest runs under coverage, whose total is checked",
+      "fingerprint": "6759bd758532e2e1"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 209,
+      "end": 216,
+      "name": "test_the_hook_fails_when_a_source_file_was_never_run: caliper gate uncovered runs on the report",
+      "fingerprint": "f9be65b266554b87"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 219,
+      "end": 238,
+      "name": "test_this_repos_coverage_counts_started_processes_and_files_no_test_runs: pytest runs under coverage, whose total is checked",
+      "fingerprint": "a4d35bf7701861da"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 291,
+      "end": 300,
+      "name": "test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: in CI through the required check tests",
+      "fingerprint": "ac5a95fb74ba170c"
     }
   ],
   "references": {}

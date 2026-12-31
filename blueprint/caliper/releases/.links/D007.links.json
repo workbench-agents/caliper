@@ -1,134 +1,260 @@
 {
   "state": "implemented",
-  "wording": "417b926d40cab96d",
+  "wording": "b9fa54a5a455956e",
   "anchors": [
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "start": 29,
+      "end": 29,
+      "name": "A release: caliper release prepare is run when the user asks",
+      "fingerprint": "b4292525793a169e"
+    },
     {
       "file": "src/caliper/files/contracts/releases.md",
       "start": 16,
       "end": 16,
-      "name": "prepare computes the step; the agent runs it only on request",
+      "name": "E8: caliper release prepare is run when the user asks",
       "fingerprint": "e9a6ab06f10f5c4e"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 381,
-      "end": 384,
-      "name": "a release PR is titled chore(release): <version>",
+      "start": 329,
+      "end": 332,
+      "name": "released: commit-format refuses a version change in any other PR",
       "fingerprint": "028db5e71454c16f"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 406,
-      "end": 429,
-      "name": "commit-format refuses a version change outside a release PR",
+      "start": 354,
+      "end": 377,
+      "name": "judge_version: commit-format refuses a version change in any other PR",
       "fingerprint": "c931733993f26091"
     },
     {
+      "file": "src/caliper/releases/commits.py",
+      "start": 395,
+      "end": 398,
+      "name": "check_pr: commit-format refuses a version change in any other PR",
+      "fingerprint": "698526a099508245"
+    },
+    {
       "file": "src/caliper/releases/release.py",
-      "start": 474,
-      "end": 496,
-      "name": "step: fix patch, feat minor, ! minor before 1.0.0 and major after; bump",
+      "start": 152,
+      "end": 155,
+      "name": "previous_tag: steps the version by the titles on main since the last release: fix patch, feat minor, ! minor before 1.0.0, major after",
+      "fingerprint": "6de077355a13afbc"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 224,
+      "end": 227,
+      "name": "titles_since: steps the version by the titles on main since the last release: fix patch, feat minor, ! minor before 1.0.0, major after",
+      "fingerprint": "563ab5d3e68e9971"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 377,
+      "end": 389,
+      "name": "create_issue, create_pr: opens its issue and PR",
+      "fingerprint": "81026521efe31670"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 402,
+      "end": 424,
+      "name": "step, bump: steps the version by the titles on main since the last release: fix patch, feat minor, ! minor before 1.0.0, major after",
       "fingerprint": "87ea9ca3dc7415fc"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 592,
-      "end": 597,
-      "name": "titles since the last tag, or --level; a first release has no computed step",
-      "fingerprint": "b36fdbdb91a6dd2d"
+      "start": 501,
+      "end": 502,
+      "name": "make_plan: steps the version by the titles on main since the last release: fix patch, feat minor, ! minor before 1.0.0, major after",
+      "fingerprint": "85a11df5528d5a4b"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 609,
-      "end": 622,
-      "name": "with no step, prepare asks for --level",
+      "start": 503,
+      "end": 505,
+      "name": "the level: or by --level, needed where the titles give none",
+      "fingerprint": "35f40559980ce986"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 506,
+      "end": 506,
+      "name": "the version: steps the version by the titles on main since the last release: fix patch, feat minor, ! minor before 1.0.0, major after",
+      "fingerprint": "395312e2a4c68511"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 518,
+      "end": 531,
+      "name": "level_needed: or by --level, needed where the titles give none",
       "fingerprint": "3d3b1f34a2fab1d9"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 789,
-      "end": 794,
-      "name": "prepare refuses inside a workflow: the user's machine only",
-      "fingerprint": "1526b415ed9ed115"
-    },
-    {
-      "file": "src/caliper/releases/release.py",
-      "start": 813,
-      "end": 819,
-      "name": "files the release's issue and opens its PR",
+      "start": 730,
+      "end": 736,
+      "name": "prepare: opens its issue and PR",
       "fingerprint": "f14f798bd2d1967f"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 836,
-      "end": 843,
-      "name": "prepare with or without --level",
+      "start": 753,
+      "end": 760,
+      "name": "dispatch: or by --level, needed where the titles give none",
       "fingerprint": "d17d2fb0147b4301"
     }
   ],
   "proofs": [
     {
       "file": "tests/releases/test_commits.py",
-      "start": 555,
-      "end": 561,
-      "name": "test_a_release_pr_that_changes_the_version_to_the_one_its_title_names_passes",
+      "start": 473,
+      "end": 493,
+      "name": "test_the_version_is_read_at_the_merge_base_and_the_head_of_the_pr: commit-format refuses a version change in any other PR",
+      "fingerprint": "89f453e1826b2ece"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 537,
+      "end": 543,
+      "name": "test_a_release_pr_that_changes_the_version_to_the_one_its_title_names_passes: commit-format refuses a version change in any other PR",
       "fingerprint": "63c04670d2a6a3d8"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 564,
-      "end": 580,
-      "name": "test_a_version_change_outside_a_release_pr_fails",
-      "fingerprint": "3bc68b5df861d9b6"
+      "start": 546,
+      "end": 570,
+      "name": "test_a_version_change_outside_a_release_pr_fails: commit-format refuses a version change in any other PR",
+      "fingerprint": "62db4f05c727811f"
     },
     {
       "file": "tests/releases/test_commits.py",
       "start": 583,
       "end": 590,
-      "name": "test_a_release_pr_that_changes_the_version_to_another_one_fails",
+      "name": "test_a_release_pr_that_changes_the_version_to_another_one_fails: commit-format refuses a version change in any other PR",
       "fingerprint": "fcaaa6bd410bd82c"
     },
     {
+      "file": "tests/releases/test_commits.py",
+      "start": 593,
+      "end": 596,
+      "name": "test_a_release_title_with_a_version_that_is_not_major_minor_patch_fails: commit-format refuses a version change in any other PR",
+      "fingerprint": "a58ea4d4ee8d925b"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 616,
+      "end": 623,
+      "name": "test_removing_the_manifest_changes_the_version: commit-format refuses a version change in any other PR",
+      "fingerprint": "26fc4794d581bc33"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 650,
+      "end": 660,
+      "name": "test_a_toml_file_github_gives_no_text_for_cannot_be_read: commit-format refuses a version change in any other PR",
+      "fingerprint": "a17a39f5c3a8ae20"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 825,
+      "end": 829,
+      "name": "test_a_version_in_a_toml_file_is_guarded_like_one_in_json: commit-format refuses a version change in any other PR",
+      "fingerprint": "a590d8d877d26072"
+    },
+    {
       "file": "tests/releases/test_release.py",
-      "start": 866,
-      "end": 876,
-      "name": "test_the_first_release_needs_a_level_and_the_hint_says_so",
+      "start": 148,
+      "end": 169,
+      "name": "test_the_next_release_lists_the_titles_since_the_previous_tag_and_fast_forwards_release: steps the version by the titles on main since the last release: fix patch, feat minor, ! minor before 1.0.0, major after",
+      "fingerprint": "a01c76b823bdc114"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 757,
+      "end": 767,
+      "name": "test_the_first_release_needs_a_level_and_the_hint_says_so: or by --level, needed where the titles give none",
       "fingerprint": "0e3e24d5227083c0"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 879,
-      "end": 922,
-      "name": "test_the_first_release_with_a_level_files_the_issue_starts_it_and_opens_the_draft_pr",
+      "start": 779,
+      "end": 822,
+      "name": "test_the_first_release_with_a_level_files_the_issue_starts_it_and_opens_the_draft_pr: opens its issue and PR",
       "fingerprint": "54799a94d495b61e"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 925,
-      "end": 945,
-      "name": "test_the_step_before_1_0_0",
+      "start": 825,
+      "end": 845,
+      "name": "test_the_step_before_1_0_0: steps the version by the titles on main since the last release: fix patch, feat minor, ! minor before 1.0.0, major after",
       "fingerprint": "5144a4ba77e29a52"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 948,
-      "end": 964,
-      "name": "test_the_step_from_1_0_0",
+      "start": 848,
+      "end": 864,
+      "name": "test_the_step_from_1_0_0: steps the version by the titles on main since the last release: fix patch, feat minor, ! minor before 1.0.0, major after",
       "fingerprint": "fa684c6ae9fb2280"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 967,
-      "end": 981,
-      "name": "test_the_level_overrides_the_step_the_titles_give",
+      "start": 867,
+      "end": 881,
+      "name": "test_the_level_overrides_the_step_the_titles_give: or by --level, needed where the titles give none",
       "fingerprint": "0c992912dc72ed00"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1319,
-      "end": 1326,
-      "name": "test_a_run_in_a_github_workflow_is_refused",
-      "fingerprint": "be9097cbf1be7cc9"
+      "start": 884,
+      "end": 893,
+      "name": "test_the_last_release_is_the_highest_of_several_and_a_minor_step_starts_its_patches_at_0: steps the version by the titles on main since the last release: fix patch, feat minor, ! minor before 1.0.0, major after",
+      "fingerprint": "d4cc93fbc9d171cb"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 896,
+      "end": 902,
+      "name": "test_a_level_given_before_the_text_on_upgrading_is_the_step: steps the version by the titles on main since the last release: fix patch, feat minor, ! minor before 1.0.0, major after; test_a_level_given_before_the_text_on_upgrading_is_the_step: or by --level, needed where the titles give none",
+      "fingerprint": "9d689a314e7ce25d"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 905,
+      "end": 916,
+      "name": "test_a_release_of_refactors_alone_needs_a_level: or by --level, needed where the titles give none",
+      "fingerprint": "85429b16196f2986"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1212,
+      "end": 1226,
+      "name": "test_a_tag_off_main_for_the_next_version_is_refused: steps the version by the titles on main since the last release: fix patch, feat minor, ! minor before 1.0.0, major after",
+      "fingerprint": "fcc362182633138a"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1239,
+      "end": 1245,
+      "name": "test_what_landed_on_main_since_the_last_fetch_is_released: steps the version by the titles on main since the last release: fix patch, feat minor, ! minor before 1.0.0, major after",
+      "fingerprint": "af4b845ae6d7049d"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1433,
+      "end": 1445,
+      "name": "test_the_release_issue_is_filed_on_the_board_by_its_own_title: opens its issue and PR",
+      "fingerprint": "8662f8058c18412f"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1464,
+      "end": 1483,
+      "name": "test_a_release_is_filed_as_a_chore_and_its_pr_opened_as_a_draft_into_main: opens its issue and PR",
+      "fingerprint": "02c6c71b4ec2d42e"
     }
   ],
   "references": {}

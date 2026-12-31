@@ -4,40 +4,96 @@
   "anchors": [
     {
       "file": "plugin/bin/caliper",
-      "start": 35,
-      "end": 52,
-      "name": "the launcher resolves the pin's tag and runs it with uvx: runs its pinned release through uvx",
-      "fingerprint": "0219ee7ca9413cc6"
+      "start": 37,
+      "end": 53,
+      "name": "the launcher finds the commit of the pin's tag and runs it with uvx: its pinned release runs through uvx",
+      "fingerprint": "66e4fdaf76c5d5ab"
     },
     {
       "file": "src/caliper/core/github.py",
-      "start": 84,
-      "end": 89,
-      "name": "gh and its GraphQL calls: reads and writes git state and GitHub's issues, PRs, labels and Project through gh",
-      "fingerprint": "aa65a00e889a5535"
+      "start": 83,
+      "end": 84,
+      "name": "every GitHub call of the issue flow goes through gh: it reads and writes GitHub's issues, PRs, labels and Project through gh",
+      "fingerprint": "b3c7f15635b018be"
     },
     {
-      "file": "src/caliper/issues/claims.py",
-      "start": 52,
-      "end": 53,
-      "name": "the session's id, from the environment, is all that is read of Claude Code",
-      "fingerprint": "6df3a1f6c96ff93a"
+      "file": "src/caliper/core/github.py",
+      "start": 86,
+      "end": 88,
+      "name": "the GraphQL API, through gh: it reads and writes GitHub's issues, PRs, labels and Project through gh",
+      "fingerprint": "a47afae08e7aadb7"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
+      "start": 46,
+      "end": 47,
+      "name": "git runs in the repo: caliper reads and writes the repo's git state",
+      "fingerprint": "5e15b77fc9f0bdd3"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 252,
+      "end": 253,
+      "name": "every GitHub call of the releases goes through gh: it reads and writes GitHub's issues, PRs, labels and Project through gh",
+      "fingerprint": "8eaeac68b83210bc"
     }
   ],
   "proofs": [
     {
-      "file": "tests/issues/test_issue.py",
-      "start": 116,
+      "file": "tests/issues/test_github.py",
+      "start": 22,
+      "end": 33,
+      "name": "a PR: it reads and writes GitHub's issues, PRs, labels and Project through gh",
+      "fingerprint": "5037bab083977f3a"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 105,
       "end": 124,
-      "name": "test_a_claim_needs_a_session",
-      "fingerprint": "166cf58ed51ce42d"
+      "name": "an issue's comments: it reads and writes GitHub's issues, PRs, labels and Project through gh",
+      "fingerprint": "ccae63eab02f5c26"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 127,
+      "end": 144,
+      "name": "the Project: it reads and writes GitHub's issues, PRs, labels and Project through gh",
+      "fingerprint": "112585d8d51db1a6"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 46,
+      "end": 59,
+      "name": "start makes a branch and a worktree: caliper reads and writes the repo's git state",
+      "fingerprint": "c998740648d9d5a1"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 654,
+      "end": 693,
+      "name": "an issue filed with its label, and the Project: it reads and writes GitHub's issues, PRs, labels and Project through gh",
+      "fingerprint": "3e6f5a214944f117"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 622,
+      "end": 656,
+      "name": "the board is read and written: it reads and writes GitHub's issues, PRs, labels and Project through gh",
+      "fingerprint": "6e74d03b7ce5d414"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
       "start": 60,
       "end": 71,
-      "name": "the launcher runs the pinned release through uvx: runs its pinned release through uvx",
+      "name": "the launcher runs the pinned release: its pinned release runs through uvx",
       "fingerprint": "0c9c9c2076897a65"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 473,
+      "end": 493,
+      "name": "the releases read a PR: it reads and writes GitHub's issues, PRs, labels and Project through gh",
+      "fingerprint": "89f453e1826b2ece"
     }
   ],
   "references": {}

@@ -6,8 +6,8 @@
       "file": "plugin/skills/init/SKILL.md",
       "start": 46,
       "end": 46,
-      "name": "way of working is not caliper's; names level",
-      "fingerprint": "47db93c0f86af023"
+      "name": "init sets up only caliper's tooling; it tells the user the way of working is not caliper's, and that level holds rules for it",
+      "fingerprint": "39544aa0cc1263c2"
     }
   ],
   "proofs": [],

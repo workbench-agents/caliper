@@ -4,46 +4,53 @@
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 24,
-      "end": 24,
-      "name": ".venv/ is ignored",
+      "start": 25,
+      "end": 25,
+      "name": ".venv/ is ignored: issue finish removes it with the worktree",
       "fingerprint": "bf64f74112901b90"
     },
     {
       "file": "src/caliper/files/githooks/isolate.sh",
       "start": 3,
       "end": 3,
-      "name": "the hooks run at the worktree's root",
+      "name": "the hooks run at the worktree's root: A worktree's first uv run creates its own .venv, in practice the pre-commit hook's",
       "fingerprint": "4b030a61409348be"
     },
     {
       "file": "src/caliper/files/githooks/pre-commit",
       "start": 5,
       "end": 5,
-      "name": "the pre-commit hook's uv run creates the .venv",
+      "name": "the first uv run: A worktree's first uv run creates its own .venv, in practice the pre-commit hook's",
       "fingerprint": "5518723a75beb4bc"
     },
     {
       "file": "src/caliper/issues/worktrees.py",
       "start": 145,
       "end": 150,
-      "name": "an ignored .venv does not make the worktree dirty",
+      "name": "an ignored .venv does not make it dirty: issue finish removes it with the worktree",
       "fingerprint": "08c6b0c967b7f866"
     },
     {
       "file": "src/caliper/issues/worktrees.py",
       "start": 165,
       "end": 168,
-      "name": "finish removes the worktree with its .venv",
+      "name": "the worktree is removed: issue finish removes it with the worktree",
       "fingerprint": "f5cc62574f37850f"
     }
   ],
   "proofs": [
     {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 179,
+      "end": 186,
+      "name": "the hook runs uv run --locked: A worktree's first uv run creates its own .venv, in practice the pre-commit hook's",
+      "fingerprint": "223ddc68c51d3be5"
+    },
+    {
       "file": "tests/issues/test_issue.py",
-      "start": 361,
-      "end": 373,
-      "name": "finish removes a worktree with its ignored .venv",
+      "start": 388,
+      "end": 400,
+      "name": "a worktree with an ignored .venv: issue finish removes it with the worktree",
       "fingerprint": "4f97daeb4686c8f8"
     }
   ],

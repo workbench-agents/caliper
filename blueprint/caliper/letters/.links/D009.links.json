@@ -6,64 +6,78 @@
       "file": "src/caliper/issues/issue.py",
       "start": 125,
       "end": 133,
-      "name": "read once and shown",
+      "name": "read_letters, show_letters: start, claim, status, ready and finish show the open letters",
       "fingerprint": "bdc5ec22266ffa85"
     },
     {
       "file": "src/caliper/issues/issue.py",
       "start": 198,
-      "end": 209,
-      "name": "start keeps a closed-unmerged branch; hint: claim or close",
-      "fingerprint": "27e02f6b0b107589"
+      "end": 206,
+      "name": "no_letter_may_name_a_stale_branch: while the issue has one, start refuses if it would remove the branch of a PR closed unmerged",
+      "fingerprint": "589b0bc077add3f6"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 254,
-      "end": 281,
-      "name": "start shows them",
-      "fingerprint": "c74e7d38998778b4"
+      "start": 207,
+      "end": 208,
+      "name": "the hint: its hint: claim the issue, or close the letter",
+      "fingerprint": "3532a4bf9625ff99"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 329,
-      "end": 336,
-      "name": "ready shows them",
-      "fingerprint": "d6e41e31bc9443e0"
+      "start": 261,
+      "end": 261,
+      "name": "START: while the issue has one, start refuses if it would remove the branch of a PR closed unmerged",
+      "fingerprint": "93dbb30893156a1f"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 383,
-      "end": 389,
-      "name": "claim shows them",
-      "fingerprint": "3a0a2b24fe9722ca"
+      "start": 280,
+      "end": 280,
+      "name": "start: start, claim, status, ready and finish show the open letters",
+      "fingerprint": "f3b5bd4cbaa55aa4"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 530,
-      "end": 538,
-      "name": "finish shows them",
-      "fingerprint": "4622f17f861779a0"
+      "start": 332,
+      "end": 333,
+      "name": "ready: start, claim, status, ready and finish show the open letters",
+      "fingerprint": "f98e9e2e077681b5"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 387,
+      "end": 387,
+      "name": "claim: start, claim, status, ready and finish show the open letters",
+      "fingerprint": "88ca5b40939f6842"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 532,
+      "end": 533,
+      "name": "finish: start, claim, status, ready and finish show the open letters",
+      "fingerprint": "669ce3db840966ca"
     },
     {
       "file": "src/caliper/issues/mail.py",
       "start": 30,
       "end": 38,
-      "name": "the open letters in the reply",
+      "name": "report: start, claim, status, ready and finish show the open letters",
       "fingerprint": "02ed1fbf06df213f"
     },
     {
       "file": "src/caliper/issues/mail.py",
       "start": 57,
       "end": 64,
-      "name": "letters of the issue and its parents in this repo",
+      "name": "around: of the issue and of its parents in this repo, phases included",
       "fingerprint": "e0470eea975953ea"
     },
     {
       "file": "src/caliper/issues/status.py",
-      "start": 32,
-      "end": 41,
-      "name": "status shows them",
-      "fingerprint": "05f9765c36865116"
+      "start": 40,
+      "end": 40,
+      "name": "status: start, claim, status, ready and finish show the open letters",
+      "fingerprint": "7ab0f011f8f09033"
     }
   ],
   "proofs": [
@@ -71,43 +85,43 @@
       "file": "tests/issues/test_mail.py",
       "start": 28,
       "end": 40,
-      "name": "start: issue, parent and phase",
+      "name": "start, and no closed one: start, claim, status, ready and finish show the open letters; the parent and the phase: of the issue and of its parents in this repo, phases included",
       "fingerprint": "4ecca8495fc66443"
     },
     {
       "file": "tests/issues/test_mail.py",
       "start": 43,
       "end": 49,
-      "name": "a parent in another repo is left out",
+      "name": "in this repo only: of the issue and of its parents in this repo, phases included",
       "fingerprint": "d972d0948339f0e2"
     },
     {
       "file": "tests/issues/test_mail.py",
       "start": 52,
-      "end": 61,
-      "name": "status and claim",
-      "fingerprint": "07a4cc68c977e7dd"
+      "end": 63,
+      "name": "status and claim: start, claim, status, ready and finish show the open letters; the parent, in status and claim: of the issue and of its parents in this repo, phases included",
+      "fingerprint": "ee9cf96fbd49faf4"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 94,
-      "end": 103,
-      "name": "ready",
+      "start": 96,
+      "end": 105,
+      "name": "ready: start, claim, status, ready and finish show the open letters",
       "fingerprint": "d73a1db3ed59a5fa"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 132,
-      "end": 149,
-      "name": "finish",
+      "start": 142,
+      "end": 159,
+      "name": "finish: start, claim, status, ready and finish show the open letters",
       "fingerprint": "22a77d8a9fe067e5"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 165,
-      "end": 184,
-      "name": "start refuses to remove the branch",
-      "fingerprint": "e5ecd7a99d68204a"
+      "start": 189,
+      "end": 209,
+      "name": "closed unmerged is kept, merged is not: while the issue has one, start refuses if it would remove the branch of a PR closed unmerged; claim the issue, and close the letter: its hint: claim the issue, or close the letter",
+      "fingerprint": "54907624ee4843c4"
     }
   ],
   "references": {}

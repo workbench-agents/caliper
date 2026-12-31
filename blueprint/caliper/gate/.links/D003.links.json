@@ -3,27 +3,77 @@
   "wording": "ef2684666f3f6ae1",
   "anchors": [
     {
+      "file": "src/caliper/core/setup.py",
+      "start": 219,
+      "end": 219,
+      "name": "the short checks run on each commit: git runs the hooks",
+      "fingerprint": "5111abe003df81ab"
+    },
+    {
       "file": "src/caliper/files/githooks/pre-commit",
       "start": 4,
       "end": 15,
-      "name": "pre-commit: ruff format --check, ruff check, ty check, caliper repo check",
+      "name": "pre-commit runs ruff format --check, ruff check, ty check and caliper repo check",
       "fingerprint": "992c387a24baaf03"
     },
     {
       "file": "src/caliper/files/githooks/pytest",
-      "start": 2,
-      "end": 3,
-      "name": "pytest is not a hook; run by hand or in CI",
-      "fingerprint": "281bceeac54e8a08"
+      "start": 16,
+      "end": 16,
+      "name": "pytest runs only in CI, through .githooks/pytest, or by hand",
+      "fingerprint": "4cd58af682f8516e"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
       "start": 31,
       "end": 31,
-      "name": "CI runs .githooks/pytest",
+      "name": "pytest runs only in CI, through .githooks/pytest, or by hand",
       "fingerprint": "39df4242c100a5c7"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 246,
+      "end": 246,
+      "name": "the short checks run on each commit: git runs the hooks",
+      "fingerprint": "c5ebeb27791184e8"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 123,
+      "end": 130,
+      "name": "test_it_pins_its_version_and_points_git_at_the_hooks: the short checks run on each commit: git runs the hooks",
+      "fingerprint": "2e98a74e20b9fe34"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 179,
+      "end": 186,
+      "name": "test_pre_commit_runs_the_short_checks: pre-commit runs ruff format --check, ruff check, ty check and caliper repo check",
+      "fingerprint": "223ddc68c51d3be5"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 189,
+      "end": 206,
+      "name": "test_a_check_that_fails_is_shown_and_fails_the_script: pre-commit runs ruff format --check, ruff check, ty check and caliper repo check",
+      "fingerprint": "6759bd758532e2e1"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 291,
+      "end": 300,
+      "name": "test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: pytest runs only in CI, through .githooks/pytest, or by hand",
+      "fingerprint": "ac5a95fb74ba170c"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 62,
+      "end": 65,
+      "name": "test_start_points_git_at_the_committed_hooks: the short checks run on each commit: git runs the hooks",
+      "fingerprint": "c427491717847969"
+    }
+  ],
   "references": {}
 }

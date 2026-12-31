@@ -6,35 +6,56 @@
       "file": "src/caliper/issues/claims.py",
       "start": 24,
       "end": 27,
-      "name": "claim mark: JSON in an HTML comment on the first line",
+      "name": "the mark: JSON in an HTML comment on its first line",
       "fingerprint": "f58866416893d491"
     },
     {
       "file": "src/caliper/issues/claims.py",
       "start": 30,
       "end": 45,
-      "name": "session, since, finished; then lines for people",
+      "name": "the facts and the text: session, since and finished, then lines for people",
       "fingerprint": "dcb51c3cd178480f"
     },
     {
       "file": "src/caliper/issues/claims.py",
       "start": 75,
       "end": 96,
-      "name": "a claim read from its comment's first line",
+      "name": "a claim read from its first line: JSON in an HTML comment on its first line",
       "fingerprint": "838dbfe0950139b9"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 245,
+      "end": 249,
+      "name": "the comment written on the issue, or edited: a claim is one comment on the issue",
+      "fingerprint": "7a166f534011c44e"
     },
     {
       "file": "src/caliper/issues/issue.py",
       "start": 230,
       "end": 237,
-      "name": "one comment: an open claim is rewritten, else a new one",
+      "name": "an open claim is rewritten, else a new comment: a claim is one comment on the issue",
       "fingerprint": "56ba9f7fd2358c01"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 481,
+      "end": 482,
+      "name": "the step of finish: finish marks it finished",
+      "fingerprint": "586800edaa9a2c94"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 513,
+      "end": 513,
+      "name": "the claim of a parent it closes: finish marks it finished",
+      "fingerprint": "22c803dab3db25ac"
     },
     {
       "file": "src/caliper/issues/issue.py",
       "start": 571,
       "end": 573,
-      "name": "finish marks the claim finished, kept on the issue",
+      "name": "the claim rewritten with the time: finish marks it finished",
       "fingerprint": "320fb1faabe45715"
     }
   ],
@@ -43,29 +64,64 @@
       "file": "tests/issues/test_claims.py",
       "start": 19,
       "end": 25,
-      "name": "start leaves one claim comment naming the session",
+      "name": "start leaves one claim comment: a claim is one comment on the issue; the facts read back, and the text: session, since and finished, then lines for people",
       "fingerprint": "dbb8e725833bbebd"
+    },
+    {
+      "file": "tests/issues/test_claims.py",
+      "start": 40,
+      "end": 49,
+      "name": "a claim with the mark as written out: JSON in an HTML comment on its first line",
+      "fingerprint": "f72c3e66734ec98d"
     },
     {
       "file": "tests/issues/test_claims.py",
       "start": 60,
       "end": 63,
-      "name": "the mark counts only on the first line",
+      "name": "the mark counts only at the start: JSON in an HTML comment on its first line",
       "fingerprint": "175abbe9cb6a1761"
     },
     {
+      "file": "tests/issues/test_github.py",
+      "start": 105,
+      "end": 124,
+      "name": "gh posts and edits the comment: a claim is one comment on the issue",
+      "fingerprint": "ccae63eab02f5c26"
+    },
+    {
       "file": "tests/issues/test_issue.py",
-      "start": 234,
-      "end": 244,
-      "name": "finish marks the claim finished",
+      "start": 176,
+      "end": 187,
+      "name": "a claim that moves rewrites the same comment: a claim is one comment on the issue",
+      "fingerprint": "0fcd2c4c19ddf86b"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 254,
+      "end": 264,
+      "name": "finish marks the claim finished: finish marks it finished",
       "fingerprint": "939b38df3f354a0e"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 247,
-      "end": 256,
-      "name": "the finished claim stays; a new start adds one",
+      "start": 267,
+      "end": 275,
+      "name": "who held it and since when stay: the history stays on the issue",
+      "fingerprint": "68575c57f0b4b175"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 278,
+      "end": 287,
+      "name": "the finished claim stays; a new start adds one: the history stays on the issue",
       "fingerprint": "6486dbc63b8be717"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 508,
+      "end": 530,
+      "name": "the claim of a parent it closes too: finish marks it finished",
+      "fingerprint": "e6dbf915704f49d0"
     }
   ],
   "references": {}

@@ -4,51 +4,72 @@
   "anchors": [
     {
       "file": "src/caliper/core/github.py",
+      "start": 22,
+      "end": 22,
+      "name": "gh's text read as a rate limit: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
+      "fingerprint": "4938f7a5f8fb806b"
+    },
+    {
+      "file": "src/caliper/core/github.py",
       "start": 23,
-      "end": 24,
-      "name": "gh's text read as a rate limit, secondary or not",
-      "fingerprint": "b7e4027813ba262f"
+      "end": 23,
+      "name": "gh's text read as a secondary limit: or in a minute for a secondary limit",
+      "fingerprint": "29b1b0a32177990d"
     },
     {
       "file": "src/caliper/core/github.py",
-      "start": 27,
-      "end": 51,
-      "name": "rate_limited: refusal whose hint says when to rerun, no retry",
-      "fingerprint": "d2b5fa21390e77b4"
+      "start": 36,
+      "end": 37,
+      "name": "in a minute: or in a minute for a secondary limit",
+      "fingerprint": "a7e9ea5041712b58"
     },
     {
       "file": "src/caliper/core/github.py",
-      "start": 137,
-      "end": 139,
-      "name": "a failed gh command is checked for a rate limit",
+      "start": 37,
+      "end": 50,
+      "name": "the reset of the budget with the fewest points left: its hint says when to rerun: when the spent budget resets",
+      "fingerprint": "cee9d53704a6a083"
+    },
+    {
+      "file": "src/caliper/core/github.py",
+      "start": 136,
+      "end": 138,
+      "name": "a failed gh command is checked for a rate limit: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
       "fingerprint": "534ce74088e9448d"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 706,
-      "end": 707,
-      "name": "caliper issue replies through failure",
+      "start": 650,
+      "end": 651,
+      "name": "caliper issue replies through failure: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
       "fingerprint": "308e5dc75c5de722"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 385,
+      "start": 384,
       "end": 385,
-      "name": "a letter command refuses the same way",
-      "fingerprint": "5b4e3109e61adcca"
+      "name": "caliper letter replies through failure: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
+      "fingerprint": "c26c1a5888f4f337"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 430,
-      "end": 438,
-      "name": "caliper phase and issue place reply through failure",
+      "start": 378,
+      "end": 386,
+      "name": "caliper phase and issue place reply through failure: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
       "fingerprint": "d4a2966236d7a4c9"
     },
     {
+      "file": "src/caliper/issues/place.py",
+      "start": 229,
+      "end": 229,
+      "name": "caliper issue place replies as phase does: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
+      "fingerprint": "d87b83710c02f805"
+    },
+    {
       "file": "src/caliper/issues/project.py",
-      "start": 486,
-      "end": 487,
-      "name": "caliper project replies through failure",
+      "start": 508,
+      "end": 509,
+      "name": "caliper project replies through failure: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
       "fingerprint": "c26c1a5888f4f337"
     }
   ],
@@ -57,22 +78,43 @@
       "file": "tests/core/test_github.py",
       "start": 58,
       "end": 77,
-      "name": "issue command: rate_limited, rerun after reset or in a minute",
+      "name": "test_a_rate_limited_command_is_refused_with_when_to_rerun: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited; test_a_rate_limited_command_is_refused_with_when_to_rerun: its hint says when to rerun: when the spent budget resets; test_a_rate_limited_command_is_refused_with_when_to_rerun: or in a minute for a secondary limit",
       "fingerprint": "175418c8fbc168c8"
     },
     {
+      "file": "tests/core/test_github.py",
+      "start": 80,
+      "end": 85,
+      "name": "test_a_rate_limited_letter_command_is_refused_the_same_way: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
+      "fingerprint": "c681226fc332448d"
+    },
+    {
       "file": "tests/issues/test_phase.py",
-      "start": 766,
-      "end": 775,
-      "name": "phase move: rate_limited, rerun in a minute",
+      "start": 427,
+      "end": 436,
+      "name": "test_a_rate_limit_on_the_way_says_when_to_rerun_and_what_finishes_it: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
+      "fingerprint": "41e228124e63899a"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 724,
+      "end": 733,
+      "name": "test_a_rate_limited_gh_is_refused_with_when_to_rerun: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
       "fingerprint": "88841b059639f9a2"
     },
     {
+      "file": "tests/issues/test_place.py",
+      "start": 359,
+      "end": 370,
+      "name": "test_a_number_that_is_no_issue_is_refused: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
+      "fingerprint": "3102f8f7fd9f6d1d"
+    },
+    {
       "file": "tests/issues/test_project.py",
-      "start": 616,
-      "end": 633,
-      "name": "project sync: rate_limited with when to rerun",
-      "fingerprint": "7efc1ef51e5fa0d8"
+      "start": 691,
+      "end": 709,
+      "name": "test_a_rate_limited_gh_is_refused_with_when_to_rerun: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
+      "fingerprint": "d4fbf7d6e8f42dae"
     }
   ],
   "references": {}

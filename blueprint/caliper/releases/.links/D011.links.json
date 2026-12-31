@@ -5,46 +5,102 @@
     {
       "file": "src/caliper/files/workflows/tests.yml",
       "start": 136,
+      "end": 137,
+      "name": "the notes: a release's notes are on its GitHub release",
+      "fingerprint": "1c750d7bd33c99a1"
+    },
+    {
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 142,
       "end": 142,
-      "name": "the notes go on the GitHub release",
-      "fingerprint": "edaa30877bc31bcd"
+      "name": "gh release create: a release's notes are on its GitHub release",
+      "fingerprint": "1078c66efdbc2d45"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 208,
-      "end": 223,
-      "name": "the notes are built from the titles on main since the previous tag",
+      "start": 152,
+      "end": 155,
+      "name": "previous_tag: built from the titles since the last one",
+      "fingerprint": "6de077355a13afbc"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 158,
+      "end": 166,
+      "name": "item: built from the titles since the last one",
+      "fingerprint": "5e316440979ad26b"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 212,
+      "end": 227,
+      "name": "release_notes, titles_since: built from the titles since the last one",
       "fingerprint": "ec1ecf47b9ef2477"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 311,
-      "end": 313,
-      "name": "publish builds the notes from the titles since the previous release",
+      "start": 316,
+      "end": 318,
+      "name": "publish: built from the titles since the last one",
       "fingerprint": "55fac032e54ed92b"
     }
   ],
   "proofs": [
     {
       "file": "tests/releases/test_release.py",
-      "start": 120,
-      "end": 143,
-      "name": "a first release's notes list every title",
+      "start": 122,
+      "end": 145,
+      "name": "test_a_first_release_tags_the_commit_creates_release_and_lists_every_title: built from the titles since the last one",
       "fingerprint": "0fbb116b2a08e7e6"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 146,
-      "end": 167,
-      "name": "the next release's notes list the titles since the previous tag",
+      "start": 148,
+      "end": 169,
+      "name": "test_the_next_release_lists_the_titles_since_the_previous_tag_and_fast_forwards_release: built from the titles since the last one",
       "fingerprint": "a01c76b823bdc114"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 262,
-      "end": 277,
-      "name": "the notes group the titles by type",
+      "start": 264,
+      "end": 279,
+      "name": "test_the_notes_put_feat_and_fix_first_then_the_other_types_then_free_text: built from the titles since the last one",
       "fingerprint": "55128486c839521d"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 297,
+      "end": 309,
+      "name": "test_a_rerun_for_the_same_version_is_harmless: built from the titles since the last one",
+      "fingerprint": "42749a240524c66e"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 417,
+      "end": 427,
+      "name": "test_the_notes_name_a_merge_and_not_the_commits_it_brings: built from the titles since the last one",
+      "fingerprint": "e6f901ec7c8419fb"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 884,
+      "end": 893,
+      "name": "test_the_last_release_is_the_highest_of_several_and_a_minor_step_starts_its_patches_at_0: built from the titles since the last one",
+      "fingerprint": "d4cc93fbc9d171cb"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1212,
+      "end": 1226,
+      "name": "test_a_tag_off_main_for_the_next_version_is_refused: built from the titles since the last one",
+      "fingerprint": "fcc362182633138a"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1516,
+      "end": 1528,
+      "name": "test_the_job_creates_the_github_release_with_the_notes_and_the_flags_publish_gives: a release's notes are on its GitHub release",
+      "fingerprint": "0f435301588e1800"
     }
   ],
   "references": {}

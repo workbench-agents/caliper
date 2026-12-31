@@ -1,26 +1,26 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "86c3b30def05a457",
   "anchors": [
     {
       "file": "src/caliper/core/contract.py",
       "start": 26,
       "end": 27,
-      "name": "the index is read as shipped, not generated",
+      "name": "index: the index ships like the contracts",
       "fingerprint": "1cf8de40cb83a9b8"
     },
     {
       "file": "src/caliper/core/contract.py",
-      "start": 30,
-      "end": 40,
-      "name": "every contract the index imports, with no setting",
-      "fingerprint": "380ca8469395af0e"
+      "start": 33,
+      "end": 34,
+      "name": "what it imports is put in: it says which load in every session and which are read on demand",
+      "fingerprint": "74c25d294d035577"
     },
     {
       "file": "src/caliper/files/CONTRACTS.md",
       "start": 5,
       "end": 14,
-      "name": "the shipped index: which load in every session, which on demand",
+      "name": "the index: it says which load in every session and which are read on demand",
       "fingerprint": "8bd79b7668a4448e"
     }
   ],
@@ -29,22 +29,15 @@
       "file": "tests/core/test_contract.py",
       "start": 20,
       "end": 28,
-      "name": "the index is the shipped one, with all it imports",
+      "name": "test_the_parts_hold_the_index_and_every_contract_it_imports_whole: the index ships like the contracts",
       "fingerprint": "22e41b3e8cdaf7af"
     },
     {
       "file": "tests/core/test_contract.py",
       "start": 67,
       "end": 70,
-      "name": "the index imports each contract or says to read it on demand",
+      "name": "test_the_index_imports_every_contract_but_the_ones_it_says_to_read_on_demand: it says which load in every session and which are read on demand",
       "fingerprint": "71e3e8cba91bda9e"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 78,
-      "end": 89,
-      "name": "the hook loads what the index imports",
-      "fingerprint": "7bedb362f002c54d"
     }
   ],
   "references": {}

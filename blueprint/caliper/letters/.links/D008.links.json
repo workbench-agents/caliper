@@ -6,87 +6,136 @@
       "file": "src/caliper/issues/issue.py",
       "start": 136,
       "end": 137,
-      "name": "refuse on the issue's own letters",
+      "name": "letters_are_closed: caliper issue ready refuses while a letter on the issue is open; letters_are_closed: caliper issue finish refuses while a letter on the issue is open",
       "fingerprint": "b4f86671498a45e7"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 329,
-      "end": 336,
-      "name": "ready checks the letters",
-      "fingerprint": "d6e41e31bc9443e0"
+      "start": 332,
+      "end": 333,
+      "name": "READY: caliper issue ready refuses while a letter on the issue is open",
+      "fingerprint": "f98e9e2e077681b5"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 497,
+      "start": 472,
+      "end": 473,
+      "name": "close_issue: finish on the parent does the rest",
+      "fingerprint": "75c18305913750a2"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 495,
       "end": 499,
-      "name": "a parent with an open letter is left open",
-      "fingerprint": "1544f24e01bc736d"
+      "name": "parents_are_removable: when an open parent that finish would close has one, finish closes the piece, leaves the parent open",
+      "fingerprint": "d8c68b6cc4f10dcb"
     },
     {
       "file": "src/caliper/issues/issue.py",
       "start": 518,
       "end": 519,
-      "name": "finish names that parent",
+      "name": "close_parents: and names it",
       "fingerprint": "a33175fbd170c120"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 530,
-      "end": 538,
-      "name": "finish checks the letters",
-      "fingerprint": "4622f17f861779a0"
+      "start": 532,
+      "end": 533,
+      "name": "FINISH: caliper issue finish refuses while a letter on the issue is open",
+      "fingerprint": "669ce3db840966ca"
     },
     {
       "file": "src/caliper/issues/mail.py",
       "start": 51,
       "end": 54,
-      "name": "only letters on the issue, open ones",
+      "name": "on: every open one: and name each; on: the letters on the issue: a letter it sent elsewhere does not count",
       "fingerprint": "4ce75bd59560b2d1"
     },
     {
       "file": "src/caliper/issues/mail.py",
       "start": 67,
+      "end": 68,
+      "name": "named: and name each",
+      "fingerprint": "289f9c0ddfba0fae"
+    },
+    {
+      "file": "src/caliper/issues/mail.py",
+      "start": 71,
       "end": 78,
-      "name": "refusal names each open letter",
-      "fingerprint": "4a0c5b5c41a38b34"
+      "name": "refuse_open: caliper issue ready refuses while a letter on the issue is open; refuse_open: caliper issue finish refuses while a letter on the issue is open",
+      "fingerprint": "4437e108026f18b6"
+    },
+    {
+      "file": "src/caliper/issues/mail.py",
+      "start": 75,
+      "end": 75,
+      "name": "the message: and name each",
+      "fingerprint": "09ecb956fbe947e4"
     },
     {
       "file": "src/caliper/issues/mail.py",
       "start": 81,
       "end": 88,
-      "name": "finish on the parent does the rest",
+      "name": "held_up: and names it",
       "fingerprint": "8d87afcffcaadf3b"
+    },
+    {
+      "file": "src/caliper/issues/mail.py",
+      "start": 87,
+      "end": 87,
+      "name": "held_up: the hint: finish on the parent does the rest",
+      "fingerprint": "5b024cee2bf6d471"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_mail.py",
-      "start": 80,
-      "end": 91,
-      "name": "ready refuses an open letter",
+      "start": 82,
+      "end": 93,
+      "name": "refused until it is closed: caliper issue ready refuses while a letter on the issue is open; the letter is named: and name each",
       "fingerprint": "7b9ab71d57e15b8c"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 94,
-      "end": 103,
-      "name": "a parent's letter does not stop ready",
+      "start": 96,
+      "end": 105,
+      "name": "not for a letter on a parent: caliper issue ready refuses while a letter on the issue is open",
       "fingerprint": "d73a1db3ed59a5fa"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 119,
-      "end": 129,
-      "name": "finish refuses an open letter",
+      "start": 129,
+      "end": 139,
+      "name": "refused until it is closed, nothing removed: caliper issue finish refuses while a letter on the issue is open",
       "fingerprint": "bdaaeb74fa745bec"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 132,
-      "end": 149,
-      "name": "the parent stays open, finish on it closes it",
+      "start": 142,
+      "end": 159,
+      "name": "the parent stays open: when an open parent that finish would close has one, finish closes the piece, leaves the parent open; parent_with_letters: and names it; finish on the parent, once its letter is closed: finish on the parent does the rest",
       "fingerprint": "22a77d8a9fe067e5"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 162,
+      "end": 173,
+      "name": "each of several: and name each; with each letter that holds it up: and names it",
+      "fingerprint": "74818a1a2c7635b7"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 176,
+      "end": 183,
+      "name": "only an open parent: when an open parent that finish would close has one, finish closes the piece, leaves the parent open",
+      "fingerprint": "0c9766e8e6bb39b8"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 311,
+      "end": 321,
+      "name": "finish with a letter sent to another issue: a letter it sent elsewhere does not count",
+      "fingerprint": "d68813b79e4a8df3"
     }
   ],
   "references": {}

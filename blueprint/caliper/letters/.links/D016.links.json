@@ -13,44 +13,65 @@
       "file": "src/caliper/issues/letter.py",
       "start": 189,
       "end": 203,
-      "name": "deliver and remember: the copy joins the mover's sent letters",
+      "name": "deliver and remember: the copy joins the letters the mover's session sent",
       "fingerprint": "6d6715396b62f5d9"
     },
     {
       "file": "src/caliper/issues/letter.py",
       "start": 269,
       "end": 274,
-      "name": "move: a rerun finds the copy by its link back; else sends it with its first sender",
+      "name": "move: sent to the issue named with its first sender and a link back",
       "fingerprint": "85d0a8bb48a2a931"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 271,
+      "end": 273,
+      "name": "also when a rerun found the copy: the copy joins the letters the mover's session sent",
+      "fingerprint": "21a1e6a16b80a733"
     },
     {
       "file": "src/caliper/issues/letter.py",
       "start": 292,
       "end": 298,
-      "name": "close as moved: send the copy, then close the first one",
+      "name": "close as moved: then the first one is closed; a rerun finds the copy and only closes",
       "fingerprint": "24dde8a147b306a6"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 122,
+      "end": 130,
+      "name": "the link back, in the facts and for people: sent to the issue named with its first sender and a link back",
+      "fingerprint": "f3c7b7594792f773"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 461,
-      "end": 472,
-      "name": "the copy is open there, with its first sender, link back, in the mover's sent list",
+      "start": 549,
+      "end": 560,
+      "name": "open there, with sender and link: sent to the issue named with its first sender and a link back; in the mover's sent list: the copy joins the letters the mover's session sent",
       "fingerprint": "05d2e54793bc5736"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 475,
-      "end": 485,
-      "name": "a move cut short is finished without a second copy",
+      "start": 563,
+      "end": 573,
+      "name": "a move cut short is finished without a second copy: then the first one is closed; a rerun finds the copy and only closes",
       "fingerprint": "cdeea5cd4ac12cc6"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 488,
-      "end": 497,
-      "name": "a move to a closed issue is refused",
+      "start": 576,
+      "end": 592,
+      "name": "its title, and the link for people: sent to the issue named with its first sender and a link back; the copy found among other letters: then the first one is closed; a rerun finds the copy and only closes; also after a rerun: the copy joins the letters the mover's session sent",
+      "fingerprint": "81f11d603c5a75a9"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 595,
+      "end": 604,
+      "name": "refused: a closed issue is refused",
       "fingerprint": "143a045338d0b3b4"
     }
   ],

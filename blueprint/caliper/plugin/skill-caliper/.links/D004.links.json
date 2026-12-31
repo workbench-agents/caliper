@@ -6,7 +6,7 @@
       "file": "plugin/skills/caliper/SKILL.md",
       "start": 10,
       "end": 10,
-      "name": "every command prints one JSON object; follow the hint",
+      "name": "every command prints one JSON object; follow a refusal's hint",
       "fingerprint": "b995652a7599f4a1"
     }
   ],

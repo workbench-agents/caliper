@@ -16,6 +16,7 @@ cat >/dev/null  # the hook's input, not needed
 here=$(dirname -- "$0")
 . "$here/../lib/pin.sh"
 . "$here/../lib/bounded.sh"
+unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR  # set inside a git hook, they name a repo in place of the folder
 root=$(git -C "${CLAUDE_PROJECT_DIR:-$(pwd)}" rev-parse --show-toplevel 2>/dev/null) || exit 0
 [ -f "$root/$SETTINGS" ] && has_section caliper <"$root/$SETTINGS" || exit 0
 
@@ -38,7 +39,7 @@ pin=$(pin_of caliper <"$root/$SETTINGS")
 [ -n "$pin" ] || [ "$part" = 1 ] || exit 0  # the same for every part, so it is told once
 [ -n "$pin" ] || fail "caliper's contracts, the rules of this repo's tooling, were" \
   "$SETTINGS pins no version of caliper that the plugin can read; caliper repo setup writes the pin."
-reply=$(cd "$root" && bounded "$SECONDS_TO_ANSWER" "${CALIPER:-$here/../bin/caliper}" contract part "$part" 2>&1)
+reply=$(cd "$root" && bounded "$SECONDS_TO_ANSWER" "${CALIPER_IN_TESTS:-$here/../bin/caliper}" contract part "$part" 2>&1)
 status=$?
 # caliper's reply is JSON with a field on each line, so the text is taken as it is, escaped.
 text=$(printf '%s\n' "$reply" | sed -n 's/^  "text": "\(.*\)",\{0,1\}$/\1/p')

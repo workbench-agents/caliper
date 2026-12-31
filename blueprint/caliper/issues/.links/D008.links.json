@@ -3,34 +3,41 @@
   "wording": "f69dbb4345dd6f5b",
   "anchors": [
     {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 29,
+      "end": 29,
+      "name": "to ask it something, an agent leaves a letter and looks for the answer later",
+      "fingerprint": "0d9cd9d823f22671"
+    },
+    {
       "file": "src/caliper/issues/claims.py",
       "start": 30,
       "end": 45,
-      "name": "a claim names the session, and nothing of its state",
+      "name": "a claim says which session holds the issue and since when",
       "fingerprint": "dcb51c3cd178480f"
     },
     {
       "file": "src/caliper/issues/claims.py",
-      "start": 59,
-      "end": 67,
-      "name": "the refusal: leave a letter, or take over with --force",
-      "fingerprint": "34a42eb916359167"
+      "start": 65,
+      "end": 66,
+      "name": "to ask it something, an agent leaves a letter and looks for the answer later",
+      "fingerprint": "0d9b16892df2b430"
     }
   ],
   "proofs": [
     {
-      "file": "tests/issues/test_issue.py",
-      "start": 127,
-      "end": 138,
-      "name": "test_start_refuses_an_issue_another_session_holds",
-      "fingerprint": "a19be48e40207035"
+      "file": "tests/issues/test_claims.py",
+      "start": 19,
+      "end": 25,
+      "name": "test_start_leaves_a_claim_comment_naming_the_session: a claim says which session holds the issue and since when",
+      "fingerprint": "dbb8e725833bbebd"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 259,
-      "end": 268,
-      "name": "test_claim_refuses_an_issue_another_session_holds",
-      "fingerprint": "3d17e5f4c27b9f83"
+      "start": 147,
+      "end": 158,
+      "name": "test_start_refuses_an_issue_another_session_holds: to ask it something, an agent leaves a letter and looks for the answer later",
+      "fingerprint": "a19be48e40207035"
     }
   ],
   "references": {}

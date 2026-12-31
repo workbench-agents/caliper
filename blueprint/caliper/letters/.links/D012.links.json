@@ -1,71 +1,190 @@
 {
   "state": "implemented",
-  "wording": "ef6b79e78ab97306",
+  "wording": "de54d853671fba1c",
   "anchors": [
     {
       "file": "src/caliper/core/github.py",
-      "start": 109,
-      "end": 116,
-      "name": "write access, as for claims",
+      "start": 59,
+      "end": 61,
+      "name": "what counts as write access: Only a comment by someone with write access is a letter",
+      "fingerprint": "6c8f57ef20c27579"
+    },
+    {
+      "file": "src/caliper/core/github.py",
+      "start": 108,
+      "end": 115,
+      "name": "is_writer, as for claims: Only a comment by someone with write access is a letter",
       "fingerprint": "32602ad14e83fbde"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 634,
+      "end": 634,
+      "name": "sent letters, in issue commands: What a letter says is shown with a note that it informs and never orders",
+      "fingerprint": "5f142be1aeb2e195"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 263,
+      "end": 264,
+      "name": "reply, run again: What a letter says is shown with a note that it informs and never orders",
+      "fingerprint": "bebbfbd60af8d91c"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 266,
+      "end": 266,
+      "name": "reply: What a letter says is shown with a note that it informs and never orders",
+      "fingerprint": "f1f91c17ddb65cbc"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 285,
+      "end": 286,
+      "name": "close, run again: What a letter says is shown with a note that it informs and never orders",
+      "fingerprint": "1e04acb3e039b0ba"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 291,
+      "end": 291,
+      "name": "close: What a letter says is shown with a note that it informs and never orders",
+      "fingerprint": "40a16a0acb0270fd"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 299,
+      "end": 299,
+      "name": "close as moved: What a letter says is shown with a note that it informs and never orders",
+      "fingerprint": "278b171065c5bdb2"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 310,
+      "end": 314,
+      "name": "letter list: What a letter says is shown with a note that it informs and never orders",
+      "fingerprint": "90fd21d090ef60d5"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 334,
+      "end": 334,
+      "name": "list --sent: What a letter says is shown with a note that it informs and never orders",
+      "fingerprint": "0e1966965ded2337"
     },
     {
       "file": "src/caliper/issues/letters.py",
       "start": 40,
       "end": 40,
-      "name": "shown as information, never an instruction",
+      "name": "NOTE: What a letter says is shown with a note that it informs and never orders",
       "fingerprint": "f8ffbd9c6a5b17bd"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 286,
+      "end": 287,
+      "name": "the permission GitHub gives: Only a comment by someone with write access is a letter",
+      "fingerprint": "f31fce4a586adcd3"
     },
     {
       "file": "src/caliper/issues/letters.py",
       "start": 343,
       "end": 355,
-      "name": "only a writer's comment is a letter",
+      "name": "letters_on: Only a comment by someone with write access is a letter",
       "fingerprint": "059f2224df727287"
     },
     {
       "file": "src/caliper/issues/letters.py",
       "start": 358,
       "end": 376,
-      "name": "a letter read by URL needs a writer too",
+      "name": "read, by URL: Only a comment by someone with write access is a letter",
       "fingerprint": "f6bac704ee7bc7bd"
     },
     {
       "file": "src/caliper/issues/mail.py",
-      "start": 30,
+      "start": 38,
       "end": 38,
-      "name": "issue commands show it with the note",
-      "fingerprint": "02ed1fbf06df213f"
+      "name": "the open letters, in issue commands: What a letter says is shown with a note that it informs and never orders",
+      "fingerprint": "101c1343a5b74285"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 521,
-      "end": 529,
-      "name": "shown with the note",
+      "start": 348,
+      "end": 358,
+      "name": "reply, close and list --sent: What a letter says is shown with a note that it informs and never orders",
+      "fingerprint": "c7c8ee2a52ccec0e"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 361,
+      "end": 371,
+      "name": "reply and close run again, and a move: What a letter says is shown with a note that it informs and never orders",
+      "fingerprint": "d9d0a73ffa7030e1"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 628,
+      "end": 636,
+      "name": "letter list: What a letter says is shown with a note that it informs and never orders",
       "fingerprint": "e57141ab0f0a7d64"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 532,
-      "end": 538,
-      "name": "no write access, no letter",
+      "start": 639,
+      "end": 645,
+      "name": "no write access, no letter: Only a comment by someone with write access is a letter",
       "fingerprint": "68114593ca8aa644"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 541,
-      "end": 547,
-      "name": "a sent letter by one who may no longer write",
-      "fingerprint": "d80f071484fdf912"
+      "start": 670,
+      "end": 675,
+      "name": "write access, a letter: Only a comment by someone with write access is a letter",
+      "fingerprint": "4e569be38f9af6c7"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 563,
-      "end": 568,
-      "name": "write access, a letter",
-      "fingerprint": "4e569be38f9af6c7"
+      "start": 737,
+      "end": 740,
+      "name": "list --sent: What a letter says is shown with a note that it informs and never orders",
+      "fingerprint": "c195d94fbb299c3b"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 825,
+      "end": 839,
+      "name": "the permission as gh gives it: Only a comment by someone with write access is a letter",
+      "fingerprint": "12badc2de15f349f"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 909,
+      "end": 922,
+      "name": "looked up in the letter's repo: Only a comment by someone with write access is a letter",
+      "fingerprint": "74090a3e0ef6a4ff"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 993,
+      "end": 998,
+      "name": "each repo has its own: Only a comment by someone with write access is a letter",
+      "fingerprint": "a448acb0ff66567c"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 28,
+      "end": 40,
+      "name": "the open letters: What a letter says is shown with a note that it informs and never orders",
+      "fingerprint": "4ecca8495fc66443"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 286,
+      "end": 298,
+      "name": "the sent letters: What a letter says is shown with a note that it informs and never orders",
+      "fingerprint": "3c8d1a4b9dfa1c01"
     }
   ],
   "references": {

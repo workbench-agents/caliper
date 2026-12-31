@@ -3,62 +3,139 @@
   "wording": "2ccb3aec9228f374",
   "anchors": [
     {
+      "file": "src/caliper/core/reply.py",
+      "start": 19,
+      "end": 25,
+      "name": "envelope: the refusal is bad_settings, its field the key's path, its hint what to write",
+      "fingerprint": "f007c4b197cd8c3e"
+    },
+    {
       "file": "src/caliper/core/settings.py",
       "start": 53,
       "end": 55,
-      "name": "SettingsError: code bad_settings with field",
+      "name": "SettingsError: the refusal is bad_settings, its field the key's path, its hint what to write",
       "fingerprint": "632f3f0326aacc69"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 80,
-      "end": 93,
-      "name": "check_keys: unknown key, missing key",
+      "start": 71,
+      "end": 84,
+      "name": "check_keys: an unknown table or key is refused; check_keys: a missing key is refused",
       "fingerprint": "70f459312cc493a8"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 96,
-      "end": 112,
-      "name": "parse_repo: wrong type of owner, project",
+      "start": 87,
+      "end": 103,
+      "name": "parse_repo: a value of the wrong type is refused",
       "fingerprint": "0f94950ffad4a8c8"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 146,
-      "end": 158,
-      "name": "unknown table or name in [caliper], missing [caliper.repo]",
-      "fingerprint": "324f949cda9a9ea5"
+      "start": 130,
+      "end": 135,
+      "name": "no [caliper]: a missing key is refused",
+      "fingerprint": "9dc7e88c9e4e6655"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 172,
-      "end": 189,
-      "name": "a value where a table goes; a bad version",
+      "start": 137,
+      "end": 146,
+      "name": "a name [caliper] does not know: an unknown table or key is refused",
+      "fingerprint": "fef94a1d453354ec"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 147,
+      "end": 150,
+      "name": "no [caliper.repo]: a missing key is refused",
+      "fingerprint": "0c050c8168d5e776"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 163,
+      "end": 180,
+      "name": "table_of, parse_version: a value of the wrong type is refused",
       "fingerprint": "39fc73d36e944ce4"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 99,
-      "end": 104,
-      "name": "a piece's bad setting names caliper.release.<key>",
+      "start": 101,
+      "end": 106,
+      "name": "bad: caliper.release.<key>: the refusal is bad_settings, its field the key's path, its hint what to write",
       "fingerprint": "6c91a066ac3f75a1"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 121,
+      "end": 121,
+      "name": "the keys of [caliper.release]: an unknown table or key is refused",
+      "fingerprint": "2cb8bc9392df5d89"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 122,
+      "end": 150,
+      "name": "parse_release: a value of the wrong type is refused",
+      "fingerprint": "0a40615a148c898e"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 139,
+      "end": 139,
+      "name": "the keys of its version: a missing key is refused",
+      "fingerprint": "94cbd2a145d4b4e6"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_settings.py",
-      "start": 71,
-      "end": 103,
-      "name": "test_a_bad_setting_is_refused_naming_its_key",
+      "start": 63,
+      "end": 95,
+      "name": "test_a_bad_setting_is_refused_naming_its_key: the refusal is bad_settings, its field the key's path, its hint what to write; test_a_bad_setting_is_refused_naming_its_key: an unknown table or key is refused; test_a_bad_setting_is_refused_naming_its_key: a missing key is refused; test_a_bad_setting_is_refused_naming_its_key: a value of the wrong type is refused",
       "fingerprint": "291de0e74e24ef6d"
     },
     {
       "file": "tests/core/test_settings.py",
-      "start": 132,
-      "end": 142,
-      "name": "test_the_refusal_is_an_envelope_with_the_key",
+      "start": 98,
+      "end": 113,
+      "name": "test_the_hint_says_what_to_write: the refusal is bad_settings, its field the key's path, its hint what to write",
+      "fingerprint": "66676d35d7ab4a37"
+    },
+    {
+      "file": "tests/core/test_settings.py",
+      "start": 142,
+      "end": 152,
+      "name": "test_the_refusal_is_an_envelope_with_the_key: the refusal is bad_settings, its field the key's path, its hint what to write",
       "fingerprint": "e6185e85bbae98c8"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 699,
+      "end": 747,
+      "name": "test_a_bad_release_table_is_refused_naming_its_key: the refusal is bad_settings, its field the key's path, its hint what to write; test_a_bad_release_table_is_refused_naming_its_key: an unknown table or key is refused; test_a_bad_release_table_is_refused_naming_its_key: a missing key is refused; test_a_bad_release_table_is_refused_naming_its_key: a value of the wrong type is refused",
+      "fingerprint": "3500b53d62ef1a06"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 750,
+      "end": 767,
+      "name": "test_a_refused_release_table_says_what_to_write_and_where_an_example_is: the refusal is bad_settings, its field the key's path, its hint what to write",
+      "fingerprint": "cdf4cd7c9ab8dc4d"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 770,
+      "end": 773,
+      "name": "test_an_empty_release_table_is_refused_and_not_read_as_no_releases: a missing key is refused",
+      "fingerprint": "bf53aa5663dc5458"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 346,
+      "end": 354,
+      "name": "test_a_bad_settings_file_is_refused_before_the_command: the refusal is bad_settings, its field the key's path, its hint what to write",
+      "fingerprint": "93c3f3672872c73e"
     }
   ],
   "references": {}

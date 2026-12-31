@@ -6,65 +6,79 @@
       "file": "src/caliper/issues/letter.py",
       "start": 62,
       "end": 62,
-      "name": "WRITES: how often an answer is written before it is given up",
+      "name": "WRITES: how often: written again when the answer is missing",
       "fingerprint": "23c8aa10425bc281"
     },
     {
       "file": "src/caliper/issues/letter.py",
       "start": 232,
       "end": 248,
-      "name": "write_answer: read before each write and after, write again while the answer is missing",
+      "name": "write_answer: the letter is read again just before and just after a write",
       "fingerprint": "65f599918b8f8a4d"
     },
     {
       "file": "src/caliper/issues/letters.py",
       "start": 146,
       "end": 150,
-      "name": "with_answer: the closing goes in the same edit as the answer",
+      "name": "in the same edit as its answer: so is a closing",
       "fingerprint": "bec2a86c24ae720a"
     },
     {
       "file": "src/caliper/issues/letters.py",
       "start": 326,
       "end": 328,
-      "name": "edit: replaces the comment with no version check, so a simultaneous edit can still win",
+      "name": "an edit has no version check: two who write at once can still lose one",
       "fingerprint": "933ddded17805c71"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 322,
-      "end": 328,
-      "name": "an answer another edit removed is written again",
+      "start": 389,
+      "end": 395,
+      "name": "written again: written again when the answer is missing",
       "fingerprint": "99989a77a9d3b2c0"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 331,
-      "end": 335,
-      "name": "an answer removed every time is reported as lost",
+      "start": 398,
+      "end": 402,
+      "name": "removed every time, reported: written again when the answer is missing",
       "fingerprint": "3c186657bcff1254"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 338,
-      "end": 343,
-      "name": "an answer read back too early is not written twice",
+      "start": 405,
+      "end": 422,
+      "name": "another's answer just before or with the write is kept: the letter is read again just before and just after a write; a lost closing is written again: so is a closing",
+      "fingerprint": "82f67e00d126a3a9"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 425,
+      "end": 430,
+      "name": "read back too early, written once: written again when the answer is missing",
       "fingerprint": "d21100c15b27b2ff"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 346,
-      "end": 356,
-      "name": "a letter closed meanwhile is not reopened",
+      "start": 433,
+      "end": 443,
+      "name": "one closed meanwhile is not reopened: the letter is read again just before and just after a write",
       "fingerprint": "6caa7b9b69b2d384"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 689,
-      "end": 704,
-      "name": "the edit is tried WRITES times through gh",
+      "start": 497,
+      "end": 506,
+      "name": "the closing is written with its answer: so is a closing",
+      "fingerprint": "e48fc1b92502105d"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 842,
+      "end": 857,
+      "name": "tried WRITES times through gh: written again when the answer is missing",
       "fingerprint": "358ed308ffe3cf80"
     }
   ],

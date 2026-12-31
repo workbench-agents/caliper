@@ -5,59 +5,122 @@
     {
       "file": "src/caliper/cli.py",
       "start": 60,
-      "end": 62,
-      "name": "the commands commit check, pr check, release prepare and publish",
-      "fingerprint": "8b9a36938eaa1fad"
+      "end": 61,
+      "name": "commit check, pr check: checks the form of commits and PR titles",
+      "fingerprint": "782004adcfaa2f44"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 98,
-      "end": 102,
-      "name": "commit and pr go to commits, release to release",
-      "fingerprint": "472a39047e4f8326"
+      "start": 62,
+      "end": 62,
+      "name": "release prepare, publish: makes a release from the titles on main: prepare, publish, the job release",
+      "fingerprint": "785a217346dc473a"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 89,
+      "end": 92,
+      "name": "release_argv: makes a release from the titles on main: prepare, publish, the job release",
+      "fingerprint": "7924fd2f1e133499"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 100,
+      "end": 101,
+      "name": "routes: checks the form of commits and PR titles",
+      "fingerprint": "0da71d0de97d9e9e"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 102,
+      "end": 104,
+      "name": "route: makes a release from the titles on main: prepare, publish, the job release",
+      "fingerprint": "8159acdd58dc4b66"
+    },
+    {
+      "file": "src/caliper/files/githooks/commit-msg",
+      "start": 4,
+      "end": 9,
+      "name": "commit-msg: checks the form of commits and PR titles",
+      "fingerprint": "531d1f713041f6da"
     },
     {
       "file": "src/caliper/files/workflows/commit-format.yml",
-      "start": 31,
-      "end": 41,
-      "name": "commit-format runs caliper pr check",
+      "start": 32,
+      "end": 42,
+      "name": "the check commit-format: checks the form of commits and PR titles",
       "fingerprint": "293327bfd87b8a8a"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
       "start": 117,
       "end": 142,
-      "name": "the job release runs caliper release publish and creates the release",
+      "name": "the steps of the job release: makes a release from the titles on main: prepare, publish, the job release",
       "fingerprint": "3e6a6f97dbbb5b7d"
     },
     {
+      "file": "src/caliper/releases/commits.py",
+      "start": 405,
+      "end": 409,
+      "name": "dispatch: checks the form of commits and PR titles",
+      "fingerprint": "7d8b8d0f8b5ed1ce"
+    },
+    {
       "file": "src/caliper/releases/release.py",
-      "start": 220,
-      "end": 223,
-      "name": "a release reads the titles on main",
+      "start": 224,
+      "end": 227,
+      "name": "titles_since: makes a release from the titles on main: prepare, publish, the job release",
       "fingerprint": "563ab5d3e68e9971"
     }
   ],
   "proofs": [
     {
       "file": "tests/releases/test_commits.py",
-      "start": 342,
-      "end": 351,
-      "name": "test_a_pr_whose_title_is_conventional_passes_whatever_its_commits_say",
-      "fingerprint": "dcdc816f7c74510f"
+      "start": 236,
+      "end": 242,
+      "name": "test_git_refuses_a_commit_with_free_text_and_shows_what_to_write: checks the form of commits and PR titles",
+      "fingerprint": "83620c0c4659247f"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 382,
+      "end": 397,
+      "name": "test_a_bad_title_is_refused_with_the_code_of_what_is_wrong: checks the form of commits and PR titles",
+      "fingerprint": "651d95024e5830c5"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 496,
+      "end": 508,
+      "name": "test_the_check_commit_format_fails_on_a_refusal_and_says_why: checks the form of commits and PR titles",
+      "fingerprint": "5d35102af7807e22"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 120,
-      "end": 143,
-      "name": "test_a_first_release_tags_the_commit_creates_release_and_lists_every_title",
+      "start": 122,
+      "end": 145,
+      "name": "test_a_first_release_tags_the_commit_creates_release_and_lists_every_title: makes a release from the titles on main: prepare, publish, the job release",
       "fingerprint": "0fbb116b2a08e7e6"
     },
     {
+      "file": "tests/releases/test_release.py",
+      "start": 825,
+      "end": 845,
+      "name": "test_the_step_before_1_0_0: makes a release from the titles on main: prepare, publish, the job release",
+      "fingerprint": "5144a4ba77e29a52"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1492,
+      "end": 1498,
+      "name": "test_a_release_is_made_only_after_the_tests_of_a_push_to_main: makes a release from the titles on main: prepare, publish, the job release",
+      "fingerprint": "4948423318c44e79"
+    },
+    {
       "file": "tests/test_cli.py",
-      "start": 51,
-      "end": 92,
-      "name": "test_a_command_goes_to_its_piece",
+      "start": 76,
+      "end": 117,
+      "name": "test_a_command_goes_to_its_piece: checks the form of commits and PR titles; test_a_command_goes_to_its_piece: makes a release from the titles on main: prepare, publish, the job release",
       "fingerprint": "d4cd70d0a3a69313"
     }
   ],

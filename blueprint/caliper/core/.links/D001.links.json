@@ -3,38 +3,45 @@
   "wording": "9452454bda5b1634",
   "anchors": [
     {
+      "file": "plugin/bin/caliper",
+      "start": 20,
+      "end": 53,
+      "name": "the launcher runs the pin: the plugin's hooks load the pinned version's",
+      "fingerprint": "06c7214b7a0bdbd6"
+    },
+    {
       "file": "plugin/hooks/contracts.sh",
-      "start": 41,
-      "end": 45,
-      "name": "the plugin's hook loads what the pinned version prints",
-      "fingerprint": "74f9609df5509034"
+      "start": 42,
+      "end": 46,
+      "name": "the hook takes what caliper prints: the plugin's hooks load the pinned version's",
+      "fingerprint": "b0ec931edbad2bb6"
     },
     {
       "file": "src/caliper/core/contract.py",
       "start": 19,
       "end": 27,
-      "name": "the contracts and the index are read from caliper's package",
+      "name": "contracts and index: the contracts and their index are files of the package",
       "fingerprint": "71460c3785fa8ba6"
     },
     {
       "file": "src/caliper/core/contract.py",
       "start": 50,
       "end": 56,
-      "name": "caliper contract show prints one contract",
+      "name": "show: contract show prints one",
       "fingerprint": "19d44d4ad6cce0a8"
     },
     {
       "file": "src/caliper/core/setup.py",
       "start": 31,
       "end": 36,
-      "name": "repo setup writes no contracts into the repo: they are not among its places",
+      "name": "PLACES: a repo holds no copy",
       "fingerprint": "18b4a8df68c683ea"
     },
     {
       "file": "src/caliper/core/setup.py",
       "start": 109,
       "end": 137,
-      "name": "the repo names its version in .workbench.toml: [caliper] version",
+      "name": "with_pin: a repo names its version in .workbench.toml",
       "fingerprint": "7f3bc87ee20f8afb"
     }
   ],
@@ -43,36 +50,50 @@
       "file": "tests/core/test_contract.py",
       "start": 20,
       "end": 28,
-      "name": "the contracts printed are those of the package",
+      "name": "test_the_parts_hold_the_index_and_every_contract_it_imports_whole: the contracts and their index are files of the package",
       "fingerprint": "22e41b3e8cdaf7af"
     },
     {
       "file": "tests/core/test_contract.py",
       "start": 48,
       "end": 52,
-      "name": "contract show replies with a contract's text",
+      "name": "test_show_replies_with_a_contract_s_text: contract show prints one",
       "fingerprint": "b6772b71f6ccd44b"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 76,
-      "end": 83,
-      "name": "setup pins its version in .workbench.toml",
+      "start": 123,
+      "end": 130,
+      "name": "test_it_pins_its_version_and_points_git_at_the_hooks: a repo names its version in .workbench.toml",
       "fingerprint": "2e98a74e20b9fe34"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 355,
-      "end": 358,
-      "name": "setup writes no contracts folder at the root",
+      "start": 484,
+      "end": 487,
+      "name": "test_no_file_is_written_at_the_root: a repo holds no copy",
       "fingerprint": "964c27fecfbc4fc5"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 60,
+      "end": 71,
+      "name": "test_it_runs_the_release_the_repo_pins_by_its_commit_with_the_arguments: the plugin's hooks load the pinned version's",
+      "fingerprint": "0c9c9c2076897a65"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
       "start": 78,
       "end": 89,
-      "name": "the pinned version prints them, with no copy in the repo",
+      "name": "test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo: the plugin's hooks load the pinned version's",
       "fingerprint": "7bedb362f002c54d"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 152,
+      "end": 154,
+      "name": "test_the_hook_runs_the_plugin_s_own_launcher: the plugin's hooks load the pinned version's",
+      "fingerprint": "bedcec3f9a094fa4"
     }
   ],
   "references": {}

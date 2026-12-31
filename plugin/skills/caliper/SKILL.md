@@ -34,7 +34,7 @@ Use the skill `/caliper:init`: it walks the user through what the repo needs, fr
 
 ## Moving to another version
 
-`caliper` runs the pinned version, so it cannot move the pin. In a PR of its own, run the new version's setup, then commit what it changed. The rules that changed are not in the diff: read them at the link its reply gives as `changes`, under `src/caliper/files/contracts/`, tell the user, and quote each in the PR's body:
+`caliper` runs the pinned version, so it cannot move the pin. Move it in a PR of its own. First read the notes of each release after the pin, up to the new version (`gh release view caliper--v<version> --repo workbench-agents/caliper`; `gh release list` with the same `--repo` names them), and do what each section "Upgrading" asks, oldest first, in that PR. Then run the new version's setup, below, and commit what it changed. The rules that changed are not in the diff: read them at the link its reply gives as `changes`, under `src/caliper/files/contracts/`, tell the user, and quote each in the PR's body:
 
 ```
 uvx --from git+https://github.com/workbench-agents/caliper@caliper--v<new version> caliper repo setup

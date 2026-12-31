@@ -6,36 +6,36 @@
       "file": "plugin/skills/caliper/SKILL.md",
       "start": 3,
       "end": 3,
-      "name": "description: issue flow, board, release, new version, all through caliper",
+      "name": "description: it tells how to work in a caliper repo, all through the caliper command",
       "fingerprint": "3d54b7baeab9f9d4"
     },
     {
       "file": "plugin/skills/caliper/SKILL.md",
       "start": 8,
       "end": 8,
-      "name": "the pinned contracts are loaded: follow them; issue-forms before filing",
+      "name": "follow the contracts the plugin loads",
       "fingerprint": "868fdc9579c1e7b7"
     },
     {
       "file": "plugin/skills/caliper/SKILL.md",
-      "start": 12,
-      "end": 23,
-      "name": "how to work the issue flow",
-      "fingerprint": "f5400fd54e407695"
+      "start": 14,
+      "end": 25,
+      "name": "how to work the issue flow and sync the board",
+      "fingerprint": "6d16d4726791257d"
     },
     {
       "file": "plugin/skills/caliper/SKILL.md",
       "start": 29,
       "end": 29,
-      "name": "a release, only when the user asks",
+      "name": "cut a release on request",
       "fingerprint": "b4292525793a169e"
     },
     {
       "file": "plugin/skills/caliper/SKILL.md",
       "start": 37,
       "end": 41,
-      "name": "moving to another version",
-      "fingerprint": "08d37f9fc773d738"
+      "name": "move to another version",
+      "fingerprint": "1c5784d77034a345"
     }
   ],
   "proofs": [],

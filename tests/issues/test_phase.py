@@ -11,7 +11,18 @@ from caliper.issues import phase
 from caliper.core import github
 from caliper.core.reply import CommandFailedError
 from caliper.issues.phase import GitHub, Phase, execute
-from tests.support import MAY_WRITE, READ_ONLY, SETTINGS, KnownPeople, author, caliper, fake_gh
+from tests.support import (
+    MAY_WRITE,
+    READ_ONLY,
+    SETTINGS,
+    KnownPeople,
+    author,
+    caliper,
+    fake_gh,
+    form_headings,
+    headings,
+    recorded_gh,
+)
 
 GOAL = {"goal": "It works.", "done_when": ["Every sub-issue is closed."]}
 
@@ -127,6 +138,7 @@ def test_the_first_phase_is_number_one_with_the_forms_headings() -> None:
     }
     assert gh.titles == {101: "Phase 1: Foundations"}
     assert gh.bodies[101] == "### Goal\n\nIt works.\n\n### Done when\n\n- Every sub-issue is closed.\n"
+    assert headings(gh.bodies[101]) == form_headings("phase.yml")
 
 
 def test_a_new_phase_goes_last() -> None:
@@ -318,6 +330,17 @@ def test_a_move_to_where_it_is_changes_nothing() -> None:
 
     assert result["renamed"] == []
     assert gh.calls == []
+
+
+def test_the_other_phases_keep_the_order_of_their_titles_not_of_their_issue_numbers() -> None:
+    gh = FakePhases()
+    gh.add(5, "Phase 1: First")
+    gh.add(3, "Phase 2: Second")
+    gh.add(9, "Phase 3: Third")
+
+    run(gh, "move", "9", "--before", "5")
+
+    assert [n for n, _ in gh.order()] == [9, 5, 3]
 
 
 CASES = [
@@ -599,7 +622,12 @@ def test_a_crash_is_reported_as_internal(monkeypatch: pytest.MonkeyPatch) -> Non
 
     monkeypatch.setattr(phase, "move", crash)
 
-    assert run(three(), "move", "1") == {"ok": False, "error": "internal", "message": "ValueError: boom"}
+    assert run(three(), "move", "1") == {
+        "ok": False,
+        "error": "internal",
+        "message": "ValueError: boom",
+        "hint": "This is a bug in caliper.",
+    }
 
 
 def test_an_interrupt_is_reported(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -663,6 +691,12 @@ def test_the_command_runs_against_gh(tmp_path: Path, monkeypatch: pytest.MonkeyP
     assert "--paginate" in read
     assert {"owner={owner}", "name={repo}"} <= set(read)  # gh fills in the repo it runs in
     assert "states:" not in " ".join(read)  # closed phases too
+
+
+def test_the_id_of_the_item_is_read_from_what_gh_prints(monkeypatch: pytest.MonkeyPatch) -> None:
+    recorded_gh(monkeypatch, {"project item-add": '{"id": "PVTI_9", "type": "Issue"}'})
+
+    assert GitHub(Path(), SETTINGS).add_to_board("https://github.com/octocat/repo/issues/9") == "PVTI_9"
 
 
 def test_new_takes_the_form_that_is_shown() -> None:

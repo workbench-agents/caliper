@@ -1,41 +1,83 @@
 {
   "state": "implemented",
-  "wording": "1d1df027a569524c",
+  "wording": "5512a8c1901e60ab",
   "anchors": [
     {
       "file": "plugin/bin/caliper",
-      "start": 35,
-      "end": 52,
-      "name": "git ls-remote for the tag's commit, then uvx: the launcher runs uvx and git ls-remote",
-      "fingerprint": "0219ee7ca9413cc6"
+      "start": 43,
+      "end": 43,
+      "name": "git ls-remote for the tag's commit: the launcher runs uvx and git ls-remote",
+      "fingerprint": "580bcd7ea7c52bb4"
+    },
+    {
+      "file": "plugin/bin/caliper",
+      "start": 53,
+      "end": 53,
+      "name": "uvx: the launcher runs uvx and git ls-remote",
+      "fingerprint": "ec1903f80a9d3af9"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 20,
+      "end": 20,
+      "name": "git rev-parse: the hooks call git and gh",
+      "fingerprint": "04fe811facd1e825"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 42,
+      "end": 42,
+      "name": "caliper contract part: the hooks call the launcher",
+      "fingerprint": "dc90b6e9357f47bc"
     },
     {
       "file": "plugin/hooks/hooks.json",
       "start": 4,
-      "end": 67,
-      "name": "the SessionStart hooks: Claude Code loads the plugin and runs its SessionStart hook",
-      "fingerprint": "8269a1529ec1b937"
+      "end": 117,
+      "name": "the hooks of both events: Claude Code runs its SessionStart and SubagentStart hooks",
+      "fingerprint": "eb3a64f97f2da900"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 29,
-      "end": 43,
-      "name": "git var and gh auth token: the hook calls git and gh",
-      "fingerprint": "0df405b93aea8fb4"
+      "start": 35,
+      "end": 35,
+      "name": "git var: the hooks call git and gh",
+      "fingerprint": "ab4cc22bd2572a66"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 58,
-      "end": 71,
-      "name": "a caliper ahead of the plugin's is asked its version: the hook calls a caliper it finds on the PATH",
-      "fingerprint": "ebf79b1c34cfd711"
+      "start": 42,
+      "end": 42,
+      "name": "gh auth token: the hooks call git and gh",
+      "fingerprint": "70b9dfe042325444"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 88,
-      "end": 101,
-      "name": "the releases, from the tags of caliper's repo: the hook calls git ls-remote on caliper's repo",
-      "fingerprint": "d5af5dd8dbc02134"
+      "start": 53,
+      "end": 53,
+      "name": "git config: the hooks call git and gh",
+      "fingerprint": "928f64fec144659f"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 60,
+      "end": 64,
+      "name": "it is asked its version: the hooks call a caliper they find on the PATH",
+      "fingerprint": "bde401bb13bb1fac"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 77,
+      "end": 77,
+      "name": "gh api: the hooks call git and gh",
+      "fingerprint": "1ccc9ce8f66925eb"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 92,
+      "end": 93,
+      "name": "the releases, from the tags: the hooks call git ls-remote on caliper's repo",
+      "fingerprint": "da1229faf8fbd4d5"
     }
   ],
   "proofs": [
@@ -43,36 +85,64 @@
       "file": "tests/plugin/bin/test_caliper.py",
       "start": 60,
       "end": 71,
-      "name": "the launcher looks up the tag and runs uvx: the launcher runs uvx and git ls-remote",
+      "name": "test_it_runs_the_release_the_repo_pins_by_its_commit_with_the_arguments: the launcher runs uvx and git ls-remote",
       "fingerprint": "0c9c9c2076897a65"
     },
     {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 107,
-      "end": 115,
-      "name": "a missing tool is named with its fix: the hook calls git and gh",
-      "fingerprint": "15d02292638dfa28"
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 92,
+      "end": 99,
+      "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: Claude Code runs its SessionStart and SubagentStart hooks",
+      "fingerprint": "92d39a21a5098953"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 152,
+      "end": 154,
+      "name": "test_the_hook_runs_the_plugin_s_own_launcher: the hooks call the launcher",
+      "fingerprint": "bedcec3f9a094fa4"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 157,
+      "end": 162,
+      "name": "test_a_session_started_inside_a_git_hook_still_gets_the_contracts: the hooks call git and gh",
+      "fingerprint": "3057c578868b3847"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 162,
-      "end": 168,
-      "name": "a caliper at another version is named: the hook calls a caliper it finds on the PATH",
+      "start": 123,
+      "end": 132,
+      "name": "test_a_setup_gap_is_named_with_its_fix: the hooks call git and gh",
+      "fingerprint": "a4a70c1147053883"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 135,
+      "end": 144,
+      "name": "test_in_a_caliper_repo_its_own_needs_are_checked: the hooks call git and gh",
+      "fingerprint": "22d27789479e01e5"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 182,
+      "end": 188,
+      "name": "test_a_caliper_ahead_of_the_plugins_at_another_version_is_named: the hooks call a caliper they find on the PATH",
       "fingerprint": "d8f2192188ca78cb"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 214,
-      "end": 221,
-      "name": "the hook is registered on SessionStart: Claude Code loads the plugin and runs its SessionStart hook",
+      "start": 241,
+      "end": 248,
+      "name": "test_the_hook_is_registered_in_exec_form_and_executable: Claude Code runs its SessionStart and SubagentStart hooks",
       "fingerprint": "0b2fbd2db1ba7d9c"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 244,
-      "end": 255,
-      "name": "a repo behind the newest release is told: the hook calls git ls-remote on caliper's repo",
-      "fingerprint": "098b4ff93d769c4b"
+      "start": 288,
+      "end": 298,
+      "name": "test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: the hooks call git ls-remote on caliper's repo",
+      "fingerprint": "c684467e738ef419"
     }
   ],
   "references": {}
