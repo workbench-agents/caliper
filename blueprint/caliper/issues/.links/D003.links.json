@@ -4,117 +4,101 @@
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 78,
-      "end": 79,
+      "lines": 2,
       "name": "required on main",
-      "fingerprint": "b813ec20ba0b5b08"
+      "fingerprint": "2cab-b813ec20ba0b5b08"
     },
     {
       "file": "src/caliper/files/workflows/issue-link.yml",
-      "start": 9,
-      "end": 11,
-      "name": "runs when the PR changes, and not when the issue or another PR does",
-      "fingerprint": "2ca67c8ba704a915"
-    },
-    {
-      "file": "src/caliper/files/workflows/issue-link.yml",
-      "start": 32,
-      "end": 35,
+      "lines": 4,
       "name": "but for Dependabot's",
-      "fingerprint": "6ff57faebb2aac7c"
+      "fingerprint": "5476-6ff57faebb2aac7c"
     },
     {
       "file": "src/caliper/files/workflows/issue-link.yml",
-      "start": 36,
-      "end": 38,
-      "name": "passes a PR only from branch <n>-<slug>",
-      "fingerprint": "e1dd11af3ab1fa61"
-    },
-    {
-      "file": "src/caliper/files/workflows/issue-link.yml",
-      "start": 39,
-      "end": 41,
-      "name": "linked to issue n",
-      "fingerprint": "3fd57bba879cb093"
-    },
-    {
-      "file": "src/caliper/files/workflows/issue-link.yml",
-      "start": 42,
-      "end": 42,
+      "lines": 1,
       "name": "issue n is open",
-      "fingerprint": "dd43bfdbf4e71af0"
+      "fingerprint": "dd43-dd43bfdbf4e71af0"
     },
     {
       "file": "src/caliper/files/workflows/issue-link.yml",
-      "start": 43,
-      "end": 45,
+      "lines": 3,
+      "name": "linked to issue n",
+      "fingerprint": "0d9d-3fd57bba879cb093"
+    },
+    {
+      "file": "src/caliper/files/workflows/issue-link.yml",
+      "lines": 3,
       "name": "no other open PR is linked to it",
-      "fingerprint": "b136f2f83d00f1fd"
+      "fingerprint": "d17a-b136f2f83d00f1fd"
+    },
+    {
+      "file": "src/caliper/files/workflows/issue-link.yml",
+      "lines": 3,
+      "name": "passes a PR only from branch <n>-<slug>",
+      "fingerprint": "fa74-e1dd11af3ab1fa61"
+    },
+    {
+      "file": "src/caliper/files/workflows/issue-link.yml",
+      "lines": 3,
+      "name": "runs when the PR changes, and not when the issue or another PR does",
+      "fingerprint": "e96d-2ca67c8ba704a915"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1139,
-      "end": 1157,
-      "name": "test_issue_link_counts_only_the_issues_of_this_repo: linked to issue n; test_issue_link_counts_only_the_issues_of_this_repo: no other open PR is linked to it",
-      "fingerprint": "8a12572ba9cceca4"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 1160,
-      "end": 1166,
-      "name": "test_issue_link_refuses_a_branch_not_named_after_its_issue: passes a PR only from branch <n>-<slug>",
-      "fingerprint": "fab2ecd00486a41f"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 1169,
-      "end": 1174,
-      "name": "test_issue_link_reads_the_whole_slug: passes a PR only from branch <n>-<slug>",
-      "fingerprint": "6b1b6ece73aff780"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 1177,
-      "end": 1182,
-      "name": "test_issue_link_refuses_a_closed_issue: issue n is open",
-      "fingerprint": "4e2f4b30041a11a7"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 1185,
-      "end": 1190,
-      "name": "test_issue_link_counts_another_open_pr_whatever_else_it_closes_and_no_closed_one: no other open PR is linked to it",
-      "fingerprint": "c6c7ab264f361ab8"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 1193,
-      "end": 1199,
-      "name": "test_issue_link_finds_the_other_open_pr_among_many: no other open PR is linked to it",
-      "fingerprint": "f0b83b2bda6bf838"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 1202,
-      "end": 1204,
-      "name": "test_issue_link_asks_an_issue_of_dependabots_pr_from_a_branch_of_another_name: but for Dependabot's",
-      "fingerprint": "311c3276b1d6c503"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 1207,
-      "end": 1217,
-      "name": "test_issue_link_passes_only_dependabots_own_pr_with_no_issue: but for Dependabot's",
-      "fingerprint": "aba7169c6b340e7b"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 1220,
-      "end": 1228,
+      "lines": 9,
       "name": "test_a_required_check_of_a_pr_runs_as_it_is_on_main_at_every_change_of_the_pr: runs when the PR changes, and not when the issue or another PR does",
-      "fingerprint": "5efd2b19fa7cc5bd"
+      "fingerprint": "2774-5efd2b19fa7cc5bd"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 3,
+      "name": "test_issue_link_asks_an_issue_of_dependabots_pr_from_a_branch_of_another_name: but for Dependabot's",
+      "fingerprint": "b5d7-311c3276b1d6c503"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 6,
+      "name": "test_issue_link_counts_another_open_pr_whatever_else_it_closes_and_no_closed_one: no other open PR is linked to it",
+      "fingerprint": "b5d7-c6c7ab264f361ab8"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 19,
+      "name": "test_issue_link_counts_only_the_issues_of_this_repo: linked to issue n; test_issue_link_counts_only_the_issues_of_this_repo: no other open PR is linked to it",
+      "fingerprint": "b5d7-8a12572ba9cceca4"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 7,
+      "name": "test_issue_link_finds_the_other_open_pr_among_many: no other open PR is linked to it",
+      "fingerprint": "b5d7-f0b83b2bda6bf838"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 11,
+      "name": "test_issue_link_passes_only_dependabots_own_pr_with_no_issue: but for Dependabot's",
+      "fingerprint": "b5d7-aba7169c6b340e7b"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 6,
+      "name": "test_issue_link_reads_the_whole_slug: passes a PR only from branch <n>-<slug>",
+      "fingerprint": "b5d7-6b1b6ece73aff780"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 7,
+      "name": "test_issue_link_refuses_a_branch_not_named_after_its_issue: passes a PR only from branch <n>-<slug>",
+      "fingerprint": "b5d7-fab2ecd00486a41f"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 6,
+      "name": "test_issue_link_refuses_a_closed_issue: issue n is open",
+      "fingerprint": "b5d7-4e2f4b30041a11a7"
     }
   ],
   "references": {}

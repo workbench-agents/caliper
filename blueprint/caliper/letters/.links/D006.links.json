@@ -4,229 +4,197 @@
   "anchors": [
     {
       "file": "src/caliper/files/contracts/issues.md",
-      "start": 66,
-      "end": 66,
+      "lines": 1,
       "name": "E11: send, reply and close are the only way letters are written",
-      "fingerprint": "e3c0a89abb4bbede"
+      "fingerprint": "e3c0-e3c0a89abb4bbede"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 95,
-      "end": 115,
-      "name": "parse_input: the agent gives a title and a text",
-      "fingerprint": "8c996634cd627b06"
-    },
-    {
-      "file": "src/caliper/issues/letter.py",
-      "start": 196,
-      "end": 204,
-      "name": "remember: or with --sent those the session sent",
-      "fingerprint": "d8a90c2e2a923c0a"
-    },
-    {
-      "file": "src/caliper/issues/letter.py",
-      "start": 208,
-      "end": 208,
-      "name": "send: the agent gives a title and a text",
-      "fingerprint": "06e97cfe2555e193"
-    },
-    {
-      "file": "src/caliper/issues/letter.py",
-      "start": 211,
-      "end": 211,
-      "name": "send: sender: they set the sender and the times",
-      "fingerprint": "e29175cdac709bf6"
-    },
-    {
-      "file": "src/caliper/issues/letter.py",
-      "start": 215,
-      "end": 215,
-      "name": "send: one a cut-short run left out: or with --sent those the session sent",
-      "fingerprint": "2f6857910cd38608"
-    },
-    {
-      "file": "src/caliper/issues/letter.py",
-      "start": 221,
-      "end": 221,
-      "name": "send: time: they set the sender and the times",
-      "fingerprint": "5d73ba65aa63672a"
-    },
-    {
-      "file": "src/caliper/issues/letter.py",
-      "start": 242,
-      "end": 244,
-      "name": "write_answer: they do the editing",
-      "fingerprint": "a39d50a7965ff7a7"
-    },
-    {
-      "file": "src/caliper/issues/letter.py",
-      "start": 257,
-      "end": 258,
-      "name": "reply: the agent gives a title and a text",
-      "fingerprint": "620155751b45e389"
-    },
-    {
-      "file": "src/caliper/issues/letter.py",
-      "start": 266,
-      "end": 267,
-      "name": "reply: they set the sender and the times",
-      "fingerprint": "568c28003ed2cc58"
-    },
-    {
-      "file": "src/caliper/issues/letter.py",
-      "start": 278,
-      "end": 279,
+      "lines": 2,
       "name": "close: the agent gives a title and a text",
-      "fingerprint": "26b56c0f1e7656a7"
+      "fingerprint": "4510-26b56c0f1e7656a7"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 289,
-      "end": 291,
+      "lines": 3,
       "name": "close: they set the sender and the times",
-      "fingerprint": "6a2b302176744aba"
+      "fingerprint": "c769-6a2b302176744aba"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 309,
-      "end": 312,
+      "lines": 4,
       "name": "list_on: list shows an issue's letters, open ones first",
-      "fingerprint": "a7f7682b888e03db"
+      "fingerprint": "5c96-a7f7682b888e03db"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 318,
-      "end": 335,
+      "lines": 18,
       "name": "list_sent: or with --sent those the session sent",
-      "fingerprint": "9ee87a0c7dda1cbb"
+      "fingerprint": "7f62-9ee87a0c7dda1cbb"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "lines": 21,
+      "name": "parse_input: the agent gives a title and a text",
+      "fingerprint": "01ba-8c996634cd627b06"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "lines": 9,
+      "name": "remember: or with --sent those the session sent",
+      "fingerprint": "a4c2-d8a90c2e2a923c0a"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "lines": 2,
+      "name": "reply: the agent gives a title and a text",
+      "fingerprint": "0ccb-620155751b45e389"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "lines": 2,
+      "name": "reply: they set the sender and the times",
+      "fingerprint": "c769-568c28003ed2cc58"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "lines": 1,
+      "name": "send: one a cut-short run left out: or with --sent those the session sent",
+      "fingerprint": "2f68-2f6857910cd38608"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "lines": 1,
+      "name": "send: sender: they set the sender and the times",
+      "fingerprint": "e291-e29175cdac709bf6"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "lines": 1,
+      "name": "send: the agent gives a title and a text",
+      "fingerprint": "06e9-06e97cfe2555e193"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "lines": 1,
+      "name": "send: time: they set the sender and the times",
+      "fingerprint": "5d73-5d73ba65aa63672a"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "lines": 3,
+      "name": "write_answer: they do the editing",
+      "fingerprint": "ce14-a39d50a7965ff7a7"
     },
     {
       "file": "src/caliper/issues/letters.py",
-      "start": 119,
-      "end": 150,
-      "name": "head to with_answer: they set the structure",
-      "fingerprint": "064bc2f1c4b5a07a"
-    },
-    {
-      "file": "src/caliper/issues/letters.py",
-      "start": 309,
-      "end": 311,
+      "lines": 3,
       "name": "GitHub.posts: list shows an issue's letters, open ones first",
-      "fingerprint": "bf61699f8d7960f9"
+      "fingerprint": "f205-bf61699f8d7960f9"
     },
     {
       "file": "src/caliper/issues/letters.py",
-      "start": 343,
-      "end": 355,
+      "lines": 32,
+      "name": "head to with_answer: they set the structure",
+      "fingerprint": "f736-064bc2f1c4b5a07a"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 13,
       "name": "letters_on: list shows an issue's letters, open ones first",
-      "fingerprint": "059f2224df727287"
+      "fingerprint": "5ee0-059f2224df727287"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 146,
-      "end": 156,
-      "name": "send: they set the structure; sender and time of a letter: they set the sender and the times",
-      "fingerprint": "6c4c6254562ad1f8"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 212,
-      "end": 231,
-      "name": "exactly these, of a form it can use: the agent gives a title and a text",
-      "fingerprint": "c910921caa4b25b6"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 266,
-      "end": 275,
-      "name": "one left out before is kept: or with --sent those the session sent",
-      "fingerprint": "64388519486ecde0"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 321,
-      "end": 332,
-      "name": "reply: they set the structure; sender of an answer: they set the sender and the times; reply: they do the editing",
-      "fingerprint": "5d56161ba6ab0c26"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 347,
-      "end": 355,
-      "name": "time of an answer, of reply and close: they set the sender and the times",
-      "fingerprint": "f5b73a670309777a"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 478,
-      "end": 486,
-      "name": "what stands there is kept: they do the editing",
-      "fingerprint": "9638f1d9438706fb"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 507,
-      "end": 516,
-      "name": "close: they set the structure; close: they do the editing",
-      "fingerprint": "e48fc1b92502105d"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 638,
-      "end": 646,
-      "name": "both, the open one first: list shows an issue's letters, open ones first",
-      "fingerprint": "e57141ab0f0a7d64"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 727,
-      "end": 744,
-      "name": "its own, in every repo, and not those of another: or with --sent those the session sent",
-      "fingerprint": "6b67894318cce158"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 753,
-      "end": 759,
-      "name": "one that is gone is named: or with --sent those the session sent",
-      "fingerprint": "165e98c4bb083fa7"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 762,
-      "end": 769,
-      "name": "one that is gone hides no other: or with --sent those the session sent",
-      "fingerprint": "0af2434116a53bb8"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 772,
-      "end": 784,
+      "lines": 13,
       "name": "a kept file that cannot be read is named: or with --sent those the session sent",
-      "fingerprint": "6c6c2ed3bb4cb54a"
+      "fingerprint": "112c-6c6c2ed3bb4cb54a"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 821,
-      "end": 842,
+      "lines": 9,
+      "name": "both, the open one first: list shows an issue's letters, open ones first",
+      "fingerprint": "1d38-e57141ab0f0a7d64"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 10,
+      "name": "close: they set the structure; close: they do the editing",
+      "fingerprint": "99a7-e48fc1b92502105d"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 22,
       "name": "every page of the comments is read: list shows an issue's letters, open ones first",
-      "fingerprint": "8221cfb74e6b5c14"
+      "fingerprint": "c5a4-8221cfb74e6b5c14"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 20,
+      "name": "exactly these, of a form it can use: the agent gives a title and a text",
+      "fingerprint": "af34-c910921caa4b25b6"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 18,
+      "name": "its own, in every repo, and not those of another: or with --sent those the session sent",
+      "fingerprint": "6c13-6b67894318cce158"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 10,
+      "name": "one left out before is kept: or with --sent those the session sent",
+      "fingerprint": "33f9-64388519486ecde0"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 8,
+      "name": "one that is gone hides no other: or with --sent those the session sent",
+      "fingerprint": "cffe-0af2434116a53bb8"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 7,
+      "name": "one that is gone is named: or with --sent those the session sent",
+      "fingerprint": "e5a1-165e98c4bb083fa7"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 12,
+      "name": "reply: they set the structure; sender of an answer: they set the sender and the times; reply: they do the editing",
+      "fingerprint": "f733-5d56161ba6ab0c26"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 11,
+      "name": "send: they set the structure; sender and time of a letter: they set the sender and the times",
+      "fingerprint": "548e-6c4c6254562ad1f8"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 9,
+      "name": "time of an answer, of reply and close: they set the sender and the times",
+      "fingerprint": "930f-f5b73a670309777a"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 9,
+      "name": "what stands there is kept: they do the editing",
+      "fingerprint": "769b-9638f1d9438706fb"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 52,
-      "end": 63,
+      "lines": 12,
       "name": "one that stands after another comment: list shows an issue's letters, open ones first",
-      "fingerprint": "ee9cf96fbd49faf4"
+      "fingerprint": "05b0-ee9cf96fbd49faf4"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 342,
-      "end": 354,
+      "lines": 13,
       "name": "sender of the answer that closes: they set the sender and the times",
-      "fingerprint": "3c8d1a4b9dfa1c01"
+      "fingerprint": "0355-3c8d1a4b9dfa1c01"
     }
   ],
   "references": {}

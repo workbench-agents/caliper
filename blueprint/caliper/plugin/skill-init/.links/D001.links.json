@@ -1,76 +1,66 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "f71adf3d466db076",
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 8,
-      "end": 8,
-      "name": "one step at a time, with the user",
-      "fingerprint": "7455f4b3fc4aae6f"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 10,
-      "end": 15,
-      "name": "what caliper needs",
-      "fingerprint": "bbbde9580384ec35"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 17,
-      "end": 21,
-      "name": "a uv project with the gate's tools",
-      "fingerprint": "fa624ae226dcf0d1"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 27,
-      "end": 29,
-      "name": "a GitHub Project",
-      "fingerprint": "7ab1bca2fe3e2d1b"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 31,
-      "end": 36,
+      "lines": 6,
       "name": ".workbench.toml",
-      "fingerprint": "5f00e46742a30d9b"
+      "fingerprint": "ad9a-5f00e46742a30d9b"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 38,
-      "end": 40,
-      "name": "repo setup",
-      "fingerprint": "5713b892fb7aa5b9"
+      "lines": 3,
+      "name": "a GitHub Project",
+      "fingerprint": "39f9-7ab1bca2fe3e2d1b"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 42,
-      "end": 44,
+      "lines": 3,
       "name": "a check that the plugin loads the contracts",
-      "fingerprint": "6e814b23a697934c"
+      "fingerprint": "60e5-6e814b23a697934c"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 48,
-      "end": 50,
-      "name": "the first commit and push of main",
-      "fingerprint": "1130f2864c959506"
+      "lines": 5,
+      "name": "a uv project with the gate's tools",
+      "fingerprint": "2b66-fa624ae226dcf0d1"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 54,
-      "end": 56,
+      "lines": 1,
+      "name": "one step at a time, with the user",
+      "fingerprint": "7455-7455f4b3fc4aae6f"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 3,
+      "name": "repo setup",
+      "fingerprint": "6f0d-5713b892fb7aa5b9"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 3,
       "name": "the GitHub settings",
-      "fingerprint": "e4e8d07b9db235ac"
+      "fingerprint": "3d21-e4e8d07b9db235ac"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 86,
-      "end": 88,
+      "lines": 3,
+      "name": "the first commit and push of main",
+      "fingerprint": "abbc-1130f2864c959506"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 3,
       "name": "the first issue",
-      "fingerprint": "6ba5c7e3c3cf30f4"
+      "fingerprint": "d8a3-6ba5c7e3c3cf30f4"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 6,
+      "name": "what caliper needs",
+      "fingerprint": "d457-bbbde9580384ec35"
     }
   ],
   "proofs": [],

@@ -4,103 +4,89 @@
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 3,
-      "end": 170,
+      "lines": 168,
       "name": "the plugin's hooks on Claude Code's events: the plugin is how caliper reaches Claude Code",
-      "fingerprint": "44f347a7a9f84069"
+      "fingerprint": "da2b-44f347a7a9f84069"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 112,
-      "end": 115,
-      "name": "issue, letter, project and phase go to issues: issues holds issues, branches, worktrees, claims, letters and the board",
-      "fingerprint": "38235b99be14e0fa"
-    },
-    {
-      "file": "src/caliper/cli.py",
-      "start": 116,
-      "end": 120,
+      "lines": 5,
       "name": "commit, pr and release go to releases: releases holds the commit form and releases",
-      "fingerprint": "472a39047e4f8326"
+      "fingerprint": "847e-472a39047e4f8326"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 121,
-      "end": 121,
-      "name": "gate goes to gate: gate holds the Python checks",
-      "fingerprint": "dd40fd785556015f"
-    },
-    {
-      "file": "src/caliper/cli.py",
-      "start": 122,
-      "end": 123,
+      "lines": 2,
       "name": "contract and repo go to core: core holds the settings, the contracts, the files a repo holds and what the pieces share",
-      "fingerprint": "ad43068273636426"
+      "fingerprint": "c72d-ad43068273636426"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 184,
-      "end": 200,
+      "lines": 17,
       "name": "execute: the router stands beside the pieces",
-      "fingerprint": "b1693d0d9420b5fb"
+      "fingerprint": "5eb0-b1693d0d9420b5fb"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "lines": 1,
+      "name": "gate goes to gate: gate holds the Python checks",
+      "fingerprint": "dd40-dd40fd785556015f"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "lines": 4,
+      "name": "issue, letter, project and phase go to issues: issues holds issues, branches, worktrees, claims, letters and the board",
+      "fingerprint": "168a-38235b99be14e0fa"
     },
     {
       "file": "src/caliper/core/reply.py",
-      "start": 35,
-      "end": 36,
+      "lines": 2,
       "name": "the refusal every piece shares: core holds the settings, the contracts, the files a repo holds and what the pieces share",
-      "fingerprint": "3775a1a44564e6f6"
+      "fingerprint": "c20d-3775a1a44564e6f6"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 137,
-      "end": 161,
+      "lines": 25,
       "name": "the settings are read: core holds the settings, the contracts, the files a repo holds and what the pieces share",
-      "fingerprint": "3fd763390565131b"
+      "fingerprint": "abc7-3fd763390565131b"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_settings.py",
-      "start": 23,
-      "end": 24,
+      "lines": 2,
       "name": "core reads the settings: core holds the settings, the contracts, the files a repo holds and what the pieces share",
-      "fingerprint": "a24fb08c2e503b0f"
+      "fingerprint": "c82e-a24fb08c2e503b0f"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 821,
-      "end": 842,
+      "lines": 22,
       "name": "letter goes to issues: issues holds issues, branches, worktrees, claims, letters and the board",
-      "fingerprint": "8221cfb74e6b5c14"
+      "fingerprint": "c5a4-8221cfb74e6b5c14"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 105,
-      "end": 112,
-      "name": "the hooks load the contracts: the plugin is how caliper reaches Claude Code",
-      "fingerprint": "92d39a21a5098953"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 121,
-      "end": 125,
+      "lines": 5,
       "name": "test_there_is_a_hook_for_each_part_after_each_tool_that_can_move_a_session: the plugin is how caliper reaches Claude Code",
-      "fingerprint": "1833de4694d75361"
+      "fingerprint": "18a9-1833de4694d75361"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "lines": 8,
+      "name": "the hooks load the contracts: the plugin is how caliper reaches Claude Code",
+      "fingerprint": "ba5b-92d39a21a5098953"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 99,
-      "end": 140,
-      "name": "each command goes to its piece: core holds the settings, the contracts, the files a repo holds and what the pieces share; each command goes to its piece: the router stands beside the pieces; each command goes to its piece: issues holds issues, branches, worktrees, claims, letters and the board; each command goes to its piece: releases holds the commit form and releases; each command goes to its piece: gate holds the Python checks",
-      "fingerprint": "d4cd70d0a3a69313"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 263,
-      "end": 267,
+      "lines": 5,
       "name": "contract goes to core: core holds the settings, the contracts, the files a repo holds and what the pieces share",
-      "fingerprint": "000e41ea0504e55d"
+      "fingerprint": "043b-000e41ea0504e55d"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 42,
+      "name": "each command goes to its piece: core holds the settings, the contracts, the files a repo holds and what the pieces share; each command goes to its piece: the router stands beside the pieces; each command goes to its piece: issues holds issues, branches, worktrees, claims, letters and the board; each command goes to its piece: releases holds the commit form and releases; each command goes to its piece: gate holds the Python checks",
+      "fingerprint": "af34-d4cd70d0a3a69313"
     }
   ],
   "references": {}

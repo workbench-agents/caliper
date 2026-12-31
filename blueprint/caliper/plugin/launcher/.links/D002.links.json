@@ -4,26 +4,23 @@
   "anchors": [
     {
       "file": "plugin/bin/caliper",
-      "start": 36,
-      "end": 37,
+      "lines": 2,
       "name": "ref=release: with no pin read, the launcher runs the latest release, the branch release",
-      "fingerprint": "93e9d4b35f129646"
+      "fingerprint": "bf82-93e9d4b35f129646"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 150,
-      "end": 167,
-      "name": "test_without_a_pin_it_runs_the_latest_release: with no pin read, the launcher runs the latest release, the branch release",
-      "fingerprint": "e8f945c80b68670b"
+      "lines": 7,
+      "name": "test_a_settings_file_without_a_pin_is_not_passed_over_for_one_above_it: with no pin read, the launcher runs the latest release, the branch release",
+      "fingerprint": "8e13-52a6886f6ea7e687"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 170,
-      "end": 176,
-      "name": "test_a_settings_file_without_a_pin_is_not_passed_over_for_one_above_it: with no pin read, the launcher runs the latest release, the branch release",
-      "fingerprint": "52a6886f6ea7e687"
+      "lines": 18,
+      "name": "test_without_a_pin_it_runs_the_latest_release: with no pin read, the launcher runs the latest release, the branch release",
+      "fingerprint": "af34-e8f945c80b68670b"
     }
   ],
   "references": {}

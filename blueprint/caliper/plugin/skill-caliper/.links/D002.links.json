@@ -4,52 +4,45 @@
   "anchors": [
     {
       "file": "plugin/skills/caliper/SKILL.md",
-      "start": 3,
-      "end": 3,
-      "name": "description: setting up a repo is left to the skill init",
-      "fingerprint": "3d54b7baeab9f9d4"
-    },
-    {
-      "file": "plugin/skills/caliper/SKILL.md",
-      "start": 8,
-      "end": 8,
-      "name": "the rules stay in the contracts",
-      "fingerprint": "868fdc9579c1e7b7"
-    },
-    {
-      "file": "plugin/skills/caliper/SKILL.md",
-      "start": 10,
-      "end": 10,
-      "name": "the details stay in each command's reply and hint; the pinned caliper's list and rules win, as the skill is of another version",
-      "fingerprint": "b995652a7599f4a1"
-    },
-    {
-      "file": "plugin/skills/caliper/SKILL.md",
-      "start": 14,
-      "end": 25,
-      "name": "issue flow: it names the commands and when to run them",
-      "fingerprint": "7e60f73c032ce408"
-    },
-    {
-      "file": "plugin/skills/caliper/SKILL.md",
-      "start": 29,
-      "end": 29,
-      "name": "release: it names the commands and when to run them",
-      "fingerprint": "b4292525793a169e"
-    },
-    {
-      "file": "plugin/skills/caliper/SKILL.md",
-      "start": 33,
-      "end": 33,
-      "name": "section: setting up a repo is left to the skill init",
-      "fingerprint": "36776df54b629454"
-    },
-    {
-      "file": "plugin/skills/caliper/SKILL.md",
-      "start": 37,
-      "end": 41,
+      "lines": 5,
       "name": "another version: it names the commands and when to run them",
-      "fingerprint": "1c5784d77034a345"
+      "fingerprint": "0966-1c5784d77034a345"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "lines": 1,
+      "name": "description: setting up a repo is left to the skill init",
+      "fingerprint": "3d54-3d54b7baeab9f9d4"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "lines": 12,
+      "name": "issue flow: it names the commands and when to run them",
+      "fingerprint": "ddd4-7e60f73c032ce408"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "lines": 1,
+      "name": "release: it names the commands and when to run them",
+      "fingerprint": "b429-b4292525793a169e"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "lines": 1,
+      "name": "section: setting up a repo is left to the skill init",
+      "fingerprint": "3677-36776df54b629454"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "lines": 1,
+      "name": "the details stay in each command's reply and hint; the pinned caliper's list and rules win, as the skill is of another version",
+      "fingerprint": "b995-b995652a7599f4a1"
+    },
+    {
+      "file": "plugin/skills/caliper/SKILL.md",
+      "lines": 1,
+      "name": "the rules stay in the contracts",
+      "fingerprint": "868f-868fdc9579c1e7b7"
     }
   ],
   "proofs": [],

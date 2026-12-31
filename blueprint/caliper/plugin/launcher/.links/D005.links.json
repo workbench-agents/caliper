@@ -4,54 +4,47 @@
   "anchors": [
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 120,
-      "end": 127,
-      "name": "message: each note is shown to the user as a systemMessage",
-      "fingerprint": "abd5530990fe5f09"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 120,
-      "end": 135,
+      "lines": 16,
       "name": "context: each note is told to Claude as additionalContext",
-      "fingerprint": "beb095dc92338054"
+      "fingerprint": "b0dc-beb095dc92338054"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 125,
-      "end": 129,
+      "lines": 5,
       "name": "its heading: the newer-release note has its own heading, as information",
-      "fingerprint": "70385e59b4922349"
+      "fingerprint": "b1e0-70385e59b4922349"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 137,
-      "end": 138,
+      "lines": 8,
+      "name": "message: each note is shown to the user as a systemMessage",
+      "fingerprint": "b0dc-abd5530990fe5f09"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 2,
       "name": "the reply: each note is shown to the user as a systemMessage; the reply: each note is told to Claude as additionalContext",
-      "fingerprint": "fda3f24811db0e28"
+      "fingerprint": "9764-fda3f24811db0e28"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 245,
-      "end": 251,
-      "name": "test_a_quote_a_tab_or_a_backslash_in_a_path_keeps_the_reply_json: each note is shown to the user as a systemMessage; test_a_quote_a_tab_or_a_backslash_in_a_path_keeps_the_reply_json: each note is told to Claude as additionalContext",
-      "fingerprint": "b8733970a326a4c2"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 301,
-      "end": 311,
-      "name": "test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: the newer-release note has its own heading, as information",
-      "fingerprint": "c684467e738ef419"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 443,
-      "end": 452,
+      "lines": 10,
       "name": "test_a_problem_and_a_newer_release_make_one_note: each note is shown to the user as a systemMessage; test_a_problem_and_a_newer_release_make_one_note: each note is told to Claude as additionalContext; test_a_problem_and_a_newer_release_make_one_note: the newer-release note has its own heading, as information",
-      "fingerprint": "4a5d18dc2840108b"
+      "fingerprint": "94a8-4a5d18dc2840108b"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 7,
+      "name": "test_a_quote_a_tab_or_a_backslash_in_a_path_keeps_the_reply_json: each note is shown to the user as a systemMessage; test_a_quote_a_tab_or_a_backslash_in_a_path_keeps_the_reply_json: each note is told to Claude as additionalContext",
+      "fingerprint": "5c54-b8733970a326a4c2"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 11,
+      "name": "test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: the newer-release note has its own heading, as information",
+      "fingerprint": "7cb7-c684467e738ef419"
     }
   ],
   "references": {}

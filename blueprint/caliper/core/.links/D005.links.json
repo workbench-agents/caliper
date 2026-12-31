@@ -4,138 +4,119 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 34,
-      "end": 38,
-      "name": "imports: the router stands beside the pieces and imports them all",
-      "fingerprint": "d0c38afba9e1c351"
+      "lines": 14,
+      "name": "ROUTES: the router sends caliper <noun> <verb> to its piece",
+      "fingerprint": "34e4-f275ad005522d1e3"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 111,
-      "end": 124,
-      "name": "ROUTES: the router sends caliper <noun> <verb> to its piece",
-      "fingerprint": "f275ad005522d1e3"
+      "lines": 5,
+      "name": "imports: the router stands beside the pieces and imports them all",
+      "fingerprint": "b755-d0c38afba9e1c351"
     },
     {
       "file": "src/caliper/core/github.py",
-      "start": 75,
-      "end": 116,
+      "lines": 42,
       "name": "the GitHub client: core holds what the pieces share",
-      "fingerprint": "cf1d59f9c777c6b6"
+      "fingerprint": "ad39-cf1d59f9c777c6b6"
     },
     {
       "file": "src/caliper/core/reply.py",
-      "start": 9,
-      "end": 55,
+      "lines": 47,
       "name": "the refusal and running a command: core holds what the pieces share",
-      "fingerprint": "75b7d39c0727d150"
+      "fingerprint": "aaf0-75b7d39c0727d150"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 106,
-      "end": 161,
+      "lines": 56,
       "name": "find and load: core finds and reads [caliper] in .workbench.toml",
-      "fingerprint": "dfec35ffc8e6460e"
+      "fingerprint": "5d3b-dfec35ffc8e6460e"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 203,
-      "end": 221,
-      "name": "run: core writes and checks the files a repo holds",
-      "fingerprint": "ab110c19514803eb"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 249,
-      "end": 273,
+      "lines": 25,
       "name": "compare: core writes and checks the files a repo holds",
-      "fingerprint": "52fbd4b3b9a003df"
+      "fingerprint": "e6a7-52fbd4b3b9a003df"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 19,
+      "name": "run: core writes and checks the files a repo holds",
+      "fingerprint": "0059-ab110c19514803eb"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_contract.py",
-      "start": 73,
-      "end": 82,
+      "lines": 10,
       "name": "test_the_commands_obey_the_pin: the router sends caliper <noun> <verb> to its piece",
-      "fingerprint": "b060f28ce3bc6a95"
+      "fingerprint": "b79c-b060f28ce3bc6a95"
     },
     {
       "file": "tests/core/test_settings.py",
-      "start": 23,
-      "end": 24,
-      "name": "test_the_repo_table_is_read: core finds and reads [caliper] in .workbench.toml",
-      "fingerprint": "a24fb08c2e503b0f"
-    },
-    {
-      "file": "tests/core/test_settings.py",
-      "start": 27,
-      "end": 30,
+      "lines": 4,
       "name": "test_a_pieces_table_is_handed_over_as_it_is: core finds and reads [caliper] in .workbench.toml",
-      "fingerprint": "80a0cd1223e342c4"
+      "fingerprint": "04c5-80a0cd1223e342c4"
     },
     {
       "file": "tests/core/test_settings.py",
-      "start": 33,
-      "end": 37,
+      "lines": 5,
       "name": "test_the_file_is_found_from_a_folder_below_it: core finds and reads [caliper] in .workbench.toml",
-      "fingerprint": "5284fb2dee62c6ea"
+      "fingerprint": "78df-5284fb2dee62c6ea"
     },
     {
       "file": "tests/core/test_settings.py",
-      "start": 162,
-      "end": 169,
+      "lines": 2,
+      "name": "test_the_repo_table_is_read: core finds and reads [caliper] in .workbench.toml",
+      "fingerprint": "c82e-a24fb08c2e503b0f"
+    },
+    {
+      "file": "tests/core/test_settings.py",
+      "lines": 8,
       "name": "test_the_sections_of_other_tools_are_ignored: core finds and reads [caliper] in .workbench.toml",
-      "fingerprint": "b7b10813d807b253"
+      "fingerprint": "580b-b7b10813d807b253"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 36,
-      "end": 42,
-      "name": "test_it_writes_every_shipped_file_with_the_mark: core writes and checks the files a repo holds",
-      "fingerprint": "8a591d2b0c9a6aeb"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 45,
-      "end": 58,
-      "name": "test_what_it_writes_covers_each_piece: core writes and checks the files a repo holds",
-      "fingerprint": "0744ca6c2886a8e9"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 305,
-      "end": 316,
+      "lines": 12,
       "name": "test_check_names_a_missing_and_an_edited_marked_file: core writes and checks the files a repo holds",
-      "fingerprint": "5d16b04b21456b4a"
+      "fingerprint": "1256-5d16b04b21456b4a"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 7,
+      "name": "test_it_writes_every_shipped_file_with_the_mark: core writes and checks the files a repo holds",
+      "fingerprint": "0b99-8a591d2b0c9a6aeb"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 14,
+      "name": "test_what_it_writes_covers_each_piece: core writes and checks the files a repo holds",
+      "fingerprint": "2940-0744ca6c2886a8e9"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 821,
-      "end": 842,
+      "lines": 22,
       "name": "test_send_and_list_call_only_the_rest_api: the router sends caliper <noun> <verb> to its piece",
-      "fingerprint": "8221cfb74e6b5c14"
+      "fingerprint": "c5a4-8221cfb74e6b5c14"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 99,
-      "end": 140,
+      "lines": 42,
       "name": "test_a_command_goes_to_its_piece: the router sends caliper <noun> <verb> to its piece",
-      "fingerprint": "d4cd70d0a3a69313"
+      "fingerprint": "af34-d4cd70d0a3a69313"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 143,
-      "end": 163,
-      "name": "test_the_other_issue_and_letter_commands_go_to_their_piece: the router sends caliper <noun> <verb> to its piece",
-      "fingerprint": "a1a8cf60bd4e7b85"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 263,
-      "end": 267,
+      "lines": 5,
       "name": "test_contract_show_runs_where_no_repo_uses_caliper_and_says_its_version: the router sends caliper <noun> <verb> to its piece",
-      "fingerprint": "000e41ea0504e55d"
+      "fingerprint": "043b-000e41ea0504e55d"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 21,
+      "name": "test_the_other_issue_and_letter_commands_go_to_their_piece: the router sends caliper <noun> <verb> to its piece",
+      "fingerprint": "af34-a1a8cf60bd4e7b85"
     }
   ],
   "references": {}

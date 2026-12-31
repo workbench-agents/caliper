@@ -4,124 +4,107 @@
   "anchors": [
     {
       "file": "plugin/lib/pin.sh",
-      "start": 11,
-      "end": 15,
+      "lines": 5,
       "name": "pin_of: the shell reads a pin only below [caliper] on its own line, where a line starts version = \"x.y.z\"",
-      "fingerprint": "bfe242a5eeb46dac"
+      "fingerprint": "8c41-bfe242a5eeb46dac"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 38,
-      "end": 50,
+      "lines": 13,
       "name": "find_pin: caliper reads the file as TOML and refuses a pin the shell would not read the same",
-      "fingerprint": "49009bf896ada2c6"
+      "fingerprint": "b7eb-49009bf896ada2c6"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 119,
-      "end": 120,
-      "name": "the line ends are read as they are: caliper reads the file as TOML and refuses a pin the shell would not read the same",
-      "fingerprint": "3b818cd31774b827"
-    },
-    {
-      "file": "src/caliper/core/settings.py",
-      "start": 153,
-      "end": 160,
+      "lines": 8,
       "name": "load: caliper reads the file as TOML and refuses a pin the shell would not read the same",
-      "fingerprint": "149a86377c7a5e09"
+      "fingerprint": "9f2b-149a86377c7a5e09"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "lines": 2,
+      "name": "the line ends are read as they are: caliper reads the file as TOML and refuses a pin the shell would not read the same",
+      "fingerprint": "a07d-3b818cd31774b827"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 113,
-      "end": 124,
-      "name": "with_pin: repo setup writes them so",
-      "fingerprint": "56fc055d4454c856"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 125,
-      "end": 136,
+      "lines": 12,
       "name": "with_pin reads back what it wrote: caliper reads the file as TOML and refuses a pin the shell would not read the same",
-      "fingerprint": "710df592fe99a6b9"
+      "fingerprint": "88fc-710df592fe99a6b9"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 12,
+      "name": "with_pin: repo setup writes them so",
+      "fingerprint": "564d-56fc055d4454c856"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_settings.py",
-      "start": 63,
-      "end": 67,
+      "lines": 5,
       "name": "test_a_line_that_ends_in_a_lone_carriage_return_is_refused: caliper reads the file as TOML and refuses a pin the shell would not read the same",
-      "fingerprint": "c8470bb82e7637ed"
+      "fingerprint": "36f1-c8470bb82e7637ed"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 123,
-      "end": 130,
-      "name": "test_it_pins_its_version_and_points_git_at_the_hooks: repo setup writes them so",
-      "fingerprint": "2e98a74e20b9fe34"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 182,
-      "end": 201,
+      "lines": 20,
       "name": "test_a_file_whose_pin_it_cannot_place_is_refused_and_nothing_is_written: caliper reads the file as TOML and refuses a pin the shell would not read the same",
-      "fingerprint": "0c977d9a0a3694aa"
+      "fingerprint": "af34-0c977d9a0a3694aa"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 204,
-      "end": 207,
+      "lines": 8,
+      "name": "test_it_pins_its_version_and_points_git_at_the_hooks: repo setup writes them so",
+      "fingerprint": "cc5d-2e98a74e20b9fe34"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 4,
       "name": "test_the_pin_it_writes_is_the_one_the_commands_accept: repo setup writes them so",
-      "fingerprint": "fe1f7d4ac94d09b4"
+      "fingerprint": "7396-fe1f7d4ac94d09b4"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 104,
-      "end": 123,
-      "name": "test_it_reads_the_pin_wherever_the_section_stands: the shell reads a pin only below [caliper] on its own line, where a line starts version = \"x.y.z\"",
-      "fingerprint": "6b9928e40b995d1c"
-    },
-    {
-      "file": "tests/plugin/bin/test_caliper.py",
-      "start": 150,
-      "end": 167,
-      "name": "test_without_a_pin_it_runs_the_latest_release: the shell reads a pin only below [caliper] on its own line, where a line starts version = \"x.y.z\"",
-      "fingerprint": "e8f945c80b68670b"
-    },
-    {
-      "file": "tests/plugin/bin/test_caliper.py",
-      "start": 199,
-      "end": 215,
-      "name": "test_the_shell_and_the_python_read_the_same_pin: the shell reads a pin only below [caliper] on its own line, where a line starts version = \"x.y.z\"; test_the_shell_and_the_python_read_the_same_pin: caliper reads the file as TOML and refuses a pin the shell would not read the same",
-      "fingerprint": "7bfade73e8602e93"
-    },
-    {
-      "file": "tests/plugin/bin/test_caliper.py",
-      "start": 219,
-      "end": 240,
+      "lines": 22,
       "name": "test_a_pin_in_a_form_the_shell_does_not_follow_is_refused: the shell reads a pin only below [caliper] on its own line, where a line starts version = \"x.y.z\"; test_a_pin_in_a_form_the_shell_does_not_follow_is_refused: caliper reads the file as TOML and refuses a pin the shell would not read the same",
-      "fingerprint": "750f3f405df78f9a"
+      "fingerprint": "af34-750f3f405df78f9a"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 243,
-      "end": 249,
-      "name": "test_the_shell_reads_a_number_of_two_digits: the shell reads a pin only below [caliper] on its own line, where a line starts version = \"x.y.z\"",
-      "fingerprint": "78cdd8205e286bb2"
+      "lines": 20,
+      "name": "test_it_reads_the_pin_wherever_the_section_stands: the shell reads a pin only below [caliper] on its own line, where a line starts version = \"x.y.z\"",
+      "fingerprint": "af34-6b9928e40b995d1c"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 252,
-      "end": 256,
+      "lines": 17,
+      "name": "test_the_shell_and_the_python_read_the_same_pin: the shell reads a pin only below [caliper] on its own line, where a line starts version = \"x.y.z\"; test_the_shell_and_the_python_read_the_same_pin: caliper reads the file as TOML and refuses a pin the shell would not read the same",
+      "fingerprint": "af34-7bfade73e8602e93"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "lines": 5,
       "name": "test_the_shell_finds_the_section_and_the_pin_in_a_file_with_crlf: the shell reads a pin only below [caliper] on its own line, where a line starts version = \"x.y.z\"",
-      "fingerprint": "4a6288c1de29e650"
+      "fingerprint": "7a45-4a6288c1de29e650"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 259,
-      "end": 264,
+      "lines": 7,
+      "name": "test_the_shell_reads_a_number_of_two_digits: the shell reads a pin only below [caliper] on its own line, where a line starts version = \"x.y.z\"",
+      "fingerprint": "b4bf-78cdd8205e286bb2"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "lines": 6,
       "name": "test_the_shell_reads_no_pin_that_is_not_three_numbers: the shell reads a pin only below [caliper] on its own line, where a line starts version = \"x.y.z\"",
-      "fingerprint": "d5e6ce740042747c"
+      "fingerprint": "dc4e-d5e6ce740042747c"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "lines": 18,
+      "name": "test_without_a_pin_it_runs_the_latest_release: the shell reads a pin only below [caliper] on its own line, where a line starts version = \"x.y.z\"",
+      "fingerprint": "af34-e8f945c80b68670b"
     }
   ],
   "references": {}

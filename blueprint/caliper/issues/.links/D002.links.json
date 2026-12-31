@@ -4,124 +4,107 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 41,
-      "end": 51,
+      "lines": 11,
       "name": "caliper issue: It covers issues and the board",
-      "fingerprint": "4cfdbbb32d08f02a"
+      "fingerprint": "7bd8-4cfdbbb32d08f02a"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 52,
-      "end": 58,
+      "lines": 7,
       "name": "caliper letter: It covers letters",
-      "fingerprint": "c807328b68f5f0fe"
+      "fingerprint": "846d-c807328b68f5f0fe"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 59,
-      "end": 60,
+      "lines": 2,
       "name": "caliper project and phase: It covers issues and the board",
-      "fingerprint": "44c8f0d74acaa753"
+      "fingerprint": "23ea-44c8f0d74acaa753"
     },
     {
       "file": "src/caliper/files/CONTRACTS.md",
-      "start": 3,
-      "end": 3,
+      "lines": 1,
       "name": "How a session discusses, reviews or splits work is left to the way-of-working rules",
-      "fingerprint": "90ec171ac0fc4e97"
+      "fingerprint": "90ec-90ec171ac0fc4e97"
     },
     {
       "file": "src/caliper/files/contracts/issues.md",
-      "start": 45,
-      "end": 45,
+      "lines": 1,
       "name": "reviewing: How a session discusses, reviews or splits work is left to the way-of-working rules",
-      "fingerprint": "924ee5c0b341c637"
+      "fingerprint": "924e-924ee5c0b341c637"
     },
     {
       "file": "src/caliper/files/contracts/issues.md",
-      "start": 54,
-      "end": 54,
+      "lines": 1,
       "name": "splitting: How a session discusses, reviews or splits work is left to the way-of-working rules",
-      "fingerprint": "8d5632789d776d5a"
+      "fingerprint": "8d56-8d5632789d776d5a"
     },
     {
       "file": "src/caliper/files/workflows/pr-labels.yml",
-      "start": 2,
-      "end": 6,
+      "lines": 5,
       "name": "It covers PR labels",
-      "fingerprint": "48ae34fae75d46eb"
+      "fingerprint": "be93-48ae34fae75d46eb"
     },
     {
       "file": "src/caliper/files/workflows/pr-labels.yml",
-      "start": 26,
-      "end": 27,
+      "lines": 2,
       "name": "the label is set or removed: It covers PR labels",
-      "fingerprint": "1f3f9bcc448756e6"
+      "fingerprint": "5d10-1f3f9bcc448756e6"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 247,
-      "end": 251,
+      "lines": 5,
       "name": "create_worktree: It covers branches and worktrees",
-      "fingerprint": "4e95e52452071edd"
+      "fingerprint": "aff5-4e95e52452071edd"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 254,
-      "end": 265,
+      "lines": 12,
       "name": "write_claim: It covers claims",
-      "fingerprint": "7a77e53773f0808a"
+      "fingerprint": "c7c8-7a77e53773f0808a"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_claims.py",
-      "start": 23,
-      "end": 29,
+      "lines": 7,
       "name": "test_start_leaves_a_claim_comment_naming_the_session: It covers claims",
-      "fingerprint": "dbb8e725833bbebd"
+      "fingerprint": "c0ec-dbb8e725833bbebd"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 48,
-      "end": 61,
+      "lines": 14,
       "name": "test_start_creates_linked_branch_and_worktree: It covers branches and worktrees",
-      "fingerprint": "c998740648d9d5a1"
+      "fingerprint": "4349-c998740648d9d5a1"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1291,
-      "end": 1316,
+      "lines": 26,
       "name": "the label is set or removed: It covers PR labels",
-      "fingerprint": "3e28206567412b88"
+      "fingerprint": "b5d7-3e28206567412b88"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1319,
-      "end": 1323,
+      "lines": 5,
       "name": "when: It covers PR labels",
-      "fingerprint": "44d0373070efdb12"
+      "fingerprint": "17e0-44d0373070efdb12"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 58,
-      "end": 76,
-      "name": "test_help_after_a_command_gives_its_usage_in_any_folder: It covers letters",
-      "fingerprint": "f2c39752cdef64a1"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 99,
-      "end": 140,
+      "lines": 42,
       "name": "test_a_command_goes_to_its_piece: It covers issues and the board",
-      "fingerprint": "d4cd70d0a3a69313"
+      "fingerprint": "af34-d4cd70d0a3a69313"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 143,
-      "end": 163,
+      "lines": 19,
+      "name": "test_help_after_a_command_gives_its_usage_in_any_folder: It covers letters",
+      "fingerprint": "af34-f2c39752cdef64a1"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 21,
       "name": "the other verbs: It covers issues and the board; the letter verbs: It covers letters",
-      "fingerprint": "a1a8cf60bd4e7b85"
+      "fingerprint": "af34-a1a8cf60bd4e7b85"
     }
   ],
   "references": {}

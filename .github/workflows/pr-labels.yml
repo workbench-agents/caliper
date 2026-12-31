@@ -1,4 +1,4 @@
-# caliper 0.17.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
+# caliper 0.18.0 wrote this file (caliper repo setup); to keep your own copy, edit it and delete this line.
 # Keeps the label pr:contract-change in step with the PR (caliper's contract issues, E5).
 name: PR labels
 
@@ -23,7 +23,9 @@ jobs:
     steps:
       - name: pr:contract-change follows whether a contract is edited
         run: |
-          files=$(gh api --paginate "repos/$GH_REPO/pulls/$PR/files" --jq '.[].filename')  # a failed read fails the step
+          # A renamed file counts under its old name too: moving a rule out of .claude/rules/ edits the rules.
+          names='.[] | .filename, (.previous_filename // empty)'
+          files=$(gh api --paginate "repos/$GH_REPO/pulls/$PR/files" --jq "$names")  # a failed read fails the step
           # The rules Claude Code loads from .claude/rules/; a repo's rules kept elsewhere are not seen here.
           if grep -q '^\.claude/rules/' <<<"$files"; then
             gh pr edit "$PR" --add-label pr:contract-change

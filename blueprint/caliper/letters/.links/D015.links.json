@@ -4,117 +4,101 @@
   "anchors": [
     {
       "file": "src/caliper/issues/letters.py",
-      "start": 42,
-      "end": 42,
-      "name": "the marks: The first line is JSON in an HTML comment: sender, sent, open, outcome",
-      "fingerprint": "f5d94ffd9e2461c3"
-    },
-    {
-      "file": "src/caliper/issues/letters.py",
-      "start": 93,
-      "end": 98,
+      "lines": 6,
       "name": "facts: <, > and & are escaped in the JSON, <!-- in a text",
-      "fingerprint": "ecf4efee0a0fff3d"
+      "fingerprint": "2918-ecf4efee0a0fff3d"
     },
     {
       "file": "src/caliper/issues/letters.py",
-      "start": 101,
-      "end": 107,
-      "name": "shown: <, > and & are escaped in the JSON, <!-- in a text",
-      "fingerprint": "c6bb9e65077bbc89"
-    },
-    {
-      "file": "src/caliper/issues/letters.py",
-      "start": 119,
-      "end": 131,
+      "lines": 13,
       "name": "head: The first line is JSON in an HTML comment: sender, sent, open, outcome",
-      "fingerprint": "b32acc564ddfed1d"
+      "fingerprint": "f736-b32acc564ddfed1d"
     },
     {
       "file": "src/caliper/issues/letters.py",
-      "start": 125,
-      "end": 130,
-      "name": "the lines below the facts: The rest is for people",
-      "fingerprint": "22466532cd1c6128"
-    },
-    {
-      "file": "src/caliper/issues/letters.py",
-      "start": 134,
-      "end": 139,
+      "lines": 6,
       "name": "render_answer: Each answer opens with one of its own: who and when",
-      "fingerprint": "34da8040c48cc0a3"
+      "fingerprint": "b14d-34da8040c48cc0a3"
     },
     {
       "file": "src/caliper/issues/letters.py",
-      "start": 142,
-      "end": 143,
+      "lines": 7,
+      "name": "shown: <, > and & are escaped in the JSON, <!-- in a text",
+      "fingerprint": "6896-c6bb9e65077bbc89"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 6,
+      "name": "the lines below the facts: The rest is for people",
+      "fingerprint": "3e88-22466532cd1c6128"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 1,
+      "name": "the marks: The first line is JSON in an HTML comment: sender, sent, open, outcome",
+      "fingerprint": "f5d9-f5d94ffd9e2461c3"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 2,
       "name": "the text below them: The rest is for people",
-      "fingerprint": "03931b71ef2bb3f9"
+      "fingerprint": "9df2-03931b71ef2bb3f9"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 146,
-      "end": 156,
-      "name": "reads well: The rest is for people",
-      "fingerprint": "6c4c6254562ad1f8"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 159,
-      "end": 170,
-      "name": "the sender and when: The first line is JSON in an HTML comment: sender, sent, open, outcome; the writer's issue: Each answer opens with one of its own: who and when",
-      "fingerprint": "2b6d65ae0d89a6e7"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 291,
-      "end": 305,
+      "lines": 15,
       "name": "no text passes for facts: <, > and & are escaped in the JSON, <!-- in a text",
-      "fingerprint": "3140ed9779bbf64e"
+      "fingerprint": "9344-3140ed9779bbf64e"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 308,
-      "end": 315,
-      "name": "the comment is opened and closed: The first line is JSON in an HTML comment: sender, sent, open, outcome; the comment is opened and closed: Each answer opens with one of its own: who and when",
-      "fingerprint": "feca189b0e72b3bb"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 321,
-      "end": 332,
-      "name": "who wrote it: Each answer opens with one of its own: who and when",
-      "fingerprint": "5d56161ba6ab0c26"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 335,
-      "end": 344,
-      "name": "the sender's issue, kept in an answered letter: The first line is JSON in an HTML comment: sender, sent, open, outcome; the writer's issue: Each answer opens with one of its own: who and when",
-      "fingerprint": "469c4fa19fd908bd"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 347,
-      "end": 355,
-      "name": "when, read back: Each answer opens with one of its own: who and when",
-      "fingerprint": "f5b73a670309777a"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 507,
-      "end": 516,
+      "lines": 10,
       "name": "open or closed, and the outcome: The first line is JSON in an HTML comment: sender, sent, open, outcome",
-      "fingerprint": "e48fc1b92502105d"
+      "fingerprint": "99a7-e48fc1b92502105d"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 702,
-      "end": 709,
+      "lines": 11,
+      "name": "reads well: The rest is for people",
+      "fingerprint": "548e-6c4c6254562ad1f8"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 8,
+      "name": "the comment is opened and closed: The first line is JSON in an HTML comment: sender, sent, open, outcome; the comment is opened and closed: Each answer opens with one of its own: who and when",
+      "fingerprint": "a212-feca189b0e72b3bb"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 8,
       "name": "the marks, spelled out: The first line is JSON in an HTML comment: sender, sent, open, outcome",
-      "fingerprint": "7b875aa5d9af2956"
+      "fingerprint": "cb9c-7b875aa5d9af2956"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 12,
+      "name": "the sender and when: The first line is JSON in an HTML comment: sender, sent, open, outcome; the writer's issue: Each answer opens with one of its own: who and when",
+      "fingerprint": "bc58-2b6d65ae0d89a6e7"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 10,
+      "name": "the sender's issue, kept in an answered letter: The first line is JSON in an HTML comment: sender, sent, open, outcome; the writer's issue: Each answer opens with one of its own: who and when",
+      "fingerprint": "6340-469c4fa19fd908bd"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 9,
+      "name": "when, read back: Each answer opens with one of its own: who and when",
+      "fingerprint": "930f-f5b73a670309777a"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 12,
+      "name": "who wrote it: Each answer opens with one of its own: who and when",
+      "fingerprint": "f733-5d56161ba6ab0c26"
     }
   ],
   "references": {

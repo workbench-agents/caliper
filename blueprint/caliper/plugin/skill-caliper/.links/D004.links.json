@@ -1,13 +1,12 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "a3943727f068bff8",
   "anchors": [
     {
       "file": "plugin/skills/caliper/SKILL.md",
-      "start": 10,
-      "end": 10,
+      "lines": 1,
       "name": "every command prints one JSON object; follow a refusal's hint",
-      "fingerprint": "b995652a7599f4a1"
+      "fingerprint": "b995-b995652a7599f4a1"
     }
   ],
   "proofs": [],

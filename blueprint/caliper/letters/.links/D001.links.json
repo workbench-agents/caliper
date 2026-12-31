@@ -4,68 +4,59 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 113,
-      "end": 113,
+      "lines": 1,
       "name": "the route: caliper letter writes and reads letters",
-      "fingerprint": "f2f404751432efaf"
+      "fingerprint": "f2f4-f2f404751432efaf"
     },
     {
       "file": "src/caliper/files/contracts/issues.md",
-      "start": 61,
-      "end": 61,
+      "lines": 1,
       "name": "E11: a letter tells whoever works an issue what arose elsewhere; E11: a decision that changes it, a finding, a hand-off, or a question",
-      "fingerprint": "8f38f667643176a6"
+      "fingerprint": "8f38-8f38f667643176a6"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 125,
-      "end": 129,
+      "lines": 5,
       "name": "read_letters: shown to whoever works the issue: a letter tells whoever works an issue what arose elsewhere",
-      "fingerprint": "5c9109981ea06fc2"
+      "fingerprint": "6ff6-5c9109981ea06fc2"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 221,
-      "end": 221,
-      "name": "send: a letter is a message one agent leaves on an issue",
-      "fingerprint": "5d73ba65aa63672a"
-    },
-    {
-      "file": "src/caliper/issues/letter.py",
-      "start": 362,
-      "end": 379,
+      "lines": 18,
       "name": "dispatch: caliper letter writes and reads letters",
-      "fingerprint": "9a24ce3da2dc2923"
+      "fingerprint": "a033-9a24ce3da2dc2923"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "lines": 1,
+      "name": "send: a letter is a message one agent leaves on an issue",
+      "fingerprint": "5d73-5d73ba65aa63672a"
     },
     {
       "file": "src/caliper/issues/letters.py",
-      "start": 322,
-      "end": 324,
+      "lines": 3,
       "name": "GitHub.add: a comment on the issue: a letter is a message one agent leaves on an issue",
-      "fingerprint": "bc8a09515a74d546"
+      "fingerprint": "534c-bc8a09515a74d546"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 146,
-      "end": 156,
-      "name": "the letter is on the issue named: a letter is a message one agent leaves on an issue",
-      "fingerprint": "6c4c6254562ad1f8"
+      "lines": 22,
+      "name": "the comment is posted to the issue: a letter is a message one agent leaves on an issue; send and list through the process: caliper letter writes and reads letters",
+      "fingerprint": "c5a4-8221cfb74e6b5c14"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 821,
-      "end": 842,
-      "name": "the comment is posted to the issue: a letter is a message one agent leaves on an issue; send and list through the process: caliper letter writes and reads letters",
-      "fingerprint": "8221cfb74e6b5c14"
+      "lines": 11,
+      "name": "the letter is on the issue named: a letter is a message one agent leaves on an issue",
+      "fingerprint": "548e-6c4c6254562ad1f8"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 28,
-      "end": 40,
+      "lines": 13,
       "name": "whoever starts the issue is shown it: a letter tells whoever works an issue what arose elsewhere",
-      "fingerprint": "4ecca8495fc66443"
+      "fingerprint": "1de3-4ecca8495fc66443"
     }
   ],
   "references": {}

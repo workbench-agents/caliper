@@ -4,61 +4,53 @@
   "anchors": [
     {
       "file": "docs/setup.md",
-      "start": 75,
-      "end": 75,
+      "lines": 1,
       "name": "code in another language goes through pytest",
-      "fingerprint": "c9869e776ef85eb6"
+      "fingerprint": "c986-c9869e776ef85eb6"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 24,
-      "end": 24,
+      "lines": 1,
       "name": "code in another language goes through pytest",
-      "fingerprint": "8f74d58130403904"
+      "fingerprint": "8f74-8f74d58130403904"
     },
     {
       "file": "src/caliper/files/githooks/pre-commit",
-      "start": 4,
-      "end": 9,
+      "lines": 6,
       "name": "checks Python with ruff, ty, pytest and coverage",
-      "fingerprint": "8b22f86e1041a97f"
+      "fingerprint": "a75d-8b22f86e1041a97f"
     },
     {
       "file": "src/caliper/files/githooks/pytest",
-      "start": 16,
-      "end": 20,
+      "lines": 5,
       "name": "checks Python with ruff, ty, pytest and coverage",
-      "fingerprint": "32c8169b6df7865b"
+      "fingerprint": "4cd5-32c8169b6df7865b"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
-      "start": 21,
-      "end": 22,
+      "lines": 2,
       "name": "CI runs on ubuntu-latest only",
-      "fingerprint": "bc199563a8073b72"
+      "fingerprint": "d510-bc199563a8073b72"
     }
   ],
   "proofs": [
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 188,
-      "end": 195,
-      "name": "test_pre_commit_runs_the_short_checks: checks Python with ruff, ty, pytest and coverage",
-      "fingerprint": "223ddc68c51d3be5"
-    },
-    {
-      "file": "tests/gate/test_uncovered.py",
-      "start": 228,
-      "end": 247,
-      "name": "test_this_repos_coverage_counts_started_processes_and_files_no_test_runs: checks Python with ruff, ty, pytest and coverage",
-      "fingerprint": "a4d35bf7701861da"
-    },
-    {
-      "file": "tests/gate/test_uncovered.py",
-      "start": 319,
-      "end": 321,
+      "lines": 3,
       "name": "test_every_workflow_runs_on_linux: CI runs on ubuntu-latest only",
-      "fingerprint": "3664c45bd3d99f6f"
+      "fingerprint": "92ba-3664c45bd3d99f6f"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "lines": 8,
+      "name": "test_pre_commit_runs_the_short_checks: checks Python with ruff, ty, pytest and coverage",
+      "fingerprint": "de3a-223ddc68c51d3be5"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "lines": 20,
+      "name": "test_this_repos_coverage_counts_started_processes_and_files_no_test_runs: checks Python with ruff, ty, pytest and coverage",
+      "fingerprint": "0729-a4d35bf7701861da"
     }
   ],
   "references": {

@@ -4,54 +4,47 @@
   "anchors": [
     {
       "file": "plugin/bin/caliper",
-      "start": 36,
-      "end": 53,
+      "lines": 18,
       "name": "the pin's tag, or the branch release, run with uvx: the launcher runs a released caliper through uvx",
-      "fingerprint": "0219ee7ca9413cc6"
+      "fingerprint": "bf82-0219ee7ca9413cc6"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 30,
-      "end": 36,
-      "name": "the places of the shipped files: the files a repo must hold still come from caliper repo setup",
-      "fingerprint": "19e40fe6f7266fba"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 212,
-      "end": 213,
+      "lines": 2,
       "name": "setup writes each: the files a repo must hold still come from caliper repo setup",
-      "fingerprint": "d3c9d6f5dbe898da"
+      "fingerprint": "a800-d3c9d6f5dbe898da"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 7,
+      "name": "the places of the shipped files: the files a repo must hold still come from caliper repo setup",
+      "fingerprint": "a2a5-19e40fe6f7266fba"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 36,
-      "end": 42,
+      "lines": 7,
       "name": "test_it_writes_every_shipped_file_with_the_mark: the files a repo must hold still come from caliper repo setup",
-      "fingerprint": "8a591d2b0c9a6aeb"
+      "fingerprint": "0b99-8a591d2b0c9a6aeb"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 45,
-      "end": 58,
+      "lines": 14,
       "name": "test_what_it_writes_covers_each_piece: the files a repo must hold still come from caliper repo setup",
-      "fingerprint": "0744ca6c2886a8e9"
+      "fingerprint": "2940-0744ca6c2886a8e9"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 60,
-      "end": 71,
+      "lines": 12,
       "name": "test_it_runs_the_release_the_repo_pins_by_its_commit_with_the_arguments: the launcher runs a released caliper through uvx",
-      "fingerprint": "0c9c9c2076897a65"
+      "fingerprint": "3428-0c9c9c2076897a65"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 150,
-      "end": 167,
+      "lines": 18,
       "name": "test_without_a_pin_it_runs_the_latest_release: the launcher runs a released caliper through uvx",
-      "fingerprint": "e8f945c80b68670b"
+      "fingerprint": "af34-e8f945c80b68670b"
     }
   ],
   "references": {}

@@ -4,159 +4,137 @@
   "anchors": [
     {
       "file": "src/caliper/core/setup.py",
-      "start": 31,
-      "end": 36,
+      "lines": 6,
       "name": "PLACES: writes each shipped file that is missing or still marked",
-      "fingerprint": "18b4a8df68c683ea"
+      "fingerprint": "6ae7-18b4a8df68c683ea"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 73,
-      "end": 81,
-      "name": "shipped: writes each shipped file that is missing or still marked",
-      "fingerprint": "2436ea6e7df4ebc1"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 92,
-      "end": 99,
-      "name": "render: fills in the version",
-      "fingerprint": "a8d1ddc667864f90"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 109,
-      "end": 137,
-      "name": "with_pin: sets [caliper] version, changing no other byte of .workbench.toml",
-      "fingerprint": "7f3bc87ee20f8afb"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 140,
-      "end": 155,
-      "name": "write: writes each shipped file that is missing or still marked",
-      "fingerprint": "0818f1e97b073958"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 144,
-      "end": 145,
-      "name": "kept: keeps an unmarked file",
-      "fingerprint": "14a3ce8a23431340"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 212,
-      "end": 213,
-      "name": "each shipped file: writes each shipped file that is missing or still marked",
-      "fingerprint": "d3c9d6f5dbe898da"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 214,
-      "end": 216,
-      "name": "removes: removes a marked file git tracks that the version no longer ships",
-      "fingerprint": "41d54ba75fad8bdf"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 217,
-      "end": 218,
-      "name": "the pin: sets [caliper] version, changing no other byte of .workbench.toml",
-      "fingerprint": "958e3fd28c35df2d"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 219,
-      "end": 219,
+      "lines": 1,
       "name": "core.hooksPath: points git at .githooks/",
-      "fingerprint": "5111abe003df81ab"
+      "fingerprint": "5111-5111abe003df81ab"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 224,
-      "end": 231,
+      "lines": 2,
+      "name": "each shipped file: writes each shipped file that is missing or still marked",
+      "fingerprint": "a800-d3c9d6f5dbe898da"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 2,
+      "name": "kept: keeps an unmarked file",
+      "fingerprint": "b6e9-14a3ce8a23431340"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 3,
+      "name": "removes: removes a marked file git tracks that the version no longer ships",
+      "fingerprint": "bcfc-41d54ba75fad8bdf"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 8,
+      "name": "render: fills in the version",
+      "fingerprint": "5c41-a8d1ddc667864f90"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 9,
+      "name": "shipped: writes each shipped file that is missing or still marked",
+      "fingerprint": "e71b-2436ea6e7df4ebc1"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 8,
       "name": "stale: removes a marked file git tracks that the version no longer ships",
-      "fingerprint": "32bf2e1a5aa4b282"
+      "fingerprint": "f8df-32bf2e1a5aa4b282"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 2,
+      "name": "the pin: sets [caliper] version, changing no other byte of .workbench.toml",
+      "fingerprint": "b7cf-958e3fd28c35df2d"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 29,
+      "name": "with_pin: sets [caliper] version, changing no other byte of .workbench.toml",
+      "fingerprint": "0b3a-7f3bc87ee20f8afb"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 16,
+      "name": "write: writes each shipped file that is missing or still marked",
+      "fingerprint": "538e-0818f1e97b073958"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 36,
-      "end": 42,
-      "name": "test_it_writes_every_shipped_file_with_the_mark: writes each shipped file that is missing or still marked; test_it_writes_every_shipped_file_with_the_mark: fills in the version",
-      "fingerprint": "8a591d2b0c9a6aeb"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 45,
-      "end": 58,
-      "name": "test_what_it_writes_covers_each_piece: writes each shipped file that is missing or still marked",
-      "fingerprint": "0744ca6c2886a8e9"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 97,
-      "end": 103,
-      "name": "test_the_placeholders_are_filled_from_the_version: fills in the version",
-      "fingerprint": "41b400688f457d6e"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 123,
-      "end": 130,
-      "name": "test_it_pins_its_version_and_points_git_at_the_hooks: sets [caliper] version, changing no other byte of .workbench.toml; test_it_pins_its_version_and_points_git_at_the_hooks: points git at .githooks/",
-      "fingerprint": "2e98a74e20b9fe34"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 150,
-      "end": 179,
-      "name": "test_only_the_pin_changes_in_a_file_other_tools_share: sets [caliper] version, changing no other byte of .workbench.toml",
-      "fingerprint": "93b6d272d59d9998"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 182,
-      "end": 201,
+      "lines": 20,
       "name": "test_a_file_whose_pin_it_cannot_place_is_refused_and_nothing_is_written: sets [caliper] version, changing no other byte of .workbench.toml",
-      "fingerprint": "0c977d9a0a3694aa"
+      "fingerprint": "af34-0c977d9a0a3694aa"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 220,
-      "end": 227,
-      "name": "test_another_version_updates_the_marked_files_and_the_pin: writes each shipped file that is missing or still marked",
-      "fingerprint": "dc2690fb213eaa51"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 230,
-      "end": 238,
+      "lines": 9,
       "name": "test_a_file_without_the_mark_is_the_repos_own_and_is_kept: keeps an unmarked file",
-      "fingerprint": "5fa05180d023ddee"
+      "fingerprint": "440c-5fa05180d023ddee"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 463,
-      "end": 480,
-      "name": "test_setup_removes_a_marked_file_this_version_no_longer_ships: removes a marked file git tracks that the version no longer ships",
-      "fingerprint": "7497a433765883fe"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 483,
-      "end": 489,
+      "lines": 7,
       "name": "test_a_retired_hook_is_found_by_the_mark_below_its_shebang: removes a marked file git tracks that the version no longer ships",
-      "fingerprint": "0bfbcdfaef44b049"
+      "fingerprint": "1278-0bfbcdfaef44b049"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 492,
-      "end": 500,
+      "lines": 8,
+      "name": "test_another_version_updates_the_marked_files_and_the_pin: writes each shipped file that is missing or still marked",
+      "fingerprint": "3f34-dc2690fb213eaa51"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 8,
+      "name": "test_it_pins_its_version_and_points_git_at_the_hooks: sets [caliper] version, changing no other byte of .workbench.toml; test_it_pins_its_version_and_points_git_at_the_hooks: points git at .githooks/",
+      "fingerprint": "cc5d-2e98a74e20b9fe34"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 7,
+      "name": "test_it_writes_every_shipped_file_with_the_mark: writes each shipped file that is missing or still marked; test_it_writes_every_shipped_file_with_the_mark: fills in the version",
+      "fingerprint": "0b99-8a591d2b0c9a6aeb"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 30,
+      "name": "test_only_the_pin_changes_in_a_file_other_tools_share: sets [caliper] version, changing no other byte of .workbench.toml",
+      "fingerprint": "af34-93b6d272d59d9998"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 18,
+      "name": "test_setup_removes_a_marked_file_this_version_no_longer_ships: removes a marked file git tracks that the version no longer ships",
+      "fingerprint": "30b8-7497a433765883fe"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 9,
       "name": "test_setup_removes_every_file_this_version_no_longer_ships: removes a marked file git tracks that the version no longer ships",
-      "fingerprint": "eebffba72cb3d642"
+      "fingerprint": "6f23-eebffba72cb3d642"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 7,
+      "name": "test_the_placeholders_are_filled_from_the_version: fills in the version",
+      "fingerprint": "b172-41b400688f457d6e"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 14,
+      "name": "test_what_it_writes_covers_each_piece: writes each shipped file that is missing or still marked",
+      "fingerprint": "2940-0744ca6c2886a8e9"
     }
   ],
   "references": {}

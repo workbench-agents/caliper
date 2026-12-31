@@ -4,82 +4,71 @@
   "anchors": [
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 64,
-      "end": 64,
+      "lines": 1,
       "name": "WRITES: how often: written again when the answer is missing",
-      "fingerprint": "23c8aa10425bc281"
+      "fingerprint": "23c8-23c8aa10425bc281"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 233,
-      "end": 249,
+      "lines": 17,
       "name": "write_answer: the letter is read again just before and just after a write",
-      "fingerprint": "65f599918b8f8a4d"
+      "fingerprint": "016f-65f599918b8f8a4d"
     },
     {
       "file": "src/caliper/issues/letters.py",
-      "start": 146,
-      "end": 150,
-      "name": "in the same edit as its answer: so is a closing",
-      "fingerprint": "bec2a86c24ae720a"
-    },
-    {
-      "file": "src/caliper/issues/letters.py",
-      "start": 326,
-      "end": 328,
+      "lines": 3,
       "name": "an edit has no version check: two who write at once can still lose one",
-      "fingerprint": "933ddded17805c71"
+      "fingerprint": "f8f3-933ddded17805c71"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 5,
+      "name": "in the same edit as its answer: so is a closing",
+      "fingerprint": "d5a9-bec2a86c24ae720a"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 399,
-      "end": 405,
-      "name": "written again: written again when the answer is missing",
-      "fingerprint": "99989a77a9d3b2c0"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 408,
-      "end": 412,
-      "name": "removed every time, reported: written again when the answer is missing",
-      "fingerprint": "3c186657bcff1254"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 415,
-      "end": 432,
+      "lines": 18,
       "name": "another's answer just before or with the write is kept: the letter is read again just before and just after a write; a lost closing is written again: so is a closing",
-      "fingerprint": "82f67e00d126a3a9"
+      "fingerprint": "930f-82f67e00d126a3a9"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 435,
-      "end": 440,
-      "name": "read back too early, written once: written again when the answer is missing",
-      "fingerprint": "d21100c15b27b2ff"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 443,
-      "end": 454,
+      "lines": 12,
       "name": "one closed meanwhile is not reopened: the letter is read again just before and just after a write",
-      "fingerprint": "651705cbd5537b4f"
+      "fingerprint": "7081-651705cbd5537b4f"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 507,
-      "end": 516,
+      "lines": 6,
+      "name": "read back too early, written once: written again when the answer is missing",
+      "fingerprint": "c845-d21100c15b27b2ff"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 5,
+      "name": "removed every time, reported: written again when the answer is missing",
+      "fingerprint": "c3cc-3c186657bcff1254"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 10,
       "name": "the closing is written with its answer: so is a closing",
-      "fingerprint": "e48fc1b92502105d"
+      "fingerprint": "99a7-e48fc1b92502105d"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 892,
-      "end": 907,
+      "lines": 16,
       "name": "tried WRITES times through gh: written again when the answer is missing",
-      "fingerprint": "358ed308ffe3cf80"
+      "fingerprint": "11b6-358ed308ffe3cf80"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 7,
+      "name": "written again: written again when the answer is missing",
+      "fingerprint": "df48-99989a77a9d3b2c0"
     }
   ],
   "references": {}

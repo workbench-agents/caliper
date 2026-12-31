@@ -4,250 +4,215 @@
   "anchors": [
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 201,
-      "end": 202,
+      "lines": 2,
       "name": "start: It blocks nothing",
-      "fingerprint": "63d4b2ee3359245e"
+      "fingerprint": "2822-63d4b2ee3359245e"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 497,
-      "end": 497,
+      "lines": 1,
       "name": "the parents finish closes: It blocks nothing",
-      "fingerprint": "6a2dac0630333bef"
+      "fingerprint": "6a2d-6a2dac0630333bef"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 157,
-      "end": 162,
-      "name": "writable: reply, close and list need write access there: One the user can write to",
-      "fingerprint": "d7c1101306d92fc2"
-    },
-    {
-      "file": "src/caliper/issues/letter.py",
-      "start": 185,
-      "end": 186,
+      "lines": 2,
       "name": "addressee: send and move need write access there: One the user can write to",
-      "fingerprint": "9013ca7df596c310"
+      "fingerprint": "1c29-9013ca7df596c310"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 312,
-      "end": 314,
+      "lines": 3,
       "name": "letter list: A letter in another form is named as unread",
-      "fingerprint": "29189d20134f38e0"
+      "fingerprint": "5797-29189d20134f38e0"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "lines": 6,
+      "name": "writable: reply, close and list need write access there: One the user can write to",
+      "fingerprint": "d149-d7c1101306d92fc2"
     },
     {
       "file": "src/caliper/issues/letters.py",
-      "start": 225,
-      "end": 227,
-      "name": "an ordinary repo's name: A letter can go to an issue of another repo",
-      "fingerprint": "6b1e8326167bfdac"
-    },
-    {
-      "file": "src/caliper/issues/letters.py",
-      "start": 263,
-      "end": 276,
-      "name": "of and path: the calls go to the repo named: A letter can go to an issue of another repo",
-      "fingerprint": "316f093a7f86682f"
-    },
-    {
-      "file": "src/caliper/issues/letters.py",
-      "start": 286,
-      "end": 287,
-      "name": "permission: write access looked up on that repo: Write access is judged on that repo",
-      "fingerprint": "f31fce4a586adcd3"
-    },
-    {
-      "file": "src/caliper/issues/letters.py",
-      "start": 290,
-      "end": 297,
+      "lines": 8,
       "name": "about: whether the login may write: Write access is judged on that repo",
-      "fingerprint": "0e9b1bd5ed47a74c"
+      "fingerprint": "c3a3-0e9b1bd5ed47a74c"
     },
     {
       "file": "src/caliper/issues/letters.py",
-      "start": 309,
-      "end": 311,
-      "name": "posts: they are read there: A letter can go to an issue of another repo",
-      "fingerprint": "bf61699f8d7960f9"
-    },
-    {
-      "file": "src/caliper/issues/letters.py",
-      "start": 322,
-      "end": 324,
-      "name": "add: it is written there: A letter can go to an issue of another repo",
-      "fingerprint": "bc8a09515a74d546"
-    },
-    {
-      "file": "src/caliper/issues/letters.py",
-      "start": 322,
-      "end": 328,
+      "lines": 7,
       "name": "add and edit: a comment is all that is written: Only a comment is written there",
-      "fingerprint": "a61d5a2e6b954b33"
+      "fingerprint": "534c-a61d5a2e6b954b33"
     },
     {
       "file": "src/caliper/issues/letters.py",
-      "start": 343,
-      "end": 355,
+      "lines": 3,
+      "name": "add: it is written there: A letter can go to an issue of another repo",
+      "fingerprint": "534c-bc8a09515a74d546"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 3,
+      "name": "an ordinary repo's name: A letter can go to an issue of another repo",
+      "fingerprint": "0671-6b1e8326167bfdac"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 13,
       "name": "letters_on: a letter in another form is kept as unread: A letter in another form is named as unread",
-      "fingerprint": "059f2224df727287"
+      "fingerprint": "5ee0-059f2224df727287"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 14,
+      "name": "of and path: the calls go to the repo named: A letter can go to an issue of another repo",
+      "fingerprint": "0da7-316f093a7f86682f"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 2,
+      "name": "permission: write access looked up on that repo: Write access is judged on that repo",
+      "fingerprint": "28fc-f31fce4a586adcd3"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 3,
+      "name": "posts: they are read there: A letter can go to an issue of another repo",
+      "fingerprint": "f205-bf61699f8d7960f9"
     },
     {
       "file": "src/caliper/issues/mail.py",
-      "start": 36,
-      "end": 37,
-      "name": "report: unread letters named in the reply: A letter in another form is named as unread",
-      "fingerprint": "7d6e3cdbb96c9db1"
-    },
-    {
-      "file": "src/caliper/issues/mail.py",
-      "start": 51,
-      "end": 54,
+      "lines": 4,
       "name": "on: only readable open ones are the issue's own: It blocks nothing",
-      "fingerprint": "4ce75bd59560b2d1"
+      "fingerprint": "54bd-4ce75bd59560b2d1"
     },
     {
       "file": "src/caliper/issues/mail.py",
-      "start": 71,
-      "end": 78,
+      "lines": 8,
       "name": "refuse_open: only readable open letters stop a command: It blocks nothing",
-      "fingerprint": "4437e108026f18b6"
+      "fingerprint": "baf7-4437e108026f18b6"
+    },
+    {
+      "file": "src/caliper/issues/mail.py",
+      "lines": 2,
+      "name": "report: unread letters named in the reply: A letter in another form is named as unread",
+      "fingerprint": "566e-7d6e3cdbb96c9db1"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 180,
-      "end": 185,
+      "lines": 6,
       "name": "a letter goes to another repo, as one comment there: A letter can go to an issue of another repo; a letter goes to another repo, as one comment there: Only a comment is written there",
-      "fingerprint": "e942c68963c45d89"
+      "fingerprint": "4e8e-e942c68963c45d89"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 205,
-      "end": 209,
-      "name": "send refuses a repo the login may not write to: One the user can write to",
-      "fingerprint": "bbf2b1ab59b17e10"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 468,
-      "end": 475,
-      "name": "reply and close refuse a repo the login may not write to: One the user can write to",
-      "fingerprint": "229c2fac762c9117"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 559,
-      "end": 570,
-      "name": "a move there, with that repo's name: A letter can go to an issue of another repo",
-      "fingerprint": "05d2e54793bc5736"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 667,
-      "end": 670,
-      "name": "list: One the user can write to",
-      "fingerprint": "3ab424262c0bad99"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 702,
-      "end": 709,
+      "lines": 8,
       "name": "a letter in another form is named as unread: A letter in another form is named as unread",
-      "fingerprint": "7b875aa5d9af2956"
+      "fingerprint": "cb9c-7b875aa5d9af2956"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 712,
-      "end": 720,
-      "name": "the letters around it are read: It blocks nothing",
-      "fingerprint": "8b86aaa991c10add"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 821,
-      "end": 842,
+      "lines": 22,
       "name": "a letter is posted as a comment: Only a comment is written there",
-      "fingerprint": "8221cfb74e6b5c14"
+      "fingerprint": "c5a4-8221cfb74e6b5c14"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 845,
-      "end": 861,
-      "name": "written and read there, as gh is asked: A letter can go to an issue of another repo",
-      "fingerprint": "e716b843fbc47838"
+      "lines": 12,
+      "name": "a move there, with that repo's name: A letter can go to an issue of another repo",
+      "fingerprint": "6ef4-05d2e54793bc5736"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 892,
-      "end": 907,
-      "name": "an answer goes to that repo: A letter can go to an issue of another repo",
-      "fingerprint": "358ed308ffe3cf80"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 959,
-      "end": 972,
+      "lines": 14,
       "name": "a permission is looked up in the letter's own repo: Write access is judged on that repo",
-      "fingerprint": "74090a3e0ef6a4ff"
+      "fingerprint": "e3ad-74090a3e0ef6a4ff"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 1017,
-      "end": 1030,
+      "lines": 14,
       "name": "an answer edits that comment: Only a comment is written there",
-      "fingerprint": "3fcdd6090ddaf4b6"
+      "fingerprint": "b5d7-3fcdd6090ddaf4b6"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 1033,
-      "end": 1040,
+      "lines": 16,
+      "name": "an answer goes to that repo: A letter can go to an issue of another repo",
+      "fingerprint": "11b6-358ed308ffe3cf80"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 8,
       "name": "as GitHub says it: One the user can write to",
-      "fingerprint": "f58ad40a46283c27"
+      "fingerprint": "b5d7-f58ad40a46283c27"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 1043,
-      "end": 1048,
+      "lines": 4,
+      "name": "list: One the user can write to",
+      "fingerprint": "912e-3ab424262c0bad99"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 6,
       "name": "not taken over from another repo: Write access is judged on that repo",
-      "fingerprint": "a448acb0ff66567c"
+      "fingerprint": "7ee7-a448acb0ff66567c"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 8,
+      "name": "reply and close refuse a repo the login may not write to: One the user can write to",
+      "fingerprint": "bba3-229c2fac762c9117"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 5,
+      "name": "send refuses a repo the login may not write to: One the user can write to",
+      "fingerprint": "4303-bbf2b1ab59b17e10"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 9,
+      "name": "the letters around it are read: It blocks nothing",
+      "fingerprint": "6d8b-8b86aaa991c10add"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 17,
+      "name": "written and read there, as gh is asked: A letter can go to an issue of another repo",
+      "fingerprint": "6164-e716b843fbc47838"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 108,
-      "end": 115,
+      "lines": 8,
       "name": "an unreadable letter is named and stops nothing: It blocks nothing",
-      "fingerprint": "e8488224cfda5907"
+      "fingerprint": "24a4-e8488224cfda5907"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 118,
-      "end": 123,
+      "lines": 6,
       "name": "one on a parent: A letter in another form is named as unread",
-      "fingerprint": "fe220eec193d1f5a"
+      "fingerprint": "54e7-fe220eec193d1f5a"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 126,
-      "end": 130,
-      "name": "test_a_letter_that_cannot_be_read_keeps_no_stale_branch: It blocks nothing",
-      "fingerprint": "fd04b34e88a9878c"
-    },
-    {
-      "file": "tests/issues/test_mail.py",
-      "start": 169,
-      "end": 176,
-      "name": "test_a_parent_s_letter_that_cannot_be_read_does_not_keep_it_open: It blocks nothing",
-      "fingerprint": "9d56cee411ebfc37"
-    },
-    {
-      "file": "tests/issues/test_mail.py",
-      "start": 312,
-      "end": 322,
+      "lines": 11,
       "name": "test_a_letter_crosses_to_a_repo_with_any_ordinary_name: A letter can go to an issue of another repo",
-      "fingerprint": "39dda357a1d973b1"
+      "fingerprint": "84e9-39dda357a1d973b1"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "lines": 5,
+      "name": "test_a_letter_that_cannot_be_read_keeps_no_stale_branch: It blocks nothing",
+      "fingerprint": "14bd-fd04b34e88a9878c"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "lines": 8,
+      "name": "test_a_parent_s_letter_that_cannot_be_read_does_not_keep_it_open: It blocks nothing",
+      "fingerprint": "9ef8-9d56cee411ebfc37"
     }
   ],
   "references": {

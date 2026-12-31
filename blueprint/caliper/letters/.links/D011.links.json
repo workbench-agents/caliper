@@ -4,54 +4,47 @@
   "anchors": [
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 157,
-      "end": 162,
-      "name": "reply and close look only at write access: a letter already there can be answered and closed",
-      "fingerprint": "d7c1101306d92fc2"
+      "lines": 7,
+      "name": "addressee: send refuses a closed issue and says what to do instead",
+      "fingerprint": "615a-f6bd2a99e704c99a"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 178,
-      "end": 184,
-      "name": "addressee: send refuses a closed issue and says what to do instead",
-      "fingerprint": "f6bd2a99e704c99a"
+      "lines": 6,
+      "name": "reply and close look only at write access: a letter already there can be answered and closed",
+      "fingerprint": "d149-d7c1101306d92fc2"
     },
     {
       "file": "src/caliper/issues/letters.py",
-      "start": 299,
-      "end": 307,
+      "lines": 9,
       "name": "target: open as GitHub says: send refuses a closed issue and says what to do instead",
-      "fingerprint": "85ef465be154d9c5"
+      "fingerprint": "dcf4-85ef465be154d9c5"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 188,
-      "end": 202,
+      "lines": 15,
       "name": "a closed issue is refused: send refuses a closed issue and says what to do instead",
-      "fingerprint": "65b11e0347277c65"
+      "fingerprint": "af34-65b11e0347277c65"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 551,
-      "end": 556,
-      "name": "answered and closed: a letter already there can be answered and closed",
-      "fingerprint": "63d8b13af23a8800"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 605,
-      "end": 614,
+      "lines": 10,
       "name": "a move there is refused: a closed issue takes no new letter by a move either",
-      "fingerprint": "143a045338d0b3b4"
+      "fingerprint": "af34-143a045338d0b3b4"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 864,
-      "end": 872,
+      "lines": 6,
+      "name": "answered and closed: a letter already there can be answered and closed",
+      "fingerprint": "b098-63d8b13af23a8800"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 9,
       "name": "as GitHub gives it, with what to do instead: send refuses a closed issue and says what to do instead",
-      "fingerprint": "39f3e016eac4c2dd"
+      "fingerprint": "e8ce-39f3e016eac4c2dd"
     }
   ],
   "references": {}

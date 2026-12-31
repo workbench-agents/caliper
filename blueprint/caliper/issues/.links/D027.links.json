@@ -4,47 +4,41 @@
   "anchors": [
     {
       "file": "src/caliper/files/githooks/isolate.sh",
-      "start": 3,
-      "end": 3,
+      "lines": 1,
       "name": "the hooks run at the worktree's root: A worktree's first uv run creates its own .venv, in practice the pre-commit hook's",
-      "fingerprint": "4b030a61409348be"
+      "fingerprint": "4b03-4b030a61409348be"
     },
     {
       "file": "src/caliper/files/githooks/pre-commit",
-      "start": 5,
-      "end": 5,
+      "lines": 1,
       "name": "the first uv run: A worktree's first uv run creates its own .venv, in practice the pre-commit hook's",
-      "fingerprint": "5518723a75beb4bc"
+      "fingerprint": "5518-5518723a75beb4bc"
     },
     {
       "file": "src/caliper/issues/worktrees.py",
-      "start": 145,
-      "end": 150,
+      "lines": 6,
       "name": "an ignored .venv does not make it dirty: issue finish removes it with the worktree",
-      "fingerprint": "08c6b0c967b7f866"
+      "fingerprint": "17c1-08c6b0c967b7f866"
     },
     {
       "file": "src/caliper/issues/worktrees.py",
-      "start": 165,
-      "end": 168,
+      "lines": 4,
       "name": "the worktree is removed: issue finish removes it with the worktree",
-      "fingerprint": "f5cc62574f37850f"
+      "fingerprint": "f3ab-f5cc62574f37850f"
     }
   ],
   "proofs": [
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 188,
-      "end": 195,
+      "lines": 8,
       "name": "the hook runs uv run --locked: A worktree's first uv run creates its own .venv, in practice the pre-commit hook's",
-      "fingerprint": "223ddc68c51d3be5"
+      "fingerprint": "de3a-223ddc68c51d3be5"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 395,
-      "end": 407,
+      "lines": 13,
       "name": "a worktree with an ignored .venv: issue finish removes it with the worktree",
-      "fingerprint": "4f97daeb4686c8f8"
+      "fingerprint": "da66-4f97daeb4686c8f8"
     }
   ],
   "references": {}

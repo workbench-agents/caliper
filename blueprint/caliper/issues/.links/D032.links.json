@@ -4,152 +4,131 @@
   "anchors": [
     {
       "file": "src/caliper/core/github.py",
-      "start": 90,
-      "end": 93,
+      "lines": 4,
       "name": "every page is read: not_on_project names each open issue the board does not list",
-      "fingerprint": "c95934e845e059cb"
+      "fingerprint": "5f2f-c95934e845e059cb"
     },
     {
       "file": "src/caliper/core/github.py",
-      "start": 95,
-      "end": 97,
+      "lines": 3,
       "name": "the issues of the repo it runs in: of the repo",
-      "fingerprint": "653921328e9368c9"
+      "fingerprint": "175b-653921328e9368c9"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 184,
-      "end": 191,
-      "name": "the items of the board: not_on_project names each open issue the board does not list",
-      "fingerprint": "d752712c5c87524c"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 201,
-      "end": 206,
-      "name": "the phases: and the closed ones of a phase",
-      "fingerprint": "c8ebad5a791ec458"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 212,
-      "end": 221,
-      "name": "the open issues of the repo: not_on_project names each open issue the board does not list",
-      "fingerprint": "99d041cc263707ae"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 326,
-      "end": 327,
-      "name": "read with that query: not_on_project names each open issue the board does not list; no look at the author: whoever filed it",
-      "fingerprint": "287b92aa72ccd26c"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 348,
-      "end": 349,
-      "name": "sub-issues at any depth: and the closed ones of a phase",
-      "fingerprint": "3a3d7286dc6b3020"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 369,
-      "end": 373,
-      "name": "those the board does not list: not_on_project names each open issue the board does not list",
-      "fingerprint": "6d30dea8d95c036e"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 482,
-      "end": 483,
+      "lines": 2,
       "name": "named in the reply: not_on_project names each open issue the board does not list",
-      "fingerprint": "9ae09cfadf12214d"
+      "fingerprint": "1780-9ae09cfadf12214d"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 484,
-      "end": 489,
+      "lines": 2,
+      "name": "read with that query: not_on_project names each open issue the board does not list; no look at the author: whoever filed it",
+      "fingerprint": "f8d3-287b92aa72ccd26c"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 2,
+      "name": "sub-issues at any depth: and the closed ones of a phase",
+      "fingerprint": "8c0b-3a3d7286dc6b3020"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 8,
+      "name": "the items of the board: not_on_project names each open issue the board does not list",
+      "fingerprint": "1ff1-d752712c5c87524c"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 10,
+      "name": "the open issues of the repo: not_on_project names each open issue the board does not list",
+      "fingerprint": "448d-99d041cc263707ae"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 6,
+      "name": "the phases: and the closed ones of a phase",
+      "fingerprint": "7ad1-c8ebad5a791ec458"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 6,
       "name": "the step: manual says to rerun the sync, then add those still missing",
-      "fingerprint": "b1993b2c42a46ffd"
+      "fingerprint": "3361-b1993b2c42a46ffd"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 5,
+      "name": "those the board does not list: not_on_project names each open issue the board does not list",
+      "fingerprint": "ebd6-6d30dea8d95c036e"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_github.py",
-      "start": 269,
-      "end": 305,
+      "lines": 37,
       "name": "every page is asked for: not_on_project names each open issue the board does not list",
-      "fingerprint": "0057286dd34a491a"
+      "fingerprint": "c4fd-0057286dd34a491a"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 225,
-      "end": 234,
-      "name": "the pieces of a split issue: and the closed ones of a phase",
-      "fingerprint": "4030303c0b269945"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 377,
-      "end": 386,
+      "lines": 10,
       "name": "a sub-issue that is not open: and the closed ones of a phase",
-      "fingerprint": "9460346138167512"
+      "fingerprint": "85fc-9460346138167512"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 389,
-      "end": 399,
-      "name": "in a phase or not: not_on_project names each open issue the board does not list",
-      "fingerprint": "a51bea668411ab9a"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 402,
-      "end": 410,
-      "name": "test_an_issue_off_the_project_is_added_by_hand_only_when_a_rerun_still_names_it: manual says to rerun the sync, then add those still missing",
-      "fingerprint": "5afa40681bff21c7"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 413,
-      "end": 424,
-      "name": "gone once it is listed: manual says to rerun the sync, then add those still missing",
-      "fingerprint": "77b4f2585bf28232"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 427,
-      "end": 432,
-      "name": "another repo's of the same number: not_on_project names each open issue the board does not list",
-      "fingerprint": "8476891a08bbcb2f"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 707,
-      "end": 711,
-      "name": "the open ones, as asked of gh: not_on_project names each open issue the board does not list",
-      "fingerprint": "6d2e37aff68f2c9d"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 714,
-      "end": 717,
-      "name": "every page can be asked for: not_on_project names each open issue the board does not list",
-      "fingerprint": "a850d433c7f6f00f"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 816,
-      "end": 822,
-      "name": "another repo's is not named: of the repo",
-      "fingerprint": "7777e5a595ff2c42"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 838,
-      "end": 844,
+      "lines": 7,
       "name": "an outsider's: whoever filed it",
-      "fingerprint": "5fe7900d7cf05b42"
+      "fingerprint": "2f14-5fe7900d7cf05b42"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 7,
+      "name": "another repo's is not named: of the repo",
+      "fingerprint": "c88c-7777e5a595ff2c42"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 6,
+      "name": "another repo's of the same number: not_on_project names each open issue the board does not list",
+      "fingerprint": "d17b-8476891a08bbcb2f"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 4,
+      "name": "every page can be asked for: not_on_project names each open issue the board does not list",
+      "fingerprint": "ac27-a850d433c7f6f00f"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 12,
+      "name": "gone once it is listed: manual says to rerun the sync, then add those still missing",
+      "fingerprint": "b136-77b4f2585bf28232"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 11,
+      "name": "in a phase or not: not_on_project names each open issue the board does not list",
+      "fingerprint": "2433-a51bea668411ab9a"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 9,
+      "name": "test_an_issue_off_the_project_is_added_by_hand_only_when_a_rerun_still_names_it: manual says to rerun the sync, then add those still missing",
+      "fingerprint": "8267-5afa40681bff21c7"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 5,
+      "name": "the open ones, as asked of gh: not_on_project names each open issue the board does not list",
+      "fingerprint": "efef-6d2e37aff68f2c9d"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 10,
+      "name": "the pieces of a split issue: and the closed ones of a phase",
+      "fingerprint": "c6a7-4030303c0b269945"
     }
   ],
   "references": {}

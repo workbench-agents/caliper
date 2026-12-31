@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "src/caliper/files/CONTRACTS.md",
-      "start": 5,
-      "end": 7,
+      "lines": 3,
       "name": "the index imports core: E2 is loaded in every session",
-      "fingerprint": "a57a2b7f8f9a4e84"
+      "fingerprint": "abc1-a57a2b7f8f9a4e84"
     },
     {
       "file": "src/caliper/files/CONTRACTS.md",
-      "start": 12,
-      "end": 13,
+      "lines": 2,
       "name": "the index: setup is read on demand",
-      "fingerprint": "f13aec6eb985bd0b"
+      "fingerprint": "3796-f13aec6eb985bd0b"
     },
     {
       "file": "src/caliper/files/contracts/core.md",
-      "start": 14,
-      "end": 14,
+      "lines": 1,
       "name": "E2: E2 says when to read it",
-      "fingerprint": "6910d0209275a6a5"
+      "fingerprint": "6910-6910d0209275a6a5"
     },
     {
       "file": "src/caliper/files/contracts/setup.md",
-      "start": 8,
-      "end": 13,
+      "lines": 6,
       "name": "E10: what setup writes, how settings are checked and how a repo moves are the contract setup",
-      "fingerprint": "007ce5d4ab6eca5a"
+      "fingerprint": "0c32-007ce5d4ab6eca5a"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_contract.py",
-      "start": 67,
-      "end": 70,
+      "lines": 4,
       "name": "test_the_index_imports_every_contract_but_the_ones_it_says_to_read_on_demand: setup is read on demand; test_the_index_imports_every_contract_but_the_ones_it_says_to_read_on_demand: E2 is loaded in every session",
-      "fingerprint": "71e3e8cba91bda9e"
+      "fingerprint": "f8e5-71e3e8cba91bda9e"
     }
   ],
   "references": {}

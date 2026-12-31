@@ -1,97 +1,84 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "c2f4b41093ad3717",
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 8,
-      "end": 8,
-      "name": "the steps come in order, the rulesets last",
-      "fingerprint": "7455f4b3fc4aae6f"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 10,
-      "end": 10,
-      "name": "requirements",
-      "fingerprint": "d457ed880b6ff0bb"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 17,
-      "end": 17,
-      "name": "a uv project with a first test",
-      "fingerprint": "2b66f8af539933f2"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 23,
-      "end": 23,
-      "name": "the first test: a uv project with a first test",
-      "fingerprint": "f2d36933f41f701c"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 27,
-      "end": 27,
-      "name": "a GitHub Project",
-      "fingerprint": "39f91034cf1b70f1"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 31,
-      "end": 33,
+      "lines": 3,
       "name": ".workbench.toml without the version",
-      "fingerprint": "a80180919dd7b582"
+      "fingerprint": "ad9a-a80180919dd7b582"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 38,
-      "end": 38,
-      "name": "repo setup",
-      "fingerprint": "6f0da6ba07929825"
+      "lines": 1,
+      "name": "a GitHub Project",
+      "fingerprint": "39f9-39f91034cf1b70f1"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 42,
-      "end": 42,
-      "name": "the check that the contracts load",
-      "fingerprint": "60e539a0c81b335d"
+      "lines": 1,
+      "name": "a uv project with a first test",
+      "fingerprint": "2b66-2b66f8af539933f2"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 48,
-      "end": 52,
-      "name": "the first commit and push of main, then project sync",
-      "fingerprint": "ccb8467e0d08ea49"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 56,
-      "end": 60,
+      "lines": 5,
       "name": "labels, merge settings, the Actions policy, in this order",
-      "fingerprint": "a4a68b5f15ad3859"
+      "fingerprint": "c615-a4a68b5f15ad3859"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 69,
-      "end": 69,
+      "lines": 1,
       "name": "protect-main: the rulesets",
-      "fingerprint": "574f669ef1baba0f"
+      "fingerprint": "574f-574f669ef1baba0f"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 83,
-      "end": 83,
+      "lines": 1,
       "name": "protect-release-tags: the rulesets",
-      "fingerprint": "429eb70fb64dea0b"
+      "fingerprint": "429e-429eb70fb64dea0b"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 86,
-      "end": 86,
+      "lines": 1,
+      "name": "repo setup",
+      "fingerprint": "6f0d-6f0da6ba07929825"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "requirements",
+      "fingerprint": "d457-d457ed880b6ff0bb"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "the check that the contracts load",
+      "fingerprint": "60e5-60e539a0c81b335d"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 5,
+      "name": "the first commit and push of main, then project sync",
+      "fingerprint": "abbc-ccb8467e0d08ea49"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
       "name": "the first issue",
-      "fingerprint": "d8a3e616320fc8c5"
+      "fingerprint": "d8a3-d8a3e616320fc8c5"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "the first test: a uv project with a first test",
+      "fingerprint": "f2d3-f2d36933f41f701c"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "the steps come in order, the rulesets last",
+      "fingerprint": "7455-7455f4b3fc4aae6f"
     }
   ],
   "proofs": [],

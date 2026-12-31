@@ -4,103 +4,89 @@
   "anchors": [
     {
       "file": "plugin/.claude-plugin/plugin.json",
-      "start": 1,
-      "end": 5,
+      "lines": 5,
       "name": "the manifest, with no version: plugin.json sets no version",
-      "fingerprint": "162980a93048c705"
+      "fingerprint": "a6fb-162980a93048c705"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 249,
-      "end": 259,
-      "name": "tag_action, no release when the tag marks another commit: the branch release moves only when caliper releases",
-      "fingerprint": "49574882d831e48f"
-    },
-    {
-      "file": "src/caliper/releases/release.py",
-      "start": 262,
-      "end": 277,
-      "name": "only forward: the branch release moves only when caliper releases",
-      "fingerprint": "052a54cb6da16334"
-    },
-    {
-      "file": "src/caliper/releases/release.py",
-      "start": 306,
-      "end": 311,
+      "lines": 6,
       "name": "a push that keeps the version releases nothing: the branch release moves only when caliper releases",
-      "fingerprint": "e19492c6c240c78b"
+      "fingerprint": "8873-e19492c6c240c78b"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 325,
-      "end": 327,
+      "lines": 16,
+      "name": "only forward: the branch release moves only when caliper releases",
+      "fingerprint": "c82c-052a54cb6da16334"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "lines": 11,
+      "name": "tag_action, no release when the tag marks another commit: the branch release moves only when caliper releases",
+      "fingerprint": "2e57-49574882d831e48f"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "lines": 3,
       "name": "the tag and the branch, pushed together: the branch release moves only when caliper releases",
-      "fingerprint": "c8cc4a5d14f247f6"
+      "fingerprint": "edf8-c8cc4a5d14f247f6"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 315,
-      "end": 319,
+      "lines": 5,
       "name": "test_the_manifest_names_the_plugin_and_sets_no_version: plugin.json sets no version",
-      "fingerprint": "302f506c3accca62"
+      "fingerprint": "e9ff-302f506c3accca62"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 148,
-      "end": 169,
-      "name": "test_the_next_release_lists_the_titles_since_the_previous_tag_and_fast_forwards_release: the branch release moves only when caliper releases",
-      "fingerprint": "a01c76b823bdc114"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 172,
-      "end": 203,
+      "lines": 32,
       "name": "test_a_breaking_release_that_does_not_say_how_to_upgrade_is_not_published_until_it_does: the branch release moves only when caliper releases",
-      "fingerprint": "cbee9222531106a3"
+      "fingerprint": "af34-cbee9222531106a3"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 286,
-      "end": 294,
-      "name": "test_a_manifest_change_that_keeps_the_version_releases_nothing: the branch release moves only when caliper releases",
-      "fingerprint": "50f2fb1350829a0b"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 312,
-      "end": 327,
-      "name": "test_a_rerun_after_a_later_release_leaves_release_where_it_is: the branch release moves only when caliper releases",
-      "fingerprint": "3de79dfa38a04462"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 337,
-      "end": 346,
+      "lines": 10,
       "name": "test_a_first_version_that_no_release_pr_brings_is_not_released: the branch release moves only when caliper releases",
-      "fingerprint": "791458fa82f29646"
+      "fingerprint": "8bf4-791458fa82f29646"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 349,
-      "end": 361,
-      "name": "test_a_tag_at_another_commit_is_refused_and_nothing_is_pushed: the branch release moves only when caliper releases",
-      "fingerprint": "22b3bd0a95ebe0bf"
+      "lines": 9,
+      "name": "test_a_manifest_change_that_keeps_the_version_releases_nothing: the branch release moves only when caliper releases",
+      "fingerprint": "c78b-50f2fb1350829a0b"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 442,
-      "end": 458,
-      "name": "test_a_release_branch_that_diverged_from_main_is_refused_and_nothing_is_pushed: the branch release moves only when caliper releases",
-      "fingerprint": "d6b4567121dc7e66"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 486,
-      "end": 498,
+      "lines": 13,
       "name": "test_a_refused_push_writes_neither_the_tag_nor_the_branch: the branch release moves only when caliper releases",
-      "fingerprint": "ab243cb0bd31f650"
+      "fingerprint": "a876-ab243cb0bd31f650"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "lines": 17,
+      "name": "test_a_release_branch_that_diverged_from_main_is_refused_and_nothing_is_pushed: the branch release moves only when caliper releases",
+      "fingerprint": "bea6-d6b4567121dc7e66"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "lines": 16,
+      "name": "test_a_rerun_after_a_later_release_leaves_release_where_it_is: the branch release moves only when caliper releases",
+      "fingerprint": "322d-3de79dfa38a04462"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "lines": 13,
+      "name": "test_a_tag_at_another_commit_is_refused_and_nothing_is_pushed: the branch release moves only when caliper releases",
+      "fingerprint": "39fa-22b3bd0a95ebe0bf"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "lines": 22,
+      "name": "test_the_next_release_lists_the_titles_since_the_previous_tag_and_fast_forwards_release: the branch release moves only when caliper releases",
+      "fingerprint": "2a9e-a01c76b823bdc114"
     }
   ],
   "references": {}

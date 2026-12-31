@@ -4,82 +4,71 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 40,
-      "end": 67,
+      "lines": 28,
       "name": "the commands: caliper gives a repo commands that take work from an issue to a merged PR and a release",
-      "fingerprint": "b193f535163d7075"
+      "fingerprint": "7388-b193f535163d7075"
     },
     {
       "file": "src/caliper/core/contract.py",
-      "start": 19,
-      "end": 27,
+      "lines": 9,
       "name": "the contracts and their index: it gives contracts",
-      "fingerprint": "71460c3785fa8ba6"
+      "fingerprint": "eba9-71460c3785fa8ba6"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 31,
-      "end": 36,
+      "lines": 6,
       "name": "the places of the shipped files: it gives git hooks, CI workflows and issue forms",
-      "fingerprint": "18b4a8df68c683ea"
+      "fingerprint": "6ae7-18b4a8df68c683ea"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 156,
-      "end": 163,
+      "lines": 8,
       "name": "in_a_session: a claim refuses outside a Claude Code session: it is for a repo worked by Claude Code",
-      "fingerprint": "9b953a9669b7ea16"
+      "fingerprint": "9860-9b953a9669b7ea16"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_contract.py",
-      "start": 20,
-      "end": 28,
-      "name": "the parts hold every contract: it gives contracts",
-      "fingerprint": "22e41b3e8cdaf7af"
+      "lines": 10,
+      "name": "contract part prints each part: it gives contracts",
+      "fingerprint": "b79c-b060f28ce3bc6a95"
     },
     {
       "file": "tests/core/test_contract.py",
-      "start": 73,
-      "end": 82,
-      "name": "contract part prints each part: it gives contracts",
-      "fingerprint": "b060f28ce3bc6a95"
+      "lines": 9,
+      "name": "the parts hold every contract: it gives contracts",
+      "fingerprint": "ae48-22e41b3e8cdaf7af"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 45,
-      "end": 58,
+      "lines": 14,
       "name": "setup writes a file of each piece: it gives git hooks, CI workflows and issue forms",
-      "fingerprint": "0744ca6c2886a8e9"
+      "fingerprint": "2940-0744ca6c2886a8e9"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 200,
-      "end": 208,
+      "lines": 9,
       "name": "start and claim need a session: it is for a repo worked by Claude Code",
-      "fingerprint": "166cf58ed51ce42d"
+      "fingerprint": "23a8-166cf58ed51ce42d"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 99,
-      "end": 140,
-      "name": "each command goes to its piece: caliper gives a repo commands that take work from an issue to a merged PR and a release",
-      "fingerprint": "d4cd70d0a3a69313"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 143,
-      "end": 163,
-      "name": "the other issue and letter commands too: caliper gives a repo commands that take work from an issue to a merged PR and a release",
-      "fingerprint": "a1a8cf60bd4e7b85"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 263,
-      "end": 267,
+      "lines": 5,
       "name": "contract show prints one: it gives contracts",
-      "fingerprint": "000e41ea0504e55d"
+      "fingerprint": "043b-000e41ea0504e55d"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 42,
+      "name": "each command goes to its piece: caliper gives a repo commands that take work from an issue to a merged PR and a release",
+      "fingerprint": "af34-d4cd70d0a3a69313"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 21,
+      "name": "the other issue and letter commands too: caliper gives a repo commands that take work from an issue to a merged PR and a release",
+      "fingerprint": "af34-a1a8cf60bd4e7b85"
     }
   ],
   "references": {}

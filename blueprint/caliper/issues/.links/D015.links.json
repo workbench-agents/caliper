@@ -4,257 +4,221 @@
   "anchors": [
     {
       "file": "src/caliper/issues/project.py",
-      "start": 45,
-      "end": 65,
-      "name": "the fields with their options: sync sets the Status, Priority and Size fields",
-      "fingerprint": "0b60ed6593e733ae"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 77,
-      "end": 89,
-      "name": "the views: sync sets its views",
-      "fingerprint": "a2e427997c747aad"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 177,
-      "end": 182,
+      "lines": 6,
       "name": "CREATE_FIELD: sync sets the Status, Priority and Size fields",
-      "fingerprint": "5887a084254d9ac3"
+      "fingerprint": "48ee-5887a084254d9ac3"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 229,
-      "end": 241,
+      "lines": 13,
       "name": "CREATE_VIEW, UPDATE_VIEW: sync sets its views",
-      "fingerprint": "e21c3f6545e0073a"
+      "fingerprint": "30fd-e21c3f6545e0073a"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 243,
-      "end": 247,
-      "name": "UPDATE_OPTIONS: sync sets the Status, Priority and Size fields",
-      "fingerprint": "fb19abebf2021a06"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 249,
-      "end": 253,
+      "lines": 5,
       "name": "MOVE: sync sets the order of its items",
-      "fingerprint": "0ae352e5392de123"
+      "fingerprint": "fecc-0ae352e5392de123"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 293,
-      "end": 293,
-      "name": "the options as the board has them: it changes only what differs",
-      "fingerprint": "9d26719fbed90fff"
+      "lines": 5,
+      "name": "UPDATE_OPTIONS: sync sets the Status, Priority and Size fields",
+      "fingerprint": "4eed-fb19abebf2021a06"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 329,
-      "end": 336,
-      "name": "create_view, update_view: sync sets its views",
-      "fingerprint": "b4d8568c7a1e6220"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 338,
-      "end": 342,
-      "name": "set_options, create_select: sync sets the Status, Priority and Size fields",
-      "fingerprint": "46088215cdb983f2"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 344,
-      "end": 345,
-      "name": "move: sync sets the order of its items",
-      "fingerprint": "fd5b7b258375aec1"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 352,
-      "end": 366,
-      "name": "the order of the items: sync sets the order of its items",
-      "fingerprint": "731ae7f8cd86dab8"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 355,
-      "end": 357,
-      "name": "rank: an issue labelled phase but titled otherwise follows the phases",
-      "fingerprint": "1c52ce412913d87b"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 362,
-      "end": 362,
-      "name": "a phase with its sub-issues: an issue labelled phase but titled otherwise follows the phases",
-      "fingerprint": "7adee007f4bbe4d6"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 376,
-      "end": 397,
-      "name": "only the items out of order move: it changes only what differs",
-      "fingerprint": "061b59e30cc09a10"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 400,
-      "end": 406,
-      "name": "options set only when they differ: sync sets the Status, Priority and Size fields",
-      "fingerprint": "0ea1d39856d87871"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 434,
-      "end": 447,
-      "name": "fields created or set only when they differ: sync sets the Status, Priority and Size fields",
-      "fingerprint": "2034897a91f54039"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 454,
-      "end": 465,
-      "name": "views created or updated only when they differ: sync sets its views",
-      "fingerprint": "06817807c5edec35"
-    },
-    {
-      "file": "src/caliper/issues/project.py",
-      "start": 466,
-      "end": 467,
+      "lines": 2,
       "name": "a grouping the API cannot set is a manual step: what the API cannot set, such as a view's grouping, it lists as steps in the web UI",
-      "fingerprint": "1c549af186f39063"
+      "fingerprint": "213b-1c549af186f39063"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 472,
-      "end": 479,
+      "lines": 1,
+      "name": "a phase with its sub-issues: an issue labelled phase but titled otherwise follows the phases",
+      "fingerprint": "7ade-7adee007f4bbe4d6"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 8,
+      "name": "create_view, update_view: sync sets its views",
+      "fingerprint": "c8f6-b4d8568c7a1e6220"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 14,
+      "name": "fields created or set only when they differ: sync sets the Status, Priority and Size fields",
+      "fingerprint": "24d1-2034897a91f54039"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 8,
       "name": "items moved into build order: sync sets the order of its items",
-      "fingerprint": "9f704cddc2b91d80"
+      "fingerprint": "a190-9f704cddc2b91d80"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 2,
+      "name": "move: sync sets the order of its items",
+      "fingerprint": "ad5d-fd5b7b258375aec1"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 22,
+      "name": "only the items out of order move: it changes only what differs",
+      "fingerprint": "da29-061b59e30cc09a10"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 7,
+      "name": "options set only when they differ: sync sets the Status, Priority and Size fields",
+      "fingerprint": "efb8-0ea1d39856d87871"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 3,
+      "name": "rank: an issue labelled phase but titled otherwise follows the phases",
+      "fingerprint": "62a4-1c52ce412913d87b"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 5,
+      "name": "set_options, create_select: sync sets the Status, Priority and Size fields",
+      "fingerprint": "71ee-46088215cdb983f2"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 21,
+      "name": "the fields with their options: sync sets the Status, Priority and Size fields",
+      "fingerprint": "9547-0b60ed6593e733ae"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 1,
+      "name": "the options as the board has them: it changes only what differs",
+      "fingerprint": "9d26-9d26719fbed90fff"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 15,
+      "name": "the order of the items: sync sets the order of its items",
+      "fingerprint": "a22b-731ae7f8cd86dab8"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 13,
+      "name": "the views: sync sets its views",
+      "fingerprint": "a596-a2e427997c747aad"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "lines": 12,
+      "name": "views created or updated only when they differ: sync sets its views",
+      "fingerprint": "d9e5-06817807c5edec35"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_project.py",
-      "start": 210,
-      "end": 222,
-      "name": "test_items_go_in_build_order: sync sets the order of its items",
-      "fingerprint": "0d43df7a0de6c2b3"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 261,
-      "end": 270,
-      "name": "test_a_phase_with_a_title_of_another_form_goes_after_the_numbered_ones: an issue labelled phase but titled otherwise follows the phases",
-      "fingerprint": "8ea018facb34771f"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 309,
-      "end": 316,
-      "name": "test_only_the_items_out_of_order_move: it changes only what differs",
-      "fingerprint": "7fe38e9573ad9a98"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 319,
-      "end": 333,
-      "name": "test_a_repeated_sync_changes_nothing: a repeat changes nothing",
-      "fingerprint": "8915eea10a3a42bc"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 435,
-      "end": 450,
-      "name": "test_the_longest_run_in_order_stays: it changes only what differs",
-      "fingerprint": "3038e5e378ab05cd"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 456,
-      "end": 465,
-      "name": "test_a_missing_status_is_added_in_its_place_and_the_others_keep_their_ids: sync sets the Status, Priority and Size fields",
-      "fingerprint": "d1ff3277fce28058"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 468,
-      "end": 475,
-      "name": "test_when_a_status_is_added_the_others_keep_their_color_and_description: it changes only what differs",
-      "fingerprint": "c04683bcb4123e6a"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 510,
-      "end": 519,
-      "name": "test_missing_views_are_created_with_their_filter: sync sets its views",
-      "fingerprint": "5de0cc5073e4e9fc"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 522,
-      "end": 532,
-      "name": "test_a_view_that_differs_is_updated: sync sets its views",
-      "fingerprint": "35d588a2526f5c4c"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 535,
-      "end": 547,
-      "name": "test_a_view_put_right_is_as_it_should_be_and_stays_so: sync sets its views",
-      "fingerprint": "b798a87c89ba6625"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 562,
-      "end": 568,
+      "lines": 7,
       "name": "test_a_grouping_the_api_cannot_set_is_a_manual_step_until_it_is_set: what the API cannot set, such as a view's grouping, it lists as steps in the web UI",
-      "fingerprint": "b194942e3533a4f2"
+      "fingerprint": "65d1-b194942e3533a4f2"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 659,
-      "end": 693,
-      "name": "test_the_script_runs_as_a_file_against_gh: sync sets the order of its items",
-      "fingerprint": "6e74d03b7ce5d414"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 714,
-      "end": 717,
-      "name": "test_the_items_the_phases_and_the_open_issues_are_read_to_the_last_page: sync sets the order of its items",
-      "fingerprint": "a850d433c7f6f00f"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 789,
-      "end": 801,
-      "name": "test_statuses_out_of_order_are_put_in_order_with_their_ids: sync sets the Status, Priority and Size fields",
-      "fingerprint": "2f606a50e9322b72"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 850,
-      "end": 862,
+      "lines": 13,
       "name": "test_a_missing_select_field_is_created_with_its_options: sync sets the Status, Priority and Size fields",
-      "fingerprint": "589742abe93db58b"
+      "fingerprint": "4ed5-589742abe93db58b"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 865,
-      "end": 872,
+      "lines": 10,
+      "name": "test_a_missing_status_is_added_in_its_place_and_the_others_keep_their_ids: sync sets the Status, Priority and Size fields",
+      "fingerprint": "b879-d1ff3277fce28058"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 8,
       "name": "test_a_new_project_gets_every_field_and_view_and_the_steps_left_to_do_by_hand: sync sets the Status, Priority and Size fields; test_a_new_project_gets_every_field_and_view_and_the_steps_left_to_do_by_hand: what the API cannot set, such as a view's grouping, it lists as steps in the web UI",
-      "fingerprint": "bf1e0f9122f66ea7"
+      "fingerprint": "ec54-bf1e0f9122f66ea7"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 894,
-      "end": 903,
+      "lines": 10,
+      "name": "test_a_phase_with_a_title_of_another_form_goes_after_the_numbered_ones: an issue labelled phase but titled otherwise follows the phases",
+      "fingerprint": "2df4-8ea018facb34771f"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 15,
+      "name": "test_a_repeated_sync_changes_nothing: a repeat changes nothing",
+      "fingerprint": "6bb4-8915eea10a3a42bc"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 10,
       "name": "test_a_size_added_by_hand_is_kept_after_the_sizes: sync sets the Status, Priority and Size fields",
-      "fingerprint": "8c677bb4d180635e"
+      "fingerprint": "a368-8c677bb4d180635e"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 13,
+      "name": "test_a_view_put_right_is_as_it_should_be_and_stays_so: sync sets its views",
+      "fingerprint": "4da0-b798a87c89ba6625"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 11,
+      "name": "test_a_view_that_differs_is_updated: sync sets its views",
+      "fingerprint": "88b5-35d588a2526f5c4c"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 13,
+      "name": "test_items_go_in_build_order: sync sets the order of its items",
+      "fingerprint": "9792-0d43df7a0de6c2b3"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 10,
+      "name": "test_missing_views_are_created_with_their_filter: sync sets its views",
+      "fingerprint": "62b2-5de0cc5073e4e9fc"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 8,
+      "name": "test_only_the_items_out_of_order_move: it changes only what differs",
+      "fingerprint": "038a-7fe38e9573ad9a98"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 13,
+      "name": "test_statuses_out_of_order_are_put_in_order_with_their_ids: sync sets the Status, Priority and Size fields",
+      "fingerprint": "700d-2f606a50e9322b72"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 4,
+      "name": "test_the_items_the_phases_and_the_open_issues_are_read_to_the_last_page: sync sets the order of its items",
+      "fingerprint": "ac27-a850d433c7f6f00f"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 16,
+      "name": "test_the_longest_run_in_order_stays: it changes only what differs",
+      "fingerprint": "af34-3038e5e378ab05cd"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 35,
+      "name": "test_the_script_runs_as_a_file_against_gh: sync sets the order of its items",
+      "fingerprint": "7024-6e74d03b7ce5d414"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 8,
+      "name": "test_when_a_status_is_added_the_others_keep_their_color_and_description: it changes only what differs",
+      "fingerprint": "6d1d-c04683bcb4123e6a"
     }
   ],
   "references": {

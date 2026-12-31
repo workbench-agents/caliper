@@ -4,89 +4,77 @@
   "anchors": [
     {
       "file": "CLAUDE.md",
-      "start": 11,
-      "end": 11,
+      "lines": 1,
       "name": "caliper's own rules: caliper keeps its own in .claude/rules/",
-      "fingerprint": "aedd21241f879b2c"
+      "fingerprint": "aedd-aedd21241f879b2c"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 31,
-      "end": 36,
+      "lines": 6,
       "name": "PLACES: setup and check write, check and remove only the files caliper ships",
-      "fingerprint": "18b4a8df68c683ea"
+      "fingerprint": "6ae7-18b4a8df68c683ea"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 211,
-      "end": 219,
-      "name": "the writes of repo setup: setup and check write, check and remove only the files caliper ships",
-      "fingerprint": "335f4282e3bf933a"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 217,
-      "end": 218,
-      "name": "the pin: setup also writes the pin",
-      "fingerprint": "958e3fd28c35df2d"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 224,
-      "end": 231,
-      "name": "stale: setup and check write, check and remove only the files caliper ships",
-      "fingerprint": "32bf2e1a5aa4b282"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 249,
-      "end": 273,
+      "lines": 25,
       "name": "compare: setup and check write, check and remove only the files caliper ships",
-      "fingerprint": "52fbd4b3b9a003df"
+      "fingerprint": "e6a7-52fbd4b3b9a003df"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 8,
+      "name": "stale: setup and check write, check and remove only the files caliper ships",
+      "fingerprint": "f8df-32bf2e1a5aa4b282"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 2,
+      "name": "the pin: setup also writes the pin",
+      "fingerprint": "b7cf-958e3fd28c35df2d"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 9,
+      "name": "the writes of repo setup: setup and check write, check and remove only the files caliper ships",
+      "fingerprint": "5ace-335f4282e3bf933a"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 123,
-      "end": 130,
-      "name": "test_it_pins_its_version_and_points_git_at_the_hooks: setup also writes the pin",
-      "fingerprint": "2e98a74e20b9fe34"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 230,
-      "end": 238,
+      "lines": 9,
       "name": "test_a_file_without_the_mark_is_the_repos_own_and_is_kept: setup and check write, check and remove only the files caliper ships",
-      "fingerprint": "5fa05180d023ddee"
+      "fingerprint": "440c-5fa05180d023ddee"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 341,
-      "end": 346,
+      "lines": 6,
       "name": "test_check_leaves_the_repos_own_files_alone: setup and check write, check and remove only the files caliper ships",
-      "fingerprint": "c47632ef196f0a20"
+      "fingerprint": "cade-c47632ef196f0a20"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 463,
-      "end": 480,
-      "name": "test_setup_removes_a_marked_file_this_version_no_longer_ships: setup and check write, check and remove only the files caliper ships",
-      "fingerprint": "7497a433765883fe"
+      "lines": 8,
+      "name": "test_it_pins_its_version_and_points_git_at_the_hooks: setup also writes the pin",
+      "fingerprint": "cc5d-2e98a74e20b9fe34"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 503,
-      "end": 506,
+      "lines": 4,
       "name": "test_no_file_is_written_at_the_root: setup and check write, check and remove only the files caliper ships",
-      "fingerprint": "964c27fecfbc4fc5"
+      "fingerprint": "6e3e-964c27fecfbc4fc5"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 548,
-      "end": 565,
+      "lines": 18,
+      "name": "test_setup_removes_a_marked_file_this_version_no_longer_ships: setup and check write, check and remove only the files caliper ships",
+      "fingerprint": "30b8-7497a433765883fe"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 18,
       "name": "test_the_repos_own_rules_are_never_touched_wherever_it_keeps_them: a repo keeps its own rules wherever it likes",
-      "fingerprint": "20ab1b11a4fcb4da"
+      "fingerprint": "72e6-20ab1b11a4fcb4da"
     }
   ],
   "references": {}

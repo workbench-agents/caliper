@@ -4,145 +4,125 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 40,
-      "end": 66,
-      "name": "COMMANDS: no arguments lists every noun and verb, and the version",
-      "fingerprint": "21b365b01a6a5882"
-    },
-    {
-      "file": "src/caliper/cli.py",
-      "start": 69,
-      "end": 75,
-      "name": "STDIN: the JSON form of those that read any",
-      "fingerprint": "93f1cf37a2990eea"
-    },
-    {
-      "file": "src/caliper/cli.py",
-      "start": 82,
-      "end": 85,
-      "name": "listing: no arguments lists every noun and verb, and the version; listing: --help last lists those that start with the noun and the verb before it",
-      "fingerprint": "8d89227a09438aa4"
-    },
-    {
-      "file": "src/caliper/cli.py",
-      "start": 88,
-      "end": 92,
-      "name": "described: no arguments lists every noun and verb, and the version; described: the JSON form of those that read any",
-      "fingerprint": "edd481c0e2144a32"
-    },
-    {
-      "file": "src/caliper/cli.py",
-      "start": 95,
-      "end": 102,
-      "name": "usage: an unknown command is refused with the whole list",
-      "fingerprint": "8775cf87196cd464"
-    },
-    {
-      "file": "src/caliper/cli.py",
-      "start": 186,
-      "end": 187,
-      "name": "no arguments: no arguments lists every noun and verb, and the version",
-      "fingerprint": "1c7dd26021d30af1"
-    },
-    {
-      "file": "src/caliper/cli.py",
-      "start": 188,
-      "end": 189,
+      "lines": 2,
       "name": "--help: --help last lists those that start with the noun and the verb before it; --help: --help works in any folder and runs nothing",
-      "fingerprint": "d4c6565c625d02fc"
+      "fingerprint": "7f09-d4c6565c625d02fc"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 197,
-      "end": 200,
+      "lines": 27,
+      "name": "COMMANDS: no arguments lists every noun and verb, and the version",
+      "fingerprint": "7388-21b365b01a6a5882"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "lines": 7,
+      "name": "STDIN: the JSON form of those that read any",
+      "fingerprint": "bf4e-93f1cf37a2990eea"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "lines": 5,
+      "name": "described: no arguments lists every noun and verb, and the version; described: the JSON form of those that read any",
+      "fingerprint": "7954-edd481c0e2144a32"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "lines": 4,
+      "name": "listing: no arguments lists every noun and verb, and the version; listing: --help last lists those that start with the noun and the verb before it",
+      "fingerprint": "2a77-8d89227a09438aa4"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "lines": 2,
+      "name": "no arguments: no arguments lists every noun and verb, and the version",
+      "fingerprint": "96c9-1c7dd26021d30af1"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "lines": 4,
       "name": "unknown: an unknown command is refused with the whole list",
-      "fingerprint": "a43791a436a25094"
+      "fingerprint": "98d1-a43791a436a25094"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "lines": 8,
+      "name": "usage: an unknown command is refused with the whole list",
+      "fingerprint": "bd35-8775cf87196cd464"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 59,
-      "end": 60,
+      "lines": 2,
       "name": "the forms the letter commands take: the JSON form of those that read any",
-      "fingerprint": "4f4d3ce41d84b23a"
+      "fingerprint": "dfed-4f4d3ce41d84b23a"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 38,
-      "end": 38,
+      "lines": 1,
       "name": "the form phase new takes: the JSON form of those that read any",
-      "fingerprint": "5a9219aff6c1da9b"
+      "fingerprint": "5a92-5a9219aff6c1da9b"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 1051,
-      "end": 1056,
+      "lines": 6,
       "name": "test_each_command_takes_the_form_that_is_shown: the JSON form of those that read any",
-      "fingerprint": "6f804256d11b9b62"
+      "fingerprint": "c37d-6f804256d11b9b62"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 742,
-      "end": 745,
+      "lines": 4,
       "name": "test_new_takes_the_form_that_is_shown: the JSON form of those that read any",
-      "fingerprint": "b41399db2f3628fb"
+      "fingerprint": "3a7f-b41399db2f3628fb"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 43,
-      "end": 51,
-      "name": "test_no_arguments_lists_every_command_and_the_version: no arguments lists every noun and verb, and the version; test_no_arguments_lists_every_command_and_the_version: the JSON form of those that read any",
-      "fingerprint": "b01393cc2d96b3d7"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 54,
-      "end": 55,
-      "name": "test_help_lists_every_command: --help last lists those that start with the noun and the verb before it",
-      "fingerprint": "6df35c0d6be468ee"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 58,
-      "end": 76,
-      "name": "test_help_after_a_command_gives_its_usage_in_any_folder: --help last lists those that start with the noun and the verb before it; test_help_after_a_command_gives_its_usage_in_any_folder: --help works in any folder and runs nothing",
-      "fingerprint": "f2c39752cdef64a1"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 79,
-      "end": 96,
-      "name": "test_help_gives_the_json_a_command_reads: the JSON form of those that read any",
-      "fingerprint": "56b1f31afc826c4c"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 99,
-      "end": 140,
+      "lines": 42,
       "name": "test_a_command_goes_to_its_piece: no arguments lists every noun and verb, and the version",
-      "fingerprint": "d4cd70d0a3a69313"
+      "fingerprint": "af34-d4cd70d0a3a69313"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 143,
-      "end": 163,
-      "name": "test_the_other_issue_and_letter_commands_go_to_their_piece: no arguments lists every noun and verb, and the version",
-      "fingerprint": "a1a8cf60bd4e7b85"
+      "lines": 19,
+      "name": "test_help_after_a_command_gives_its_usage_in_any_folder: --help last lists those that start with the noun and the verb before it; test_help_after_a_command_gives_its_usage_in_any_folder: --help works in any folder and runs nothing",
+      "fingerprint": "af34-f2c39752cdef64a1"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 166,
-      "end": 188,
-      "name": "test_other_arguments_are_refused_with_the_list: an unknown command is refused with the whole list",
-      "fingerprint": "074f7666de6f2281"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 196,
-      "end": 201,
+      "lines": 6,
       "name": "test_help_after_an_unknown_command_is_refused_with_the_list: an unknown command is refused with the whole list",
-      "fingerprint": "1062094dcf343a34"
+      "fingerprint": "3dda-1062094dcf343a34"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 18,
+      "name": "test_help_gives_the_json_a_command_reads: the JSON form of those that read any",
+      "fingerprint": "af34-56b1f31afc826c4c"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 2,
+      "name": "test_help_lists_every_command: --help last lists those that start with the noun and the verb before it",
+      "fingerprint": "8a60-6df35c0d6be468ee"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 9,
+      "name": "test_no_arguments_lists_every_command_and_the_version: no arguments lists every noun and verb, and the version; test_no_arguments_lists_every_command_and_the_version: the JSON form of those that read any",
+      "fingerprint": "9b9c-b01393cc2d96b3d7"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 23,
+      "name": "test_other_arguments_are_refused_with_the_list: an unknown command is refused with the whole list",
+      "fingerprint": "af34-074f7666de6f2281"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 21,
+      "name": "test_the_other_issue_and_letter_commands_go_to_their_piece: no arguments lists every noun and verb, and the version",
+      "fingerprint": "af34-a1a8cf60bd4e7b85"
     }
   ],
   "references": {}

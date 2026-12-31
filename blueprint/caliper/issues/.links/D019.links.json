@@ -4,229 +4,197 @@
   "anchors": [
     {
       "file": "src/caliper/issues/github.py",
-      "start": 171,
-      "end": 184,
+      "lines": 14,
       "name": "prs_of_branch: a fork's PR is not the branch's: Every branch matches the head its merged or closed PR recorded",
-      "fingerprint": "2224fa790d17be94"
+      "fingerprint": "ffb9-2224fa790d17be94"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 94,
-      "end": 102,
-      "name": "every check runs before the first deletion: start and finish delete nothing unless every check passed",
-      "fingerprint": "e36af5c74670a547"
-    },
-    {
-      "file": "src/caliper/issues/issue.py",
-      "start": 179,
-      "end": 195,
-      "name": "start checks each stale branch before removing: Every branch matches the head its merged or closed PR recorded",
-      "fingerprint": "2f7bf5f402189846"
-    },
-    {
-      "file": "src/caliper/issues/issue.py",
-      "start": 260,
-      "end": 260,
-      "name": "start checks its stale branches first: start and finish delete nothing unless every check passed",
-      "fingerprint": "09f072248bea7ac1"
-    },
-    {
-      "file": "src/caliper/issues/issue.py",
-      "start": 441,
-      "end": 442,
-      "name": "finish run on the split parent itself: The one exception: finish removes a split parent's branch, which has no PR",
-      "fingerprint": "47b0e124c58cc5db"
-    },
-    {
-      "file": "src/caliper/issues/issue.py",
-      "start": 530,
-      "end": 538,
-      "name": "finish checks its and its parents' branches first: start and finish delete nothing unless every check passed",
-      "fingerprint": "4622f17f861779a0"
-    },
-    {
-      "file": "src/caliper/issues/issue.py",
-      "start": 541,
-      "end": 563,
-      "name": "finish: each branch needs a PR that is not open: Every branch matches the head its merged or closed PR recorded",
-      "fingerprint": "df4f8da4dacd43db"
-    },
-    {
-      "file": "src/caliper/issues/issue.py",
-      "start": 549,
-      "end": 554,
+      "lines": 6,
       "name": "a branch with no PR is refused unless the issue was split: The one exception: finish removes a split parent's branch, which has no PR",
-      "fingerprint": "8de8d446546caed8"
+      "fingerprint": "5c82-8de8d446546caed8"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 9,
+      "name": "every check runs before the first deletion: start and finish delete nothing unless every check passed",
+      "fingerprint": "e0d9-e36af5c74670a547"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 9,
+      "name": "finish checks its and its parents' branches first: start and finish delete nothing unless every check passed",
+      "fingerprint": "7d04-4622f17f861779a0"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 2,
+      "name": "finish run on the split parent itself: The one exception: finish removes a split parent's branch, which has no PR",
+      "fingerprint": "eb63-47b0e124c58cc5db"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 23,
+      "name": "finish: each branch needs a PR that is not open: Every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "1a87-df4f8da4dacd43db"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 17,
+      "name": "start checks each stale branch before removing: Every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "e0ce-2f7bf5f402189846"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 1,
+      "name": "start checks its stale branches first: start and finish delete nothing unless every check passed",
+      "fingerprint": "09f0-09f072248bea7ac1"
     },
     {
       "file": "src/caliper/issues/worktrees.py",
-      "start": 87,
-      "end": 99,
-      "name": "the issue's branches, here or on origin: Every branch matches the head its merged or closed PR recorded",
-      "fingerprint": "69b5b1c2167c0a30"
-    },
-    {
-      "file": "src/caliper/issues/worktrees.py",
-      "start": 115,
-      "end": 122,
-      "name": "the branch must match the head its PR recorded: Every branch matches the head its merged or closed PR recorded",
-      "fingerprint": "35ad2526a2578f06"
-    },
-    {
-      "file": "src/caliper/issues/worktrees.py",
-      "start": 123,
-      "end": 150,
-      "name": "the worktree to remove must be clean: Every worktree they would remove is clean",
-      "fingerprint": "023e3a31150cf54d"
-    },
-    {
-      "file": "src/caliper/issues/worktrees.py",
-      "start": 157,
-      "end": 163,
+      "lines": 7,
       "name": "a split parent's removed head is named: finish names the head it removed",
-      "fingerprint": "ffadd1b123e11f3f"
+      "fingerprint": "27be-ffadd1b123e11f3f"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
+      "lines": 8,
+      "name": "the branch must match the head its PR recorded: Every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "41d9-35ad2526a2578f06"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
+      "lines": 13,
+      "name": "the issue's branches, here or on origin: Every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "837a-69b5b1c2167c0a30"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
+      "lines": 28,
+      "name": "the worktree to remove must be clean: Every worktree they would remove is clean",
+      "fingerprint": "3e6b-023e3a31150cf54d"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_github.py",
-      "start": 93,
-      "end": 100,
+      "lines": 8,
       "name": "test_a_forks_pr_from_a_branch_of_the_same_name_is_not_the_branchs: Every branch matches the head its merged or closed PR recorded",
-      "fingerprint": "bc6fa0295d17ae7f"
+      "fingerprint": "adbd-bc6fa0295d17ae7f"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 92,
-      "end": 99,
+      "lines": 8,
       "name": "an open PR recorded none: Every branch matches the head its merged or closed PR recorded",
-      "fingerprint": "ce3387c85c55f031"
+      "fingerprint": "8146-ce3387c85c55f031"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 102,
-      "end": 106,
-      "name": "test_start_refuses_branch_without_pr: Every branch matches the head its merged or closed PR recorded",
-      "fingerprint": "f8ddc51e7b6d1e05"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 127,
-      "end": 133,
+      "lines": 7,
       "name": "start looks at every stale branch: start and finish delete nothing unless every check passed",
-      "fingerprint": "f635bfc90e5e2a2c"
+      "fingerprint": "97e2-f635bfc90e5e2a2c"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 217,
-      "end": 231,
+      "lines": 15,
       "name": "test_a_claim_whose_branch_is_gone_can_be_taken_over_and_started: Every branch matches the head its merged or closed PR recorded",
-      "fingerprint": "bf2ca1aee9863c77"
+      "fingerprint": "2196-bf2ca1aee9863c77"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 457,
-      "end": 461,
-      "name": "test_finish_refuses_open_pr: Every branch matches the head its merged or closed PR recorded",
-      "fingerprint": "197d49da7630c21c"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 471,
-      "end": 478,
+      "lines": 8,
       "name": "test_finish_checks_every_branch_before_deleting_any: start and finish delete nothing unless every check passed",
-      "fingerprint": "f9a47b96691e9e6a"
+      "fingerprint": "c9dc-f9a47b96691e9e6a"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 515,
-      "end": 537,
-      "name": "test_finish_of_the_last_sub_issue_closes_the_parent_and_removes_its_branch: The one exception: finish removes a split parent's branch, which has no PR; one here and on origin: finish names the head it removed",
-      "fingerprint": "e6dbf915704f49d0"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 671,
-      "end": 682,
+      "lines": 12,
       "name": "test_finish_checks_the_parent_before_deleting_anything: start and finish delete nothing unless every check passed",
-      "fingerprint": "f9a2f2ade1feccf4"
+      "fingerprint": "dfb6-f9a2f2ade1feccf4"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 707,
-      "end": 717,
+      "lines": 11,
       "name": "test_finish_of_a_parent_whose_sub_issues_were_closed_by_hand: The one exception: finish removes a split parent's branch, which has no PR",
-      "fingerprint": "f3c00cce910e63d7"
+      "fingerprint": "40a0-f3c00cce910e63d7"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 23,
+      "name": "test_finish_of_the_last_sub_issue_closes_the_parent_and_removes_its_branch: The one exception: finish removes a split parent's branch, which has no PR; one here and on origin: finish names the head it removed",
+      "fingerprint": "76df-e6dbf915704f49d0"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 5,
+      "name": "test_finish_refuses_open_pr: Every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "c9dc-197d49da7630c21c"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 5,
+      "name": "test_start_refuses_branch_without_pr: Every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "8318-f8ddc51e7b6d1e05"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 206,
-      "end": 226,
+      "lines": 21,
       "name": "test_start_keeps_the_branch_of_an_unmerged_pr_while_a_letter_is_open: start and finish delete nothing unless every check passed",
-      "fingerprint": "54907624ee4843c4"
+      "fingerprint": "88e4-54907624ee4843c4"
     },
     {
       "file": "tests/issues/test_worktrees.py",
-      "start": 23,
-      "end": 33,
-      "name": "test_start_refuses_branch_moved_since_its_pr_closed: Every branch matches the head its merged or closed PR recorded",
-      "fingerprint": "77f27fee39da2182"
-    },
-    {
-      "file": "tests/issues/test_worktrees.py",
-      "start": 68,
-      "end": 79,
-      "name": "the copy on origin too: Every branch matches the head its merged or closed PR recorded",
-      "fingerprint": "817112cb25cd434b"
-    },
-    {
-      "file": "tests/issues/test_worktrees.py",
-      "start": 82,
-      "end": 92,
-      "name": "test_commits_after_a_merge_keep_the_branch: Every branch matches the head its merged or closed PR recorded",
-      "fingerprint": "55484ffd1fa72c23"
-    },
-    {
-      "file": "tests/issues/test_worktrees.py",
-      "start": 95,
-      "end": 104,
-      "name": "test_finish_refuses_locked_worktree_before_deleting: Every worktree they would remove is clean",
-      "fingerprint": "cc2a3821343cf495"
-    },
-    {
-      "file": "tests/issues/test_worktrees.py",
-      "start": 107,
-      "end": 115,
-      "name": "test_finish_refuses_a_worktree_deleted_by_hand: Every worktree they would remove is clean",
-      "fingerprint": "ee952e0819f06f4f"
-    },
-    {
-      "file": "tests/issues/test_worktrees.py",
-      "start": 118,
-      "end": 129,
-      "name": "test_finish_refuses_a_branch_checked_out_in_the_main_checkout: Every worktree they would remove is clean",
-      "fingerprint": "80dd44d9b8102350"
-    },
-    {
-      "file": "tests/issues/test_worktrees.py",
-      "start": 132,
-      "end": 140,
-      "name": "test_start_refuses_dirty_worktree_of_closed_pr_before_deleting: Every worktree they would remove is clean",
-      "fingerprint": "5bbbcf5c958d8a5c"
-    },
-    {
-      "file": "tests/issues/test_worktrees.py",
-      "start": 192,
-      "end": 205,
-      "name": "test_the_head_reported_for_a_split_issue_is_the_local_one: finish names the head it removed",
-      "fingerprint": "0a7f01c4f7b86287"
-    },
-    {
-      "file": "tests/issues/test_worktrees.py",
-      "start": 208,
-      "end": 217,
+      "lines": 10,
       "name": "one only on origin: finish names the head it removed",
-      "fingerprint": "9c038de8c5998cb9"
+      "fingerprint": "8bf1-9c038de8c5998cb9"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "lines": 11,
+      "name": "test_commits_after_a_merge_keep_the_branch: Every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "8324-55484ffd1fa72c23"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "lines": 12,
+      "name": "test_finish_refuses_a_branch_checked_out_in_the_main_checkout: Every worktree they would remove is clean",
+      "fingerprint": "dffe-80dd44d9b8102350"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "lines": 9,
+      "name": "test_finish_refuses_a_worktree_deleted_by_hand: Every worktree they would remove is clean",
+      "fingerprint": "1eb7-ee952e0819f06f4f"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "lines": 10,
+      "name": "test_finish_refuses_locked_worktree_before_deleting: Every worktree they would remove is clean",
+      "fingerprint": "cfc9-cc2a3821343cf495"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "lines": 11,
+      "name": "test_start_refuses_branch_moved_since_its_pr_closed: Every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "382d-77f27fee39da2182"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "lines": 9,
+      "name": "test_start_refuses_dirty_worktree_of_closed_pr_before_deleting: Every worktree they would remove is clean",
+      "fingerprint": "1c2a-5bbbcf5c958d8a5c"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "lines": 14,
+      "name": "test_the_head_reported_for_a_split_issue_is_the_local_one: finish names the head it removed",
+      "fingerprint": "0a16-0a7f01c4f7b86287"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "lines": 12,
+      "name": "the copy on origin too: Every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "cdc9-817112cb25cd434b"
     }
   ],
   "references": {}

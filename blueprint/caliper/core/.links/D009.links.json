@@ -4,75 +4,65 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 166,
-      "end": 176,
-      "name": "pinned: every command but repo setup refuses with version_mismatch to run as another version",
-      "fingerprint": "491c62674b052406"
-    },
-    {
-      "file": "src/caliper/cli.py",
-      "start": 177,
-      "end": 179,
-      "name": "how to run the pinned one: the hint says how to run the pinned one",
-      "fingerprint": "565046093a9aee55"
-    },
-    {
-      "file": "src/caliper/cli.py",
-      "start": 179,
-      "end": 180,
+      "lines": 2,
       "name": "a PR of its own: the hint says that moving is a PR of its own",
-      "fingerprint": "4175815eea9ddaa3"
+      "fingerprint": "ee21-4175815eea9ddaa3"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 194,
-      "end": 195,
+      "lines": 2,
       "name": "every command but repo setup: every command but repo setup refuses with version_mismatch to run as another version",
-      "fingerprint": "6b0cabcae6bde53f"
+      "fingerprint": "82e7-6b0cabcae6bde53f"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "lines": 3,
+      "name": "how to run the pinned one: the hint says how to run the pinned one",
+      "fingerprint": "9757-565046093a9aee55"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "lines": 11,
+      "name": "pinned: every command but repo setup refuses with version_mismatch to run as another version",
+      "fingerprint": "3d39-491c62674b052406"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_contract.py",
-      "start": 73,
-      "end": 82,
+      "lines": 10,
       "name": "test_the_commands_obey_the_pin: every command but repo setup refuses with version_mismatch to run as another version",
-      "fingerprint": "b060f28ce3bc6a95"
+      "fingerprint": "b79c-b060f28ce3bc6a95"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 357,
-      "end": 362,
-      "name": "test_the_pinned_version_runs: every command but repo setup refuses with version_mismatch to run as another version",
-      "fingerprint": "cfead256aa2c3016"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 365,
-      "end": 375,
+      "lines": 11,
       "name": "test_another_version_is_refused_with_how_to_install_the_pinned_one: every command but repo setup refuses with version_mismatch to run as another version; test_another_version_is_refused_with_how_to_install_the_pinned_one: the hint says how to run the pinned one",
-      "fingerprint": "a264f4eb3ee211c1"
+      "fingerprint": "2d80-a264f4eb3ee211c1"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 378,
-      "end": 381,
-      "name": "test_the_hint_at_another_version_says_that_a_move_is_a_pr_of_its_own: the hint says that moving is a PR of its own",
-      "fingerprint": "66bee0497aeb162f"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 384,
-      "end": 389,
-      "name": "test_repo_setup_runs_whatever_the_pin: every command but repo setup refuses with version_mismatch to run as another version",
-      "fingerprint": "f24c9aecc56c7ecc"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 392,
-      "end": 397,
+      "lines": 6,
       "name": "test_repo_check_runs_only_as_the_pinned_version: every command but repo setup refuses with version_mismatch to run as another version",
-      "fingerprint": "fbb9e84d421cc6ac"
+      "fingerprint": "7ca2-fbb9e84d421cc6ac"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 6,
+      "name": "test_repo_setup_runs_whatever_the_pin: every command but repo setup refuses with version_mismatch to run as another version",
+      "fingerprint": "d901-f24c9aecc56c7ecc"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 4,
+      "name": "test_the_hint_at_another_version_says_that_a_move_is_a_pr_of_its_own: the hint says that moving is a PR of its own",
+      "fingerprint": "b63e-66bee0497aeb162f"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 6,
+      "name": "test_the_pinned_version_runs: every command but repo setup refuses with version_mismatch to run as another version",
+      "fingerprint": "c6fb-cfead256aa2c3016"
     }
   ],
   "references": {}

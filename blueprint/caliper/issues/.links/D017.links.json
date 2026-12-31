@@ -4,152 +4,131 @@
   "anchors": [
     {
       "file": "src/caliper/core/setup.py",
-      "start": 31,
-      "end": 36,
+      "lines": 6,
       "name": "setup ships the forms and the PR template: caliper ships the forms Ask, Chore, Phase, Proposal and Bug report",
-      "fingerprint": "18b4a8df68c683ea"
+      "fingerprint": "6ae7-18b4a8df68c683ea"
     },
     {
       "file": "src/caliper/files/ISSUE_TEMPLATE/ask.yml",
-      "start": 1,
-      "end": 3,
+      "lines": 3,
       "name": "form Ask: caliper ships the forms Ask, Chore, Phase, Proposal and Bug report",
-      "fingerprint": "901859dd0c710b95"
+      "fingerprint": "a8a7-901859dd0c710b95"
     },
     {
       "file": "src/caliper/files/ISSUE_TEMPLATE/bug.yml",
-      "start": 1,
-      "end": 3,
+      "lines": 3,
       "name": "form Bug report: caliper ships the forms Ask, Chore, Phase, Proposal and Bug report",
-      "fingerprint": "1b6f5ae07c8160bc"
+      "fingerprint": "c1bd-1b6f5ae07c8160bc"
     },
     {
       "file": "src/caliper/files/ISSUE_TEMPLATE/chore.yml",
-      "start": 1,
-      "end": 3,
-      "name": "form Chore: caliper ships the forms Ask, Chore, Phase, Proposal and Bug report",
-      "fingerprint": "0dd38ad3c79fb10f"
-    },
-    {
-      "file": "src/caliper/files/ISSUE_TEMPLATE/chore.yml",
-      "start": 8,
-      "end": 8,
+      "lines": 1,
       "name": "form Chore: What and why: an issue filed from the CLI uses its form's headings in order",
-      "fingerprint": "b67162e92a5cca12"
+      "fingerprint": "b671-b67162e92a5cca12"
+    },
+    {
+      "file": "src/caliper/files/ISSUE_TEMPLATE/chore.yml",
+      "lines": 3,
+      "name": "form Chore: caliper ships the forms Ask, Chore, Phase, Proposal and Bug report",
+      "fingerprint": "5508-0dd38ad3c79fb10f"
     },
     {
       "file": "src/caliper/files/ISSUE_TEMPLATE/phase.yml",
-      "start": 1,
-      "end": 4,
-      "name": "form Phase: caliper ships the forms Ask, Chore, Phase, Proposal and Bug report",
-      "fingerprint": "cf8de592e2448a5c"
-    },
-    {
-      "file": "src/caliper/files/ISSUE_TEMPLATE/phase.yml",
-      "start": 9,
-      "end": 9,
-      "name": "form Phase: Goal: an issue filed from the CLI uses its form's headings in order",
-      "fingerprint": "4a0da0c86831fcf0"
-    },
-    {
-      "file": "src/caliper/files/ISSUE_TEMPLATE/phase.yml",
-      "start": 16,
-      "end": 16,
+      "lines": 1,
       "name": "form Phase: Done when: an issue filed from the CLI uses its form's headings in order",
-      "fingerprint": "5d7267286bbfd2f0"
+      "fingerprint": "5d72-5d7267286bbfd2f0"
+    },
+    {
+      "file": "src/caliper/files/ISSUE_TEMPLATE/phase.yml",
+      "lines": 1,
+      "name": "form Phase: Goal: an issue filed from the CLI uses its form's headings in order",
+      "fingerprint": "4a0d-4a0da0c86831fcf0"
+    },
+    {
+      "file": "src/caliper/files/ISSUE_TEMPLATE/phase.yml",
+      "lines": 4,
+      "name": "form Phase: caliper ships the forms Ask, Chore, Phase, Proposal and Bug report",
+      "fingerprint": "7f82-cf8de592e2448a5c"
     },
     {
       "file": "src/caliper/files/ISSUE_TEMPLATE/proposal.yml",
-      "start": 1,
-      "end": 3,
+      "lines": 3,
       "name": "form Proposal: caliper ships the forms Ask, Chore, Phase, Proposal and Bug report",
-      "fingerprint": "86f2cc63182adc25"
+      "fingerprint": "4c0d-86f2cc63182adc25"
     },
     {
       "file": "src/caliper/files/contracts/issue-forms.md",
-      "start": 7,
-      "end": 7,
-      "name": "the rule I2: no config.yml shipped: it ships no config.yml, so each repo decides whether blank issues are off",
-      "fingerprint": "044627cd3539d551"
-    },
-    {
-      "file": "src/caliper/files/contracts/issue-forms.md",
-      "start": 9,
-      "end": 9,
+      "lines": 1,
       "name": "the rule I2: a CLI-filed issue uses its form's headings and label: an issue filed from the CLI uses its form's headings in order",
-      "fingerprint": "92487d22222cfa9c"
+      "fingerprint": "9248-92487d22222cfa9c"
+    },
+    {
+      "file": "src/caliper/files/contracts/issue-forms.md",
+      "lines": 1,
+      "name": "the rule I2: no config.yml shipped: it ships no config.yml, so each repo decides whether blank issues are off",
+      "fingerprint": "0446-044627cd3539d551"
     },
     {
       "file": "src/caliper/files/github/pull_request_template.md",
-      "start": 1,
-      "end": 3,
+      "lines": 3,
       "name": "the PR template: caliper ships the PR template",
-      "fingerprint": "8d65a513223844b5"
+      "fingerprint": "c92f-8d65a513223844b5"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 105,
-      "end": 105,
+      "lines": 1,
       "name": "phase new files with the label phase: an issue filed from the CLI has its form's label",
-      "fingerprint": "6c17ab2b969475e2"
+      "fingerprint": "6c17-6c17ab2b969475e2"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 277,
-      "end": 277,
+      "lines": 1,
       "name": "phase new uses the Phase form's headings: an issue filed from the CLI uses its form's headings in order",
-      "fingerprint": "9b23870d05227dea"
+      "fingerprint": "9b23-9b23870d05227dea"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 380,
-      "end": 383,
+      "lines": 4,
       "name": "release prepare files with the label chore: an issue filed from the CLI has its form's label",
-      "fingerprint": "94825475901d9be5"
+      "fingerprint": "6811-94825475901d9be5"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 584,
-      "end": 588,
+      "lines": 5,
       "name": "release prepare uses the Chore form's heading: an issue filed from the CLI uses its form's headings in order",
-      "fingerprint": "35deb58d99256322"
+      "fingerprint": "c0ee-35deb58d99256322"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 45,
-      "end": 58,
-      "name": "test_what_it_writes_covers_each_piece: caliper ships the PR template",
-      "fingerprint": "0744ca6c2886a8e9"
+      "lines": 11,
+      "name": "test_the_forms_are_these_five_and_no_config: caliper ships the forms Ask, Chore, Phase, Proposal and Bug report; test_the_forms_are_these_five_and_no_config: it ships no config.yml, so each repo decides whether blank issues are off; test_the_forms_are_these_five_and_no_config: an issue filed from the CLI has its form's label",
+      "fingerprint": "0611-b4e86320df1b8e3e"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 61,
-      "end": 71,
-      "name": "test_the_forms_are_these_five_and_no_config: caliper ships the forms Ask, Chore, Phase, Proposal and Bug report; test_the_forms_are_these_five_and_no_config: it ships no config.yml, so each repo decides whether blank issues are off; test_the_forms_are_these_five_and_no_config: an issue filed from the CLI has its form's label",
-      "fingerprint": "b4e86320df1b8e3e"
+      "lines": 14,
+      "name": "test_what_it_writes_covers_each_piece: caliper ships the PR template",
+      "fingerprint": "2940-0744ca6c2886a8e9"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 148,
-      "end": 162,
-      "name": "test_the_first_phase_is_number_one_with_the_forms_headings: an issue filed from the CLI uses its form's headings in order",
-      "fingerprint": "fb4b250e37234762"
-    },
-    {
-      "file": "tests/issues/test_phase.py",
-      "start": 675,
-      "end": 714,
+      "lines": 40,
       "name": "test_the_command_runs_against_gh: an issue filed from the CLI has its form's label",
-      "fingerprint": "3e6f5a214944f117"
+      "fingerprint": "fc76-3e6f5a214944f117"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "lines": 15,
+      "name": "test_the_first_phase_is_number_one_with_the_forms_headings: an issue filed from the CLI uses its form's headings in order",
+      "fingerprint": "7f5b-fb4b250e37234762"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1471,
-      "end": 1484,
+      "lines": 14,
       "name": "test_the_release_issue_is_a_chore_with_the_headings_of_its_form: an issue filed from the CLI uses its form's headings in order; test_the_release_issue_is_a_chore_with_the_headings_of_its_form: an issue filed from the CLI has its form's label",
-      "fingerprint": "eb6fb3c28be83850"
+      "fingerprint": "6c8e-eb6fb3c28be83850"
     }
   ],
   "references": {}

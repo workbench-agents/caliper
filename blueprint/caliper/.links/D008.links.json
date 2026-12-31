@@ -4,117 +4,101 @@
   "anchors": [
     {
       "file": "plugin/bin/caliper",
-      "start": 37,
-      "end": 53,
+      "lines": 17,
       "name": "the launcher finds the commit of the pin's tag and runs it with uvx: it is installed from its tag caliper--v<version>",
-      "fingerprint": "66e4fdaf76c5d5ab"
+      "fingerprint": "2a7a-66e4fdaf76c5d5ab"
     },
     {
       "file": "plugin/skills/caliper/SKILL.md",
-      "start": 37,
-      "end": 37,
+      "lines": 1,
       "name": "the skill: in a PR of its own: moving to another version is a PR of its own",
-      "fingerprint": "096611343582195f"
+      "fingerprint": "0966-096611343582195f"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 166,
-      "end": 180,
+      "lines": 15,
       "name": "another version than the pin refuses: [caliper] version in .workbench.toml pins the release a repo uses",
-      "fingerprint": "1f42ac919405aa8d"
+      "fingerprint": "3d39-1f42ac919405aa8d"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 194,
-      "end": 195,
+      "lines": 2,
       "name": "every command but repo setup checks the pin: [caliper] version in .workbench.toml pins the release a repo uses",
-      "fingerprint": "6b0cabcae6bde53f"
+      "fingerprint": "82e7-6b0cabcae6bde53f"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 40,
-      "end": 42,
-      "name": "a version's source is its tag: it is installed from its tag caliper--v<version>",
-      "fingerprint": "fe094b5e8b42c354"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 45,
-      "end": 52,
-      "name": "the commit of a version's tag: it is installed from its tag caliper--v<version>",
-      "fingerprint": "5e71bacd0c20c2b2"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 193,
-      "end": 198,
+      "lines": 6,
       "name": "a version with no tag is refused: the pin is a released version",
-      "fingerprint": "125842020a2b2c44"
+      "fingerprint": "963d-125842020a2b2c44"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 3,
+      "name": "a version's source is its tag: it is installed from its tag caliper--v<version>",
+      "fingerprint": "6386-fe094b5e8b42c354"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 8,
+      "name": "the commit of a version's tag: it is installed from its tag caliper--v<version>",
+      "fingerprint": "d8c2-5e71bacd0c20c2b2"
     },
     {
       "file": "src/caliper/files/contracts/setup.md",
-      "start": 13,
-      "end": 13,
+      "lines": 1,
       "name": "E10: a move is committed in one PR: moving to another version is a PR of its own",
-      "fingerprint": "6c82b1b939e3869b"
+      "fingerprint": "6c82-6c82b1b939e3869b"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 369,
-      "end": 376,
+      "lines": 8,
       "name": "a version without a tag is refused: the pin is a released version",
-      "fingerprint": "ea7c4e961f1158ae"
+      "fingerprint": "c763-ea7c4e961f1158ae"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 451,
-      "end": 460,
+      "lines": 10,
       "name": "setup reads the tag's commit: it is installed from its tag caliper--v<version>",
-      "fingerprint": "7ed21b2040525aaa"
+      "fingerprint": "0659-7ed21b2040525aaa"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 60,
-      "end": 71,
-      "name": "the launcher runs the pinned release: it is installed from its tag caliper--v<version>",
-      "fingerprint": "0c9c9c2076897a65"
-    },
-    {
-      "file": "tests/plugin/bin/test_caliper.py",
-      "start": 85,
-      "end": 90,
+      "lines": 6,
       "name": "a new pin runs its own release: [caliper] version in .workbench.toml pins the release a repo uses",
-      "fingerprint": "ce330f7ac81160e1"
+      "fingerprint": "4ddc-ce330f7ac81160e1"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 93,
-      "end": 101,
+      "lines": 12,
+      "name": "the launcher runs the pinned release: it is installed from its tag caliper--v<version>",
+      "fingerprint": "3428-0c9c9c2076897a65"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "lines": 9,
       "name": "the tag runs when its commit is not found: it is installed from its tag caliper--v<version>",
-      "fingerprint": "d254585eed53cdc7"
+      "fingerprint": "350b-d254585eed53cdc7"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 357,
-      "end": 362,
-      "name": "the pinned version runs: [caliper] version in .workbench.toml pins the release a repo uses",
-      "fingerprint": "cfead256aa2c3016"
-    },
-    {
-      "file": "tests/test_cli.py",
-      "start": 365,
-      "end": 375,
+      "lines": 11,
       "name": "another version is refused: [caliper] version in .workbench.toml pins the release a repo uses",
-      "fingerprint": "a264f4eb3ee211c1"
+      "fingerprint": "2d80-a264f4eb3ee211c1"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 392,
-      "end": 397,
+      "lines": 6,
       "name": "repo check too runs only as the pinned version: [caliper] version in .workbench.toml pins the release a repo uses",
-      "fingerprint": "fbb9e84d421cc6ac"
+      "fingerprint": "7ca2-fbb9e84d421cc6ac"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "lines": 6,
+      "name": "the pinned version runs: [caliper] version in .workbench.toml pins the release a repo uses",
+      "fingerprint": "c6fb-cfead256aa2c3016"
     }
   ],
   "references": {}

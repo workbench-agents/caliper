@@ -1,34 +1,30 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "7f56d9733b94b714",
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 8,
-      "end": 8,
-      "name": "the rule: each step is said before it runs; anything that changes GitHub waits for the user's yes",
-      "fingerprint": "7455f4b3fc4aae6f"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 29,
-      "end": 29,
-      "name": "the Project: each step is said before it runs; anything that changes GitHub waits for the user's yes",
-      "fingerprint": "34226388831eb42b"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 50,
-      "end": 50,
+      "lines": 1,
       "name": "a hook that fails is fixed, never skipped",
-      "fingerprint": "518a4f51629a823d"
+      "fingerprint": "518a-518a4f51629a823d"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 56,
-      "end": 56,
+      "lines": 1,
+      "name": "the Project: each step is said before it runs; anything that changes GitHub waits for the user's yes",
+      "fingerprint": "3422-34226388831eb42b"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "the rule: each step is said before it runs; anything that changes GitHub waits for the user's yes",
+      "fingerprint": "7455-7455f4b3fc4aae6f"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
       "name": "the settings: each step is said before it runs; anything that changes GitHub waits for the user's yes",
-      "fingerprint": "c6154ace5a4b6794"
+      "fingerprint": "c615-c6154ace5a4b6794"
     }
   ],
   "proofs": [],

@@ -1,41 +1,36 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "834ad1f4a7e34ad0",
   "anchors": [
     {
       "file": "plugin/skills/caliper/SKILL.md",
-      "start": 3,
-      "end": 3,
+      "lines": 1,
       "name": "description of caliper: daily work is left to the skill caliper",
-      "fingerprint": "3d54b7baeab9f9d4"
+      "fingerprint": "3d54-3d54b7baeab9f9d4"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 8,
-      "end": 8,
-      "name": "it skips a step the repo already meets",
-      "fingerprint": "7455f4b3fc4aae6f"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 13,
-      "end": 13,
+      "lines": 1,
       "name": "an empty repo: from nothing",
-      "fingerprint": "6776d98cd94a63df"
+      "fingerprint": "6776-6776d98cd94a63df"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 21,
-      "end": 21,
-      "name": "uv init when there is no pyproject.toml: from nothing",
-      "fingerprint": "34c25fafce80c8b2"
+      "lines": 1,
+      "name": "it skips a step the repo already meets",
+      "fingerprint": "7455-7455f4b3fc4aae6f"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 88,
-      "end": 88,
+      "lines": 1,
       "name": "to the first issue",
-      "fingerprint": "a147091571d46ff7"
+      "fingerprint": "a147-a147091571d46ff7"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "uv init when there is no pyproject.toml: from nothing",
+      "fingerprint": "34c2-34c25fafce80c8b2"
     }
   ],
   "proofs": [],

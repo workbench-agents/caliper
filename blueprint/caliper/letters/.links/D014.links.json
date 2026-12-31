@@ -1,13 +1,12 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "4dcb86529eedcae6",
   "anchors": [
     {
       "file": "src/caliper/files/contracts/issues.md",
-      "start": 62,
-      "end": 62,
+      "lines": 1,
       "name": "E11: an agent asks at three moments: decision settled, review finding, before a merge",
-      "fingerprint": "328d30d081cd2de5"
+      "fingerprint": "328d-328d30d081cd2de5"
     }
   ],
   "proofs": [],

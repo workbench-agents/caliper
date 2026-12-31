@@ -4,68 +4,59 @@
   "anchors": [
     {
       "file": "src/caliper/core/github.py",
-      "start": 78,
-      "end": 81,
+      "lines": 4,
       "name": "BaseGitHub: [caliper.repo] owner names the account of the Project, project its number; BaseGitHub: caliper does not read them from the git remote",
-      "fingerprint": "879d83b82f90fe97"
+      "fingerprint": "2739-879d83b82f90fe97"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 87,
-      "end": 103,
+      "lines": 17,
       "name": "parse_repo: [caliper.repo] owner names the account of the Project, project its number",
-      "fingerprint": "0f94950ffad4a8c8"
+      "fingerprint": "ed3d-0f94950ffad4a8c8"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_settings.py",
-      "start": 23,
-      "end": 24,
+      "lines": 2,
       "name": "test_the_repo_table_is_read: [caliper.repo] owner names the account of the Project, project its number",
-      "fingerprint": "a24fb08c2e503b0f"
+      "fingerprint": "c82e-a24fb08c2e503b0f"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 158,
-      "end": 175,
-      "name": "test_github_set_status_edits_the_issue_item_with_one_read: [caliper.repo] owner names the account of the Project, project its number; test_github_set_status_edits_the_issue_item_with_one_read: caliper does not read them from the git remote",
-      "fingerprint": "112585d8d51db1a6"
-    },
-    {
-      "file": "tests/issues/test_github.py",
-      "start": 269,
-      "end": 305,
+      "lines": 37,
       "name": "test_github_reads_what_next_plans_from_in_one_query: [caliper.repo] owner names the account of the Project, project its number; test_github_reads_what_next_plans_from_in_one_query: caliper does not read them from the git remote",
-      "fingerprint": "0057286dd34a491a"
+      "fingerprint": "c4fd-0057286dd34a491a"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "lines": 18,
+      "name": "test_github_set_status_edits_the_issue_item_with_one_read: [caliper.repo] owner names the account of the Project, project its number; test_github_set_status_edits_the_issue_item_with_one_read: caliper does not read them from the git remote",
+      "fingerprint": "ca37-112585d8d51db1a6"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 675,
-      "end": 714,
+      "lines": 40,
       "name": "test_the_command_runs_against_gh: [caliper.repo] owner names the account of the Project, project its number; test_the_command_runs_against_gh: caliper does not read them from the git remote",
-      "fingerprint": "3e6f5a214944f117"
+      "fingerprint": "fc76-3e6f5a214944f117"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 659,
-      "end": 693,
-      "name": "test_the_script_runs_as_a_file_against_gh: [caliper.repo] owner names the account of the Project, project its number; test_the_script_runs_as_a_file_against_gh: caliper does not read them from the git remote",
-      "fingerprint": "6e74d03b7ce5d414"
-    },
-    {
-      "file": "tests/issues/test_project.py",
-      "start": 696,
-      "end": 704,
+      "lines": 9,
       "name": "test_the_items_are_those_of_the_project_the_settings_name: caliper does not read them from the git remote",
-      "fingerprint": "fefc132b2b3966b3"
+      "fingerprint": "f4bf-fefc132b2b3966b3"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "lines": 35,
+      "name": "test_the_script_runs_as_a_file_against_gh: [caliper.repo] owner names the account of the Project, project its number; test_the_script_runs_as_a_file_against_gh: caliper does not read them from the git remote",
+      "fingerprint": "7024-6e74d03b7ce5d414"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1456,
-      "end": 1468,
+      "lines": 13,
       "name": "test_the_release_issue_is_filed_on_the_board_by_its_own_title: [caliper.repo] owner names the account of the Project, project its number; test_the_release_issue_is_filed_on_the_board_by_its_own_title: caliper does not read them from the git remote",
-      "fingerprint": "8662f8058c18412f"
+      "fingerprint": "d999-8662f8058c18412f"
     }
   ],
   "references": {}

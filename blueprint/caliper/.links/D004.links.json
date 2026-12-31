@@ -4,96 +4,83 @@
   "anchors": [
     {
       "file": "plugin/bin/caliper",
-      "start": 37,
-      "end": 53,
+      "lines": 17,
       "name": "the launcher finds the commit of the pin's tag and runs it with uvx: its pinned release runs through uvx",
-      "fingerprint": "66e4fdaf76c5d5ab"
+      "fingerprint": "2a7a-66e4fdaf76c5d5ab"
     },
     {
       "file": "src/caliper/core/github.py",
-      "start": 83,
-      "end": 84,
+      "lines": 2,
       "name": "every GitHub call of the issue flow goes through gh: it reads and writes GitHub's issues, PRs, labels and Project through gh",
-      "fingerprint": "b3c7f15635b018be"
+      "fingerprint": "61ac-b3c7f15635b018be"
     },
     {
       "file": "src/caliper/core/github.py",
-      "start": 86,
-      "end": 88,
+      "lines": 3,
       "name": "the GraphQL API, through gh: it reads and writes GitHub's issues, PRs, labels and Project through gh",
-      "fingerprint": "a47afae08e7aadb7"
+      "fingerprint": "2165-a47afae08e7aadb7"
     },
     {
       "file": "src/caliper/issues/worktrees.py",
-      "start": 46,
-      "end": 47,
+      "lines": 2,
       "name": "git runs in the repo: caliper reads and writes the repo's git state",
-      "fingerprint": "5e15b77fc9f0bdd3"
+      "fingerprint": "1bda-5e15b77fc9f0bdd3"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 252,
-      "end": 253,
+      "lines": 2,
       "name": "every GitHub call of the releases goes through gh: it reads and writes GitHub's issues, PRs, labels and Project through gh",
-      "fingerprint": "8eaeac68b83210bc"
+      "fingerprint": "9505-8eaeac68b83210bc"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_github.py",
-      "start": 40,
-      "end": 51,
+      "lines": 12,
       "name": "a PR: it reads and writes GitHub's issues, PRs, labels and Project through gh",
-      "fingerprint": "5037bab083977f3a"
+      "fingerprint": "b685-5037bab083977f3a"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 136,
-      "end": 155,
+      "lines": 20,
       "name": "an issue's comments: it reads and writes GitHub's issues, PRs, labels and Project through gh",
-      "fingerprint": "ccae63eab02f5c26"
+      "fingerprint": "84ae-ccae63eab02f5c26"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 158,
-      "end": 175,
+      "lines": 18,
       "name": "the Project: it reads and writes GitHub's issues, PRs, labels and Project through gh",
-      "fingerprint": "112585d8d51db1a6"
+      "fingerprint": "ca37-112585d8d51db1a6"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 48,
-      "end": 61,
+      "lines": 14,
       "name": "start makes a branch and a worktree: caliper reads and writes the repo's git state",
-      "fingerprint": "c998740648d9d5a1"
+      "fingerprint": "4349-c998740648d9d5a1"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 675,
-      "end": 714,
+      "lines": 40,
       "name": "an issue filed with its label, and the Project: it reads and writes GitHub's issues, PRs, labels and Project through gh",
-      "fingerprint": "3e6f5a214944f117"
+      "fingerprint": "fc76-3e6f5a214944f117"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 659,
-      "end": 693,
+      "lines": 35,
       "name": "the board is read and written: it reads and writes GitHub's issues, PRs, labels and Project through gh",
-      "fingerprint": "6e74d03b7ce5d414"
+      "fingerprint": "7024-6e74d03b7ce5d414"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 60,
-      "end": 71,
+      "lines": 12,
       "name": "the launcher runs the pinned release: its pinned release runs through uvx",
-      "fingerprint": "0c9c9c2076897a65"
+      "fingerprint": "3428-0c9c9c2076897a65"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 481,
-      "end": 501,
+      "lines": 21,
       "name": "the releases read a PR: it reads and writes GitHub's issues, PRs, labels and Project through gh",
-      "fingerprint": "89f453e1826b2ece"
+      "fingerprint": "7a5c-89f453e1826b2ece"
     }
   ],
   "references": {}

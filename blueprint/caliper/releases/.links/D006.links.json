@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "src/caliper/files/contracts/releases.md",
-      "start": 8,
-      "end": 8,
+      "lines": 1,
       "name": "E7: a change is undone by a new commit in the form that says what it puts back; E7: never by a Revert commit",
-      "fingerprint": "520227f0a3a00bf2"
+      "fingerprint": "5202-520227f0a3a00bf2"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 65,
-      "end": 65,
-      "name": "SUBJECT: never by a Revert commit",
-      "fingerprint": "47284efc571a17da"
-    },
-    {
-      "file": "src/caliper/releases/commits.py",
-      "start": 68,
-      "end": 68,
+      "lines": 1,
       "name": "MERGE: never by a Revert commit",
-      "fingerprint": "ef78a24aa1163883"
+      "fingerprint": "ef78-ef78a24aa1163883"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 218,
-      "end": 227,
+      "lines": 1,
+      "name": "SUBJECT: never by a Revert commit",
+      "fingerprint": "4728-47284efc571a17da"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "lines": 10,
       "name": "parse: never by a Revert commit",
-      "fingerprint": "0d3f00c53cd9cdb7"
+      "fingerprint": "9a50-0d3f00c53cd9cdb7"
     }
   ],
   "proofs": [
     {
       "file": "tests/releases/test_commits.py",
-      "start": 112,
-      "end": 135,
+      "lines": 24,
       "name": "test_free_text_is_refused_with_the_form: never by a Revert commit",
-      "fingerprint": "b4f753f3a8b2da8c"
+      "fingerprint": "af34-b4f753f3a8b2da8c"
     }
   ],
   "references": {}

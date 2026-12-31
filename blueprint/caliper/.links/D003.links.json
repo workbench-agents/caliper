@@ -4,159 +4,137 @@
   "anchors": [
     {
       "file": "plugin/bin/caliper",
-      "start": 53,
-      "end": 53,
+      "lines": 1,
       "name": "the launcher runs caliper with uvx: it is run with uv",
-      "fingerprint": "ec1903f80a9d3af9"
+      "fingerprint": "ec19-ec1903f80a9d3af9"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 26,
-      "end": 29,
+      "lines": 4,
       "name": "another system than macOS or Linux is named: it is for macOS and Linux; Windows is not supported",
-      "fingerprint": "e7f9f6365ee8b357"
+      "fingerprint": "aed8-e7f9f6365ee8b357"
     },
     {
       "file": "src/caliper/core/github.py",
-      "start": 83,
-      "end": 84,
+      "lines": 2,
       "name": "every GitHub call of the issue flow goes through gh: caliper works with a repo on GitHub, through git and gh",
-      "fingerprint": "b3c7f15635b018be"
+      "fingerprint": "61ac-b3c7f15635b018be"
     },
     {
       "file": "src/caliper/files/workflows/commit-format.yml",
-      "start": 19,
-      "end": 19,
+      "lines": 1,
       "name": "the job commit-format: CI runs on Linux",
-      "fingerprint": "3337334aec0dcb24"
+      "fingerprint": "3337-3337334aec0dcb24"
     },
     {
       "file": "src/caliper/files/workflows/issue-link.yml",
-      "start": 18,
-      "end": 18,
+      "lines": 1,
       "name": "the job issue-link: CI runs on Linux",
-      "fingerprint": "3337334aec0dcb24"
+      "fingerprint": "3337-3337334aec0dcb24"
     },
     {
       "file": "src/caliper/files/workflows/lock-own-threads.yml",
-      "start": 22,
-      "end": 22,
+      "lines": 1,
       "name": "the job lock: CI runs on Linux",
-      "fingerprint": "3337334aec0dcb24"
+      "fingerprint": "3337-3337334aec0dcb24"
     },
     {
       "file": "src/caliper/files/workflows/outsider-forms.yml",
-      "start": 22,
-      "end": 22,
+      "lines": 1,
       "name": "the job close: CI runs on Linux",
-      "fingerprint": "3337334aec0dcb24"
+      "fingerprint": "3337-3337334aec0dcb24"
     },
     {
       "file": "src/caliper/files/workflows/pr-labels.yml",
-      "start": 13,
-      "end": 13,
+      "lines": 1,
       "name": "the job labels: CI runs on Linux",
-      "fingerprint": "3337334aec0dcb24"
+      "fingerprint": "3337-3337334aec0dcb24"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
-      "start": 21,
-      "end": 22,
-      "name": "the job tests: CI runs on Linux",
-      "fingerprint": "bc199563a8073b72"
-    },
-    {
-      "file": "src/caliper/files/workflows/tests.yml",
-      "start": 40,
-      "end": 43,
+      "lines": 4,
       "name": "the job badges: CI runs on Linux",
-      "fingerprint": "f4ae80bbe2d8dcb9"
+      "fingerprint": "9b8a-f4ae80bbe2d8dcb9"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
-      "start": 85,
-      "end": 89,
+      "lines": 5,
       "name": "the job release: CI runs on Linux",
-      "fingerprint": "fc25879dcb3ab258"
+      "fingerprint": "632e-fc25879dcb3ab258"
+    },
+    {
+      "file": "src/caliper/files/workflows/tests.yml",
+      "lines": 2,
+      "name": "the job tests: CI runs on Linux",
+      "fingerprint": "d510-bc199563a8073b72"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 153,
-      "end": 160,
+      "lines": 8,
       "name": "in_a_session: a claim refuses outside a Claude Code session: it is run by an agent in Claude Code",
-      "fingerprint": "9b953a9669b7ea16"
+      "fingerprint": "9860-9b953a9669b7ea16"
     },
     {
       "file": "src/caliper/issues/worktrees.py",
-      "start": 46,
-      "end": 47,
+      "lines": 2,
       "name": "git runs in the repo: caliper works with a repo on GitHub, through git and gh",
-      "fingerprint": "5e15b77fc9f0bdd3"
+      "fingerprint": "1bda-5e15b77fc9f0bdd3"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 252,
-      "end": 253,
+      "lines": 2,
       "name": "every GitHub call of the releases goes through gh: caliper works with a repo on GitHub, through git and gh",
-      "fingerprint": "8eaeac68b83210bc"
+      "fingerprint": "9505-8eaeac68b83210bc"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 89,
-      "end": 94,
+      "lines": 6,
       "name": "every job of the workflows runs on Linux: CI runs on Linux",
-      "fingerprint": "099912202e51ad30"
+      "fingerprint": "d6ea-099912202e51ad30"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 40,
-      "end": 51,
+      "lines": 12,
       "name": "a PR is read and marked through gh: caliper works with a repo on GitHub, through git and gh",
-      "fingerprint": "5037bab083977f3a"
+      "fingerprint": "b685-5037bab083977f3a"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 48,
-      "end": 61,
-      "name": "start makes a branch and worktree in a git repo: caliper works with a repo on GitHub, through git and gh",
-      "fingerprint": "c998740648d9d5a1"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 143,
-      "end": 151,
+      "lines": 9,
       "name": "start and claim need a session: it is run by an agent in Claude Code",
-      "fingerprint": "166cf58ed51ce42d"
+      "fingerprint": "23a8-166cf58ed51ce42d"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 14,
+      "name": "start makes a branch and worktree in a git repo: caliper works with a repo on GitHub, through git and gh",
+      "fingerprint": "4349-c998740648d9d5a1"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 60,
-      "end": 71,
+      "lines": 12,
       "name": "the launcher runs the pinned release: it is run with uv",
-      "fingerprint": "0c9c9c2076897a65"
+      "fingerprint": "3428-0c9c9c2076897a65"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 217,
-      "end": 221,
-      "name": "macOS and Linux are not named: it is for macOS and Linux; Windows is not supported",
-      "fingerprint": "3d4e59af0960f452"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 224,
-      "end": 228,
+      "lines": 5,
       "name": "another system is named: it is for macOS and Linux; Windows is not supported",
-      "fingerprint": "5470cfb9641ca3e3"
+      "fingerprint": "ae51-5470cfb9641ca3e3"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 5,
+      "name": "macOS and Linux are not named: it is for macOS and Linux; Windows is not supported",
+      "fingerprint": "39b2-3d4e59af0960f452"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 481,
-      "end": 501,
+      "lines": 21,
       "name": "a PR is checked through gh: caliper works with a repo on GitHub, through git and gh",
-      "fingerprint": "89f453e1826b2ece"
+      "fingerprint": "7a5c-89f453e1826b2ece"
     }
   ],
   "references": {}

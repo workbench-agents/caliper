@@ -4,138 +4,119 @@
   "anchors": [
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 24,
-      "end": 24,
+      "lines": 1,
       "name": "cache: cached in the user's cache folder",
-      "fingerprint": "26793da004c811b2"
+      "fingerprint": "2679-26793da004c811b2"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 76,
-      "end": 83,
-      "name": "scope-ok: the token-scope check is asked at most once a day, unless it finds the scope missing, while the answer can be kept",
-      "fingerprint": "7c725dbec0e9cb87"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 81,
-      "end": 81,
+      "lines": 1,
       "name": "no scopes read: a failed ask counts as the day's",
-      "fingerprint": "1f06c36e1169a747"
+      "fingerprint": "1f06-1f06c36e1169a747"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 91,
-      "end": 91,
-      "name": "the folder is writable: the release is never asked from a folder that cannot be written",
-      "fingerprint": "7c4c78a8e743fc5d"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 91,
-      "end": 103,
+      "lines": 13,
       "name": "releases: the newest release is asked at most once a day",
-      "fingerprint": "2f7be9563425f133"
+      "fingerprint": "7c4c-2f7be9563425f133"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 98,
-      "end": 102,
-      "name": "written only when found: a failed ask keeps the last known version",
-      "fingerprint": "706918ad80d0153a"
+      "lines": 8,
+      "name": "scope-ok: the token-scope check is asked at most once a day, unless it finds the scope missing, while the answer can be kept",
+      "fingerprint": "2207-7c725dbec0e9cb87"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 100,
-      "end": 102,
+      "lines": 1,
+      "name": "the folder is writable: the release is never asked from a folder that cannot be written",
+      "fingerprint": "7c4c-7c4c78a8e743fc5d"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 3,
       "name": "touch: a failed ask counts as the day's",
-      "fingerprint": "d17dd188ee742f1e"
+      "fingerprint": "0d15-d17dd188ee742f1e"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 5,
+      "name": "written only when found: a failed ask keeps the last known version",
+      "fingerprint": "4608-706918ad80d0153a"
     },
     {
       "file": "plugin/lib/pin.sh",
-      "start": 30,
-      "end": 35,
+      "lines": 6,
       "name": "cache_dir: cached in the user's cache folder",
-      "fingerprint": "f696540b2f95c06d"
+      "fingerprint": "60cc-f696540b2f95c06d"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 169,
-      "end": 171,
-      "name": "test_a_token_with_the_project_scope_or_no_list_of_scopes_passes: a failed ask counts as the day's",
-      "fingerprint": "e2c4486deef9ccf4"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 178,
-      "end": 187,
-      "name": "test_a_good_scope_is_asked_at_most_once_a_day_and_a_bad_one_each_time: the token-scope check is asked at most once a day, unless it finds the scope missing, while the answer can be kept",
-      "fingerprint": "d046d4dc88a40539"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 366,
-      "end": 369,
-      "name": "test_the_newest_release_is_asked_at_most_once_a_day: the newest release is asked at most once a day",
-      "fingerprint": "bc2b14302b153522"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 372,
-      "end": 380,
-      "name": "test_an_answer_is_kept_for_a_day_and_then_asked_again: the token-scope check is asked at most once a day, unless it finds the scope missing, while the answer can be kept; test_an_answer_is_kept_for_a_day_and_then_asked_again: the newest release is asked at most once a day",
-      "fingerprint": "97e9181be6938e16"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 383,
-      "end": 386,
-      "name": "test_the_answers_are_kept_in_the_cache_folder_the_user_chose: cached in the user's cache folder",
-      "fingerprint": "3d01ca748e90ed93"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 389,
-      "end": 392,
-      "name": "test_offline_it_says_nothing_and_asks_again_only_the_next_day: a failed ask counts as the day's",
-      "fingerprint": "0fdd26968c728054"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 395,
-      "end": 401,
-      "name": "test_a_failed_ask_keeps_the_version_known_before_it: a failed ask keeps the last known version",
-      "fingerprint": "80f9ed5b69f5521e"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 408,
-      "end": 413,
-      "name": "test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only: a failed ask counts as the day's",
-      "fingerprint": "7e4b880fbd4d6784"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 416,
-      "end": 423,
-      "name": "test_with_every_ask_hanging_the_hook_still_prints_its_other_notes: a failed ask counts as the day's",
-      "fingerprint": "5b6ef61d74c0327f"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 455,
-      "end": 459,
-      "name": "test_the_ask_leaves_only_its_answer_in_the_cache: cached in the user's cache folder",
-      "fingerprint": "9bb4a7245d0d847c"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 476,
-      "end": 487,
+      "lines": 12,
       "name": "test_a_cache_that_cannot_be_written_never_silences_the_hook: the release is never asked from a folder that cannot be written",
-      "fingerprint": "4045b2e32eed1739"
+      "fingerprint": "0dac-4045b2e32eed1739"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 7,
+      "name": "test_a_failed_ask_keeps_the_version_known_before_it: a failed ask keeps the last known version",
+      "fingerprint": "9231-80f9ed5b69f5521e"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 10,
+      "name": "test_a_good_scope_is_asked_at_most_once_a_day_and_a_bad_one_each_time: the token-scope check is asked at most once a day, unless it finds the scope missing, while the answer can be kept",
+      "fingerprint": "f1d7-d046d4dc88a40539"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 6,
+      "name": "test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only: a failed ask counts as the day's",
+      "fingerprint": "d0e3-7e4b880fbd4d6784"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 3,
+      "name": "test_a_token_with_the_project_scope_or_no_list_of_scopes_passes: a failed ask counts as the day's",
+      "fingerprint": "d8b2-e2c4486deef9ccf4"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 9,
+      "name": "test_an_answer_is_kept_for_a_day_and_then_asked_again: the token-scope check is asked at most once a day, unless it finds the scope missing, while the answer can be kept; test_an_answer_is_kept_for_a_day_and_then_asked_again: the newest release is asked at most once a day",
+      "fingerprint": "bf9c-97e9181be6938e16"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 4,
+      "name": "test_offline_it_says_nothing_and_asks_again_only_the_next_day: a failed ask counts as the day's",
+      "fingerprint": "1509-0fdd26968c728054"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 4,
+      "name": "test_the_answers_are_kept_in_the_cache_folder_the_user_chose: cached in the user's cache folder",
+      "fingerprint": "2e77-3d01ca748e90ed93"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 5,
+      "name": "test_the_ask_leaves_only_its_answer_in_the_cache: cached in the user's cache folder",
+      "fingerprint": "02a3-9bb4a7245d0d847c"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 4,
+      "name": "test_the_newest_release_is_asked_at_most_once_a_day: the newest release is asked at most once a day",
+      "fingerprint": "ee5a-bc2b14302b153522"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 8,
+      "name": "test_with_every_ask_hanging_the_hook_still_prints_its_other_notes: a failed ask counts as the day's",
+      "fingerprint": "ff58-5b6ef61d74c0327f"
     }
   ],
   "references": {},
