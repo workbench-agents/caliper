@@ -151,6 +151,15 @@ def test_a_phase_with_no_open_sub_issue_is_passed_over_and_says_what_to_do(world
     ]
 
 
+def test_next_takes_the_phases_by_number_and_their_issues_in_the_order_they_were_put(world: World) -> None:
+    plan(world, 30, "Phase 10: later", [7])
+    plan(world, 40, "Phase 2: first", [41, 8])
+
+    result = world.run("next")
+
+    assert (result["phase"]["number"], result["next"]["number"]) == (40, 41)
+
+
 # next: the issues outside any phase
 
 
@@ -642,6 +651,15 @@ def test_next_names_a_blocker_in_another_repo_and_does_not_look_for_it_here(worl
     ]
     # Issue 8 of this repo comes in its own turn, not as what blocks the phase.
     assert result["next"] == {"number": 8, "title": "issue 8", "from": "unphased"}
+
+
+def test_a_blocker_with_the_number_of_another_repos_issue_in_the_phase_is_still_looked_for(world: World) -> None:
+    another_repos_8(world)
+    plan(world, 30, "Phase 1: first", [7])
+    world.gh.subs[30] = [THEIRS, 7]
+    world.gh.blocked_by[7] = [8]  # this repo's
+
+    assert world.run("next")["next"] == {"number": 8, "title": "issue 8", "from": "phase"}
 
 
 def test_a_blocker_with_a_parent_in_another_repo_is_not_taken_for_a_piece_of_an_issue_here(world: World) -> None:

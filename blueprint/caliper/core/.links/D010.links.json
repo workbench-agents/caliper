@@ -6,80 +6,136 @@
       "file": "src/caliper/core/setup.py",
       "start": 45,
       "end": 52,
-      "name": "resolve: the tag to its commit",
+      "name": "resolve: repo setup resolves the pinned tag to its commit",
       "fingerprint": "5e71bacd0c20c2b2"
     },
     {
       "file": "src/caliper/core/setup.py",
       "start": 55,
       "end": 59,
-      "name": "the commit of this install, for repo check",
+      "name": "installed_commit: repo check takes the commit from caliper's own install, with no network",
       "fingerprint": "e922e70f6ce4c805"
     },
     {
       "file": "src/caliper/core/setup.py",
+      "start": 94,
+      "end": 95,
+      "name": "fills in the source: it writes the commit into the hooks and workflows",
+      "fingerprint": "e74d008c3da20db7"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
       "start": 192,
-      "end": 199,
-      "name": "the commit is the source written into the files",
-      "fingerprint": "9e7fa86d49a8f14e"
+      "end": 192,
+      "name": "the version it sets: repo setup resolves the pinned tag to its commit; check asks the install first: repo check takes the commit from caliper's own install, with no network",
+      "fingerprint": "e6b409ccb306a42a"
     },
     {
       "file": "src/caliper/core/setup.py",
       "start": 193,
       "end": 198,
-      "name": "no tag for the version: no_release",
+      "name": "no_release: no release for the pin: no_release",
       "fingerprint": "125842020a2b2c44"
     },
     {
+      "file": "src/caliper/core/setup.py",
+      "start": 199,
+      "end": 199,
+      "name": "the source: it writes the commit into the hooks and workflows",
+      "fingerprint": "4883165c6d5cfa7d"
+    },
+    {
       "file": "src/caliper/files/githooks/isolate.sh",
-      "start": 17,
-      "end": 17,
-      "name": "hooks run uvx --from the commit",
+      "start": 20,
+      "end": 20,
+      "name": "the hooks: they run uvx --from the commit caliper",
       "fingerprint": "20751b14b1fcc9d7"
     },
     {
       "file": "src/caliper/files/workflows/commit-format.yml",
-      "start": 34,
-      "end": 34,
-      "name": "commit-format runs uvx --from the commit",
+      "start": 35,
+      "end": 35,
+      "name": "commit-format: they run uvx --from the commit caliper",
       "fingerprint": "4fbf5bc1faff6240"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
       "start": 120,
       "end": 120,
-      "name": "the job release runs uvx --from the commit",
+      "name": "the job release: they run uvx --from the commit caliper",
       "fingerprint": "bfbca56f86131f67"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 67,
-      "end": 73,
-      "name": "test_the_placeholders_are_filled_from_the_version",
+      "start": 97,
+      "end": 103,
+      "name": "test_the_placeholders_are_filled_from_the_version: it writes the commit into the hooks and workflows; test_the_placeholders_are_filled_from_the_version: they run uvx --from the commit caliper",
       "fingerprint": "41b400688f457d6e"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 278,
-      "end": 285,
-      "name": "test_a_version_without_a_tag_is_refused_before_it_writes",
+      "start": 106,
+      "end": 120,
+      "name": "test_every_hook_and_workflow_runs_caliper_by_the_commit_of_the_pin: they run uvx --from the commit caliper",
+      "fingerprint": "30af0aec0f43ada5"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 360,
+      "end": 367,
+      "name": "test_a_version_without_a_tag_is_refused_before_it_writes: no release for the pin: no_release",
       "fingerprint": "ea7c4e961f1158ae"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 298,
-      "end": 310,
-      "name": "test_check_takes_the_commit_from_its_own_install_and_asks_no_network",
+      "start": 380,
+      "end": 392,
+      "name": "test_check_takes_the_commit_from_its_own_install_and_asks_no_network: repo check takes the commit from caliper's own install, with no network",
       "fingerprint": "9eb0179adf02d293"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 323,
-      "end": 332,
-      "name": "test_resolve_reads_the_commit_of_the_versions_tag",
+      "start": 395,
+      "end": 405,
+      "name": "test_check_asks_for_no_tag_when_its_install_recorded_the_commit: repo check takes the commit from caliper's own install, with no network",
+      "fingerprint": "f6b05ae0fbad14f5"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 408,
+      "end": 419,
+      "name": "test_a_move_writes_the_commit_of_the_new_versions_tag_whatever_the_install_recorded: repo setup resolves the pinned tag to its commit",
+      "fingerprint": "a1dfba62508cc6e0"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 432,
+      "end": 441,
+      "name": "test_resolve_reads_the_commit_of_the_versions_tag: repo setup resolves the pinned tag to its commit",
       "fingerprint": "7ed21b2040525aaa"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 151,
+      "end": 156,
+      "name": "test_the_hook_clears_the_tools_variables_and_keeps_the_rest: they run uvx --from the commit caliper",
+      "fingerprint": "1bb20d73937b837b"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 179,
+      "end": 186,
+      "name": "test_pre_commit_runs_the_short_checks: they run uvx --from the commit caliper",
+      "fingerprint": "223ddc68c51d3be5"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 245,
+      "end": 249,
+      "name": "test_git_takes_a_conventional_commit_and_the_hook_says_nothing: they run uvx --from the commit caliper",
+      "fingerprint": "a373b50b50a3b1ce"
     }
   ],
   "references": {}

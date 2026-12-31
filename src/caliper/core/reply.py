@@ -36,7 +36,7 @@ def refusal(error: str, message: str, hint: str) -> dict[str, Any]:
     return {"ok": False, "error": error, "message": message, "hint": hint}
 
 
-def internal(e: Exception) -> dict[str, Any]:
+def internal(e: BaseException) -> dict[str, Any]:
     """A crash: the caller gets an envelope, never a traceback."""
     return refusal("internal", f"{type(e).__name__}: {e}", "This is a bug in caliper.")
 

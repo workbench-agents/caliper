@@ -6,65 +6,86 @@
       "file": "CLAUDE.md",
       "start": 11,
       "end": 11,
-      "name": "caliper keeps its own rules in .claude/rules/",
+      "name": "caliper's own rules: caliper keeps its own in .claude/rules/",
       "fingerprint": "aedd21241f879b2c"
     },
     {
       "file": "src/caliper/core/setup.py",
       "start": 31,
       "end": 36,
-      "name": "the only places setup writes and checks: those of the shipped files",
+      "name": "PLACES: setup and check write, check and remove only the files caliper ships",
       "fingerprint": "18b4a8df68c683ea"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 216,
-      "end": 224,
-      "name": "setup writes the shipped files, removes stale ones, and writes the pin",
+      "start": 211,
+      "end": 219,
+      "name": "the writes of repo setup: setup and check write, check and remove only the files caliper ships",
       "fingerprint": "335f4282e3bf933a"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 229,
-      "end": 236,
-      "name": "only marked, tracked files in caliper's places are removed",
+      "start": 217,
+      "end": 218,
+      "name": "the pin: setup also writes the pin",
+      "fingerprint": "958e3fd28c35df2d"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 224,
+      "end": 231,
+      "name": "stale: setup and check write, check and remove only the files caliper ships",
       "fingerprint": "32bf2e1a5aa4b282"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 254,
-      "end": 276,
-      "name": "repo check compares only the shipped files",
-      "fingerprint": "728efb3883b1785b"
+      "start": 249,
+      "end": 273,
+      "name": "compare: setup and check write, check and remove only the files caliper ships",
+      "fingerprint": "52fbd4b3b9a003df"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 77,
-      "end": 84,
-      "name": "setup writes the pin in .workbench.toml",
+      "start": 123,
+      "end": 130,
+      "name": "test_it_pins_its_version_and_points_git_at_the_hooks: setup also writes the pin",
       "fingerprint": "2e98a74e20b9fe34"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 288,
-      "end": 293,
-      "name": "check leaves the repo's own files alone",
+      "start": 230,
+      "end": 238,
+      "name": "test_a_file_without_the_mark_is_the_repos_own_and_is_kept: setup and check write, check and remove only the files caliper ships",
+      "fingerprint": "5fa05180d023ddee"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 332,
+      "end": 337,
+      "name": "test_check_leaves_the_repos_own_files_alone: setup and check write, check and remove only the files caliper ships",
       "fingerprint": "c47632ef196f0a20"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 338,
-      "end": 355,
-      "name": "setup removes only a marked, tracked file it no longer ships",
+      "start": 444,
+      "end": 461,
+      "name": "test_setup_removes_a_marked_file_this_version_no_longer_ships: setup and check write, check and remove only the files caliper ships",
       "fingerprint": "7497a433765883fe"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 403,
-      "end": 420,
-      "name": "the repo's own rules are never touched, wherever it keeps them",
+      "start": 484,
+      "end": 487,
+      "name": "test_no_file_is_written_at_the_root: setup and check write, check and remove only the files caliper ships",
+      "fingerprint": "964c27fecfbc4fc5"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 529,
+      "end": 546,
+      "name": "test_the_repos_own_rules_are_never_touched_wherever_it_keeps_them: a repo keeps its own rules wherever it likes",
       "fingerprint": "20ab1b11a4fcb4da"
     }
   ],

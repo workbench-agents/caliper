@@ -4,19 +4,19 @@
   "anchors": [
     {
       "file": "plugin/bin/caliper",
-      "start": 35,
-      "end": 36,
-      "name": "no pin: the branch release",
+      "start": 36,
+      "end": 37,
+      "name": "ref=release: with no pin read, the launcher runs the latest release, the branch release",
       "fingerprint": "93e9d4b35f129646"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 128,
-      "end": 144,
-      "name": "without a pin it runs the latest release",
-      "fingerprint": "060abbf842afeb7b"
+      "start": 150,
+      "end": 167,
+      "name": "test_without_a_pin_it_runs_the_latest_release: with no pin read, the launcher runs the latest release, the branch release",
+      "fingerprint": "e8f945c80b68670b"
     }
   ],
   "references": {}

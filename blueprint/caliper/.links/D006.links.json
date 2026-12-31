@@ -20,14 +20,14 @@
       "file": "src/caliper/cli.py",
       "start": 100,
       "end": 104,
-      "name": "commit, pr and release go to releases: releases holds commit form and releases",
+      "name": "commit, pr and release go to releases: releases holds the commit form and releases",
       "fingerprint": "472a39047e4f8326"
     },
     {
       "file": "src/caliper/cli.py",
       "start": 105,
       "end": 105,
-      "name": "gate goes to the gate piece: gate holds the Python checks",
+      "name": "gate goes to gate: gate holds the Python checks",
       "fingerprint": "dd40fd785556015f"
     },
     {
@@ -39,26 +39,61 @@
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 159,
-      "end": 175,
+      "start": 168,
+      "end": 184,
       "name": "execute: the router stands beside the pieces",
       "fingerprint": "10d2bab4ac67c831"
     },
     {
       "file": "src/caliper/core/reply.py",
-      "start": 1,
-      "end": 1,
-      "name": "core.reply: what every piece shares: core holds the settings, the files a repo holds and what the pieces share",
-      "fingerprint": "be552e5dfe8d61ac"
+      "start": 35,
+      "end": 36,
+      "name": "the refusal every piece shares: core holds the settings, the files a repo holds and what the pieces share",
+      "fingerprint": "3775a1a44564e6f6"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 136,
+      "end": 160,
+      "name": "the settings are read: core holds the settings, the files a repo holds and what the pieces share",
+      "fingerprint": "3fd763390565131b"
     }
   ],
   "proofs": [
     {
+      "file": "tests/core/test_settings.py",
+      "start": 23,
+      "end": 24,
+      "name": "core reads the settings: core holds the settings, the files a repo holds and what the pieces share",
+      "fingerprint": "a24fb08c2e503b0f"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 790,
+      "end": 811,
+      "name": "letter goes to issues: issues holds issues, branches, worktrees, claims, letters and the board",
+      "fingerprint": "8221cfb74e6b5c14"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 92,
+      "end": 99,
+      "name": "the hooks load the contracts: the plugin is how caliper reaches Claude Code",
+      "fingerprint": "92d39a21a5098953"
+    },
+    {
       "file": "tests/test_cli.py",
-      "start": 74,
-      "end": 115,
-      "name": "test_a_command_goes_to_its_piece: the router stands beside the pieces; test_a_command_goes_to_its_piece: issues holds issues, branches, worktrees, claims, letters and the board; test_a_command_goes_to_its_piece: releases holds commit form and releases; test_a_command_goes_to_its_piece: gate holds the Python checks",
+      "start": 76,
+      "end": 117,
+      "name": "each command goes to its piece: core holds the settings, the files a repo holds and what the pieces share; each command goes to its piece: the router stands beside the pieces; each command goes to its piece: issues holds issues, branches, worktrees, claims, letters and the board; each command goes to its piece: releases holds the commit form and releases; each command goes to its piece: gate holds the Python checks",
       "fingerprint": "d4cd70d0a3a69313"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 235,
+      "end": 239,
+      "name": "contract goes to core: core holds the settings, the files a repo holds and what the pieces share",
+      "fingerprint": "000e41ea0504e55d"
     }
   ],
   "references": {}

@@ -1,36 +1,141 @@
 {
   "state": "implemented",
-  "wording": "cff53cee504a24bc",
+  "wording": "2c7564c54df92dbe",
   "anchors": [
     {
       "file": "plugin/bin/caliper",
       "start": 1,
       "end": 1,
-      "name": "the launcher's shebang: the launcher and the hook are POSIX sh",
+      "name": "the launcher's shebang: the launcher and the hooks are POSIX sh",
       "fingerprint": "a8076d3d28d21e02"
     },
     {
       "file": "plugin/hooks/contracts.sh",
       "start": 1,
       "end": 1,
-      "name": "the contracts hook's shebang: the launcher and the hook are POSIX sh",
+      "name": "the contracts hook's shebang: the launcher and the hooks are POSIX sh",
       "fingerprint": "a8076d3d28d21e02"
     },
     {
       "file": "plugin/hooks/requirements.sh",
       "start": 1,
       "end": 1,
-      "name": "the requirements hook's shebang: the launcher and the hook are POSIX sh",
+      "name": "the requirements hook's shebang: the launcher and the hooks are POSIX sh",
       "fingerprint": "a8076d3d28d21e02"
     }
   ],
   "proofs": [
     {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 60,
+      "end": 71,
+      "name": "test_it_runs_the_release_the_repo_pins_by_its_commit_with_the_arguments: the launcher and the hooks are POSIX sh",
+      "fingerprint": "0c9c9c2076897a65"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 93,
+      "end": 101,
+      "name": "test_when_the_commit_cannot_be_found_it_runs_the_tag: the launcher and the hooks are POSIX sh",
+      "fingerprint": "d254585eed53cdc7"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 150,
+      "end": 167,
+      "name": "test_without_a_pin_it_runs_the_latest_release: the launcher and the hooks are POSIX sh",
+      "fingerprint": "e8f945c80b68670b"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 272,
+      "end": 279,
+      "name": "test_without_uv_it_answers_in_the_envelope: the launcher and the hooks are POSIX sh",
+      "fingerprint": "08903273ffbc3adb"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 282,
+      "end": 293,
+      "name": "test_when_uvx_gives_no_reply_it_answers_in_the_envelope: the launcher and the hooks are POSIX sh",
+      "fingerprint": "ede9b9c0999e74a3"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 300,
+      "end": 303,
+      "name": "test_every_script_is_run_by_plain_sh: the launcher and the hooks are POSIX sh",
+      "fingerprint": "1d9fd342217e0738"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 78,
+      "end": 89,
+      "name": "test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo: the launcher and the hooks are POSIX sh",
+      "fingerprint": "7bedb362f002c54d"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 106,
+      "end": 130,
+      "name": "test_a_part_caliper_does_not_print_is_told_with_the_reason: the launcher and the hooks are POSIX sh",
+      "fingerprint": "5e1c13995ad6c323"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 133,
+      "end": 149,
+      "name": "test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: the launcher and the hooks are POSIX sh",
+      "fingerprint": "72c21594bfb71438"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 165,
+      "end": 170,
+      "name": "test_with_no_pin_the_first_part_alone_says_so: the launcher and the hooks are POSIX sh",
+      "fingerprint": "72627629bd35e7eb"
+    },
+    {
       "file": "tests/plugin/hooks/test_requirements.py",
       "start": 97,
       "end": 98,
-      "name": "the hook runs under sh with system tools only: the launcher and the hook are POSIX sh; the hook runs under sh with system tools only: they run with the system's tools, uv, git and gh, and never need Python to start",
+      "name": "test_all_well_in_a_caliper_repo_says_nothing: they run with the system's tools, uv, git and gh; test_all_well_in_a_caliper_repo_says_nothing: they need no Python to start; only the caliper they run does",
       "fingerprint": "bf534f1cdefb8321"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 107,
+      "end": 120,
+      "name": "test_a_missing_tool_is_named_with_its_fix: the launcher and the hooks are POSIX sh",
+      "fingerprint": "2da64c2b338fbed9"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 405,
+      "end": 413,
+      "name": "test_a_caliper_on_the_path_that_hangs_is_given_up_on_and_named: the launcher and the hooks are POSIX sh",
+      "fingerprint": "4252a5f23084625d"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 421,
+      "end": 430,
+      "name": "test_a_problem_and_a_newer_release_make_one_note: the launcher and the hooks are POSIX sh",
+      "fingerprint": "4a5d18dc2840108b"
+    },
+    {
+      "file": "tests/plugin/lib/test_bounded.py",
+      "start": 22,
+      "end": 27,
+      "name": "test_a_command_that_ends_keeps_its_output_and_status_and_is_not_waited_past: the launcher and the hooks are POSIX sh",
+      "fingerprint": "c2b8d810e4e8e8a9"
+    },
+    {
+      "file": "tests/plugin/lib/test_bounded.py",
+      "start": 37,
+      "end": 47,
+      "name": "test_a_hanging_command_is_stopped_with_all_it_started: the launcher and the hooks are POSIX sh",
+      "fingerprint": "cb245e4a5ff967f1"
     }
   ],
   "references": {}

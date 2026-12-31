@@ -6,65 +6,86 @@
       "file": ".workbench.example.toml",
       "start": 1,
       "end": 32,
-      "name": "the example: the example at the root lists every table and key with its meaning",
+      "name": "the example: the example at the root lists every table and key with what it means",
       "fingerprint": "d89f0b822b0b7466"
     },
     {
       "file": "src/caliper/core/settings.py",
       "start": 30,
       "end": 30,
-      "name": "the URL: a refusal gives its URL",
+      "name": "EXAMPLE: a refusal gives its URL",
       "fingerprint": "f60432be887b0d18"
     },
     {
       "file": "src/caliper/core/settings.py",
       "start": 130,
       "end": 135,
-      "name": "a missing [caliper]: a refusal gives its URL",
+      "name": "no [caliper]: a refusal gives its URL",
       "fingerprint": "9dc7e88c9e4e6655"
     },
     {
       "file": "src/caliper/core/setup.py",
       "start": 30,
-      "end": 37,
-      "name": "the only folders written: repo setup does not write it into repos",
-      "fingerprint": "fd6d5790720b89fa"
+      "end": 35,
+      "name": "PLACES, the only folders written: repo setup does not write it into repos",
+      "fingerprint": "bc81518219a3c9d0"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 101,
+      "end": 106,
+      "name": "a bad [caliper.release]: a refusal gives its URL",
+      "fingerprint": "6c91a066ac3f75a1"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 713,
-      "end": 719,
-      "name": "a missing [caliper.release]: a refusal gives its URL",
+      "start": 716,
+      "end": 722,
+      "name": "no [caliper.release]: a refusal gives its URL",
       "fingerprint": "6abc82f107665a09"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_settings.py",
-      "start": 147,
-      "end": 153,
-      "name": "valid, with every table: the example at the root lists every table and key with its meaning",
+      "start": 98,
+      "end": 113,
+      "name": "test_the_hint_says_what_to_write: a refusal gives its URL",
+      "fingerprint": "66676d35d7ab4a37"
+    },
+    {
+      "file": "tests/core/test_settings.py",
+      "start": 165,
+      "end": 171,
+      "name": "test_the_example_file_is_valid_and_has_every_table: the example at the root lists every table and key with what it means",
       "fingerprint": "9db4943e0c5786a9"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 355,
-      "end": 358,
-      "name": "nothing written at the root: repo setup does not write it into repos",
+      "start": 484,
+      "end": 487,
+      "name": "test_no_file_is_written_at_the_root: repo setup does not write it into repos",
       "fingerprint": "964c27fecfbc4fc5"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 579,
-      "end": 585,
-      "name": "its release keys are complete: the example at the root lists every table and key with its meaning",
+      "start": 679,
+      "end": 685,
+      "name": "test_the_example_files_release_table_is_valid: the example at the root lists every table and key with what it means",
       "fingerprint": "0faa0fe677eed29b"
     },
     {
+      "file": "tests/releases/test_commits.py",
+      "start": 750,
+      "end": 767,
+      "name": "test_a_refused_release_table_says_what_to_write_and_where_an_example_is: a refusal gives its URL",
+      "fingerprint": "cdf4cd7c9ab8dc4d"
+    },
+    {
       "file": "tests/releases/test_release.py",
-      "start": 635,
-      "end": 643,
-      "name": "prepare's refusal names the example: a refusal gives its URL",
+      "start": 638,
+      "end": 646,
+      "name": "test_in_a_repo_that_releases_nothing_prepare_refuses_and_files_nothing: a refusal gives its URL",
       "fingerprint": "0ae63fa9080a3016"
     }
   ],

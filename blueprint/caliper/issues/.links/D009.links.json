@@ -1,64 +1,99 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "37b6abf88a89cf48",
   "anchors": [
+    {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 33,
+      "end": 33,
+      "name": "on the user's word",
+      "fingerprint": "89d055084a95fc12"
+    },
+    {
+      "file": "src/caliper/issues/claims.py",
+      "start": 65,
+      "end": 66,
+      "name": "the hint: on the user's word",
+      "fingerprint": "0d9b16892df2b430"
+    },
     {
       "file": "src/caliper/issues/issue.py",
       "start": 230,
       "end": 237,
-      "name": "write_claim: the claim names the running session",
+      "name": "write_claim: claim <n> moves the claim to the running session",
       "fingerprint": "56ba9f7fd2358c01"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 358,
+      "start": 368,
       "end": 370,
-      "name": "another session's issue only with --force",
-      "fingerprint": "f4efe5fef7b352e6"
+      "name": "an issue another session holds is taken over only with --force",
+      "fingerprint": "1717aa70cb6db1e1"
     },
     {
       "file": "src/caliper/issues/issue.py",
       "start": 373,
+      "end": 377,
+      "name": "claim <n> moves the claim to the running session",
+      "fingerprint": "4df7cdb0ca6639e4"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 378,
       "end": 380,
-      "name": "move_claim: moves the claim, warns that the other session may still run",
-      "fingerprint": "4a6b9de17ecb51ec"
+      "name": "the reply warns that the other session may still run",
+      "fingerprint": "5ba813c89b5235a5"
     },
     {
       "file": "src/caliper/issues/issue.py",
       "start": 383,
       "end": 389,
-      "name": "CLAIM steps: no step touches the branch or worktree",
+      "name": "keeps the branch and worktree",
       "fingerprint": "3a0a2b24fe9722ca"
     },
     {
       "file": "src/caliper/issues/issue.py",
       "start": 602,
       "end": 604,
-      "name": "caliper issue claim <n> [--force]",
+      "name": "claim <n> moves the claim to the running session; an issue another session holds is taken over only with --force",
       "fingerprint": "3248d66916b36c99"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_issue.py",
-      "start": 156,
-      "end": 167,
-      "name": "test_claim_moves_the_claim_to_this_session (branch kept)",
+      "start": 176,
+      "end": 187,
+      "name": "test_claim_moves_the_claim_to_this_session: claim <n> moves the claim to the running session; test_claim_moves_the_claim_to_this_session: keeps the branch and worktree",
       "fingerprint": "0fcd2c4c19ddf86b"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 259,
-      "end": 268,
-      "name": "test_claim_refuses_an_issue_another_session_holds",
+      "start": 200,
+      "end": 207,
+      "name": "test_claim_of_an_issue_started_before_claims_existed: claim <n> moves the claim to the running session",
+      "fingerprint": "904a7693b5687419"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 290,
+      "end": 299,
+      "name": "test_claim_refuses_an_issue_another_session_holds: an issue another session holds is taken over only with --force",
       "fingerprint": "3d17e5f4c27b9f83"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 271,
-      "end": 284,
-      "name": "test_claim_with_force_takes_the_issue_over_and_warns",
+      "start": 302,
+      "end": 315,
+      "name": "test_claim_with_force_takes_the_issue_over_and_warns: the reply warns that the other session may still run",
       "fingerprint": "5a515d8427d17f5f"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 318,
+      "end": 322,
+      "name": "test_claim_refuses_other_arguments: an issue another session holds is taken over only with --force",
+      "fingerprint": "72a6658777e73d7e"
     }
   ],
   "references": {}

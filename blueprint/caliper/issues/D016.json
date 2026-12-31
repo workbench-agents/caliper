@@ -1,7 +1,7 @@
 {
   "id": "D016",
   "title": "An issue that was split is followed by the commands",
-  "statement": "start and claim refuse an issue with sub-issues, and finish one whose sub-issues are open. The finish of the last open sub-issue closes the parent, completed if a sub-issue was, removes its branch and worktree, and goes on up.",
+  "statement": "start and claim refuse an issue with sub-issues, and finish one whose sub-issues are open. The finish of the last open sub-issue closes the parent, completed if a sub-issue was, removes its branch and worktree, and goes on up, but stops at a parent that [[letters:D008]] or [[D031]] leaves open.",
   "why": "Sub-issues keep one open PR per issue; GitHub links a PR to an issue only when it targets main, so stacked PRs could not be checked, and GitHub does not close a parent with its sub-issues (E9, blueprint PR 144).",
   "topic": "interface"
 }

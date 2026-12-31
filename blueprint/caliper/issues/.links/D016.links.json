@@ -1,114 +1,166 @@
 {
   "state": "implemented",
-  "wording": "690ba595d410ec02",
+  "wording": "9cb2e08255ac4907",
   "anchors": [
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 72,
-      "end": 89,
-      "name": "an issue with sub-issues is refused",
+      "start": 67,
+      "end": 84,
+      "name": "an issue with sub-issues is refused: start and claim refuse an issue with sub-issues",
       "fingerprint": "c73cde17b8406eea"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 262,
-      "end": 263,
-      "name": "start refuses a split issue",
+      "start": 257,
+      "end": 258,
+      "name": "start refuses a split issue: start and claim refuse an issue with sub-issues",
       "fingerprint": "4337ec1025c383c9"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 442,
-      "end": 443,
-      "name": "claim refuses a split issue",
+      "start": 386,
+      "end": 387,
+      "name": "claim refuses a split issue: start and claim refuse an issue with sub-issues",
       "fingerprint": "0ead8eebb5c8ad35"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 484,
-      "end": 494,
-      "name": "finish refuses open sub-issues",
+      "start": 428,
+      "end": 438,
+      "name": "finish refuses open sub-issues: finish refuses an issue whose sub-issues are open",
       "fingerprint": "74efdaf1c7b2a8c5"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 541,
-      "end": 557,
-      "name": "the last open sub-issue's finish goes on up",
+      "start": 485,
+      "end": 501,
+      "name": "each parent with no other open sub-issue, and on up: The finish of the last open sub-issue closes the parent",
       "fingerprint": "beb7df7072e75be9"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 560,
-      "end": 571,
-      "name": "closes the parent and removes its branch and worktree",
+      "start": 492,
+      "end": 499,
+      "name": "a parent elsewhere, or with an open letter, ends the way up: It stops at a parent that an open letter or another repo keeps open",
+      "fingerprint": "9976861e0f40a45b"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 500,
+      "end": 501,
+      "name": "on to the parent's own parent: It goes on up",
+      "fingerprint": "9db96e356695c155"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 504,
+      "end": 515,
+      "name": "closes the parent and removes its branch and worktree: The finish of the last open sub-issue closes the parent",
       "fingerprint": "533f87b2239b6888"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 622,
-      "end": 624,
-      "name": "completed if a sub-issue was",
+      "start": 509,
+      "end": 510,
+      "name": "the parent's branches and worktrees: It removes the parent's branch and worktree",
+      "fingerprint": "c61a3e5ee15472a6"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 566,
+      "end": 568,
+      "name": "completed if a sub-issue was: Completed if a sub-issue was",
       "fingerprint": "fa04fb815e0bc1f5"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_issue.py",
-      "start": 447,
-      "end": 457,
-      "name": "test_start_refuses_an_issue_with_open_sub_issues",
+      "start": 474,
+      "end": 484,
+      "name": "test_start_refuses_an_issue_with_open_sub_issues: start and claim refuse an issue with sub-issues",
       "fingerprint": "625f137bb495ce59"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 460,
-      "end": 468,
-      "name": "test_start_refuses_an_issue_whose_sub_issues_are_all_closed",
+      "start": 487,
+      "end": 495,
+      "name": "test_start_refuses_an_issue_whose_sub_issues_are_all_closed: start and claim refuse an issue with sub-issues",
       "fingerprint": "f1a22e6eb61dba32"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 471,
-      "end": 478,
-      "name": "test_claim_refuses_an_issue_with_sub_issues",
+      "start": 498,
+      "end": 505,
+      "name": "test_claim_refuses_an_issue_with_sub_issues: start and claim refuse an issue with sub-issues",
       "fingerprint": "c26f8021959b90a6"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 481,
-      "end": 503,
-      "name": "test_finish_of_the_last_sub_issue_closes_the_parent_and_removes_its_branch",
+      "start": 508,
+      "end": 530,
+      "name": "test_finish_of_the_last_sub_issue_closes_the_parent_and_removes_its_branch: The finish of the last open sub-issue closes the parent; test_finish_of_the_last_sub_issue_closes_the_parent_and_removes_its_branch: It removes the parent's branch and worktree",
       "fingerprint": "e6dbf915704f49d0"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 506,
-      "end": 516,
-      "name": "test_finish_leaves_the_parent_open_while_another_sub_issue_is",
+      "start": 533,
+      "end": 543,
+      "name": "test_finish_leaves_the_parent_open_while_another_sub_issue_is: The finish of the last open sub-issue closes the parent",
       "fingerprint": "eaf062b6b1e09719"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 519,
-      "end": 527,
-      "name": "test_finish_closes_the_phase_with_its_last_sub_issue",
+      "start": 546,
+      "end": 554,
+      "name": "test_finish_closes_the_phase_with_its_last_sub_issue: It goes on up",
       "fingerprint": "b7761510c1a044aa"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 653,
-      "end": 661,
-      "name": "test_finish_refuses_an_issue_with_open_sub_issues",
+      "start": 597,
+      "end": 614,
+      "name": "test_finish_leaves_an_issue_alone_that_has_the_number_of_a_parent_in_another_repo: It stops at a parent that an open letter or another repo keeps open",
+      "fingerprint": "de79ed26f7822f61"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 680,
+      "end": 688,
+      "name": "test_finish_refuses_an_issue_with_open_sub_issues: finish refuses an issue whose sub-issues are open",
       "fingerprint": "a1f306f872182cb0"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 758,
-      "end": 767,
-      "name": "test_a_parent_whose_sub_issues_were_all_dropped_is_not_planned",
+      "start": 691,
+      "end": 701,
+      "name": "test_finish_of_a_parent_whose_sub_issues_were_closed_by_hand: Completed if a sub-issue was",
+      "fingerprint": "f3c00cce910e63d7"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 715,
+      "end": 730,
+      "name": "test_finish_passes_through_a_parent_already_closed: Completed if a sub-issue was",
+      "fingerprint": "c79f8a0407ffab1b"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 785,
+      "end": 794,
+      "name": "test_a_parent_whose_sub_issues_were_all_dropped_is_not_planned: Completed if a sub-issue was",
       "fingerprint": "4fa9c93f83652a40"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 142,
+      "end": 159,
+      "name": "test_a_parent_with_an_open_letter_stays_open_when_its_last_piece_is_finished: It stops at a parent that an open letter or another repo keeps open",
+      "fingerprint": "22a77d8a9fe067e5"
     }
   ],
-  "references": {}
+  "references": {
+    "issues:D031": "bfeb77e35aa54fe5",
+    "letters:D008": "dc34b41a5c3aa709"
+  }
 }

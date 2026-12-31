@@ -95,6 +95,24 @@ def test_a_bad_setting_is_refused_naming_its_key(tmp_path: Path, text: str, fiel
     assert e.hint
 
 
+@pytest.mark.parametrize(
+    ("text", "hint"),
+    [
+        (GOOD + "[caliper.tool]\nx = 1\n", "takes version and the tables [caliper.repo], [caliper.release]."),
+        (GOOD + "board = 3\n", "[caliper.repo] takes owner, project."),
+        ('[caliper.repo]\nowner = "octocat"\n', "Add it to [caliper.repo]."),
+        ("[caliper.repo]\nowner = 3\nproject = 7\n", 'owner = "octocat"'),
+        ('[caliper.repo]\nowner = "octocat"\nproject = "7"\n', "project = 3"),
+        ("caliper.repo = 3\n", "Write [caliper.repo] on a line of its own"),
+        ("[caliper]\n", "Add [caliper.repo] with owner and project."),
+        ('[caliper]\nversion = "latest"\n' + GOOD, "Write the release the repo runs on"),
+        ("", "https://github.com/workbench-agents/caliper/blob/main/.workbench.example.toml"),
+    ],
+)
+def test_the_hint_says_what_to_write(tmp_path: Path, text: str, hint: str) -> None:
+    assert hint in str(refusal(write(tmp_path, text)).hint)
+
+
 def test_a_known_name_that_is_not_a_table_is_named_as_such(tmp_path: Path) -> None:
     e = refusal(write(tmp_path, "caliper.repo = 3\n"))
 

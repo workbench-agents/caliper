@@ -9,7 +9,18 @@ import pytest
 
 from caliper.releases import commits
 from caliper.releases.commits import CommandFailedError, GitHub, Type, execute
-from tests.support import EXAMPLE, FILES, MANIFEST, caliper_on_path, copy_repos, user_home, write_settings
+from tests.support import (
+    EXAMPLE,
+    FILES,
+    MANIFEST,
+    caliper,
+    caliper_on_path,
+    copy_repos,
+    fake_gh,
+    step_script,
+    user_home,
+    write_settings,
+)
 
 REPO = Path(__file__).parents[2]
 
@@ -82,6 +93,9 @@ def test_a_first_line_with_a_hash_is_the_subject_and_a_later_line_does_not_stand
         "Merge branches 'a' and 'b'\n",
         "Merge tag 'v1' into work\n",
         "Merge commit '17f43da' into work\n",
+        "Merge tags 'v1' and 'v2'\n",
+        "Merge commits '17f43da' and '53beb1f'\n",
+        "Merge remote-tracking branches 'origin/a' and 'origin/b'\n",
     ],
 )
 def test_a_merge_commit_is_exempt(tmp_path, message):
@@ -436,6 +450,71 @@ def test_a_failed_read_of_github_is_command_failed(world):
     assert reply["hint"]
 
 
+# The PR as gh reads it, and the check commit-format, which runs the command.
+
+PULL = "api repos/{owner}/{repo}/pulls/1 --jq"
+CHANGED = "api --paginate repos/{owner}/{repo}/pulls/1/files?per_page=100 --jq .[] | {filename, previous_filename}"
+
+
+def test_a_file_moved_out_of_the_project_changes_it(tmp_path, monkeypatch):
+    moved = [{"filename": "docs/x.md"}, {"filename": "old/x.py", "previous_filename": "plugin/x.py"}]
+    fake_gh(
+        tmp_path,
+        monkeypatch,
+        {f"{PULL} {{title}}": {"title": "fix: move x"}, CHANGED: "\n".join(json.dumps(f) for f in moved)},
+    )
+
+    reply = json.loads(caliper(tmp_path, "pr", "check", "1").stdout)
+
+    assert reply["ok"] is True, reply
+    assert reply["title"]["subject"] == "move x"
+
+
+def test_the_version_is_read_at_the_merge_base_and_the_head_of_the_pr(tmp_path, monkeypatch):
+    def at(version: str) -> dict:
+        blob = {"text": json.dumps({"version": version}), "isTruncated": False}
+        return {"data": {"repository": {"object": blob}}}
+
+    fake_gh(
+        tmp_path,
+        monkeypatch,
+        {
+            f"{PULL} {{title}}": {"title": "chore(release): 0.2.0"},
+            CHANGED: {"filename": MANIFEST},
+            f"{PULL} {{base: .base.sha, head: .head.sha}}": {"base": "b1", "head": "h1"},
+            "compare/b1...h1?per_page=1 --jq {sha: .merge_base_commit.sha}": {"sha": "m1"},
+            f"expression=m1:{MANIFEST}": at("0.1.0"),
+            f"expression=h1:{MANIFEST}": at("0.2.0"),
+        },
+    )
+
+    reply = json.loads(caliper(tmp_path, "pr", "check", "1").stdout)
+
+    assert reply["version"] == {"from": "0.1.0", "to": "0.2.0"}, reply
+
+
+@pytest.mark.skipif(shutil.which("jq") is None, reason="the step reads the reply with jq")
+@pytest.mark.parametrize(("title", "error"), [("chore: tidy", None), ("Tidy", "not_conventional")])
+def test_the_check_commit_format_fails_on_a_refusal_and_says_why(tmp_path, monkeypatch, title, error):
+    fake_gh(tmp_path, monkeypatch, {f"{PULL} {{title}}": {"title": title}, CHANGED: {"filename": "README"}})
+    monkeypatch.setenv("PATH", caliper_on_path(tmp_path / "bin"))
+    monkeypatch.setenv("RUNNER_TEMP", str(tmp_path))
+    monkeypatch.setenv("PR", "1")
+    script = step_script("commit-format.yml", "title, feat or fix changes the project, version only in a release PR")
+
+    proc = subprocess.run(["bash", "-e", "-c", script], cwd=tmp_path, check=False, capture_output=True, text=True)
+
+    assert (proc.returncode == 0) == (error is None), proc.stdout + proc.stderr
+    assert (f"::error::{error}: The PR title" in proc.stdout) == (error is not None)
+
+
+def test_the_check_commit_format_runs_again_on_an_edited_title_under_the_name_the_ruleset_requires():
+    workflow = (FILES / "workflows" / "commit-format.yml").read_text()
+
+    assert "\n    types: [opened, reopened, synchronize, edited]\n" in workflow
+    assert "\njobs:\n  commit-format:\n" in workflow
+
+
 # Only a release PR changes the version (E8).
 
 
@@ -465,7 +544,15 @@ def test_a_release_pr_that_changes_the_version_to_the_one_its_title_names_passes
 
 
 @pytest.mark.parametrize(
-    "title", ["chore: bump the version", "feat: a command", "Bump to 0.2.0", "chore(release)!: 0.2.0"]
+    "title",
+    [
+        "chore: bump the version",
+        "feat: a command",
+        "Bump to 0.2.0",
+        "chore(release)!: 0.2.0",
+        "chore(plugin): 0.2.0",
+        "fix(release): 0.2.0",
+    ],
 )
 def test_a_version_change_outside_a_release_pr_fails(released_world, title):
     released_world.set_version("chore: bump", "0.2.0")
@@ -560,6 +647,19 @@ def test_a_manifest_that_is_not_text_cannot_be_read(released_world):
     assert reply["error"] == "version_unreadable"
 
 
+def test_a_toml_file_github_gives_no_text_for_cannot_be_read(toml_world):
+    class NoText(FakeGitHub):
+        def blob(self, sha: str, path: str) -> tuple[bool, str | None]:
+            return True, None  # as for one too large, at both ends of the PR
+
+    set_pyproject(toml_world, "chore: bump it", "0.2.0")
+
+    reply = execute(["pr", "1"], toml_world.repo, NoText(toml_world.repo, pr_title="chore: bump it"))
+
+    assert reply["error"] == "version_unreadable"
+    assert "no text" in reply["message"]
+
+
 def test_a_branch_behind_a_release_on_main_is_judged_from_its_merge_base(released_world):
     released_world.commit("chore: one", "scripts/x.py")
     released_world.set_version("docs(plugin): a new description", "0.1.0", description="a new description")
@@ -645,6 +745,26 @@ def test_a_bad_release_table_is_refused_naming_its_key(world, table, field):
     assert reply["error"] == "bad_settings"
     assert reply["field"] == field
     assert reply["hint"]
+
+
+@pytest.mark.parametrize(
+    ("key", "value", "hint"),
+    [
+        ("name", "3", 'name = "blueprint"'),
+        ("paths", "[]", 'paths = ["plugin"]'),
+        ("version", '"1.2.3"', 'version = { file = "...", key = "..." }'),
+        ("version", '{ file = "v.yaml", key = "version" }', "Name the file that holds the version."),
+        ("version", '{ file = "v.json", key = "a..b" }', 'key = "project.version"'),
+    ],
+)
+def test_a_refused_release_table_says_what_to_write_and_where_an_example_is(world, key, value, hint):
+    table = {"name": '"x"', "paths": '["plugin"]', "version": VERSION_TABLE, key: value}
+    write_settings(world.repo, "[caliper.release]\n" + "".join(f"{k} = {v}\n" for k, v in table.items()))
+
+    said = world.check("feat: one")["hint"]
+
+    assert hint in said
+    assert "https://github.com/workbench-agents/caliper/blob/main/.workbench.example.toml" in said
 
 
 def test_an_empty_release_table_is_refused_and_not_read_as_no_releases(world):

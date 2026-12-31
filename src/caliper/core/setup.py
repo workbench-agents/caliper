@@ -140,16 +140,16 @@ def with_pin(text: str, version: str) -> str:
 def write(root: Path, item: Shipped, text: str) -> str:
     path = root / item.target
     if path.exists():
-        current = path.read_text(encoding="utf-8")
-        if not marked(current):
+        current = path.read_bytes()
+        if not marked(current.decode("utf-8", errors="replace")):
             return "kept"
-        if current == text:
+        if current == text.encode("utf-8"):
             if item.folder in EXECUTABLE:
                 path.chmod(0o755)
             return "unchanged"
     state = "updated" if path.exists() else "written"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
+    path.write_bytes(text.encode("utf-8"))
     if item.folder in EXECUTABLE:
         path.chmod(0o755)
     return state
@@ -254,10 +254,12 @@ def compare(root: Path, values: dict[str, str]) -> dict[str, Any]:
         if not path.exists():
             missing.append(item.target)
             continue
-        current = path.read_text(encoding="utf-8")
-        if not marked(current):
+        current = path.read_bytes()  # as they are: sh cannot run a hook whose lines end in "\r\n"
+        if not marked(current.decode("utf-8", errors="replace")):
             kept.append(item.target)
-        elif current != render(item, values) or (item.folder in EXECUTABLE and not os.access(path, os.X_OK)):
+        elif current != render(item, values).encode("utf-8") or (
+            item.folder in EXECUTABLE and not os.access(path, os.X_OK)
+        ):
             drifted.append(item.target)
     removed = stale(root)
     if missing or drifted or removed:

@@ -1,5 +1,7 @@
 import json
 import os
+import re
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -56,12 +58,40 @@ def test_what_it_writes_covers_each_piece(repo: Path) -> None:
         assert (repo / target).is_file(), target
 
 
+def test_the_forms_are_these_five_and_no_config(repo: Path) -> None:
+    execute([], repo, "1.2.3")
+
+    forms = {f.name: f.read_text() for f in (repo / ".github" / "ISSUE_TEMPLATE").iterdir()}
+    assert {name: re.findall(r"^(?:name|labels): (.*)$", text, re.MULTILINE) for name, text in forms.items()} == {
+        "ask.yml": ["Ask", "[ask]"],
+        "bug.yml": ["Bug report", "[bug]"],
+        "chore.yml": ["Chore", "[chore]"],
+        "phase.yml": ["Phase", "[phase]"],
+        "proposal.yml": ["Proposal", "[proposal]"],
+    }
+
+
 def test_a_hook_keeps_its_shebang_first_and_is_executable(repo: Path) -> None:
     execute([], repo, "1.2.3")
 
     hook = repo / ".githooks" / "commit-msg"
     assert hook.read_text().startswith("#!/bin/sh\n# caliper 1.2.3 ")
     assert os.access(hook, os.X_OK)
+
+
+def test_a_file_with_no_shebang_has_the_mark_on_its_first_line(repo: Path) -> None:
+    execute([], repo, "1.2.3")
+
+    for target in (".github/workflows/tests.yml", ".github/pull_request_template.md"):
+        assert MARK in (repo / target).read_text().splitlines()[0], target
+
+
+def test_every_job_of_the_workflows_runs_on_linux(repo: Path) -> None:
+    execute([], repo, "1.2.3")
+
+    for workflow in (repo / ".github" / "workflows").iterdir():
+        systems = re.findall(r"(?m)^ +runs-on: *(.+)$", workflow.read_text())
+        assert set(systems) == {"ubuntu-latest"}, workflow.name
 
 
 def test_the_placeholders_are_filled_from_the_version(repo: Path) -> None:
@@ -71,6 +101,23 @@ def test_the_placeholders_are_filled_from_the_version(repo: Path) -> None:
     assert f'uvx --from "git+https://github.com/workbench-agents/caliper@{COMMIT}" caliper release publish' in tests
     for target in SHIPPED:
         assert "@caliper." not in (repo / target).read_text(), target
+
+
+def test_every_hook_and_workflow_runs_caliper_by_the_commit_of_the_pin(repo: Path) -> None:
+    execute([], repo, "1.2.3")
+
+    runs = {}
+    for target in SHIPPED:
+        code = "\n".join(line.split("#")[0] for line in (repo / target).read_text().splitlines())
+        if found := re.findall(r"\buvx\b.*? caliper\b", code):
+            runs[target] = {run.removeprefix("uvx ").removeprefix("--quiet ") for run in found}
+
+    by_commit = {f'--from "git+https://github.com/workbench-agents/caliper@{COMMIT}" caliper'}
+    assert runs == {
+        ".githooks/isolate.sh": by_commit,  # the other hooks run its function `caliper`
+        ".github/workflows/commit-format.yml": by_commit,
+        ".github/workflows/tests.yml": by_commit,
+    }
 
 
 def test_it_pins_its_version_and_points_git_at_the_hooks(repo: Path) -> None:
@@ -210,6 +257,19 @@ def test_a_crash_is_reported_as_internal(repo: Path, monkeypatch: pytest.MonkeyP
     assert "caliper" in result["hint"]
 
 
+def test_a_folder_where_a_file_goes_is_answered_as_internal(repo: Path) -> None:
+    (repo / ".githooks" / "pre-commit").mkdir(parents=True)
+
+    for result in (execute([], repo, "1.2.3"), check(repo)):
+        assert result["error"] == "internal"
+
+
+def test_a_file_where_a_folder_goes_is_answered_as_internal_by_setup(repo: Path) -> None:
+    (repo / ".github").write_text("")
+
+    assert execute([], repo, "1.2.3")["error"] == "internal"
+
+
 def test_outside_a_git_repo_it_refuses_before_it_writes(tmp_path: Path) -> None:
     write_settings(tmp_path)
 
@@ -245,6 +305,28 @@ def test_check_names_a_missing_and_an_edited_marked_file(repo: Path) -> None:
     assert result["missing"] == [".githooks/pytest"]
     assert result["drifted"] == [".github/workflows/issue-link.yml"]
     assert "caliper repo setup" in result["hint"]
+
+
+def test_check_refuses_a_missing_file_alone(repo: Path) -> None:
+    execute([], repo, "1.2.3")
+    (repo / ".githooks" / "pytest").unlink()
+
+    result = check(repo)
+
+    assert result["error"] == "drift"
+    assert (result["missing"], result["drifted"], result["stale"]) == ([".githooks/pytest"], [], [])
+
+
+@pytest.mark.parametrize("edit", [lambda b: b.replace(b"\n", b"\r\n"), lambda b: b + b"# \xff\n"])
+def test_a_hook_whose_bytes_differ_is_drift_and_setup_restores_it(repo: Path, edit: Callable[[bytes], bytes]) -> None:
+    execute([], repo, "1.2.3")
+    hook = repo / ".githooks" / "pre-commit"
+    written = hook.read_bytes()
+    hook.write_bytes(edit(written))
+
+    assert check(repo)["drifted"] == [".githooks/pre-commit"]
+    assert execute([], repo, "1.2.3")["updated"] == [".githooks/pre-commit"]
+    assert hook.read_bytes() == written
 
 
 def test_check_leaves_the_repos_own_files_alone(repo: Path) -> None:
@@ -310,6 +392,33 @@ def test_check_takes_the_commit_from_its_own_install_and_asks_no_network(
     assert ".githooks/isolate.sh" in check(repo)["drifted"]
 
 
+def test_check_asks_for_no_tag_when_its_install_recorded_the_commit(
+    repo: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    execute([], repo, "1.2.3")
+    asked: list[str] = []
+    monkeypatch.setattr(setup, "resolve", asked.append)
+    recorded = json.dumps({"vcs_info": {"vcs": "git", "commit_id": COMMIT}})
+    monkeypatch.setattr(setup, "distribution", lambda _name: Installed(recorded))
+
+    assert check(repo)["ok"] is True
+    assert asked == []
+
+
+def test_a_move_writes_the_commit_of_the_new_versions_tag_whatever_the_install_recorded(
+    repo: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    tags = {"1.2.3": "a" * 40, "1.3.0": "b" * 40}
+    monkeypatch.setattr(setup, "resolve", tags.get)
+    recorded = json.dumps({"vcs_info": {"vcs": "git", "commit_id": "d" * 40}})
+    monkeypatch.setattr(setup, "distribution", lambda _name: Installed(recorded))
+    execute([], repo, "1.2.3")
+
+    execute([], repo, "1.3.0")
+
+    assert f"caliper@{tags['1.3.0']}" in (repo / ".githooks" / "isolate.sh").read_text()
+
+
 @pytest.mark.parametrize("recorded", [None, '{"url": "file:///caliper", "dir_info": {"editable": true}}'])
 def test_check_of_a_caliper_installed_from_a_folder_looks_the_tag_up(
     repo: Path, monkeypatch: pytest.MonkeyPatch, recorded: str | None
@@ -350,6 +459,26 @@ def test_setup_removes_a_marked_file_this_version_no_longer_ships(repo: Path) ->
     assert own.exists()  # not marked: the repo's own
     assert loose.exists()  # not tracked: work in progress
     assert check(repo)["ok"] is True
+
+
+def test_a_retired_hook_is_found_by_the_mark_below_its_shebang(repo: Path) -> None:
+    execute([], repo, "1.2.3")
+    (repo / ".githooks" / "retired").write_text(f"#!/bin/sh\n# caliper 0.2.0 {MARK}\n")
+    git(repo, "add", "-A")
+
+    assert check(repo)["stale"] == [".githooks/retired"]
+    assert execute([], repo, "1.2.3")["removed"] == [".githooks/retired"]
+
+
+def test_setup_removes_every_file_this_version_no_longer_ships(repo: Path) -> None:
+    execute([], repo, "1.2.3")
+    retired = [".githooks/retired", ".github/workflows/retired.yml"]
+    for target in retired:
+        (repo / target).write_text(f"# caliper 0.2.0 {MARK}\n")
+    git(repo, "add", "-A")
+
+    assert execute([], repo, "1.2.3")["removed"] == retired
+    assert not [target for target in retired if (repo / target).exists()]
 
 
 def test_no_file_is_written_at_the_root(repo: Path) -> None:

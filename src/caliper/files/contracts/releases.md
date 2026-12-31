@@ -4,12 +4,12 @@ The form of commits and PR titles, and how a release is made from them. Each rul
 
 ## E7. Every commit and every PR title is a Conventional Commit
 
-- The form is `<type>(<scope>)!: <subject>`. The type is one of `feat`, `fix`, `refactor`, `docs`, `test`, `ci`, `chore`. The scope is optional and lowercase. `!` marks a breaking change. A merge commit is exempt.
+- The form is `<type>(<scope>)!: <subject>`. The type is one of `feat`, `fix`, `refactor`, `docs`, `test`, `ci`, `chore`. The scope is optional and lowercase. `!` marks a breaking change. A commit whose subject is the one git writes for a merge is exempt.
 - History only moves forward: a change is undone by a new commit in this form that says what it puts back, never by a `Revert "…"` commit.
 - `feat` and `fix` describe the project: what its user or caller gets. A change that ships to no one (repo scripts, workflows, contracts) is never `feat` or `fix`.
 - A PR is squash-merged under its title, a setting of the repo on GitHub (`squash_merge_commit_title`), so the title is the commit on `main`. The commits of its branch never reach `main`: one with a wrong message, already pushed, is left as it is.
 - **Record:** caliper/releases D001–D006, D015
-- **Enforced by:** `.githooks/commit-msg` locally, which runs `caliper commit check`, on a clone where `caliper repo setup` or `start` has run; the check `commit-format` (`.github/workflows/commit-format.yml`), required by `protect-main`, for the title, and that a `feat` or `fix` PR changes the project, the paths `[caliper.release] paths` in `.workbench.toml` names; in a repo that releases nothing (E8), for the title alone. Choosing the right type — nothing (judgement).
+- **Enforced by:** `.githooks/commit-msg` locally, which runs `caliper commit check`, on a clone where `caliper repo setup` or `start` has run, but not for `git revert`, which runs no such hook; the check `commit-format` (`.github/workflows/commit-format.yml`), required by `protect-main`, for the title, and that a `feat` or `fix` PR changes the project, the paths `[caliper.release] paths` in `.workbench.toml` names; in a repo that releases nothing (E8), for the title alone. Choosing the right type — nothing (judgement).
 
 ## E8. The project's version changes only in a release PR, made by `caliper release`
 

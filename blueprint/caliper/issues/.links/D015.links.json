@@ -4,124 +4,145 @@
   "anchors": [
     {
       "file": "src/caliper/issues/project.py",
-      "start": 42,
-      "end": 62,
-      "name": "the Status, Priority and Size fields with their options",
+      "start": 45,
+      "end": 65,
+      "name": "the fields with their options: sync sets the Status, Priority and Size fields",
       "fingerprint": "0b60ed6593e733ae"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 74,
-      "end": 86,
-      "name": "the views",
+      "start": 77,
+      "end": 89,
+      "name": "the views: sync sets its views",
       "fingerprint": "a2e427997c747aad"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 335,
-      "end": 349,
-      "name": "the order of the items",
+      "start": 352,
+      "end": 366,
+      "name": "the order of the items: sync sets the order of its items",
       "fingerprint": "731ae7f8cd86dab8"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 357,
-      "end": 378,
-      "name": "only the items out of order move",
+      "start": 376,
+      "end": 397,
+      "name": "only the items out of order move: it changes only what differs",
       "fingerprint": "061b59e30cc09a10"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 381,
-      "end": 387,
-      "name": "options set only when they differ",
+      "start": 400,
+      "end": 406,
+      "name": "options set only when they differ: sync sets the Status, Priority and Size fields",
       "fingerprint": "0ea1d39856d87871"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 415,
-      "end": 428,
-      "name": "fields created or set only when they differ",
+      "start": 434,
+      "end": 447,
+      "name": "fields created or set only when they differ: sync sets the Status, Priority and Size fields",
       "fingerprint": "2034897a91f54039"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 435,
-      "end": 446,
-      "name": "views created or updated only when they differ",
+      "start": 454,
+      "end": 465,
+      "name": "views created or updated only when they differ: sync sets its views",
       "fingerprint": "06817807c5edec35"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 447,
-      "end": 448,
-      "name": "a grouping the API cannot set is a manual step",
+      "start": 466,
+      "end": 467,
+      "name": "a grouping the API cannot set is a manual step: what the API cannot set, such as a view's grouping, it lists as steps in the web UI",
       "fingerprint": "1c549af186f39063"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 453,
-      "end": 460,
-      "name": "items moved into build order",
+      "start": 472,
+      "end": 479,
+      "name": "items moved into build order: sync sets the order of its items",
       "fingerprint": "9f704cddc2b91d80"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_project.py",
-      "start": 205,
-      "end": 217,
-      "name": "test_items_go_in_build_order",
+      "start": 210,
+      "end": 222,
+      "name": "test_items_go_in_build_order: sync sets the order of its items",
       "fingerprint": "0d43df7a0de6c2b3"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 292,
-      "end": 299,
-      "name": "test_only_the_items_out_of_order_move",
+      "start": 308,
+      "end": 315,
+      "name": "test_only_the_items_out_of_order_move: it changes only what differs",
       "fingerprint": "7fe38e9573ad9a98"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 302,
-      "end": 316,
-      "name": "test_a_repeated_sync_changes_nothing",
+      "start": 318,
+      "end": 332,
+      "name": "test_a_repeated_sync_changes_nothing: a repeat changes nothing",
       "fingerprint": "8915eea10a3a42bc"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 393,
-      "end": 402,
-      "name": "test_a_missing_status_is_added_in_its_place_and_the_others_keep_their_ids",
+      "start": 423,
+      "end": 438,
+      "name": "test_the_longest_run_in_order_stays: it changes only what differs",
+      "fingerprint": "3038e5e378ab05cd"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 444,
+      "end": 453,
+      "name": "test_a_missing_status_is_added_in_its_place_and_the_others_keep_their_ids: sync sets the Status, Priority and Size fields",
       "fingerprint": "d1ff3277fce28058"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 437,
-      "end": 446,
-      "name": "test_missing_views_are_created_with_their_filter",
+      "start": 488,
+      "end": 497,
+      "name": "test_missing_views_are_created_with_their_filter: sync sets its views",
       "fingerprint": "5de0cc5073e4e9fc"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 449,
-      "end": 459,
-      "name": "test_a_view_that_differs_is_updated",
+      "start": 500,
+      "end": 510,
+      "name": "test_a_view_that_differs_is_updated: sync sets its views",
       "fingerprint": "35d588a2526f5c4c"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 474,
-      "end": 480,
-      "name": "test_a_grouping_the_api_cannot_set_is_a_manual_step_until_it_is_set",
+      "start": 525,
+      "end": 531,
+      "name": "test_a_grouping_the_api_cannot_set_is_a_manual_step_until_it_is_set: what the API cannot set, such as a view's grouping, it lists as steps in the web UI",
       "fingerprint": "b194942e3533a4f2"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 727,
-      "end": 739,
-      "name": "test_a_missing_select_field_is_created_with_its_options",
+      "start": 742,
+      "end": 754,
+      "name": "test_statuses_out_of_order_are_put_in_order_with_their_ids: sync sets the Status, Priority and Size fields",
+      "fingerprint": "2f606a50e9322b72"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 803,
+      "end": 815,
+      "name": "test_a_missing_select_field_is_created_with_its_options: sync sets the Status, Priority and Size fields",
       "fingerprint": "589742abe93db58b"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 818,
+      "end": 825,
+      "name": "test_a_new_project_gets_every_field_and_view_and_the_steps_left_to_do_by_hand: sync sets the Status, Priority and Size fields; test_a_new_project_gets_every_field_and_view_and_the_steps_left_to_do_by_hand: what the API cannot set, such as a view's grouping, it lists as steps in the web UI",
+      "fingerprint": "bf1e0f9122f66ea7"
     }
   ],
   "references": {}

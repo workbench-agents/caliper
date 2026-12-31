@@ -6,21 +6,28 @@
       "file": "plugin/skills/init/SKILL.md",
       "start": 8,
       "end": 8,
-      "name": "say each step first; GitHub changes wait for yes",
+      "name": "the rule: each step is said before it runs; anything that changes GitHub waits for the user's yes",
       "fingerprint": "7455f4b3fc4aae6f"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 29,
+      "end": 29,
+      "name": "the Project: each step is said before it runs; anything that changes GitHub waits for the user's yes",
+      "fingerprint": "34226388831eb42b"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 50,
       "end": 50,
-      "name": "a failing hook is fixed, never skipped",
+      "name": "a hook that fails is fixed, never skipped",
       "fingerprint": "518a4f51629a823d"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 56,
       "end": 56,
-      "name": "GitHub settings with the user's yes",
+      "name": "the settings: each step is said before it runs; anything that changes GitHub waits for the user's yes",
       "fingerprint": "c6154ace5a4b6794"
     }
   ],

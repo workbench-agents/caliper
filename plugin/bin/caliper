@@ -20,6 +20,7 @@ command -v uvx >/dev/null 2>&1 ||
 # The pin of the first .workbench.toml from here up.
 pin=
 dir=$(pwd -P)
+dir=${dir:-/}  # in a folder that is gone, pwd prints nothing
 while :; do
   if [ -f "$dir/$SETTINGS" ]; then
     pin=$(pin_of caliper <"$dir/$SETTINGS")

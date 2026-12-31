@@ -28,7 +28,7 @@ from caliper.issues.project import (
     kept,
     moves,
 )
-from tests.support import MAY_WRITE, READ_ONLY, SETTINGS, KnownPeople, author, write_settings
+from tests.support import MAY_WRITE, READ_ONLY, SETTINGS, KnownPeople, author, recorded_gh, write_settings
 
 REPO = Path(__file__).parents[2]
 NAME = "dima-lurie/blueprint"
@@ -245,6 +245,17 @@ def test_phases_go_by_the_number_in_their_title_and_closed_ones_keep_their_place
     sync(board)
 
     assert board.order() == [10, 11, 20, 21, 30, 31]
+
+
+def test_phase_10_goes_after_phase_2() -> None:
+    board = FakeBoard()
+    board.add(4, 9)
+    board.phase(4, "Phase 10: Later", [])
+    board.phase(9, "Phase 2: First", [])
+
+    sync(board)
+
+    assert board.order() == [9, 4]
 
 
 def test_a_phase_with_a_title_of_another_form_goes_after_the_numbered_ones() -> None:
@@ -562,7 +573,12 @@ def test_a_crash_is_reported_as_internal(monkeypatch: pytest.MonkeyPatch) -> Non
 
     monkeypatch.setattr(project, "sync", crash)
 
-    assert execute(["sync"], Path(), FakeBoard()) == {"ok": False, "error": "internal", "message": "ValueError: boom"}
+    assert execute(["sync"], Path(), FakeBoard()) == {
+        "ok": False,
+        "error": "internal",
+        "message": "ValueError: boom",
+        "hint": "This is a bug in caliper.",
+    }
 
 
 def test_an_interrupt_is_reported(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -638,6 +654,24 @@ def test_the_script_runs_as_a_file_against_gh(tmp_path: Path, monkeypatch: pytes
     assert moved[0]["project"] == "P"
     read = next(json.loads(stdin)["variables"] for argv, stdin in calls if "projectV2(number" in stdin)
     assert read == {"owner": SETTINGS.owner, "number": SETTINGS.project}  # the repo's settings
+
+
+def test_the_items_are_those_of_the_project_the_settings_name(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    found = {"data": FakeBoard()._graphql(PROJECT_QUERY, {})}
+    log = fake_gh(tmp_path, monkeypatch, {"repo view": NAME, "items(first": "", "projectV2(number": found})
+
+    assert GitHub(tmp_path, SETTINGS).board().items == []
+
+    calls = [json.loads(line)[0] for line in log.read_text().splitlines()]
+    asked = next(argv for argv in calls if f"query={ITEMS_QUERY}" in argv)
+    assert {f"owner={SETTINGS.owner}", f"number={SETTINGS.project}"} <= set(asked)
+
+
+def test_the_issues_looked_for_on_the_board_are_the_open_ones(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = recorded_gh(monkeypatch, {"repo view": NAME, "api graphql": '{"number": 3}\n{"number": 1}\n'})
+
+    assert GitHub(Path(), SETTINGS).open_issues() == [3, 1]
+    assert "issues(states: OPEN," in next(a for a in calls[-1] if a.startswith("query="))
 
 
 def test_a_failing_gh_is_reported(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -779,6 +813,23 @@ def test_a_missing_select_field_is_created_with_its_options(name: str) -> None:
     board.calls.clear()
     assert sync(board)["fields_created"] == []
     assert board.calls == []
+
+
+def test_a_new_project_gets_every_field_and_view_and_the_steps_left_to_do_by_hand() -> None:
+    board = FakeBoard(fields=[f for f in FakeBoard().fields if f not in {"Priority", "Size"}], others={}, views=[])
+
+    result = sync(board)
+
+    assert result["fields_created"] == list(board.others) == ["Priority", "Size"]
+    assert result["views_created"] == [v.name for v in VIEWS]
+    assert result["manual"] == ["group the view 'Build order' by 'Parent issue': open it, View options > Group by"]
+
+
+def test_the_priorities_are_p0_p1_and_p2() -> None:
+    board = FakeBoard()
+    board.others["Priority"] = []
+
+    assert sync(board)["options_added"] == {"Priority": ["P0", "P1", "P2"]}
 
 
 def test_a_dry_run_creates_no_field() -> None:

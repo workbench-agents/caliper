@@ -3,69 +3,83 @@
   "wording": "35e278c592eea5ce",
   "anchors": [
     {
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 127,
+      "end": 130,
+      "name": "the job: publish finds nothing changed, so the job release passes",
+      "fingerprint": "eb728e5240aecc16"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 120,
+      "end": 121,
+      "name": "parse_release: an empty table is refused",
+      "fingerprint": "becd8977b6ffdd81"
+    },
+    {
       "file": "src/caliper/releases/commits.py",
       "start": 154,
       "end": 156,
-      "name": "release_in: no [caliper.release] means the repo releases nothing",
+      "name": "release_in: with no [caliper.release] a repo releases nothing; release_in: an empty table is refused",
       "fingerprint": "1437a7cbf43fbb48"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 156,
-      "end": 156,
-      "name": "a table that is there is parsed: an empty table is refused",
-      "fingerprint": "75c4d4b8244a9d09"
-    },
-    {
-      "file": "src/caliper/releases/commits.py",
-      "start": 386,
-      "end": 396,
-      "name": "files and version judged only with a table: pr check judges the title's form alone",
+      "start": 388,
+      "end": 398,
+      "name": "check_pr: caliper pr check judges the title's form alone",
       "fingerprint": "297736d441559a22"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 712,
-      "end": 719,
-      "name": "prepare refuses: prepare refuses with no_releases",
+      "start": 715,
+      "end": 722,
+      "name": "prepare: prepare refuses with no_releases",
       "fingerprint": "0eecbceffa28acae"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 762,
-      "end": 764,
-      "name": "publish: publish finds nothing changed, so the job release passes",
+      "start": 765,
+      "end": 767,
+      "name": "dispatch: publish finds nothing changed, so the job release passes",
       "fingerprint": "6e4b8a29b220aac2"
     }
   ],
   "proofs": [
     {
       "file": "tests/releases/test_commits.py",
-      "start": 650,
-      "end": 653,
-      "name": "an empty table is refused: an empty table is refused",
+      "start": 770,
+      "end": 773,
+      "name": "test_an_empty_release_table_is_refused_and_not_read_as_no_releases: an empty table is refused",
       "fingerprint": "bf53aa5663dc5458"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 656,
-      "end": 665,
-      "name": "the title alone is judged: pr check judges the title's form alone",
+      "start": 776,
+      "end": 785,
+      "name": "test_in_a_repo_that_releases_nothing_the_title_alone_is_judged: caliper pr check judges the title's form alone",
       "fingerprint": "a7e400ee562bf009"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 558,
-      "end": 566,
-      "name": "the workflow's publish passes: publish finds nothing changed, so the job release passes",
+      "start": 561,
+      "end": 569,
+      "name": "test_in_a_repo_that_releases_nothing_the_workflows_publish_passes_and_does_nothing: with no [caliper.release] a repo releases nothing; test_in_a_repo_that_releases_nothing_the_workflows_publish_passes_and_does_nothing: publish finds nothing changed, so the job release passes",
       "fingerprint": "55efc373cd6a350d"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 635,
-      "end": 643,
-      "name": "prepare refuses and files nothing: prepare refuses with no_releases",
+      "start": 638,
+      "end": 646,
+      "name": "test_in_a_repo_that_releases_nothing_prepare_refuses_and_files_nothing: prepare refuses with no_releases",
       "fingerprint": "0ae63fa9080a3016"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1531,
+      "end": 1538,
+      "name": "test_the_job_passes_and_creates_no_github_release_when_publish_finds_nothing_changed: publish finds nothing changed, so the job release passes",
+      "fingerprint": "e34a5665d3c63d49"
     }
   ],
   "references": {}

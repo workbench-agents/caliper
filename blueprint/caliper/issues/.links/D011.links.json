@@ -1,113 +1,274 @@
 {
   "state": "implemented",
-  "wording": "42e4f5bab6c275ba",
+  "wording": "7560e47bd2c2d348",
   "anchors": [
     {
+      "file": "src/caliper/issues/github.py",
+      "start": 271,
+      "end": 277,
+      "name": "the Priority on the repo's project: else outside any phase, by Priority",
+      "fingerprint": "b1a477a482487816"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 298,
+      "end": 299,
+      "name": "sub_issues: in GitHub's order: else, in order, of the lowest phase with an open sub-issue",
+      "fingerprint": "8797dba1148fec7c"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 301,
+      "end": 302,
+      "name": "blockers: the issues it is blocked by: what blocks a P0 or the phase's issues comes before the next step, one level deep",
+      "fingerprint": "e12eb7c5df7eed9e"
+    },
+    {
       "file": "src/caliper/issues/planning.py",
-      "start": 39,
-      "end": 57,
-      "name": "pick: steps into a split issue",
+      "start": 30,
+      "end": 37,
+      "name": "an issue with an open blocker is not free: next returns the first free issue: no open blocker, not held by another session",
+      "fingerprint": "f88a609d22d4f145"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 38,
+      "end": 56,
+      "name": "pick: the first free one of its open sub-issues: it steps into a split issue",
       "fingerprint": "eef0039ece87a580"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 143,
-      "end": 143,
-      "name": "outside any phase: by Priority, then number",
+      "start": 57,
+      "end": 63,
+      "name": "held by another session: its claim, or a branch with no claim: next returns the first free issue: no open blocker, not held by another session",
+      "fingerprint": "a9afaa08b24ca3a9"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 137,
+      "end": 137,
+      "name": "the open issues of Priority P0: a P0 first, wherever it is",
+      "fingerprint": "9c2911f0e1a78381"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 138,
+      "end": 138,
+      "name": "outside any phase: by Priority, then number: else outside any phase, by Priority",
       "fingerprint": "bea86b935c0966da"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 153,
-      "end": 171,
-      "name": "first_free: blockers next, one level deep",
+      "start": 148,
+      "end": 166,
+      "name": "first_free: blockers next, one level deep: what blocks a P0 or the phase's issues comes before the next step, one level deep",
       "fingerprint": "cd8df205a77e86c4"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 174,
-      "end": 177,
-      "name": "first_urgent: the first free P0",
+      "start": 169,
+      "end": 172,
+      "name": "first_urgent: the first free P0: a P0 first, wherever it is",
       "fingerprint": "f8670be1ae8eddac"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 180,
-      "end": 196,
-      "name": "first_phased: the lowest phase with an open sub-issue only",
+      "start": 175,
+      "end": 191,
+      "name": "first_phased: the lowest phase with an open sub-issue only: else, in order, of the lowest phase with an open sub-issue",
       "fingerprint": "0f9b925c9bd9d8db"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 199,
-      "end": 226,
-      "name": "next_issue: P0, then the phase, then outside any phase; lists skipped",
-      "fingerprint": "201c0a47f942f781"
+      "start": 196,
+      "end": 201,
+      "name": "next_issue: P0, then the phase: a P0 first, wherever it is",
+      "fingerprint": "2fdcf531099f8b46"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 202,
+      "end": 206,
+      "name": "the first free one outside any phase: else outside any phase, by Priority",
+      "fingerprint": "d7b3dcd79bff0576"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 210,
+      "end": 211,
+      "name": "skipped, each issue once: it lists those skipped",
+      "fingerprint": "e42b023c9fa550e8"
     }
   ],
   "proofs": [
     {
+      "file": "tests/issues/test_github.py",
+      "start": 232,
+      "end": 268,
+      "name": "test_github_reads_what_next_plans_from_in_one_query: else outside any phase, by Priority",
+      "fingerprint": "0057286dd34a491a"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 345,
+      "end": 361,
+      "name": "test_github_reads_sub_issues_in_order: else, in order, of the lowest phase with an open sub-issue",
+      "fingerprint": "88e75aded59c4b28"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 393,
+      "end": 400,
+      "name": "test_github_reads_blockers: what blocks a P0 or the phase's issues comes before the next step, one level deep",
+      "fingerprint": "97a9f4e86b9e6dd0"
+    },
+    {
       "file": "tests/issues/test_planning.py",
-      "start": 29,
-      "end": 44,
-      "name": "test_next_is_the_first_open_sub_issue_of_the_lowest_open_phase",
+      "start": 27,
+      "end": 42,
+      "name": "test_next_is_the_first_open_sub_issue_of_the_lowest_open_phase: else, in order, of the lowest phase with an open sub-issue",
       "fingerprint": "164abd1f62d53c46"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 59,
-      "end": 73,
-      "name": "test_next_skips_an_issue_another_session_holds_and_writes_nothing",
-      "fingerprint": "ae02a2eaa6437b93"
+      "start": 45,
+      "end": 54,
+      "name": "test_next_skips_a_sub_issue_with_an_open_blocker: next returns the first free issue: no open blocker, not held by another session",
+      "fingerprint": "0a9117223a92baad"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 112,
-      "end": 122,
-      "name": "test_next_never_names_an_issue_of_a_later_phase",
+      "start": 57,
+      "end": 70,
+      "name": "test_next_skips_an_issue_another_session_holds_and_writes_nothing: it writes nothing on GitHub",
+      "fingerprint": "21a905fbd567b393"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 73,
+      "end": 81,
+      "name": "test_next_takes_a_branch_without_a_claim_as_held: next returns the first free issue: no open blocker, not held by another session",
+      "fingerprint": "ac26c9f7f4183fce"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 84,
+      "end": 88,
+      "name": "test_next_returns_the_issue_this_session_holds: next returns the first free issue: no open blocker, not held by another session",
+      "fingerprint": "4f165b0254280df4"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 91,
+      "end": 101,
+      "name": "test_next_never_names_an_issue_of_a_later_phase: else, in order, of the lowest phase with an open sub-issue",
       "fingerprint": "5a3b832ac53ef575"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 125,
-      "end": 134,
-      "name": "test_when_every_sub_issue_is_blocked_their_blockers_from_outside_the_phase_come_first",
+      "start": 104,
+      "end": 113,
+      "name": "test_when_every_sub_issue_is_blocked_their_blockers_from_outside_the_phase_come_first: what blocks a P0 or the phase's issues comes before the next step, one level deep",
       "fingerprint": "809f32a97072bdec"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 137,
-      "end": 147,
-      "name": "test_a_blockers_own_blockers_are_not_followed",
+      "start": 116,
+      "end": 126,
+      "name": "test_a_blockers_own_blockers_are_not_followed: what blocks a P0 or the phase's issues comes before the next step, one level deep",
       "fingerprint": "0561b4138c2753bb"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 178,
-      "end": 188,
-      "name": "test_with_no_phase_next_is_the_first_issue_by_priority_then_number",
+      "start": 129,
+      "end": 151,
+      "name": "test_a_phase_with_no_open_sub_issue_is_passed_over_and_says_what_to_do: else, in order, of the lowest phase with an open sub-issue",
+      "fingerprint": "58047d0e127c2037"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 154,
+      "end": 160,
+      "name": "test_next_takes_the_phases_by_number_and_their_issues_in_the_order_they_were_put: else, in order, of the lowest phase with an open sub-issue",
+      "fingerprint": "b2f2478d5b535449"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 166,
+      "end": 176,
+      "name": "test_with_no_phase_next_is_the_first_issue_by_priority_then_number: else outside any phase, by Priority",
       "fingerprint": "cea008aeff44649e"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 261,
-      "end": 269,
-      "name": "test_a_p0_comes_before_the_phases_wherever_it_is",
+      "start": 189,
+      "end": 198,
+      "name": "test_when_nothing_in_the_phase_is_free_an_issue_outside_is_named: else outside any phase, by Priority",
+      "fingerprint": "04e183e8da67b88b"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 209,
+      "end": 217,
+      "name": "test_an_issue_of_a_later_phase_is_not_named_for_what_it_blocks_outside: else outside any phase, by Priority",
+      "fingerprint": "fc218f92b4753348"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 249,
+      "end": 257,
+      "name": "test_a_p0_comes_before_the_phases_wherever_it_is: a P0 first, wherever it is",
       "fingerprint": "e23804de59214a09"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 299,
-      "end": 305,
-      "name": "test_what_blocks_a_p0_is_urgent_too",
+      "start": 276,
+      "end": 284,
+      "name": "test_a_held_p0_is_named_once_and_the_phase_goes_on: a P0 first, wherever it is",
+      "fingerprint": "dcc5bd0f42e6f0ce"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 287,
+      "end": 293,
+      "name": "test_what_blocks_a_p0_is_urgent_too: what blocks a P0 or the phase's issues comes before the next step, one level deep",
       "fingerprint": "69657b67808bef1b"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 328,
+      "end": 340,
+      "name": "test_a_blocker_that_is_a_piece_of_a_blocked_issue_waits_with_it: else outside any phase, by Priority",
+      "fingerprint": "782259979f9528df"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 442,
+      "end": 451,
+      "name": "test_next_steps_into_a_split_issue_whoever_holds_the_parent: it steps into a split issue",
+      "fingerprint": "4f554db15c4d0f74"
     },
     {
       "file": "tests/issues/test_planning.py",
       "start": 454,
       "end": 463,
-      "name": "test_next_steps_into_a_split_issue_whoever_holds_the_parent",
-      "fingerprint": "4f554db15c4d0f74"
+      "name": "test_next_passes_a_split_issue_with_no_free_sub_issue: it steps into a split issue",
+      "fingerprint": "3e1f4693a8cdc880"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 477,
+      "end": 492,
+      "name": "test_next_passes_a_split_issue_whose_sub_issues_are_all_closed: it lists those skipped",
+      "fingerprint": "9783d8b533a83dd2"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 495,
+      "end": 504,
+      "name": "test_a_sub_issues_blocker_from_outside_the_phase_comes_first: what blocks a P0 or the phase's issues comes before the next step, one level deep",
+      "fingerprint": "f40c884f4e2ac1bb"
     }
   ],
   "references": {}

@@ -60,12 +60,30 @@ def test_github_reads_issue_and_pr_state(monkeypatch: pytest.MonkeyPatch) -> Non
 
 
 def test_github_reads_prs_of_a_branch(monkeypatch: pytest.MonkeyPatch) -> None:
-    recorded_gh(
+    calls = recorded_gh(
         monkeypatch,
         {"pr list": '[{"headRefOid": "f39d0b8", "number": 12, "state": "MERGED"}]'},
     )
 
     assert GitHub(Path(), SETTINGS).prs_of_branch("5-x") == [PR(12, "MERGED", "f39d0b8")]
+    # Without --state, gh lists the open ones alone.
+    assert calls == [
+        ["gh", "pr", "list", "--head", "5-x", "--state", "all", "--json", "number,state,headRefOid"],
+    ]
+
+
+def test_github_makes_an_issues_linked_branch_and_closes_and_reopens_it(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = recorded_gh(monkeypatch, {})
+    gh = GitHub(Path(), SETTINGS)
+
+    gh.develop(5, "5-x")
+    gh.close(5, "not planned")
+    gh.reopen(5)
+    assert calls == [
+        ["gh", "issue", "develop", "5", "--name", "5-x", "--base", "main"],
+        ["gh", "issue", "close", "5", "--reason", "not planned"],
+        ["gh", "issue", "reopen", "5"],
+    ]
 
 
 def status_target(items: list[tuple[str, str]], status_field: bool = True) -> str:
@@ -126,6 +144,19 @@ def test_github_set_status_edits_the_issue_item_with_one_read(
     ]  # fmt: skip
 
 
+def test_github_set_status_asks_for_the_items_of_that_issue_and_the_status_field(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    calls = recorded_gh(monkeypatch, PROJECT_OUTPUTS)
+
+    GitHub(Path(), SETTINGS).set_status(10, "In Progress")
+
+    query = next(a for a in calls[0] if a.startswith("query="))
+    assert "issue(number: $number) { projectItems(" in query
+    assert "projectV2(number: $project)" in query
+    assert 'field(name: "Status")' in query
+
+
 def test_github_set_status_refuses_an_issue_not_on_the_project(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -135,6 +166,14 @@ def test_github_set_status_refuses_an_issue_not_on_the_project(
     with pytest.raises(RefusalError) as e:
         GitHub(Path(), SETTINGS).set_status(99, "In Progress")
     assert e.value.code == "not_on_project"
+
+
+def test_github_set_status_says_how_to_put_an_issue_on_the_project(monkeypatch: pytest.MonkeyPatch) -> None:
+    recorded_gh(monkeypatch, {"api graphql": status_target([])})
+
+    with pytest.raises(RefusalError) as e:
+        GitHub(Path(), SETTINGS).set_status(99, "Todo")
+    assert "gh project item-add 7 --owner octocat --url" in (e.value.hint or "")
 
 
 def test_github_set_status_refuses_an_owner_github_does_not_know(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -158,15 +197,19 @@ def test_github_set_status_names_a_missing_option(
 ) -> None:
     recorded_gh(monkeypatch, PROJECT_OUTPUTS)
 
-    with pytest.raises(RuntimeError, match="no Status option 'Blocked'"):
+    with pytest.raises(RefusalError, match="no Status option 'Blocked'") as e:
         GitHub(Path(), SETTINGS).set_status(10, "Blocked")
+    assert e.value.code == "no_status_option"
+    assert e.value.hint
 
 
 def test_github_set_status_names_a_missing_status_field(monkeypatch: pytest.MonkeyPatch) -> None:
     recorded_gh(monkeypatch, {"api graphql": status_target([("I_10", "P_1")], status_field=False)})
 
-    with pytest.raises(RuntimeError, match="no Status field"):
+    with pytest.raises(RefusalError, match="no Status field") as e:
         GitHub(Path(), SETTINGS).set_status(10, "Todo")
+    assert e.value.code == "no_status_field"
+    assert e.value.hint
 
 
 OCTOCAT = Author("octocat", "OWNER")
@@ -245,6 +288,17 @@ def test_github_reads_open_issues_with_their_comments_in_one_query(monkeypatch: 
     assert call[:4] == ["gh", "api", "graphql", "--paginate"]
     assert "-F" in call and "owner={owner}" in call and "name={repo}" in call
     assert call[-2:] == ["--jq", ".data.repository.issues.nodes[]"]
+
+
+def test_github_asks_for_every_open_issue_page_by_page_with_100_comments_each(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = recorded_gh(monkeypatch, {})
+
+    GitHub(Path(), SETTINGS).open_issues_with_comments()
+
+    query = next(a for a in calls[0] if a.startswith("query="))
+    assert "issues(states: OPEN, first: 100, after: $endCursor)" in query
+    assert "pageInfo { hasNextPage endCursor }" in query  # gh --paginate stops at the first page without it
+    assert "comments(last: 100) { totalCount" in query
 
 
 def test_github_reads_all_comments_of_an_issue_with_more_than_one_page(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -350,8 +404,10 @@ def test_github_refuses_a_linked_issue_it_cannot_read(monkeypatch: pytest.Monkey
     hidden = '{"id": "", "number": 0, "state": "", "title": "", "url": ""}'
     recorded_gh(monkeypatch, {"issue view": blocked_by(hidden, 1)})
 
-    with pytest.raises(RuntimeError, match="cannot be read with this gh login"):
+    with pytest.raises(RefusalError, match="cannot be read with this gh login") as e:
         GitHub(Path(), SETTINGS).blockers(47)
+    assert e.value.code == "unreadable_link"
+    assert e.value.hint
 
 
 def test_github_refuses_a_list_gh_cut_short(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -360,5 +416,7 @@ def test_github_refuses_a_list_gh_cut_short(monkeypatch: pytest.MonkeyPatch) -> 
         {"issue view": blocked_by(node(46, "OPEN", "x"), 51)},
     )
 
-    with pytest.raises(RuntimeError, match="51 blockedBy, more than gh returned"):
+    with pytest.raises(RefusalError, match="51 blockedBy, more than gh returned") as e:
         GitHub(Path(), SETTINGS).blockers(47)
+    assert e.value.code == "too_many_links"
+    assert e.value.hint

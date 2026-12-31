@@ -141,7 +141,7 @@ def find_root(cwd: Path, *, needed: bool = True) -> Path | dict[str, Any] | None
     if top is not None and top != root:
         return refusal(
             "nested_repo",
-            f"{top} is a git repo inside {root}, which holds the {settings.FILE}; caliper acts on no nested repo.",
+            f"The {settings.FILE} is in {root}, but the root of the git repo here is {top}; repos do not nest.",
             f"Run caliper in a repo with {settings.FILE} at its own root.",
         )
     return root
@@ -187,6 +187,8 @@ def execute(argv: list[str], cwd: Path) -> dict[str, Any]:
 def main() -> int:
     try:
         result = execute(sys.argv[1:], Path.cwd())
+    except KeyboardInterrupt:  # in a piece that does not answer it itself
+        result = refusal("interrupted", "interrupted", "Running the same command again is harmless.")
     except Exception as e:  # the caller gets an envelope, never a traceback
         result = internal(e)
     sys.stdout.write(json.dumps(result, indent=2) + "\n")

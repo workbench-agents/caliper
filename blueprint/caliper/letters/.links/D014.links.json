@@ -4,9 +4,9 @@
   "anchors": [
     {
       "file": "src/caliper/files/contracts/issues.md",
-      "start": 63,
-      "end": 63,
-      "name": "E11: the three moments an agent asks whether another issue should know",
+      "start": 62,
+      "end": 62,
+      "name": "E11: an agent asks at three moments: decision settled, review finding, before a merge",
       "fingerprint": "328d30d081cd2de5"
     }
   ],

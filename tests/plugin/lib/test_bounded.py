@@ -28,6 +28,13 @@ def test_a_command_that_ends_keeps_its_output_and_status_and_is_not_waited_past(
 
 
 @pytest.mark.parametrize("shell", SHELLS)
+def test_a_command_has_all_its_seconds(shell: str) -> None:
+    result, _ = run(shell, "out=$(bounded 8 sh -c 'sleep 2; echo out'); echo \"$? $out\"")
+
+    assert result.stdout == "0 out\n"
+
+
+@pytest.mark.parametrize("shell", SHELLS)
 def test_a_hanging_command_is_stopped_with_all_it_started(shell: str, tmp_path: Path) -> None:
     # A grandchild that ignores the first signal and holds the pipe: left alive, it would hold $( ) for 30 seconds.
     (tmp_path / "deep").write_text(f"trap '' TERM\necho $$ >{tmp_path}/pid\nsleep 30\nsleep 30\n")
