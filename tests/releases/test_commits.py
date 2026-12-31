@@ -470,6 +470,14 @@ def test_a_file_moved_out_of_the_project_changes_it(tmp_path, monkeypatch):
     assert reply["title"]["subject"] == "move x"
 
 
+def test_a_pr_with_a_number_of_several_digits_is_checked(tmp_path, monkeypatch):
+    fake_gh(tmp_path, monkeypatch, {"pulls/120 --jq": {"title": "chore: tidy"}, "pulls/120/files": ""})
+
+    reply = json.loads(caliper(tmp_path, "pr", "check", "120").stdout)
+
+    assert (reply["ok"], reply.get("pr")) == (True, 120), reply
+
+
 def test_the_version_is_read_at_the_merge_base_and_the_head_of_the_pr(tmp_path, monkeypatch):
     def at(version: str) -> dict:
         blob = {"text": json.dumps({"version": version}), "isTruncated": False}

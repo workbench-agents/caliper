@@ -41,18 +41,32 @@
   "proofs": [
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1194,
-      "end": 1219,
+      "start": 1219,
+      "end": 1244,
       "name": "test_pr_labels_follows_whether_a_rule_is_edited: It adds pr:contract-change while the PR edits .claude/rules/, and removes it when it no longer does",
       "fingerprint": "3e28206567412b88"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1222,
-      "end": 1226,
+      "start": 1247,
+      "end": 1251,
       "name": "test_pr_labels_runs_when_a_pr_opens_or_reopens_and_on_each_push: It runs when a PR opens or reopens, and on each push to it",
       "fingerprint": "44d0373070efdb12"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "It adds pr:contract-change while the PR edits .claude/rules/",
+      "note": "P1 runs the script alone, with an env of its own and a gh that takes any write. The job around it (pr-labels.yml:16-22) no test reads: pull-requests: read for write, GH_TOKEN left out, or PR set to another field, and no PR is ever labelled with every test green. run_issue_link in test_issue.py reads its workflow's env, and test_release.py:1543 a job's permission: the same would do here."
+    },
+    {
+      "claim": "It removes the label when the PR no longer edits them",
+      "note": "As for adding it: the permission and the env the job gives the script (pr-labels.yml:16-22) are in no test, and gh pr edit fails without them."
+    },
+    {
+      "claim": "The label of Dependabot's PRs starts with pr:",
+      "note": "No test reads .github/dependabot.yml: labels: [\"dependencies\"] at line 20 leaves all green."
+    }
+  ]
 }

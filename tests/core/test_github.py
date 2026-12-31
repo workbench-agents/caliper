@@ -129,10 +129,19 @@ def run_workflow(tmp: Path, name: str, author: str, association: str, permission
         f'"issue edit "*) echo "$*" >>"{log}" ;;\n*) echo "$1 $2 $3" >>"{log}" ;;\nesac\n'
     )
     gh.chmod(0o755)
-    env = {
-        "PATH": f"{tmp}{os.pathsep}{os.environ['PATH']}", "GH_REPO": "o/r", "NUMBER": "7", "LABELS": '["ask", "ours"]',
-        "AUTHOR": author, "ASSOCIATION": association,
+    [variables] = re.findall(r"^    env:\n((?:      .*\n)+)", workflow, re.MULTILINE)
+    issue = "github.event.issue"
+    github_gives = {
+        "github.token": "t", "github.repository": "o/r", f"{issue}.number": "7", f"{issue}.user.login": author,
+        f"{issue}.author_association": association, f"toJSON({issue}.labels.*.name)": '["ask", "ours"]',
     }  # fmt: skip
+    env = {
+        "PATH": f"{tmp}{os.pathsep}{os.environ['PATH']}",
+        **{  # of the values joined by ||, that of an issue comes first
+            name: github_gives[value.split(" || ")[0]]
+            for name, value in re.findall(r"^ +([A-Z_]+): \$\{\{ (.+) \}\}$", variables, re.MULTILINE)
+        },
+    }
     proc = subprocess.run(["bash", "-e", "-c", textwrap.dedent(script)], env=env, capture_output=True, check=False)
     return proc.returncode, log.read_text().splitlines()
 
@@ -175,6 +184,12 @@ def test_the_outsider_forms_job_leaves_out_the_owner_the_open_forms_and_an_issue
         "!contains(labels.*.name, 'proposal')",
         "!contains(labels.*.name, 'bug')",
     ]
+
+
+def test_the_outsider_forms_run_when_an_issue_is_opened_and_may_write_to_it() -> None:
+    workflow = (FILES / "workflows" / "outsider-forms.yml").read_text()
+    assert "\non:\n  issues:\n    types: [opened]\n\n" in workflow
+    assert "\n    permissions:\n      issues: write\n    env:" in workflow
 
 
 def test_the_workflows_close_an_outsiders_form_and_lock_dependabots_pr(tmp_path: Path) -> None:

@@ -157,9 +157,22 @@ def test_git_is_asked_about_the_session_s_repo_not_one_its_variables_name(bin_di
     assert run(bin_dir, repo, {**GOOD, "git": elsewhere}, **{name: "/other"}) is None
 
 
+def test_git_is_asked_in_the_session_s_folder_not_the_hook_s_own(bin_dir: Path, repo: Path) -> None:
+    only_there = f"""#!/bin/sh
+[ "$1" = -C ] && cd "$2"
+case "$1 $(pwd -P)" in "ls-remote "* | *" {repo.resolve()}") ;; *) exit 128 ;; esac
+"""
+
+    assert run(bin_dir, repo, {**GOOD, "git": GOOD["git"].replace("#!/bin/sh\n", only_there)}) is None
+
+
 @pytest.mark.parametrize("scopes", ["", "project", "repo, project, gist"])
 def test_a_token_with_the_project_scope_or_no_list_of_scopes_passes(bin_dir: Path, repo: Path, scopes: str) -> None:
     assert run(bin_dir, repo, FAKE_SCOPES=scopes) is None
+
+
+def test_a_token_that_may_only_read_projects_is_named(bin_dir: Path, repo: Path) -> None:
+    assert "gh auth refresh -s project" in note(run(bin_dir, repo, FAKE_SCOPES="read:project, repo"))
 
 
 def test_a_good_scope_is_asked_at_most_once_a_day_and_a_bad_one_each_time(bin_dir: Path, repo: Path) -> None:
@@ -298,6 +311,14 @@ def test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_m
     assert "chore: runs on caliper 0.10.0" in context
 
 
+def test_the_agent_is_pointed_at_what_changed_from_the_pin_to_the_newest_release(bin_dir: Path, repo: Path) -> None:
+    reply = run(bin_dir, repo, None, FAKE_TAGS="0.3.0 0.4.0")
+
+    assert reply is not None
+    link = "https://github.com/workbench-agents/caliper/compare/caliper--v0.2.0...caliper--v0.4.0 "
+    assert link in reply["hookSpecificOutput"]["additionalContext"]
+
+
 def test_the_agent_is_told_to_read_the_notes_of_each_release_past_the_pin_before_the_move(
     bin_dir: Path, repo: Path
 ) -> None:
@@ -409,6 +430,7 @@ def test_a_caliper_on_the_path_that_hangs_is_given_up_on_and_named(bin_dir: Path
 
     assert "git config core.hooksPath .githooks" in message
     assert f"({bin_dir}/caliper) gave no answer in 4 seconds" in message
+    assert "remove it (uv tool uninstall caliper)" in message
     assert "unknown version" not in message
     assert not (bin_dir.parent / "gh-api.log").exists()
 

@@ -25,10 +25,24 @@
     },
     {
       "file": "src/caliper/files/workflows/outsider-forms.yml",
+      "start": 10,
+      "end": 12,
+      "name": "when an issue is opened: outsider-forms.yml labels one on an author-only form a proposal and closes it",
+      "fingerprint": "e6bd4bc3fbbb1467"
+    },
+    {
+      "file": "src/caliper/files/workflows/outsider-forms.yml",
       "start": 18,
       "end": 21,
       "name": "a non-owner's issue on an author-only form: outsider-forms.yml labels one on an author-only form a proposal and closes it",
       "fingerprint": "010394ad0c81bc63"
+    },
+    {
+      "file": "src/caliper/files/workflows/outsider-forms.yml",
+      "start": 24,
+      "end": 32,
+      "name": "what the job may do and is given: outsider-forms.yml labels one on an author-only form a proposal and closes it",
+      "fingerprint": "95cd8c225520b7c6"
     },
     {
       "file": "src/caliper/files/workflows/outsider-forms.yml",
@@ -41,14 +55,14 @@
       "file": "src/caliper/issues/claims.py",
       "start": 83,
       "end": 84,
-      "name": "a claim counts only from a writer: a claim counts only from a writer",
+      "name": "a claim counts only from a writer",
       "fingerprint": "faadacd5fb09ca73"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 148,
-      "end": 148,
-      "name": "a phase counts only from a writer (phase commands): a phase counts only from a writer",
+      "start": 149,
+      "end": 149,
+      "name": "a phase counts only from a writer",
       "fingerprint": "a1906ec100e725d1"
     },
     {
@@ -76,7 +90,7 @@
       "file": "src/caliper/issues/project.py",
       "start": 472,
       "end": 472,
-      "name": "a phase counts only from a writer (board): a phase counts only from a writer",
+      "name": "a phase counts only from a writer",
       "fingerprint": "a1906ec100e725d1"
     }
   ],
@@ -90,43 +104,50 @@
     },
     {
       "file": "tests/core/test_github.py",
-      "start": 147,
-      "end": 165,
+      "start": 156,
+      "end": 174,
       "name": "test_the_workflows_take_a_read_only_member_for_an_outsider: outsider-forms.yml labels one on an author-only form a proposal and closes it",
       "fingerprint": "93da9deb817c45e1"
     },
     {
       "file": "tests/core/test_github.py",
-      "start": 168,
-      "end": 177,
+      "start": 177,
+      "end": 186,
       "name": "test_the_outsider_forms_job_leaves_out_the_owner_the_open_forms_and_an_issue_with_no_form: outsider-forms.yml labels one on an author-only form a proposal and closes it",
       "fingerprint": "84f48da4230af662"
     },
     {
       "file": "tests/core/test_github.py",
-      "start": 180,
-      "end": 183,
+      "start": 189,
+      "end": 192,
+      "name": "test_the_outsider_forms_run_when_an_issue_is_opened_and_may_write_to_it: outsider-forms.yml labels one on an author-only form a proposal and closes it",
+      "fingerprint": "2dca62caaf0edd63"
+    },
+    {
+      "file": "tests/core/test_github.py",
+      "start": 195,
+      "end": 198,
       "name": "test_the_workflows_close_an_outsiders_form_and_lock_dependabots_pr: outsider-forms.yml labels one on an author-only form a proposal and closes it",
       "fingerprint": "5c39d35ac74756e2"
     },
     {
       "file": "tests/issues/test_claims.py",
-      "start": 74,
-      "end": 84,
+      "start": 96,
+      "end": 106,
       "name": "test_an_outsiders_claim_comment_is_not_a_claim: a claim counts only from a writer",
       "fingerprint": "6143cf05c73d4657"
     },
     {
       "file": "tests/issues/test_claims.py",
-      "start": 87,
-      "end": 92,
+      "start": 109,
+      "end": 114,
       "name": "test_the_claim_of_a_member_or_collaborator_with_write_access_holds_the_issue: a claim counts only from a writer",
       "fingerprint": "298657ae545effc3"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 472,
-      "end": 480,
+      "start": 493,
+      "end": 501,
       "name": "test_an_outsiders_phase_is_not_a_phase: a phase counts only from a writer",
       "fingerprint": "070552ff1d939ccc"
     },

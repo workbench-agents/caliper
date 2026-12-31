@@ -4,22 +4,29 @@
   "anchors": [
     {
       "file": "src/caliper/issues/github.py",
-      "start": 271,
-      "end": 277,
-      "name": "the Priority on the repo's project: else outside any phase, by Priority",
+      "start": 100,
+      "end": 120,
+      "name": "OPEN_PLAN: every open issue, and no closed one: next returns the first free issue: no open blocker, not held by another session",
+      "fingerprint": "1c4b7cc5467e993a"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 273,
+      "end": 279,
+      "name": "the Priority on the repo's project: a P0 first, wherever it is; the Priority on the repo's project: else outside any phase, by Priority",
       "fingerprint": "b1a477a482487816"
     },
     {
       "file": "src/caliper/issues/github.py",
-      "start": 298,
-      "end": 299,
+      "start": 300,
+      "end": 301,
       "name": "sub_issues: in GitHub's order: else, in order, of the lowest phase with an open sub-issue",
       "fingerprint": "8797dba1148fec7c"
     },
     {
       "file": "src/caliper/issues/github.py",
-      "start": 301,
-      "end": 302,
+      "start": 303,
+      "end": 304,
       "name": "blockers: the issues it is blocked by: what blocks a P0 or the phase's issues comes before the next step, one level deep",
       "fingerprint": "e12eb7c5df7eed9e"
     },
@@ -104,22 +111,36 @@
   "proofs": [
     {
       "file": "tests/issues/test_github.py",
-      "start": 232,
-      "end": 268,
+      "start": 269,
+      "end": 305,
       "name": "test_github_reads_what_next_plans_from_in_one_query: else outside any phase, by Priority",
       "fingerprint": "0057286dd34a491a"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 345,
-      "end": 361,
+      "start": 308,
+      "end": 315,
+      "name": "test_github_asks_for_every_open_issue_next_plans_from_page_by_page: next returns the first free issue: no open blocker, not held by another session",
+      "fingerprint": "e7d96e96650839c9"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 318,
+      "end": 323,
+      "name": "test_a_priority_is_read_when_the_settings_write_the_owner_in_capitals: a P0 first, wherever it is",
+      "fingerprint": "df8ef6e89881d79d"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 400,
+      "end": 416,
       "name": "test_github_reads_sub_issues_in_order: else, in order, of the lowest phase with an open sub-issue",
       "fingerprint": "88e75aded59c4b28"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 393,
-      "end": 400,
+      "start": 448,
+      "end": 455,
       "name": "test_github_reads_blockers: what blocks a P0 or the phase's issues comes before the next step, one level deep",
       "fingerprint": "97a9f4e86b9e6dd0"
     },

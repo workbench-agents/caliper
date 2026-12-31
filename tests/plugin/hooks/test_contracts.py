@@ -38,9 +38,10 @@ def run(
     hook: Path = HOOK,
     started: Path | None = None,
     agent: str | None = None,
+    session: str = "abc-1",
 ) -> dict[str, Any] | None:
     """The hook's reply in this folder, in a session that started there or in the folder `started`."""
-    event_input = {"session_id": "abc-1", "cwd": str(project)} | ({"agent_id": agent} if agent else {})
+    event_input = {"session_id": session, "cwd": str(project)} | ({"agent_id": agent} if agent else {})
     start = started or project
     result = subprocess.run(
         [str(hook), event, str(part)],
@@ -108,6 +109,12 @@ def test_there_is_a_hook_for_each_part_for_sessions_and_subagents() -> None:
         assert [h["args"] for h in entry["hooks"]] == [[event, str(k)] for k in range(1, contract.PARTS + 1)]
         assert {h["command"] for h in entry["hooks"]} == {"${CLAUDE_PLUGIN_ROOT}/hooks/contracts.sh"}
         assert {h["timeout"] for h in entry["hooks"]} == {60}
+
+
+def test_claude_code_runs_every_hook_as_a_command_and_for_every_subagent() -> None:
+    hooks = json.loads((PLUGIN / "hooks" / "hooks.json").read_text())["hooks"]
+    assert {h.get("type") for entries in hooks.values() for e in entries for h in e["hooks"]} == {"command"}
+    assert [e.get("matcher") for e in hooks["SubagentStart"]] == [None]  # a matcher would leave some kinds out
 
 
 def test_there_is_a_hook_for_each_part_after_each_tool_that_can_move_a_session() -> None:
@@ -193,6 +200,13 @@ def test_with_no_pin_the_first_part_alone_says_so(repo: Path) -> None:
     assert run(repo, part=2) is None
 
 
+@pytest.mark.parametrize("header", ["[ caliper ]", '["caliper"]'])
+def test_a_section_whose_pin_the_shell_cannot_read_is_told_too(repo: Path, header: str) -> None:
+    (repo / ".workbench.toml").write_text(f'{header}\nversion = "1.2.3"\n')
+
+    assert "pins no version of caliper" in context(run(repo))
+
+
 # A caliper that prints the version the repo it runs in pins.
 PRINTS_ITS_PIN = r"""#!/bin/sh
 printf '{\n  "ok": true,\n  "text": "rules of %s"\n}\n' "$(sed -n 's/^version = "\(.*\)"/\1/p' .workbench.toml)"
@@ -243,10 +257,21 @@ def test_a_compaction_and_a_subagent_load_the_contracts_of_the_repo_the_session_
     assert "rules of 1.2.3" in context(run(first, "PostToolUse", env=env))
 
 
+def test_what_one_session_has_loaded_another_does_not_have(tmp_path: Path, tools: Path) -> None:
+    env, repo = caliper(tools, PRINTS_ITS_PIN), pinned(tmp_path / "repo", "1.2.3")
+    for session in ("abc-1", "abc-2"):
+        assert run(repo, "PostToolUse", env=env, started=tmp_path, session=session) is not None
+    run(repo, env=env, started=tmp_path, session="abc-1")  # a compaction of the one
+    assert run(repo, "PostToolUse", env=env, started=tmp_path, session="abc-2") is None
+
+
+@pytest.mark.parametrize("in_git", [False, True])
 def test_outside_a_repo_that_uses_caliper_the_session_keeps_the_contracts_it_started_with(
-    tmp_path: Path, tools: Path
+    tmp_path: Path, tools: Path, in_git: bool
 ) -> None:
     env, repo = caliper(tools, PRINTS_ITS_PIN), pinned(tmp_path / "repo", "1.2.3")
+    if in_git:
+        subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     assert context(run(tmp_path, env=env, started=repo)) == "rules of 1.2.3"
     assert run(tmp_path, "PostToolUse", env=env, started=repo) is None
 
@@ -267,6 +292,7 @@ def test_with_no_cache_to_write_a_move_loads_nothing_and_a_start_still_does(repo
     env = caliper(tools, PRINTS_ITS_PIN) | {"XDG_CACHE_HOME": "/dev/null"}
     assert context(run(repo, env=env)) == "rules of 1.2.3"
     assert run(repo, "PostToolUse", env=env) is None
+    assert run(repo, "PostToolUse", env=env, session="abc-2") is None  # one that no start loaded into
 
 
 def test_of_calls_side_by_side_one_loads_the_contracts(tmp_path: Path, tools: Path) -> None:

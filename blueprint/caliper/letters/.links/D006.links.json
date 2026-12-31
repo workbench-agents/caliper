@@ -146,71 +146,85 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 311,
-      "end": 322,
+      "start": 321,
+      "end": 332,
       "name": "reply: they set the structure; sender of an answer: they set the sender and the times; reply: they do the editing",
       "fingerprint": "5d56161ba6ab0c26"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 337,
-      "end": 345,
+      "start": 347,
+      "end": 355,
       "name": "time of an answer, of reply and close: they set the sender and the times",
       "fingerprint": "f5b73a670309777a"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 468,
-      "end": 476,
+      "start": 478,
+      "end": 486,
       "name": "what stands there is kept: they do the editing",
       "fingerprint": "9638f1d9438706fb"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 497,
-      "end": 506,
+      "start": 507,
+      "end": 516,
       "name": "close: they set the structure; close: they do the editing",
       "fingerprint": "e48fc1b92502105d"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 628,
-      "end": 636,
+      "start": 638,
+      "end": 646,
       "name": "both, the open one first: list shows an issue's letters, open ones first",
       "fingerprint": "e57141ab0f0a7d64"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 717,
-      "end": 734,
+      "start": 727,
+      "end": 744,
       "name": "its own, in every repo, and not those of another: or with --sent those the session sent",
       "fingerprint": "6b67894318cce158"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 743,
-      "end": 749,
+      "start": 753,
+      "end": 759,
       "name": "one that is gone is named: or with --sent those the session sent",
       "fingerprint": "165e98c4bb083fa7"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 752,
-      "end": 764,
-      "name": "a kept file that cannot be read is named: or with --sent those the session sent",
-      "fingerprint": "c66e966ef5e3e0fc"
+      "start": 762,
+      "end": 769,
+      "name": "one that is gone hides no other: or with --sent those the session sent",
+      "fingerprint": "0af2434116a53bb8"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 790,
-      "end": 811,
+      "start": 772,
+      "end": 784,
+      "name": "a kept file that cannot be read is named: or with --sent those the session sent",
+      "fingerprint": "6c6c2ed3bb4cb54a"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 813,
+      "end": 834,
       "name": "every page of the comments is read: list shows an issue's letters, open ones first",
       "fingerprint": "8221cfb74e6b5c14"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 286,
-      "end": 298,
+      "start": 52,
+      "end": 63,
+      "name": "one that stands after another comment: list shows an issue's letters, open ones first",
+      "fingerprint": "ee9cf96fbd49faf4"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 295,
+      "end": 307,
       "name": "sender of the answer that closes: they set the sender and the times",
       "fingerprint": "3c8d1a4b9dfa1c01"
     }

@@ -7,7 +7,7 @@
       "start": 18,
       "end": 18,
       "name": "E8: two ways out: rerun the tests, or fix main and skip the version with a chore(release) PR",
-      "fingerprint": "786d3df8fdc00096"
+      "fingerprint": "211a33e29a04a859"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
@@ -25,15 +25,15 @@
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 466,
-      "end": 472,
+      "start": 468,
+      "end": 474,
       "name": "version_setter: the hint of the next release prepare names both",
       "fingerprint": "e5269e7db196f8a3"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 482,
-      "end": 493,
+      "start": 484,
+      "end": 495,
       "name": "the refusal: the hint of the next release prepare names both",
       "fingerprint": "426da913dd3a3345"
     }
@@ -41,29 +41,36 @@
   "proofs": [
     {
       "file": "tests/releases/test_commits.py",
-      "start": 537,
-      "end": 543,
+      "start": 545,
+      "end": 551,
       "name": "test_a_release_pr_that_changes_the_version_to_the_one_its_title_names_passes: two ways out: rerun the tests, or fix main and skip the version with a chore(release) PR",
       "fingerprint": "63c04670d2a6a3d8"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1171,
-      "end": 1185,
+      "start": 1183,
+      "end": 1197,
       "name": "test_a_version_merged_but_not_published_is_refused: the hint of the next release prepare names both",
       "fingerprint": "97d805a0442b85e8"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1188,
-      "end": 1199,
+      "start": 1200,
+      "end": 1208,
+      "name": "test_a_version_not_published_is_found_after_a_later_change_of_its_file: the hint of the next release prepare names both",
+      "fingerprint": "fa5f422bbc732e96"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1211,
+      "end": 1222,
       "name": "test_a_first_release_merged_but_not_published_is_refused: the hint of the next release prepare names both",
       "fingerprint": "94c91ce77b059aa6"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1492,
-      "end": 1498,
+      "start": 1515,
+      "end": 1521,
       "name": "test_a_release_is_made_only_after_the_tests_of_a_push_to_main: when the tests of a release commit fail, nothing is tagged",
       "fingerprint": "4948423318c44e79"
     }

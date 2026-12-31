@@ -60,6 +60,13 @@ def test_a_file_that_is_not_toml_is_refused(tmp_path: Path) -> None:
     assert e.field is None
 
 
+def test_a_line_that_ends_in_a_lone_carriage_return_is_refused(tmp_path: Path) -> None:
+    # Not TOML, and the plugin's shell reads another pin in it, or none.
+    (tmp_path / ".workbench.toml").write_bytes(b'[caliper]\n# note\rversion = "9.9.9"\n' + GOOD.encode())
+
+    assert "not valid TOML" in refusal(tmp_path).message
+
+
 @pytest.mark.parametrize(
     ("text", "field"),
     [

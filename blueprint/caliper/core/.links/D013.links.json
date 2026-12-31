@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 187,
-      "end": 195,
+      "start": 203,
+      "end": 211,
       "name": "main: a crash in any piece is caught",
       "fingerprint": "319265a02c29b41c"
     },
@@ -22,6 +22,34 @@
       "end": 41,
       "name": "internal: it is answered as internal, in the reply's shape, with no traceback",
       "fingerprint": "d97e8f187796f33f"
+    },
+    {
+      "file": "src/caliper/gate/uncovered.py",
+      "start": 74,
+      "end": 75,
+      "name": "gate: a crash in any piece is caught",
+      "fingerprint": "a5f2ac7692d5b267"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 385,
+      "end": 386,
+      "name": "letter: a crash in any piece is caught",
+      "fingerprint": "c26c1a5888f4f337"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 422,
+      "end": 423,
+      "name": "commit and pr: a crash in any piece is caught",
+      "fingerprint": "a5f2ac7692d5b267"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 785,
+      "end": 786,
+      "name": "release: a crash in any piece is caught",
+      "fingerprint": "a5f2ac7692d5b267"
     }
   ],
   "proofs": [
@@ -33,9 +61,23 @@
       "fingerprint": "0bc479d3bdadae6b"
     },
     {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 59,
+      "end": 64,
+      "name": "test_a_crash_is_an_internal_error: a crash in any piece is caught",
+      "fingerprint": "bb96831f68548457"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 573,
+      "end": 583,
+      "name": "test_a_move_cut_short_is_finished_without_a_second_copy: a crash in any piece is caught",
+      "fingerprint": "cdeea5cd4ac12cc6"
+    },
+    {
       "file": "tests/issues/test_phase.py",
-      "start": 619,
-      "end": 630,
+      "start": 640,
+      "end": 651,
       "name": "test_a_crash_is_reported_as_internal: it is answered as internal, in the reply's shape, with no traceback",
       "fingerprint": "6d72aaba5213b1ed"
     },
@@ -47,9 +89,23 @@
       "fingerprint": "f7c602551f339325"
     },
     {
+      "file": "tests/releases/test_commits.py",
+      "start": 195,
+      "end": 203,
+      "name": "test_a_crash_is_reported_as_internal: a crash in any piece is caught",
+      "fingerprint": "c5ed361995e5c756"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 529,
+      "end": 537,
+      "name": "test_a_crash_is_reported_as_internal: a crash in any piece is caught",
+      "fingerprint": "438c02d0ff01498c"
+    },
+    {
       "file": "tests/test_cli.py",
-      "start": 375,
-      "end": 384,
+      "start": 429,
+      "end": 438,
       "name": "test_a_crash_outside_the_pieces_is_answered_as_internal: a crash in any piece is caught",
       "fingerprint": "1930078aefaa010d"
     }

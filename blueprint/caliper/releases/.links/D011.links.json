@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "7c87513d1e2eb5d2",
   "anchors": [
     {
@@ -18,29 +18,29 @@
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 152,
-      "end": 155,
+      "start": 153,
+      "end": 156,
       "name": "previous_tag: built from the titles since the last one",
       "fingerprint": "6de077355a13afbc"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 158,
-      "end": 166,
+      "start": 159,
+      "end": 167,
       "name": "item: built from the titles since the last one",
       "fingerprint": "5e316440979ad26b"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 212,
-      "end": 227,
+      "start": 213,
+      "end": 228,
       "name": "release_notes, titles_since: built from the titles since the last one",
       "fingerprint": "ec1ecf47b9ef2477"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 316,
-      "end": 318,
+      "start": 318,
+      "end": 320,
       "name": "publish: built from the titles since the last one",
       "fingerprint": "55fac032e54ed92b"
     }
@@ -76,29 +76,29 @@
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 417,
-      "end": 427,
+      "start": 429,
+      "end": 439,
       "name": "test_the_notes_name_a_merge_and_not_the_commits_it_brings: built from the titles since the last one",
       "fingerprint": "e6f901ec7c8419fb"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 884,
-      "end": 893,
+      "start": 896,
+      "end": 905,
       "name": "test_the_last_release_is_the_highest_of_several_and_a_minor_step_starts_its_patches_at_0: built from the titles since the last one",
       "fingerprint": "d4cc93fbc9d171cb"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1212,
-      "end": 1226,
+      "start": 1235,
+      "end": 1249,
       "name": "test_a_tag_off_main_for_the_next_version_is_refused: built from the titles since the last one",
       "fingerprint": "fcc362182633138a"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1516,
-      "end": 1528,
+      "start": 1539,
+      "end": 1551,
       "name": "test_the_job_creates_the_github_release_with_the_notes_and_the_flags_publish_gives: a release's notes are on its GitHub release",
       "fingerprint": "0f435301588e1800"
     }

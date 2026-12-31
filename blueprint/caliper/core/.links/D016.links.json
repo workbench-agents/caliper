@@ -1,18 +1,18 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "9ac66e0a72886bf8",
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 125,
-      "end": 125,
+      "start": 141,
+      "end": 141,
       "name": "find_root: the folder that holds it: the file is at the repo's root",
       "fingerprint": "24137b7af51c6bfb"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 141,
-      "end": 146,
+      "start": 157,
+      "end": 162,
       "name": "find_root: it must be the git repo's root: the file is at the repo's root",
       "fingerprint": "7aa524079aa0f4ef"
     },
@@ -46,29 +46,29 @@
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 130,
-      "end": 136,
+      "start": 131,
+      "end": 137,
       "name": "only [caliper] is read: caliper reads its own section and ignores the rest",
       "fingerprint": "2bdfd2079ef538b7"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 147,
-      "end": 150,
+      "start": 148,
+      "end": 151,
       "name": "no [caliper.repo]: [caliper.repo] holds owner and project, required with no default",
       "fingerprint": "0c050c8168d5e776"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 151,
-      "end": 151,
+      "start": 152,
+      "end": 152,
       "name": "the pieces' tables: a table per piece that needs settings",
       "fingerprint": "49a4093c98184a72"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 152,
-      "end": 152,
+      "start": 153,
+      "end": 153,
       "name": "the pin: [caliper] holds the version",
       "fingerprint": "9f2b394ede067c47"
     },
@@ -97,15 +97,15 @@
     },
     {
       "file": "tests/core/test_settings.py",
-      "start": 63,
-      "end": 95,
+      "start": 70,
+      "end": 102,
       "name": "test_a_bad_setting_is_refused_naming_its_key: [caliper.repo] holds owner and project, required with no default",
       "fingerprint": "291de0e74e24ef6d"
     },
     {
       "file": "tests/core/test_settings.py",
-      "start": 155,
-      "end": 162,
+      "start": 162,
+      "end": 169,
       "name": "test_the_sections_of_other_tools_are_ignored: caliper reads its own section and ignores the rest; test_the_sections_of_other_tools_are_ignored: [caliper] holds the version",
       "fingerprint": "b7b10813d807b253"
     },
@@ -118,22 +118,22 @@
     },
     {
       "file": "tests/test_cli.py",
-      "start": 224,
-      "end": 232,
+      "start": 252,
+      "end": 260,
       "name": "test_outside_a_repo_that_uses_caliper_it_refuses: the file is at the repo's root",
       "fingerprint": "cb55b49dbe69422a"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 247,
-      "end": 256,
+      "start": 275,
+      "end": 284,
       "name": "test_a_git_repo_inside_a_marked_repo_is_refused: the file is at the repo's root",
       "fingerprint": "3dbf398d3df379b7"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 272,
-      "end": 282,
+      "start": 300,
+      "end": 310,
       "name": "test_a_settings_file_below_the_root_of_the_git_repo_is_refused: the file is at the repo's root",
       "fingerprint": "fcd10616707c1f23"
     }

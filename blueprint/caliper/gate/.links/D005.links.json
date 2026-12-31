@@ -41,10 +41,17 @@
   "proofs": [
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 291,
-      "end": 300,
-      "name": "test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: runs pre-commit and pytest; test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: on each PR and each commit to main; test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: a failure on main shows on the run and the README's badge",
+      "start": 300,
+      "end": 309,
+      "name": "test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: a failure on main shows on the run and the README's badge; test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: on each PR and each commit to main; test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: runs pre-commit and pytest",
       "fingerprint": "ac5a95fb74ba170c"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 312,
+      "end": 316,
+      "name": "test_the_check_is_never_skipped_nor_passed_over_a_failure: runs pre-commit and pytest",
+      "fingerprint": "229c78701b314d3c"
     }
   ],
   "references": {}

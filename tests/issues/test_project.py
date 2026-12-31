@@ -674,6 +674,12 @@ def test_the_issues_looked_for_on_the_board_are_the_open_ones(monkeypatch: pytes
     assert "issues(states: OPEN," in next(a for a in calls[-1] if a.startswith("query="))
 
 
+@pytest.mark.parametrize("query", [ITEMS_QUERY, PHASES_QUERY, OPEN_ISSUES_QUERY])
+def test_the_items_the_phases_and_the_open_issues_are_read_to_the_last_page(query: str) -> None:
+    assert "first: 100, after: $endCursor" in query
+    assert "pageInfo { hasNextPage endCursor }" in query  # gh --paginate stops at the first page without it
+
+
 def test_a_failing_gh_is_reported(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     fake_gh(tmp_path, monkeypatch, {})
 

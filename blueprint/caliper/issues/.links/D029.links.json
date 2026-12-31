@@ -3,6 +3,27 @@
   "wording": "839e74d335ec0109",
   "anchors": [
     {
+      "file": "src/caliper/issues/phase.py",
+      "start": 161,
+      "end": 171,
+      "name": "the phase is an open one: makes an open issue a sub-issue of an open phase",
+      "fingerprint": "5b94519daa61c9ba"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 358,
+      "end": 370,
+      "name": "with_board: syncs the board",
+      "fingerprint": "a5cccafab4053001"
+    },
+    {
+      "file": "src/caliper/issues/place.py",
+      "start": 73,
+      "end": 75,
+      "name": "the sub-issue taken from its parent: out of the phase it was in",
+      "fingerprint": "60d74d1dfef49dd2"
+    },
+    {
       "file": "src/caliper/issues/place.py",
       "start": 73,
       "end": 79,
@@ -67,6 +88,13 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 563,
+      "end": 573,
+      "name": "by project sync: syncs the board",
+      "fingerprint": "9e1e0e004aa64bdd"
+    },
     {
       "file": "tests/issues/test_place.py",
       "start": 85,

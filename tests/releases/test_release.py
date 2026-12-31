@@ -334,6 +334,18 @@ def test_a_push_that_created_the_branch_has_no_version_before(world):
     assert reply["changed"] is True
 
 
+def test_a_first_version_that_no_release_pr_brings_is_not_released(tmp_path):
+    world = new_world(tmp_path)
+    before = world.land("chore: a readme")
+    commit = world.land("chore: set the repo up for caliper", version="0.1.0")
+
+    # The first push of the repo, and a later one that adds the version file.
+    for base in (ZERO, before):
+        assert world.publish(commit, base) == {"ok": True, "version": "0.1.0", "changed": False}
+    assert world.tags() == []
+    assert world.ref("refs/heads/release") is None
+
+
 def test_a_tag_at_another_commit_is_refused_and_nothing_is_pushed(world):
     old = world.land("feat: a feature (#1)")
     git(world.origin, "tag", "blueprint--v0.2.0", old)
@@ -1185,6 +1197,17 @@ def test_a_version_merged_but_not_published_is_refused(world, hub):
     assert hub.calls == []
 
 
+def test_a_version_not_published_is_found_after_a_later_change_of_its_file(world, hub):
+    released(world, "0.2.0")
+    world.land("chore(release): 0.2.1 (#6)", version="0.2.1")  # its job release did not tag it
+    world.land("fix(plugin): a new description (#7)", description="a new description")
+
+    reply = prepare(world, hub)
+
+    assert reply["error"] == "unreleased_version", reply
+    assert "chore(release): 0.2.1 (#6)" in reply["message"]
+
+
 def test_a_first_release_merged_but_not_published_is_refused(world, hub):
     change_plugin(world, "feat: a (#5)")
     world.land("chore(release): 0.2.0 (#6)", version="0.2.0")  # its job release failed: no tag at all
@@ -1536,6 +1559,30 @@ def test_the_job_passes_and_creates_no_github_release_when_publish_finds_nothing
     reply = world.publish(world.land("fix: b (#2)"), before, checkout)
 
     assert create_the_github_release(world, monkeypatch, reply) == []
+
+
+def test_the_job_hands_the_step_that_makes_the_github_release_what_publish_replied(world, monkeypatch):
+    before = world.land("feat: a feature (#1)")
+    commit = world.land("chore(release): 0.2.0 (#2)", version="0.2.0")
+    monkeypatch.setenv("PATH", support.caliper_on_path(world.tmp / "bin"))
+    for name, value in (("RUNNER_TEMP", str(world.tmp)), ("BEFORE", before), ("AFTER", commit)):
+        monkeypatch.setenv(name, value)
+    _, _, step = release_job().partition("      - name: check, tag, fast-forward release\n")
+    found = re.search(r"^        run: (.*)$", step, re.MULTILINE)
+    assert found
+
+    argv = ["bash", "-eo", "pipefail", "-c", found[1]]
+    proc = subprocess.run(argv, cwd=world.checkout(), check=False, capture_output=True, text=True)
+
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    assert json.loads((world.tmp / "release.json").read_text())["tag"] == "blueprint--v0.2.0"
+    assert "reply=$RUNNER_TEMP/release.json\n" in support.step_script("tests.yml", "create the GitHub release")
+
+
+def test_the_step_that_publishes_has_a_token_to_read_the_release_pr_with():
+    # Only a breaking release reads the PR, so a lost token would show on the first of those alone.
+    _, _, step = release_job().partition("      - name: check, tag, fast-forward release\n")
+    assert step.startswith("        env:\n          GH_TOKEN: ${{ github.token }}\n        run: ")
 
 
 def test_the_release_job_may_read_the_release_pr():

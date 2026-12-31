@@ -18,22 +18,29 @@
     },
     {
       "file": "src/caliper/issues/github.py",
-      "start": 281,
-      "end": 281,
+      "start": 283,
+      "end": 283,
       "name": "is_phase: labelled phase: a phase is an issue labelled phase",
       "fingerprint": "971a12c17bf7c79f"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 126,
-      "end": 142,
+      "start": 85,
+      "end": 85,
+      "name": "the phase commands read those with the label: a phase is an issue labelled phase",
+      "fingerprint": "4303d0f5f675e164"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 127,
+      "end": 143,
       "name": "by_ordinal: an open phase titled otherwise is refused: titled Phase <n>: <name>",
       "fingerprint": "74448fba1ab59ddd"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 148,
-      "end": 148,
+      "start": 149,
+      "end": 149,
       "name": "the phase commands read a writer's phases only: filed by someone with write access",
       "fingerprint": "a1906ec100e725d1"
     },
@@ -81,6 +88,13 @@
     },
     {
       "file": "src/caliper/issues/project.py",
+      "start": 204,
+      "end": 204,
+      "name": "the board reads those with the label: a phase is an issue labelled phase",
+      "fingerprint": "4303d0f5f675e164"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
       "start": 355,
       "end": 357,
       "name": "the board: by the <n> of the title: the phases go by their numbers",
@@ -104,31 +118,38 @@
   "proofs": [
     {
       "file": "tests/issues/test_github.py",
-      "start": 232,
-      "end": 268,
+      "start": 269,
+      "end": 305,
       "name": "test_github_reads_what_next_plans_from_in_one_query: a phase is an issue labelled phase",
       "fingerprint": "0057286dd34a491a"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 127,
-      "end": 141,
+      "start": 148,
+      "end": 162,
       "name": "test_the_first_phase_is_number_one_with_the_forms_headings: titled Phase <n>: <name>",
       "fingerprint": "fb4b250e37234762"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 472,
-      "end": 480,
+      "start": 493,
+      "end": 501,
       "name": "test_an_outsiders_phase_is_not_a_phase: filed by someone with write access",
       "fingerprint": "070552ff1d939ccc"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 492,
-      "end": 500,
+      "start": 513,
+      "end": 521,
       "name": "test_a_phase_with_a_title_of_another_form_is_refused: titled Phase <n>: <name>",
       "fingerprint": "9f4f287994af2a6c"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 728,
+      "end": 733,
+      "name": "test_the_phases_are_the_issues_labelled_phase: a phase is an issue labelled phase",
+      "fingerprint": "c538a11785392774"
     },
     {
       "file": "tests/issues/test_planning.py",
@@ -141,7 +162,7 @@
       "file": "tests/issues/test_planning.py",
       "start": 154,
       "end": 160,
-      "name": "test_next_takes_the_phases_by_number_and_their_issues_in_the_order_they_were_put: titled Phase <n>: <name>; test_next_takes_the_phases_by_number_and_their_issues_in_the_order_they_were_put: its sub-issues, in order, are its work; test_next_takes_the_phases_by_number_and_their_issues_in_the_order_they_were_put: the phases go by their numbers",
+      "name": "test_next_takes_the_phases_by_number_and_their_issues_in_the_order_they_were_put: titled Phase <n>: <name>; test_next_takes_the_phases_by_number_and_their_issues_in_the_order_they_were_put: the phases go by their numbers; test_next_takes_the_phases_by_number_and_their_issues_in_the_order_they_were_put: its sub-issues, in order, are its work",
       "fingerprint": "b2f2478d5b535449"
     },
     {
@@ -202,8 +223,15 @@
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 731,
-      "end": 739,
+      "start": 622,
+      "end": 656,
+      "name": "test_the_script_runs_as_a_file_against_gh: a phase is an issue labelled phase",
+      "fingerprint": "6e74d03b7ce5d414"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 737,
+      "end": 745,
       "name": "test_phases_go_by_their_title_not_their_issue_number: the phases go by their numbers",
       "fingerprint": "6dd6e36fcd2e0135"
     }

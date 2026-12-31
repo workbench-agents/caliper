@@ -18,22 +18,22 @@
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 136,
-      "end": 150,
+      "start": 137,
+      "end": 151,
       "name": "unknown names, and no [caliper.repo]: core refuses a table it does not know",
       "fingerprint": "fcd574d687a1de48"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 151,
-      "end": 151,
+      "start": 152,
+      "end": 152,
       "name": "handed over unchecked: a piece has a table of its own, which it checks",
       "fingerprint": "49a4093c98184a72"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 173,
-      "end": 180,
+      "start": 174,
+      "end": 181,
       "name": "parse_version: core reads and checks [caliper] and [caliper.repo]",
       "fingerprint": "974496004d8956b9"
     },
@@ -62,29 +62,29 @@
     },
     {
       "file": "tests/core/test_settings.py",
-      "start": 63,
-      "end": 95,
+      "start": 70,
+      "end": 102,
       "name": "test_a_bad_setting_is_refused_naming_its_key: core reads and checks [caliper] and [caliper.repo]; test_a_bad_setting_is_refused_naming_its_key: core refuses a table it does not know",
       "fingerprint": "291de0e74e24ef6d"
     },
     {
       "file": "tests/core/test_settings.py",
-      "start": 155,
-      "end": 162,
+      "start": 162,
+      "end": 169,
       "name": "test_the_sections_of_other_tools_are_ignored: core reads and checks [caliper] and [caliper.repo]",
       "fingerprint": "b7b10813d807b253"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 699,
-      "end": 747,
+      "start": 707,
+      "end": 755,
       "name": "test_a_bad_release_table_is_refused_naming_its_key: a piece has a table of its own, which it checks",
       "fingerprint": "3500b53d62ef1a06"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 770,
-      "end": 773,
+      "start": 778,
+      "end": 781,
       "name": "test_an_empty_release_table_is_refused_and_not_read_as_no_releases: a piece has a table of its own, which it checks",
       "fingerprint": "bf53aa5663dc5458"
     }

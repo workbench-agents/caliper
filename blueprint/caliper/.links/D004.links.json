@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "962bc7aa6f7bb18d",
   "anchors": [
     {
@@ -41,22 +41,22 @@
   "proofs": [
     {
       "file": "tests/issues/test_github.py",
-      "start": 22,
-      "end": 33,
+      "start": 40,
+      "end": 51,
       "name": "a PR: it reads and writes GitHub's issues, PRs, labels and Project through gh",
       "fingerprint": "5037bab083977f3a"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 105,
-      "end": 124,
+      "start": 136,
+      "end": 155,
       "name": "an issue's comments: it reads and writes GitHub's issues, PRs, labels and Project through gh",
       "fingerprint": "ccae63eab02f5c26"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 127,
-      "end": 144,
+      "start": 158,
+      "end": 175,
       "name": "the Project: it reads and writes GitHub's issues, PRs, labels and Project through gh",
       "fingerprint": "112585d8d51db1a6"
     },
@@ -69,8 +69,8 @@
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 654,
-      "end": 693,
+      "start": 675,
+      "end": 714,
       "name": "an issue filed with its label, and the Project: it reads and writes GitHub's issues, PRs, labels and Project through gh",
       "fingerprint": "3e6f5a214944f117"
     },
@@ -90,8 +90,8 @@
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 473,
-      "end": 493,
+      "start": 481,
+      "end": 501,
       "name": "the releases read a PR: it reads and writes GitHub's issues, PRs, labels and Project through gh",
       "fingerprint": "89f453e1826b2ece"
     }

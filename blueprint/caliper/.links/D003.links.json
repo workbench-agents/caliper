@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "a42c30784fea9ab5",
   "anchors": [
     {
@@ -111,8 +111,8 @@
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 22,
-      "end": 33,
+      "start": 40,
+      "end": 51,
       "name": "a PR is read and marked through gh: caliper works with a repo on GitHub, through git and gh",
       "fingerprint": "5037bab083977f3a"
     },
@@ -139,22 +139,22 @@
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 204,
-      "end": 208,
+      "start": 217,
+      "end": 221,
       "name": "macOS and Linux are not named: it is for macOS and Linux; Windows is not supported",
       "fingerprint": "3d4e59af0960f452"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 211,
-      "end": 215,
+      "start": 224,
+      "end": 228,
       "name": "another system is named: it is for macOS and Linux; Windows is not supported",
       "fingerprint": "5470cfb9641ca3e3"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 473,
-      "end": 493,
+      "start": 481,
+      "end": 501,
       "name": "a PR is checked through gh: caliper works with a repo on GitHub, through git and gh",
       "fingerprint": "89f453e1826b2ece"
     }

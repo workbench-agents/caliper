@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 62,
-      "end": 62,
+      "start": 64,
+      "end": 64,
       "name": "WRITES: how often: written again when the answer is missing",
       "fingerprint": "23c8aa10425bc281"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 232,
-      "end": 248,
+      "start": 233,
+      "end": 249,
       "name": "write_answer: the letter is read again just before and just after a write",
       "fingerprint": "65f599918b8f8a4d"
     },
@@ -34,50 +34,57 @@
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 389,
-      "end": 395,
+      "start": 291,
+      "end": 305,
+      "name": "by a session that answered before: written again when the answer is missing",
+      "fingerprint": "3140ed9779bbf64e"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 399,
+      "end": 405,
       "name": "written again: written again when the answer is missing",
       "fingerprint": "99989a77a9d3b2c0"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 398,
-      "end": 402,
+      "start": 408,
+      "end": 412,
       "name": "removed every time, reported: written again when the answer is missing",
       "fingerprint": "3c186657bcff1254"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 405,
-      "end": 422,
+      "start": 415,
+      "end": 432,
       "name": "another's answer just before or with the write is kept: the letter is read again just before and just after a write; a lost closing is written again: so is a closing",
       "fingerprint": "82f67e00d126a3a9"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 425,
-      "end": 430,
+      "start": 435,
+      "end": 440,
       "name": "read back too early, written once: written again when the answer is missing",
       "fingerprint": "d21100c15b27b2ff"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 433,
-      "end": 443,
+      "start": 443,
+      "end": 454,
       "name": "one closed meanwhile is not reopened: the letter is read again just before and just after a write",
-      "fingerprint": "6caa7b9b69b2d384"
+      "fingerprint": "651705cbd5537b4f"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 497,
-      "end": 506,
+      "start": 507,
+      "end": 516,
       "name": "the closing is written with its answer: so is a closing",
       "fingerprint": "e48fc1b92502105d"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 842,
-      "end": 857,
+      "start": 884,
+      "end": 899,
       "name": "tried WRITES times through gh: written again when the answer is missing",
       "fingerprint": "358ed308ffe3cf80"
     }

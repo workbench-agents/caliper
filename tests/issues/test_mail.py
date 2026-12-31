@@ -209,6 +209,15 @@ def test_start_keeps_the_branch_of_an_unmerged_pr_while_a_letter_is_open(world: 
     assert world.run("start", "7", "again")["ok"]
 
 
+def test_start_names_the_letters_it_keeps_a_branch_for(world: World) -> None:
+    world.open_pr(started(world)).state = "CLOSED"
+    urls = [send(world, 7, "one"), send(world, 7, "two")]
+
+    refused = world.run("start", "7", "again")
+
+    assert all(url in refused["message"] for url in urls)
+
+
 # what came of the letters a session sent
 
 
@@ -298,6 +307,19 @@ def test_a_letter_shown_as_closed_is_read_no_more(world: World, monkeypatch: pyt
     assert "sent_letters" not in world.run("status", "7")
 
 
+def test_a_letter_shown_as_closed_hides_no_later_one(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    first, second = (world.letter("send", "8", title=title, text="Which?")["letter"] for title in ("First", "Second"))
+    as_session(monkeypatch, "s-2")
+    close(world, first)
+    as_session(monkeypatch, "s-1")
+    assert [f["letter"] for f in world.run("status", "7")["sent_letters"]] == [first]
+    as_session(monkeypatch, "s-2")
+    world.letter("reply", second, text="That one.")
+    as_session(monkeypatch, "s-1")
+
+    assert [f["letter"] for f in world.run("status", "7")["sent_letters"]] == [second]
+
+
 def test_a_sent_letter_that_is_gone_is_named_once(world: World) -> None:
     url = world.letter("send", "8", title="One question", text="Which form?")["letter"]
     world.gh.comments_by_issue[8][0][1] = "edited away"
@@ -306,6 +328,16 @@ def test_a_sent_letter_that_is_gone_is_named_once(world: World) -> None:
 
     assert found == {"letter": url, "title": "One question", "state": "gone"}
     assert "sent_letters" not in world.run("next")
+
+
+def test_a_sent_letter_in_a_form_not_read_here_is_not_taken_for_gone(world: World) -> None:
+    world.letter("send", "8", title="One question", text="Which form?")
+    world.gh.comments_by_issue[8][0][1] = '<!-- caliper letter {"form": 99} -->'
+
+    for _ in range(2):  # and is asked for again, as it still stands on the issue
+        result = world.run("next")
+        assert "sent_letters" not in result
+        assert "does not read" in result["sent_letters_errors"][0]
 
 
 def test_nothing_in_the_sent_letters_makes_a_finished_command_fail(world: World) -> None:

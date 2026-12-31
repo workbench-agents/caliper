@@ -4,6 +4,13 @@
   "anchors": [
     {
       "file": "plugin/hooks/contracts.sh",
+      "start": 38,
+      "end": 43,
+      "name": "silent only without a section: with no valid pin the first part's hook says the contracts were not loaded",
+      "fingerprint": "7b20445a672baada"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
       "start": 53,
       "end": 58,
       "name": "every such note ends so: each has the agent tell the user",
@@ -13,7 +20,7 @@
       "file": "plugin/hooks/contracts.sh",
       "start": 63,
       "end": 65,
-      "name": "a move with no writable cache is silent",
+      "name": "only a start goes on where no note can be made: a move with no writable cache is silent",
       "fingerprint": "2cb76f4453431267"
     },
     {
@@ -43,36 +50,57 @@
       "end": 78,
       "name": "told that it was stopped: as when it is too old or its download hangs",
       "fingerprint": "2363218752f826d3"
+    },
+    {
+      "file": "plugin/lib/pin.sh",
+      "start": 20,
+      "end": 24,
+      "name": "has_section, also for a header the shell reads no pin below: with no valid pin the first part's hook says the contracts were not loaded",
+      "fingerprint": "f57425eaf13932ef"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 125,
-      "end": 149,
-      "name": "test_a_part_caliper_does_not_print_is_told_with_the_reason: each has the agent tell the user; test_a_part_caliper_does_not_print_is_told_with_the_reason: as when it is too old or its download hangs; test_a_part_caliper_does_not_print_is_told_with_the_reason: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply",
+      "start": 136,
+      "end": 160,
+      "name": "test_a_part_caliper_does_not_print_is_told_with_the_reason: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply; test_a_part_caliper_does_not_print_is_told_with_the_reason: as when it is too old or its download hangs; test_a_part_caliper_does_not_print_is_told_with_the_reason: each has the agent tell the user",
       "fingerprint": "5e1c13995ad6c323"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 152,
-      "end": 168,
-      "name": "test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: as when it is too old or its download hangs; test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply",
+      "start": 163,
+      "end": 179,
+      "name": "test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply; test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: as when it is too old or its download hangs",
       "fingerprint": "72c21594bfb71438"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 184,
-      "end": 189,
+      "start": 195,
+      "end": 200,
       "name": "test_with_no_pin_the_first_part_alone_says_so: with no valid pin the first part's hook says the contracts were not loaded",
       "fingerprint": "72627629bd35e7eb"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 262,
-      "end": 265,
-      "name": "test_with_no_cache: a move with no writable cache is silent",
-      "fingerprint": "f479c151061b237a"
+      "start": 203,
+      "end": 207,
+      "name": "test_a_section_whose_pin_the_shell_cannot_read_is_told_too: with no valid pin the first part's hook says the contracts were not loaded",
+      "fingerprint": "760a90bfb262c98f"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 283,
+      "end": 288,
+      "name": "test_contracts_that_fail_to_load_are_told_once_until_the_next_start: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply",
+      "fingerprint": "4a9d87859ea251f0"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 291,
+      "end": 295,
+      "name": "test_with_no_cache_to_write_a_move_loads_nothing_and_a_start_still_does: a move with no writable cache is silent",
+      "fingerprint": "4a4360ec9726b111"
     }
   ],
   "references": {}

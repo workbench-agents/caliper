@@ -41,6 +41,14 @@ def test_status_reports_the_claim_and_each_branch_as_it_is_now(world: World) -> 
     }
 
 
+def test_an_open_pr_is_reported_while_the_branch_here_is_behind_it(world: World) -> None:
+    pr = world.open_pr(started(world))
+    git(world.worktree("7-work"), "reset", "-q", "--hard", "HEAD~1")  # as when the PR's head was pushed from elsewhere
+
+    [branch] = world.run("status", "7")["branches"]
+    assert branch["pr"] == {"number": pr.number, "state": "OPEN"}
+
+
 def test_status_says_whose_claim_it_is(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
     started(world)
     as_session(monkeypatch, "s-2")

@@ -25,17 +25,24 @@
     },
     {
       "file": "src/caliper/issues/github.py",
-      "start": 270,
-      "end": 270,
+      "start": 272,
+      "end": 272,
       "name": "the parent next reads: A linked issue in another repo is told by its repo, not its number",
       "fingerprint": "50ee337da23dc3c4"
     },
     {
       "file": "src/caliper/issues/github.py",
-      "start": 296,
-      "end": 296,
+      "start": 298,
+      "end": 298,
       "name": "a sub-issue or a blocker gh lists: A linked issue in another repo is told by its repo, not its number",
       "fingerprint": "696a49ef5ba97a1b"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 71,
+      "end": 78,
+      "name": "the piece start points to: A linked issue in another repo is told by its repo, not its number",
+      "fingerprint": "862eb8bdd5613548"
     },
     {
       "file": "src/caliper/issues/issue.py",
@@ -132,29 +139,29 @@
   "proofs": [
     {
       "file": "tests/issues/test_github.py",
-      "start": 232,
-      "end": 268,
+      "start": 269,
+      "end": 305,
       "name": "a parent there, in what next plans from: A linked issue in another repo is told by its repo, not its number",
       "fingerprint": "0057286dd34a491a"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 345,
-      "end": 361,
+      "start": 400,
+      "end": 416,
       "name": "a sub-issue there beside one of this repo: A linked issue in another repo is told by its repo, not its number",
       "fingerprint": "88e75aded59c4b28"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 373,
-      "end": 377,
+      "start": 428,
+      "end": 432,
       "name": "a parent there: A linked issue in another repo is told by its repo, not its number",
       "fingerprint": "a82211503b5d472a"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 380,
-      "end": 384,
+      "start": 435,
+      "end": 439,
       "name": "read there: Only why a piece there was closed is looked up",
       "fingerprint": "8c7bb11b753cc48e"
     },
@@ -167,6 +174,13 @@
     },
     {
       "file": "tests/issues/test_issue.py",
+      "start": 589,
+      "end": 594,
+      "name": "the piece start points to is one here: A linked issue in another repo is told by its repo, not its number",
+      "fingerprint": "7cfac29ed0a5a58e"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
       "start": 597,
       "end": 614,
       "name": "a parent there: Finish stops at a parent there and, while it is open, names it",
@@ -175,21 +189,28 @@
     {
       "file": "tests/issues/test_issue.py",
       "start": 617,
-      "end": 625,
+      "end": 623,
+      "name": "with no look at the pieces of its number here: Finish stops at a parent there and, while it is open, names it",
+      "fingerprint": "59d5227a1968720c"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 626,
+      "end": 634,
       "name": "a closed one is not named: Finish stops at a parent there and, while it is open, names it",
       "fingerprint": "9ab3c242aaee049e"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 628,
-      "end": 642,
+      "start": 637,
+      "end": 651,
       "name": "an open piece there: Open, it keeps its parent open",
       "fingerprint": "9df91158b7ce71c5"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 645,
-      "end": 652,
+      "start": 654,
+      "end": 661,
       "name": "the parent takes it: Only why a piece there was closed is looked up",
       "fingerprint": "9e1175d84c0aa1ac"
     },
@@ -224,28 +245,35 @@
     {
       "file": "tests/issues/test_planning.py",
       "start": 642,
-      "end": 653,
+      "end": 650,
+      "name": "with no look at the blockers of its number here: Next passes over it",
+      "fingerprint": "f8eea4e038e59a8f"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 653,
+      "end": 664,
       "name": "a blocker there: Open, it still blocks",
       "fingerprint": "25ca4dc3523f4b62"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 656,
-      "end": 662,
+      "start": 667,
+      "end": 673,
       "name": "a blocker here of the same number: A linked issue in another repo is told by its repo, not its number",
       "fingerprint": "0ad122fa7a9d47eb"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 665,
-      "end": 673,
+      "start": 676,
+      "end": 684,
       "name": "a blocker with a parent there: A linked issue in another repo is told by its repo, not its number",
       "fingerprint": "55952d632758e6d5"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 757,
-      "end": 766,
+      "start": 763,
+      "end": 772,
       "name": "a sub-issue there, on the board: A linked issue in another repo is told by its repo, not its number",
       "fingerprint": "ee747b5d0b6491c4"
     }

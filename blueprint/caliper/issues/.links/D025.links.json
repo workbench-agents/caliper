@@ -1,13 +1,13 @@
 {
   "state": "implemented",
-  "wording": "0dfdb81d4716ba61",
+  "wording": "da9e6c1e672516ca",
   "anchors": [
     {
       "file": "src/caliper/issues/github.py",
-      "start": 224,
-      "end": 232,
-      "name": "found by the move, and refused: but for whether the issue is on the Project, which only its move finds",
-      "fingerprint": "3261869385faa65f"
+      "start": 209,
+      "end": 234,
+      "name": "found by the move, and refused: but for what is wrong with the Project or the issue's place on it, which only the move finds",
+      "fingerprint": "7903ace98db173f7"
     },
     {
       "file": "src/caliper/issues/issue.py",
@@ -20,7 +20,7 @@
       "file": "src/caliper/issues/issue.py",
       "start": 315,
       "end": 325,
-      "name": "the PR and the status are set, not toggled: each write is safe to repeat",
+      "name": "the PR and the status are set, not toggled: each write is safe to repeat; what is done already is set again: a rerun finishes one that failed halfway",
       "fingerprint": "c5729c371bdb283c"
     },
     {
@@ -41,50 +41,57 @@
   "proofs": [
     {
       "file": "tests/issues/test_github.py",
-      "start": 160,
-      "end": 168,
-      "name": "the move refuses it: but for whether the issue is on the Project, which only its move finds",
+      "start": 191,
+      "end": 199,
+      "name": "the move refuses it: but for what is wrong with the Project or the issue's place on it, which only the move finds",
       "fingerprint": "e3b06a7fba0922ff"
     },
     {
+      "file": "tests/issues/test_github.py",
+      "start": 225,
+      "end": 249,
+      "name": "test_ready_refuses_a_project_that_cannot_take_the_status: but for what is wrong with the Project or the issue's place on it, which only the move finds",
+      "fingerprint": "a5616223ef005541"
+    },
+    {
       "file": "tests/issues/test_issue.py",
-      "start": 822,
-      "end": 827,
+      "start": 831,
+      "end": 836,
       "name": "a second ready: each write is safe to repeat",
       "fingerprint": "e52f87fd2d3b6812"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 830,
-      "end": 839,
+      "start": 839,
+      "end": 848,
       "name": "a second draft: each write is safe to repeat",
       "fingerprint": "d3b84e6629307de0"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 852,
-      "end": 861,
+      "start": 861,
+      "end": 870,
       "name": "a refusal writes nothing: every check runs before the first write",
       "fingerprint": "eaf585d5e070013c"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 899,
-      "end": 913,
+      "start": 908,
+      "end": 922,
       "name": "a rerun after a failed ready: a rerun finishes one that failed halfway",
       "fingerprint": "b4e64ab539456140"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 916,
-      "end": 933,
-      "name": "the PR is marked, then the move refuses: but for whether the issue is on the Project, which only its move finds; a rerun after a failed move, of both: a rerun finishes one that failed halfway",
+      "start": 925,
+      "end": 942,
+      "name": "the PR is marked, then the move refuses: but for what is wrong with the Project or the issue's place on it, which only the move finds; a rerun after a failed move, of both: a rerun finishes one that failed halfway",
       "fingerprint": "887ea9dcfdaae3ef"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1013,
-      "end": 1018,
+      "start": 1022,
+      "end": 1027,
       "name": "all checks, then all writes: every check runs before the first write",
       "fingerprint": "7ebc95025bebdd2f"
     },

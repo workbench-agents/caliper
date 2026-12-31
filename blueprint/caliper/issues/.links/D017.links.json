@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "80396ba8f5ce744c",
   "anchors": [
     {
@@ -88,29 +88,29 @@
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 104,
-      "end": 104,
+      "start": 105,
+      "end": 105,
       "name": "phase new files with the label phase: an issue filed from the CLI has its form's label",
       "fingerprint": "6c17ab2b969475e2"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 276,
-      "end": 276,
+      "start": 277,
+      "end": 277,
       "name": "phase new uses the Phase form's headings: an issue filed from the CLI uses its form's headings in order",
       "fingerprint": "9b23870d05227dea"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 378,
-      "end": 381,
+      "start": 380,
+      "end": 383,
       "name": "release prepare files with the label chore: an issue filed from the CLI has its form's label",
       "fingerprint": "94825475901d9be5"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 582,
-      "end": 586,
+      "start": 584,
+      "end": 588,
       "name": "release prepare uses the Chore form's heading: an issue filed from the CLI uses its form's headings in order",
       "fingerprint": "35deb58d99256322"
     }
@@ -132,22 +132,22 @@
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 127,
-      "end": 141,
+      "start": 148,
+      "end": 162,
       "name": "test_the_first_phase_is_number_one_with_the_forms_headings: an issue filed from the CLI uses its form's headings in order",
       "fingerprint": "fb4b250e37234762"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 654,
-      "end": 693,
+      "start": 675,
+      "end": 714,
       "name": "test_the_command_runs_against_gh: an issue filed from the CLI has its form's label",
       "fingerprint": "3e6f5a214944f117"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1448,
-      "end": 1461,
+      "start": 1471,
+      "end": 1484,
       "name": "test_the_release_issue_is_a_chore_with_the_headings_of_its_form: an issue filed from the CLI uses its form's headings in order; test_the_release_issue_is_a_chore_with_the_headings_of_its_form: an issue filed from the CLI has its form's label",
       "fingerprint": "eb6fb3c28be83850"
     }

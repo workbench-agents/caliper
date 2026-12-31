@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "92862fda4dc8d06c",
   "anchors": [
     {
@@ -11,8 +11,8 @@
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 158,
-      "end": 165,
+      "start": 174,
+      "end": 181,
       "name": "the hint: run the pinned one with uvx: the commands still run through uvx",
       "fingerprint": "e76494c970335007"
     },
@@ -27,22 +27,22 @@
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 484,
-      "end": 487,
+      "start": 494,
+      "end": 497,
       "name": "test_no_file_is_written_at_the_root: without the plugin the contracts are not loaded and bind nothing",
       "fingerprint": "964c27fecfbc4fc5"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 311,
-      "end": 321,
+      "start": 353,
+      "end": 363,
       "name": "test_another_version_is_refused_with_how_to_install_the_pinned_one: the commands still run through uvx",
       "fingerprint": "a264f4eb3ee211c1"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 360,
-      "end": 363,
+      "start": 402,
+      "end": 405,
       "name": "test_the_package_s_script_caliper_starts_the_cli: the commands still run through uvx",
       "fingerprint": "75566dd5b7a68756"
     }

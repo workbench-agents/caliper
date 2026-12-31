@@ -177,9 +177,11 @@ class GitHub(BaseGitHub):
             "--state",
             "all",
             "--json",
-            "number,state,headRefOid",
+            "number,state,headRefOid,isCrossRepository",
         )
-        return [PR(p["number"], p["state"], p["headRefOid"]) for p in prs]
+        # gh goes by the branch's name alone, and a fork can have a branch of that name: its PR says nothing of ours,
+        # which start and finish would then delete once that PR is closed.
+        return [PR(p["number"], p["state"], p["headRefOid"]) for p in prs if not p["isCrossRepository"]]
 
     def pr_branch(self, pr: int) -> str:
         return self._json("pr", "view", str(pr), "--json", "headRefName")["headRefName"]

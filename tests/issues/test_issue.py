@@ -614,6 +614,15 @@ def test_finish_leaves_an_issue_alone_that_has_the_number_of_a_parent_in_another
     assert world.run("status", "8")["claim"]["yours"]
 
 
+def test_finish_takes_no_piece_of_an_issue_here_for_one_of_a_parent_in_another_repo(world: World) -> None:
+    another_repos_8(world)
+    split(world, 8, [81])  # this repo's 8, whose piece is open
+    world.merge(world.open_pr(started(world)))
+    world.gh.subs[THEIRS] = [7]
+
+    assert world.run("finish", "7")["parent_in_other_repo"]["issue"] == "other/repo#8"
+
+
 def test_finish_does_not_name_a_closed_parent_in_another_repo(world: World) -> None:
     another_repos_8(world, "CLOSED")
     world.merge(world.open_pr(started(world)))
@@ -1102,7 +1111,9 @@ def run_issue_link(
     gh = tmp / "gh"
     gh.write_text(
         f'#!/bin/bash\ncd "{tmp}"\nfilter="${{@: -1}}"\ncase "$1 $2" in\n"pr view") jq -r "$filter" "view-$3.json" ;;\n'
-        '"pr list") [[ $* =~ --state\\ ([a-z]+) ]]; jq -r "$filter" "list-${BASH_REMATCH[1]:-open}.json" ;;\n'
+        '"pr list") [[ $* =~ --state\\ ([a-z]+) ]]; list="list-${BASH_REMATCH[1]:-open}.json"\n'
+        # As gh does, it lists 30 when no limit is given.
+        '[[ $* =~ --limit\\ ([0-9]+) ]]; jq ".[:${BASH_REMATCH[1]:-30}]" "$list" | jq -r "$filter" ;;\n'
         f'"issue view") [[ $3 == 12 ]] && echo {issue_state} ;;\n*) exit 9 ;;\nesac\n'
     )
     gh.chmod(0o755)
@@ -1162,6 +1173,20 @@ def test_issue_link_counts_another_open_pr_whatever_else_it_closes_and_no_closed
 
     assert "issue #12 already has open PR #6" in run_issue_link(tmp_path, closes).stdout
     assert run_issue_link(tmp_path, closes, closed_pr=6).returncode == 0
+
+
+@needs_jq
+def test_issue_link_finds_the_other_open_pr_among_many(tmp_path: Path) -> None:
+    others = {n: [f"{HERE}/{n}"] for n in range(20, 60)}
+
+    proc = run_issue_link(tmp_path, {5: [f"{HERE}/12"], **others, 6: [f"{HERE}/12"]})
+
+    assert "issue #12 already has open PR #6" in proc.stdout
+
+
+@needs_jq
+def test_issue_link_asks_an_issue_of_dependabots_pr_from_a_branch_of_another_name(tmp_path: Path) -> None:
+    assert run_issue_link(tmp_path, {5: []}, AUTHOR="dependabot[bot]", BRANCH="uv/dependabot/ruff").returncode == 1
 
 
 @needs_jq

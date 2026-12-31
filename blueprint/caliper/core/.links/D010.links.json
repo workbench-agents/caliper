@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "1bfc9448b60e1e8c",
   "anchors": [
     {
@@ -90,43 +90,43 @@
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 380,
-      "end": 392,
+      "start": 390,
+      "end": 402,
       "name": "test_check_takes_the_commit_from_its_own_install_and_asks_no_network: repo check takes the commit from caliper's own install, with no network",
       "fingerprint": "9eb0179adf02d293"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 395,
-      "end": 405,
+      "start": 405,
+      "end": 415,
       "name": "test_check_asks_for_no_tag_when_its_install_recorded_the_commit: repo check takes the commit from caliper's own install, with no network",
       "fingerprint": "f6b05ae0fbad14f5"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 408,
-      "end": 419,
+      "start": 418,
+      "end": 429,
       "name": "test_a_move_writes_the_commit_of_the_new_versions_tag_whatever_the_install_recorded: repo setup resolves the pinned tag to its commit",
       "fingerprint": "a1dfba62508cc6e0"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 432,
-      "end": 441,
+      "start": 442,
+      "end": 451,
       "name": "test_resolve_reads_the_commit_of_the_versions_tag: repo setup resolves the pinned tag to its commit",
       "fingerprint": "7ed21b2040525aaa"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 151,
-      "end": 156,
+      "start": 152,
+      "end": 157,
       "name": "test_the_hook_clears_the_tools_variables_and_keeps_the_rest: they run uvx --from the commit caliper",
       "fingerprint": "1bb20d73937b837b"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 179,
-      "end": 186,
+      "start": 188,
+      "end": 195,
       "name": "test_pre_commit_runs_the_short_checks: they run uvx --from the commit caliper",
       "fingerprint": "223ddc68c51d3be5"
     },

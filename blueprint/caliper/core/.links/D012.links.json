@@ -1,11 +1,11 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "9468ea61fefff0c3",
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 178,
-      "end": 179,
+      "start": 194,
+      "end": 195,
       "name": "only the pinned version checks: refuses with drift while a marked file differs from what the pinned version writes, and passes otherwise",
       "fingerprint": "6b0cabcae6bde53f"
     },
@@ -76,36 +76,36 @@
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 444,
-      "end": 461,
+      "start": 454,
+      "end": 471,
       "name": "test_setup_removes_a_marked_file_this_version_no_longer_ships: refuses with drift while a marked file is no longer shipped",
       "fingerprint": "7497a433765883fe"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 464,
-      "end": 470,
+      "start": 474,
+      "end": 480,
       "name": "test_a_retired_hook_is_found_by_the_mark_below_its_shebang: refuses with drift while a marked file is no longer shipped",
       "fingerprint": "0bfbcdfaef44b049"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 189,
-      "end": 206,
+      "start": 198,
+      "end": 215,
       "name": "test_a_check_that_fails_is_shown_and_fails_the_script: the pre-commit hook runs it",
       "fingerprint": "6759bd758532e2e1"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 76,
-      "end": 117,
+      "start": 99,
+      "end": 140,
       "name": "test_a_command_goes_to_its_piece (repo check only reads): refuses with drift while a shipped file is missing",
       "fingerprint": "d4cd70d0a3a69313"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 338,
-      "end": 343,
+      "start": 380,
+      "end": 385,
       "name": "test_repo_check_runs_only_as_the_pinned_version: refuses with drift while a marked file differs from what the pinned version writes, and passes otherwise",
       "fingerprint": "fbb9e84d421cc6ac"
     }

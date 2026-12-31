@@ -27,7 +27,7 @@
       "file": "src/caliper/cli.py",
       "start": 88,
       "end": 92,
-      "name": "described: lists the commands, the JSON form of those that read any, and the version",
+      "name": "described: no arguments lists every noun and verb, and the version; described: the JSON form of those that read any",
       "fingerprint": "edd481c0e2144a32"
     },
     {
@@ -41,7 +41,7 @@
       "file": "src/caliper/cli.py",
       "start": 186,
       "end": 187,
-      "name": "no arguments: no arguments lists every noun and verb, the JSON form of those that read any, and the version",
+      "name": "no arguments: no arguments lists every noun and verb, and the version",
       "fingerprint": "1c7dd26021d30af1"
     },
     {
@@ -57,15 +57,43 @@
       "end": 200,
       "name": "unknown: an unknown command is refused with the whole list",
       "fingerprint": "a43791a436a25094"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 59,
+      "end": 60,
+      "name": "the forms the letter commands take: the JSON form of those that read any",
+      "fingerprint": "4f4d3ce41d84b23a"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 38,
+      "end": 38,
+      "name": "the form phase new takes: the JSON form of those that read any",
+      "fingerprint": "5a9219aff6c1da9b"
     }
   ],
   "proofs": [
     {
+      "file": "tests/issues/test_letter.py",
+      "start": 1043,
+      "end": 1048,
+      "name": "test_each_command_takes_the_form_that_is_shown: the JSON form of those that read any",
+      "fingerprint": "6f804256d11b9b62"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 742,
+      "end": 745,
+      "name": "test_new_takes_the_form_that_is_shown: the JSON form of those that read any",
+      "fingerprint": "b41399db2f3628fb"
+    },
+    {
       "file": "tests/test_cli.py",
       "start": 43,
-      "end": 50,
-      "name": "test_no_arguments_lists_every_command_and_the_version: no arguments lists every noun and verb, and the version",
-      "fingerprint": "68258330fac34db2"
+      "end": 51,
+      "name": "test_no_arguments_lists_every_command_and_the_version: no arguments lists every noun and verb, and the version; test_no_arguments_lists_every_command_and_the_version: the JSON form of those that read any",
+      "fingerprint": "8232b2c8810c1d29"
     },
     {
       "file": "tests/test_cli.py",
@@ -111,8 +139,8 @@
     },
     {
       "file": "tests/test_cli.py",
-      "start": 191,
-      "end": 196,
+      "start": 196,
+      "end": 201,
       "name": "test_help_after_an_unknown_command_is_refused_with_the_list: an unknown command is refused with the whole list",
       "fingerprint": "1062094dcf343a34"
     }

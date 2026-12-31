@@ -89,30 +89,51 @@
       "fingerprint": "0c9c9c2076897a65"
     },
     {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 136,
+      "end": 147,
+      "name": "test_the_nearest_settings_file_gives_the_pin_whose_tag_is_looked_up_in_calipers_repo: the launcher runs uvx and git ls-remote",
+      "fingerprint": "8e0a0d8cc449f291"
+    },
+    {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 103,
-      "end": 110,
+      "start": 104,
+      "end": 111,
       "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: Claude Code runs its SessionStart, SubagentStart and PostToolUse hooks",
       "fingerprint": "92d39a21a5098953"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 113,
+      "start": 114,
       "end": 117,
-      "name": "Claude Code runs its SessionStart, SubagentStart and PostToolUse hooks",
+      "name": "test_claude_code_runs_every_hook_as_a_command_and_for_every_subagent: Claude Code runs its SessionStart, SubagentStart and PostToolUse hooks",
+      "fingerprint": "f5205d538c2546d9"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 120,
+      "end": 124,
+      "name": "test_there_is_a_hook_for_each_part_after_each_tool_that_can_move_a_session: Claude Code runs its SessionStart, SubagentStart and PostToolUse hooks",
       "fingerprint": "1833de4694d75361"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 170,
-      "end": 172,
+      "start": 127,
+      "end": 129,
+      "name": "test_the_hooks_after_a_tool_call_run_the_same_script: Claude Code runs its SessionStart, SubagentStart and PostToolUse hooks",
+      "fingerprint": "55b042dbd7557f38"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 182,
+      "end": 184,
       "name": "test_the_hook_runs_the_plugin_s_own_launcher: the hooks call the launcher",
       "fingerprint": "bedcec3f9a094fa4"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 175,
-      "end": 180,
+      "start": 187,
+      "end": 192,
       "name": "test_a_session_started_inside_a_git_hook_still_gets_the_contracts: the hooks call git and gh",
       "fingerprint": "3057c578868b3847"
     },
@@ -132,35 +153,25 @@
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 182,
-      "end": 188,
+      "start": 195,
+      "end": 201,
       "name": "test_a_caliper_ahead_of_the_plugins_at_another_version_is_named: the hooks call a caliper they find on the PATH",
       "fingerprint": "d8f2192188ca78cb"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 241,
-      "end": 248,
+      "start": 254,
+      "end": 261,
       "name": "test_the_hook_is_registered_in_exec_form_and_executable: Claude Code runs its SessionStart, SubagentStart and PostToolUse hooks",
       "fingerprint": "0b2fbd2db1ba7d9c"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 288,
-      "end": 298,
+      "start": 301,
+      "end": 311,
       "name": "test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: the hooks call git ls-remote on caliper's repo",
       "fingerprint": "c684467e738ef419"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "Claude Code runs its SessionStart, SubagentStart and PostToolUse hooks",
-      "note": "P3 does not assert the command of the PostToolUse hooks (P2 does for the other two events): a wrong path there leaves every test green."
-    },
-    {
-      "claim": "They call no other outside program",
-      "note": "True on reading the launcher and both hooks; no linked test would fail if one more, such as curl with its errors hidden, were called."
-    }
-  ]
+  "references": {}
 }

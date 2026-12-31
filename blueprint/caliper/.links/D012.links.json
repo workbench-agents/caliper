@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "3258e2898b1cf9d0",
+  "wording": "ec89fbc3b7a62e2e",
   "anchors": [
     {
       "file": ".claude/rules/code.md",
@@ -27,14 +27,14 @@
       "file": "tests/conftest.py",
       "start": 38,
       "end": 44,
-      "name": "the temporary git repos: against a temporary git repo and a fake GitHub",
+      "name": "the temporary git repos: against a temporary git repo and a fake GitHub as far as it uses them",
       "fingerprint": "7dbcbf0fb0c03721"
     },
     {
       "file": "tests/support.py",
       "start": 110,
       "end": 110,
-      "name": "the fake GitHub: against a temporary git repo and a fake GitHub",
+      "name": "the fake GitHub: against a temporary git repo and a fake GitHub as far as it uses them",
       "fingerprint": "64bcfe4aea3a434f"
     },
     {
@@ -47,6 +47,20 @@
   ],
   "proofs": [
     {
+      "file": "tests/issues/test_github.py",
+      "start": 225,
+      "end": 249,
+      "name": "test_ready_refuses_a_project_that_cannot_take_the_status: its refusals are tested",
+      "fingerprint": "a5616223ef005541"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 461,
+      "end": 478,
+      "name": "test_next_refuses_blockers_it_cannot_read_in_full: its refusals are tested",
+      "fingerprint": "8e816c475f8cccfb"
+    },
+    {
       "file": "tests/issues/test_issue.py",
       "start": 85,
       "end": 92,
@@ -55,15 +69,15 @@
     },
     {
       "file": "tests/issues/test_worktrees.py",
-      "start": 85,
-      "end": 94,
+      "start": 95,
+      "end": 104,
       "name": "a locked worktree is kept: its cleanup paths are tested",
       "fingerprint": "cc2a3821343cf495"
     },
     {
       "file": "tests/issues/test_worktrees.py",
-      "start": 210,
-      "end": 241,
+      "start": 220,
+      "end": 251,
       "name": "a removal that fails halfway: its cleanup paths are tested",
       "fingerprint": "96cdd753aed5ac3a"
     }

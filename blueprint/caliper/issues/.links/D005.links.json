@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "src/caliper/issues/github.py",
-      "start": 190,
-      "end": 191,
+      "start": 192,
+      "end": 193,
       "name": "develop: start <n> <slug> creates the linked branch <n>-<slug>",
       "fingerprint": "1b884c3c4daacdcb"
     },
     {
       "file": "src/caliper/issues/github.py",
-      "start": 199,
-      "end": 236,
+      "start": 201,
+      "end": 238,
       "name": "set_status: It moves the issue to In Progress",
       "fingerprint": "c8db039960eaf164"
     },
@@ -109,6 +109,13 @@
     },
     {
       "file": "src/caliper/issues/worktrees.py",
+      "start": 34,
+      "end": 37,
+      "name": "Repo.at: the main checkout, from any worktree: Its worktree is at ../<repo>-worktrees/<repo>-<n>-<slug>",
+      "fingerprint": "ba9317804448f432"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
       "start": 39,
       "end": 44,
       "name": "Its worktree is at ../<repo>-worktrees/<repo>-<n>-<slug>",
@@ -125,22 +132,22 @@
   "proofs": [
     {
       "file": "tests/issues/test_claims.py",
-      "start": 19,
-      "end": 25,
+      "start": 23,
+      "end": 29,
       "name": "test_start_leaves_a_claim_comment_naming_the_session: It leaves a claim",
       "fingerprint": "dbb8e725833bbebd"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 75,
-      "end": 86,
+      "start": 103,
+      "end": 114,
       "name": "test_github_makes_an_issues_linked_branch_and_closes_and_reopens_it: start <n> <slug> creates the linked branch <n>-<slug>",
       "fingerprint": "fd79cb68ec17739f"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 127,
-      "end": 144,
+      "start": 158,
+      "end": 175,
       "name": "test_github_set_status_edits_the_issue_item_with_one_read: It moves the issue to In Progress",
       "fingerprint": "112585d8d51db1a6"
     },
@@ -148,7 +155,7 @@
       "file": "tests/issues/test_issue.py",
       "start": 46,
       "end": 59,
-      "name": "test_start_creates_linked_branch_and_worktree: start <n> <slug> creates the linked branch <n>-<slug>; test_start_creates_linked_branch_and_worktree: Its worktree is at ../<repo>-worktrees/<repo>-<n>-<slug>; test_start_creates_linked_branch_and_worktree: It moves the issue to In Progress",
+      "name": "test_start_creates_linked_branch_and_worktree: start <n> <slug> creates the linked branch <n>-<slug>; test_start_creates_linked_branch_and_worktree: It moves the issue to In Progress; test_start_creates_linked_branch_and_worktree: Its worktree is at ../<repo>-worktrees/<repo>-<n>-<slug>",
       "fingerprint": "c998740648d9d5a1"
     },
     {
@@ -173,9 +180,16 @@
       "fingerprint": "f635bfc90e5e2a2c"
     },
     {
+      "file": "tests/issues/test_mail.py",
+      "start": 356,
+      "end": 366,
+      "name": "test_finish_from_the_worktree_it_removes_still_answers_ok: Its worktree is at ../<repo>-worktrees/<repo>-<n>-<slug>",
+      "fingerprint": "dd845598ad246957"
+    },
+    {
       "file": "tests/issues/test_worktrees.py",
-      "start": 47,
-      "end": 55,
+      "start": 57,
+      "end": 65,
       "name": "test_a_branch_cut_after_a_merge_is_not_taken_for_the_merged_pr: It first removes what closed or merged PRs of the issue left",
       "fingerprint": "e0d8fe933899d27d"
     }

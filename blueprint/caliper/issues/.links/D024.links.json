@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "6e570fa040bf07e2",
   "anchors": [
     {
@@ -11,8 +11,8 @@
     },
     {
       "file": "src/caliper/issues/github.py",
-      "start": 199,
-      "end": 236,
+      "start": 201,
+      "end": 238,
       "name": "set_status: one read, one edit: It reads that issue's projectItems and the Status field in one query",
       "fingerprint": "c8db039960eaf164"
     }
@@ -20,15 +20,15 @@
   "proofs": [
     {
       "file": "tests/issues/test_github.py",
-      "start": 127,
-      "end": 144,
+      "start": 158,
+      "end": 175,
       "name": "one read of its own items, then the edit: It reads that issue's projectItems and the Status field in one query; no other read: Never the whole board",
       "fingerprint": "112585d8d51db1a6"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 147,
-      "end": 157,
+      "start": 178,
+      "end": 188,
       "name": "what the query asks for: It reads that issue's projectItems and the Status field in one query",
       "fingerprint": "2755476d89c0f586"
     }

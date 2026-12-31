@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "ef2684666f3f6ae1",
   "anchors": [
     {
@@ -48,22 +48,22 @@
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 179,
-      "end": 186,
+      "start": 188,
+      "end": 195,
       "name": "test_pre_commit_runs_the_short_checks: pre-commit runs ruff format --check, ruff check, ty check and caliper repo check",
       "fingerprint": "223ddc68c51d3be5"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 189,
-      "end": 206,
+      "start": 198,
+      "end": 215,
       "name": "test_a_check_that_fails_is_shown_and_fails_the_script: pre-commit runs ruff format --check, ruff check, ty check and caliper repo check",
       "fingerprint": "6759bd758532e2e1"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 291,
-      "end": 300,
+      "start": 300,
+      "end": 309,
       "name": "test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: pytest runs only in CI, through .githooks/pytest, or by hand",
       "fingerprint": "ac5a95fb74ba170c"
     },

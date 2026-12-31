@@ -4,29 +4,29 @@
   "anchors": [
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 191,
-      "end": 191,
+      "start": 192,
+      "end": 192,
       "name": "deliver: one comment on the issue per letter",
       "fingerprint": "5b6cbc38a15deb0d"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 242,
-      "end": 243,
+      "start": 243,
+      "end": 244,
       "name": "write_answer: caliper letter reply adds an answer to that comment",
       "fingerprint": "58b35c11d7a19f63"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 265,
-      "end": 266,
+      "start": 266,
+      "end": 267,
       "name": "reply: the time: below it each answer, with who wrote it and when; reply: caliper letter reply adds an answer to that comment",
       "fingerprint": "568c28003ed2cc58"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 288,
-      "end": 290,
+      "start": 289,
+      "end": 291,
       "name": "close: the time: below it each answer, with who wrote it and when",
       "fingerprint": "6a2b302176744aba"
     },
@@ -104,43 +104,50 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 311,
-      "end": 322,
+      "start": 321,
+      "end": 332,
       "name": "still one comment: one comment on the issue per letter; who wrote it: below it each answer, with who wrote it and when; the same comment: caliper letter reply adds an answer to that comment",
       "fingerprint": "5d56161ba6ab0c26"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 337,
-      "end": 345,
+      "start": 347,
+      "end": 355,
       "name": "when, in the comment and in the reply: below it each answer, with who wrote it and when",
       "fingerprint": "f5b73a670309777a"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 468,
-      "end": 476,
+      "start": 415,
+      "end": 432,
+      "name": "who wrote it, of reply and close by another session: below it each answer, with who wrote it and when",
+      "fingerprint": "82f67e00d126a3a9"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 478,
+      "end": 486,
       "name": "the text above is kept: caliper letter reply adds an answer to that comment",
       "fingerprint": "9638f1d9438706fb"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 497,
-      "end": 506,
+      "start": 507,
+      "end": 516,
       "name": "closed: a title, a body, whether it is open or closed",
       "fingerprint": "e48fc1b92502105d"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 842,
-      "end": 857,
+      "start": 884,
+      "end": 899,
       "name": "the comment is edited: caliper letter reply adds an answer to that comment",
       "fingerprint": "358ed308ffe3cf80"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 967,
-      "end": 980,
+      "start": 1009,
+      "end": 1022,
       "name": "the letter is posted with its text: one comment on the issue per letter; GitHub is sent the comment with the answer: caliper letter reply adds an answer to that comment",
       "fingerprint": "3fcdd6090ddaf4b6"
     }

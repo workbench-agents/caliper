@@ -18,8 +18,15 @@
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 152,
-      "end": 159,
+      "start": 119,
+      "end": 120,
+      "name": "the line ends are read as they are: caliper reads the file as TOML and refuses a pin the shell would not read the same",
+      "fingerprint": "3b818cd31774b827"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 153,
+      "end": 160,
       "name": "load: caliper reads the file as TOML and refuses a pin the shell would not read the same",
       "fingerprint": "149a86377c7a5e09"
     },
@@ -39,6 +46,13 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/core/test_settings.py",
+      "start": 63,
+      "end": 67,
+      "name": "test_a_line_that_ends_in_a_lone_carriage_return_is_refused: caliper reads the file as TOML and refuses a pin the shell would not read the same",
+      "fingerprint": "c8470bb82e7637ed"
+    },
     {
       "file": "tests/core/test_setup.py",
       "start": 123,
@@ -76,36 +90,36 @@
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 190,
-      "end": 206,
+      "start": 199,
+      "end": 215,
       "name": "test_the_shell_and_the_python_read_the_same_pin: the shell reads a pin only below [caliper] on its own line, where a line starts version = \"x.y.z\"; test_the_shell_and_the_python_read_the_same_pin: caliper reads the file as TOML and refuses a pin the shell would not read the same",
       "fingerprint": "7bfade73e8602e93"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 210,
-      "end": 231,
+      "start": 219,
+      "end": 240,
       "name": "test_a_pin_in_a_form_the_shell_does_not_follow_is_refused: the shell reads a pin only below [caliper] on its own line, where a line starts version = \"x.y.z\"; test_a_pin_in_a_form_the_shell_does_not_follow_is_refused: caliper reads the file as TOML and refuses a pin the shell would not read the same",
       "fingerprint": "750f3f405df78f9a"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 234,
-      "end": 240,
+      "start": 243,
+      "end": 249,
       "name": "test_the_shell_reads_a_number_of_two_digits: the shell reads a pin only below [caliper] on its own line, where a line starts version = \"x.y.z\"",
       "fingerprint": "78cdd8205e286bb2"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 243,
-      "end": 247,
+      "start": 252,
+      "end": 256,
       "name": "test_the_shell_finds_the_section_and_the_pin_in_a_file_with_crlf: the shell reads a pin only below [caliper] on its own line, where a line starts version = \"x.y.z\"",
       "fingerprint": "4a6288c1de29e650"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 250,
-      "end": 255,
+      "start": 259,
+      "end": 264,
       "name": "test_the_shell_reads_no_pin_that_is_not_three_numbers: the shell reads a pin only below [caliper] on its own line, where a line starts version = \"x.y.z\"",
       "fingerprint": "d5e6ce740042747c"
     }

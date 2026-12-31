@@ -90,7 +90,7 @@ case "$*" in
   *"coverage json"*) eval "report=\\${{$#}}"; cp report.json "$report"; echo "$report" > report-path.txt ;;
   # -S: this Python without its packages, so without pytest-xdist.
   *"import xdist"*) shift 3; [ ! -e no-xdist ] || exec "{python}" -S "$@" ;;
-  *"-m pytest"*|*"ty check"*) echo "$*" > pytest-args.txt
+  *"-m pytest"*|*"ty check"*|*"commit check"*) echo "$*" > pytest-args.txt
     echo "$XDG_CONFIG_HOME" > config-home.txt
     ls -A "$XDG_CONFIG_HOME" > config-files.txt 2>&1
     env | grep -E -e '^(KEPT|TY_CONFIG_FILE|UV_CONFIG_FILE)=' -e '^(GIT|COVERAGE)_' \\
@@ -104,11 +104,11 @@ exit 0
 
 @pytest.fixture
 def hooked(tmp_path: Path) -> Path:
-    """A git repo with the .githooks/pytest and pre-commit caliper ships, caliper on the PATH, and a uv that stands
-    in for the tools; the report the stand-in leaves is empty, so the coverage check passes."""
+    """A git repo with the .githooks/pytest, pre-commit and commit-msg caliper ships, caliper on the PATH, and a uv
+    that stands in for the tools; the report the stand-in leaves is empty, so the coverage check passes."""
     repo = tmp_path / "repo"
     (repo / ".githooks").mkdir(parents=True)
-    for name in ("pytest", "pre-commit", "isolate.sh"):
+    for name in ("pytest", "pre-commit", "commit-msg", "isolate.sh"):
         shutil.copy(FILES / "githooks" / name, repo / ".githooks" / name)
     subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
     (repo / "report.json").write_text('{"files": {}}')
@@ -124,7 +124,7 @@ def hooked(tmp_path: Path) -> Path:
 def run_hook(repo: Path, script: str = "pytest", *, without: str = "") -> subprocess.CompletedProcess[str]:
     """Run the script as a user with variables of every kind set but `without`."""
     home = user_home(repo.parent)
-    if script == "pre-commit":  # what `caliper repo check` finds is tested in tests/core/test_setup.py
+    if script != "pytest":  # what caliper answers these hooks is tested in tests/core and tests/releases
         shutil.copy(repo.parent / "bin" / "uv", repo.parent / "bin" / "uvx")
     env = {
         **os.environ,
@@ -135,6 +135,7 @@ def run_hook(repo: Path, script: str = "pytest", *, without: str = "") -> subpro
         "KEPT": "1",
         "GIT_DIR": ".git",
         "GIT_INDEX_FILE": ".git/index",
+        "GIT_CONFIG_KEY_0": "user.name",
         "COVERAGE_FILE": "theirs",
         "COVERAGE_RCFILE": "theirs.toml",
         "TY_CONFIG_FILE": "ty.toml",
@@ -154,6 +155,14 @@ def test_the_hook_clears_the_tools_variables_and_keeps_the_rest(hooked: Path, sc
 
     assert result.returncode == 0, result.stderr
     assert (hooked / "seen.txt").read_text().split() == ["KEPT=1"]
+
+
+def test_commit_msg_clears_the_tools_variables_and_hides_the_users_config_too(hooked: Path) -> None:
+    result = run_hook(hooked, "commit-msg")
+
+    assert result.returncode == 0, result.stderr
+    assert (hooked / "seen.txt").read_text().split() == ["KEPT=1"]
+    assert not (hooked / "config-files.txt").read_text()
 
 
 def test_the_hook_runs_the_tests_in_parallel_where_the_repo_has_pytest_xdist(hooked: Path) -> None:
@@ -260,7 +269,7 @@ def test_the_config_home_is_empty_and_goes_with_the_report_in_the_one_folder_rem
     assert not folder.exists()
 
 
-@pytest.mark.parametrize("signal", ["INT", "TERM"])
+@pytest.mark.parametrize("signal", ["HUP", "INT", "TERM"])
 def test_a_hook_that_is_stopped_removes_its_folder(hooked: Path, signal: str) -> None:
     (hooked / "signal").write_text(signal)
 
@@ -298,6 +307,13 @@ def test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_ba
         ".githooks/pytest",
     ]
     assert "/actions/workflows/tests.yml/badge.svg?branch=main&event=push)" in (REPO / "README.md").read_text()
+
+
+def test_the_check_is_never_skipped_nor_passed_over_a_failure() -> None:
+    workflow = (FILES / "workflows" / "tests.yml").read_text()
+    [job] = re.findall(r"^  tests:\n(?:(?: .*)?\n)+?(?=\n)", workflow, re.MULTILINE)
+
+    assert not re.findall(r"^    if:.*|^ +(?:- )?continue-on-error:.*", job, re.MULTILINE)
 
 
 def test_every_workflow_runs_on_linux() -> None:

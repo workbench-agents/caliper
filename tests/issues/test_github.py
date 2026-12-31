@@ -1,17 +1,35 @@
 import json
+
+
 from pathlib import Path
+
+
 from typing import Any
+
 
 import pytest
 
+
 from caliper.core import settings
+
+
 from caliper.core.github import Author
+
+
 from caliper.core.reply import RefusalError
+
+
 from caliper.issues import github
+
+
 from caliper.issues.github import PR, Comment, GitHub, Issue, OpenIssue
+
+
 from tests.support import (
     SETTINGS,
+    World,
     recorded_gh,
+    started,
 )
 
 
@@ -62,14 +80,24 @@ def test_github_reads_issue_and_pr_state(monkeypatch: pytest.MonkeyPatch) -> Non
 def test_github_reads_prs_of_a_branch(monkeypatch: pytest.MonkeyPatch) -> None:
     calls = recorded_gh(
         monkeypatch,
-        {"pr list": '[{"headRefOid": "f39d0b8", "number": 12, "state": "MERGED"}]'},
+        {"pr list": '[{"headRefOid": "f39d0b8", "isCrossRepository": false, "number": 12, "state": "MERGED"}]'},
     )
 
     assert GitHub(Path(), SETTINGS).prs_of_branch("5-x") == [PR(12, "MERGED", "f39d0b8")]
     # Without --state, gh lists the open ones alone.
     assert calls == [
-        ["gh", "pr", "list", "--head", "5-x", "--state", "all", "--json", "number,state,headRefOid"],
+        ["gh", "pr", "list", "--head", "5-x", "--state", "all", "--json", "number,state,headRefOid,isCrossRepository"],
     ]
+
+
+def test_a_forks_pr_from_a_branch_of_the_same_name_is_not_the_branchs(monkeypatch: pytest.MonkeyPatch) -> None:
+    prs = [
+        {"headRefOid": "f39d0b8", "isCrossRepository": True, "number": 13, "state": "OPEN"},
+        {"headRefOid": "f39d0b8", "isCrossRepository": False, "number": 12, "state": "CLOSED"},
+    ]
+    recorded_gh(monkeypatch, {"pr list": json.dumps(prs)})
+
+    assert GitHub(Path(), SETTINGS).prs_of_branch("5-x") == [PR(12, "CLOSED", "f39d0b8")]
 
 
 def test_github_makes_an_issues_linked_branch_and_closes_and_reopens_it(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -97,6 +125,9 @@ def status_target(items: list[tuple[str, str]], status_field: bool = True) -> st
             "repositoryOwner": {"projectV2": {"id": "P_1", "field": field}},
         }
     })  # fmt: skip
+
+
+NO_OWNER = '{"data": {"repository": {"issue": {"projectItems": {"nodes": []}}}, "repositoryOwner": null}}'
 
 
 PROJECT_OUTPUTS = {"api graphql": status_target([("I_other", "P_9"), ("I_10", "P_1")])}
@@ -177,8 +208,7 @@ def test_github_set_status_says_how_to_put_an_issue_on_the_project(monkeypatch: 
 
 
 def test_github_set_status_refuses_an_owner_github_does_not_know(monkeypatch: pytest.MonkeyPatch) -> None:
-    unknown = {"data": {"repository": {"issue": {"projectItems": {"nodes": []}}}, "repositoryOwner": None}}
-    calls = recorded_gh(monkeypatch, {"api graphql": json.dumps(unknown)})
+    calls = recorded_gh(monkeypatch, {"api graphql": NO_OWNER})
 
     with pytest.raises(settings.SettingsError) as e:
         GitHub(Path(), SETTINGS).set_status(10, "Todo")
@@ -192,24 +222,31 @@ def test_github_set_status_reads_the_project_through_its_owner_be_it_a_user_or_a
     assert "user(" not in github.STATUS_TARGET
 
 
-def test_github_set_status_names_a_missing_option(
-    monkeypatch: pytest.MonkeyPatch,
+@pytest.mark.parametrize(
+    ("answer", "error", "hint"),
+    [
+        (status_target([("I_7", "P_1")]), "no_status_option", "run caliper project sync"),  # it has no In Review
+        (status_target([("I_7", "P_1")], status_field=False), "no_status_field", "check caliper.repo.project"),
+        (
+            status_target([("I_7", "P_9")]).replace("In Progress", "In Review"),
+            "not_on_project",
+            "gh project item-add 7",
+        ),
+        (NO_OWNER, "bad_settings", "Write the user or organization"),
+    ],
+)
+def test_ready_refuses_a_project_that_cannot_take_the_status(
+    world: World, monkeypatch: pytest.MonkeyPatch, answer: str, error: str, hint: str
 ) -> None:
-    recorded_gh(monkeypatch, PROJECT_OUTPUTS)
+    world.open_pr(started(world))
+    calls = recorded_gh(monkeypatch, {"api graphql": answer})
+    monkeypatch.setattr(world.gh, "set_status", GitHub(world.main, SETTINGS).set_status)
 
-    with pytest.raises(RefusalError, match="no Status option 'Blocked'") as e:
-        GitHub(Path(), SETTINGS).set_status(10, "Blocked")
-    assert e.value.code == "no_status_option"
-    assert e.value.hint
+    result = world.run("ready", "7")
 
-
-def test_github_set_status_names_a_missing_status_field(monkeypatch: pytest.MonkeyPatch) -> None:
-    recorded_gh(monkeypatch, {"api graphql": status_target([("I_10", "P_1")], status_field=False)})
-
-    with pytest.raises(RefusalError, match="no Status field") as e:
-        GitHub(Path(), SETTINGS).set_status(10, "Todo")
-    assert e.value.code == "no_status_field"
-    assert e.value.hint
+    assert (result["ok"], result["error"]) == (False, error)
+    assert hint in result["hint"]
+    assert len(calls) == 1  # the status is not written
 
 
 OCTOCAT = Author("octocat", "OWNER")
@@ -266,6 +303,24 @@ def test_github_reads_what_next_plans_from_in_one_query(monkeypatch: pytest.Monk
     assert {"owner={owner}", "name={repo}"} <= set(call)
     assert 'fieldValueByName(name: "Priority")' in next(a for a in call if a.startswith("query="))
     assert call[-2:] == ["--jq", ".data.repository.issues.nodes[]"]
+
+
+def test_github_asks_for_every_open_issue_next_plans_from_page_by_page(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = recorded_gh(monkeypatch, {})
+
+    GitHub(Path(), SETTINGS).issues_to_plan()
+
+    query = next(a for a in calls[0] if a.startswith("query="))
+    assert "issues(states: OPEN, first: 100, after: $endCursor)" in query
+    assert "pageInfo { hasNextPage endCursor }" in query  # gh --paginate stops at the first page without it
+
+
+def test_a_priority_is_read_when_the_settings_write_the_owner_in_capitals(monkeypatch: pytest.MonkeyPatch) -> None:
+    items = {"nodes": [on_project(7, "octocat", "P0")]}
+    recorded_gh(monkeypatch, {"api graphql": plan_node(61, projectItems=items)})
+
+    [found] = GitHub(Path(), settings.RepoSettings("Octocat", 7)).issues_to_plan()
+    assert found.priority == "P0"
 
 
 def issue_node(n: int, title: str, comments: list[tuple[int, str]], total: int | None = None) -> str:
@@ -400,23 +455,24 @@ def test_github_reads_blockers(monkeypatch: pytest.MonkeyPatch) -> None:
     assert calls[0] == ["gh", "issue", "view", "47", "--json", "blockedBy,url"]
 
 
-def test_github_refuses_a_linked_issue_it_cannot_read(monkeypatch: pytest.MonkeyPatch) -> None:
-    hidden = '{"id": "", "number": 0, "state": "", "title": "", "url": ""}'
-    recorded_gh(monkeypatch, {"issue view": blocked_by(hidden, 1)})
-
-    with pytest.raises(RefusalError, match="cannot be read with this gh login") as e:
-        GitHub(Path(), SETTINGS).blockers(47)
-    assert e.value.code == "unreadable_link"
-    assert e.value.hint
+HIDDEN = '{"id": "", "number": 0, "state": "", "title": "", "url": ""}'
 
 
-def test_github_refuses_a_list_gh_cut_short(monkeypatch: pytest.MonkeyPatch) -> None:
-    recorded_gh(
-        monkeypatch,
-        {"issue view": blocked_by(node(46, "OPEN", "x"), 51)},
-    )
+@pytest.mark.parametrize(
+    ("answer", "error", "message"),
+    [
+        (blocked_by(HIDDEN, 1), "unreadable_link", "cannot be read with this gh login"),
+        (blocked_by(node(46, "OPEN", "x"), 51), "too_many_links", "51 blockedBy, more than gh returned"),
+    ],
+)
+def test_next_refuses_blockers_it_cannot_read_in_full(
+    world: World, monkeypatch: pytest.MonkeyPatch, answer: str, error: str, message: str
+) -> None:
+    recorded_gh(monkeypatch, {"issue view": answer})
+    monkeypatch.setattr(world.gh, "blockers", GitHub(world.main, SETTINGS).blockers)
 
-    with pytest.raises(RefusalError, match="51 blockedBy, more than gh returned") as e:
-        GitHub(Path(), SETTINGS).blockers(47)
-    assert e.value.code == "too_many_links"
-    assert e.value.hint
+    result = world.run("next")
+
+    assert (result["ok"], result["error"]) == (False, error)
+    assert message in result["message"]
+    assert result["hint"]

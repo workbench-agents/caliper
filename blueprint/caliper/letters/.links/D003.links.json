@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 156,
-      "end": 161,
+      "start": 157,
+      "end": 162,
       "name": "writable: reply, close and list: letters need the gh access the issue commands need",
       "fingerprint": "d7c1101306d92fc2"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 184,
-      "end": 185,
+      "start": 185,
+      "end": 186,
       "name": "addressee: send and move: letters need the gh access the issue commands need",
       "fingerprint": "9013ca7df596c310"
     },
@@ -34,22 +34,29 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 458,
-      "end": 465,
+      "start": 468,
+      "end": 475,
       "name": "reply and close: letters need the gh access the issue commands need",
       "fingerprint": "229c2fac762c9117"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 657,
-      "end": 660,
+      "start": 667,
+      "end": 670,
       "name": "list: letters need the gh access the issue commands need",
       "fingerprint": "3ab424262c0bad99"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 983,
-      "end": 990,
+      "start": 1009,
+      "end": 1022,
+      "name": "write access is enough: letters need the gh access the issue commands need",
+      "fingerprint": "3fcdd6090ddaf4b6"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 1025,
+      "end": 1032,
       "name": "what GitHub says of the login: letters need the gh access the issue commands need",
       "fingerprint": "f58ad40a46283c27"
     }

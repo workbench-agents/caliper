@@ -1,32 +1,32 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "619e3294794de1a9",
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 150,
-      "end": 160,
+      "start": 166,
+      "end": 176,
       "name": "pinned: every command but repo setup refuses with version_mismatch to run as another version",
       "fingerprint": "491c62674b052406"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 161,
-      "end": 163,
+      "start": 177,
+      "end": 179,
       "name": "how to run the pinned one: the hint says how to run the pinned one",
       "fingerprint": "565046093a9aee55"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 163,
-      "end": 164,
+      "start": 179,
+      "end": 180,
       "name": "a PR of its own: the hint says that moving is a PR of its own",
       "fingerprint": "4175815eea9ddaa3"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 178,
-      "end": 179,
+      "start": 194,
+      "end": 195,
       "name": "every command but repo setup: every command but repo setup refuses with version_mismatch to run as another version",
       "fingerprint": "6b0cabcae6bde53f"
     }
@@ -41,36 +41,36 @@
     },
     {
       "file": "tests/test_cli.py",
-      "start": 303,
-      "end": 308,
+      "start": 345,
+      "end": 350,
       "name": "test_the_pinned_version_runs: every command but repo setup refuses with version_mismatch to run as another version",
       "fingerprint": "cfead256aa2c3016"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 311,
-      "end": 321,
+      "start": 353,
+      "end": 363,
       "name": "test_another_version_is_refused_with_how_to_install_the_pinned_one: every command but repo setup refuses with version_mismatch to run as another version; test_another_version_is_refused_with_how_to_install_the_pinned_one: the hint says how to run the pinned one",
       "fingerprint": "a264f4eb3ee211c1"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 324,
-      "end": 327,
+      "start": 366,
+      "end": 369,
       "name": "test_the_hint_at_another_version_says_that_a_move_is_a_pr_of_its_own: the hint says that moving is a PR of its own",
       "fingerprint": "66bee0497aeb162f"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 330,
-      "end": 335,
+      "start": 372,
+      "end": 377,
       "name": "test_repo_setup_runs_whatever_the_pin: every command but repo setup refuses with version_mismatch to run as another version",
       "fingerprint": "f24c9aecc56c7ecc"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 338,
-      "end": 343,
+      "start": 380,
+      "end": 385,
       "name": "test_repo_check_runs_only_as_the_pinned_version: every command but repo setup refuses with version_mismatch to run as another version",
       "fingerprint": "fbb9e84d421cc6ac"
     }

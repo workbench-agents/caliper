@@ -41,29 +41,29 @@
   "proofs": [
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 246,
-      "end": 251,
+      "start": 255,
+      "end": 260,
       "name": "test_the_hook_removes_its_config_home_and_keeps_the_users: one folder is made and its removal set on the same line; test_the_hook_removes_its_config_home_and_keeps_the_users: the empty config home goes in it",
       "fingerprint": "8f1413fe18554a62"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 254,
-      "end": 260,
+      "start": 263,
+      "end": 269,
       "name": "test_the_config_home_is_empty_and_goes_with_the_report_in_the_one_folder_removed: one folder is made and its removal set on the same line; test_the_config_home_is_empty_and_goes_with_the_report_in_the_one_folder_removed: the empty config home goes in it; test_the_config_home_is_empty_and_goes_with_the_report_in_the_one_folder_removed: the coverage report goes in it",
       "fingerprint": "b48770cdd151e487"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 263,
-      "end": 269,
+      "start": 272,
+      "end": 278,
       "name": "test_a_hook_that_is_stopped_removes_its_folder: one folder is made and its removal set on the same line",
-      "fingerprint": "79cbd5b2d7709018"
+      "fingerprint": "b0b1663d6776697d"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 272,
-      "end": 285,
+      "start": 281,
+      "end": 294,
       "name": "test_the_hook_keeps_the_users_config_whatever_line_of_isolate_is_gone: one folder is made and its removal set on the same line",
       "fingerprint": "fef065a3d8498760"
     }

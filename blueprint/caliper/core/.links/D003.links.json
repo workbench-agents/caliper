@@ -20,8 +20,8 @@
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 529,
-      "end": 546,
+      "start": 539,
+      "end": 556,
       "name": "test_the_repos_own_rules_are_never_touched_wherever_it_keeps_them: setup does not move or remove files from agent-contracts/",
       "fingerprint": "20ab1b11a4fcb4da"
     }

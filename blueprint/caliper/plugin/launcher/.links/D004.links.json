@@ -46,6 +46,13 @@
     },
     {
       "file": "plugin/hooks/requirements.sh",
+      "start": 134,
+      "end": 134,
+      "name": "step 4, where the changed rules are: the PR quotes each changed rule",
+      "fingerprint": "7ba1267cb70c2619"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
       "start": 135,
       "end": 135,
       "name": "step 5: the PR quotes each changed rule",
@@ -55,36 +62,43 @@
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 288,
-      "end": 298,
-      "name": "test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: in a repo pinned behind the newest caliper--v* tag; test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: the user sees one line; test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: the agent gets the steps: a chore issue, the new version's setup in its worktree, a PR; test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: only on the user's yes, without setting aside the session's task",
+      "start": 301,
+      "end": 311,
+      "name": "test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: in a repo pinned behind the newest caliper--v* tag; test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: the user sees one line; test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: only on the user's yes, without setting aside the session's task; test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: the agent gets the steps: a chore issue, the new version's setup in its worktree, a PR",
       "fingerprint": "c684467e738ef419"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
       "start": 314,
-      "end": 321,
+      "end": 319,
+      "name": "test_the_agent_is_pointed_at_what_changed_from_the_pin_to_the_newest_release: the agent gets the steps: a chore issue, the new version's setup in its worktree, a PR; test_the_agent_is_pointed_at_what_changed_from_the_pin_to_the_newest_release: the PR quotes each changed rule",
+      "fingerprint": "327ec202104e02a5"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 335,
+      "end": 342,
       "name": "test_the_releases_past_the_pin_are_compared_as_numbers: in a repo pinned behind the newest caliper--v* tag",
       "fingerprint": "3a254e206917be88"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 324,
-      "end": 330,
+      "start": 345,
+      "end": 351,
       "name": "test_a_release_of_an_earlier_major_is_not_past_the_pin: in a repo pinned behind the newest caliper--v* tag",
       "fingerprint": "4af03f39ba7f2250"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 333,
-      "end": 337,
+      "start": 354,
+      "end": 358,
       "name": "test_a_caliper_repo_with_no_pin_is_held_to_no_version: in a repo pinned behind the newest caliper--v* tag",
       "fingerprint": "d5cf1c738eb1a447"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 340,
-      "end": 342,
+      "start": 361,
+      "end": 363,
       "name": "test_a_repo_at_or_ahead_of_the_newest_release_is_not_told: in a repo pinned behind the newest caliper--v* tag",
       "fingerprint": "67d06cd22336d71b"
     }

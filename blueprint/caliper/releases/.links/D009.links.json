@@ -28,7 +28,7 @@
       "start": 18,
       "end": 18,
       "name": "E8: users install from a release, never from main: its tag, or the branch release",
-      "fingerprint": "786d3df8fdc00096"
+      "fingerprint": "211a33e29a04a859"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
@@ -47,21 +47,21 @@
     {
       "file": "src/caliper/releases/release.py",
       "start": 306,
-      "end": 309,
+      "end": 311,
       "name": "publish: the branch release moves only when a release PR merges",
-      "fingerprint": "a4969814312ec4e9"
+      "fingerprint": "e19492c6c240c78b"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 323,
-      "end": 325,
+      "start": 325,
+      "end": 327,
       "name": "the push: the branch release moves only when a release PR merges",
       "fingerprint": "c8cc4a5d14f247f6"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 344,
-      "end": 345,
+      "start": 346,
+      "end": 347,
       "name": "release_flags: before 1.0.0 every GitHub release is a pre-release and never Latest",
       "fingerprint": "7e4a34e35a4bddbc"
     }
@@ -76,8 +76,8 @@
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 432,
-      "end": 441,
+      "start": 442,
+      "end": 451,
       "name": "test_resolve_reads_the_commit_of_the_versions_tag: users install from a release, never from main: its tag, or the branch release",
       "fingerprint": "7ed21b2040525aaa"
     },
@@ -104,15 +104,15 @@
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 537,
-      "end": 543,
+      "start": 545,
+      "end": 551,
       "name": "test_a_release_pr_that_changes_the_version_to_the_one_its_title_names_passes: the branch release moves only when a release PR merges",
       "fingerprint": "63c04670d2a6a3d8"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 546,
-      "end": 570,
+      "start": 554,
+      "end": 578,
       "name": "test_a_version_change_outside_a_release_pr_fails: the branch release moves only when a release PR merges",
       "fingerprint": "62db4f05c727811f"
     },
@@ -132,15 +132,22 @@
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1516,
-      "end": 1528,
+      "start": 337,
+      "end": 346,
+      "name": "test_a_first_version_that_no_release_pr_brings_is_not_released: the branch release moves only when a release PR merges",
+      "fingerprint": "791458fa82f29646"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1539,
+      "end": 1551,
       "name": "test_the_job_creates_the_github_release_with_the_notes_and_the_flags_publish_gives: before 1.0.0 every GitHub release is a pre-release and never Latest",
       "fingerprint": "0f435301588e1800"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 311,
-      "end": 321,
+      "start": 353,
+      "end": 363,
       "name": "test_another_version_is_refused_with_how_to_install_the_pinned_one: users install from a release, never from main: its tag, or the branch release",
       "fingerprint": "a264f4eb3ee211c1"
     }

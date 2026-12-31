@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "6b256c852897bfeb",
   "anchors": [
     {
@@ -25,8 +25,8 @@
     },
     {
       "file": "src/caliper/issues/github.py",
-      "start": 245,
-      "end": 249,
+      "start": 247,
+      "end": 251,
       "name": "the comment written on the issue, or edited: a claim is one comment on the issue",
       "fingerprint": "7a166f534011c44e"
     },
@@ -62,29 +62,29 @@
   "proofs": [
     {
       "file": "tests/issues/test_claims.py",
-      "start": 19,
-      "end": 25,
+      "start": 23,
+      "end": 29,
       "name": "start leaves one claim comment: a claim is one comment on the issue; the facts read back, and the text: session, since and finished, then lines for people",
       "fingerprint": "dbb8e725833bbebd"
     },
     {
       "file": "tests/issues/test_claims.py",
-      "start": 40,
-      "end": 49,
+      "start": 62,
+      "end": 71,
       "name": "a claim with the mark as written out: JSON in an HTML comment on its first line",
       "fingerprint": "f72c3e66734ec98d"
     },
     {
       "file": "tests/issues/test_claims.py",
-      "start": 60,
-      "end": 63,
+      "start": 82,
+      "end": 85,
       "name": "the mark counts only at the start: JSON in an HTML comment on its first line",
       "fingerprint": "175abbe9cb6a1761"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 105,
-      "end": 124,
+      "start": 136,
+      "end": 155,
       "name": "gh posts and edits the comment: a claim is one comment on the issue",
       "fingerprint": "ccae63eab02f5c26"
     },

@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "f472b223a00dadbe",
   "anchors": [
     {
@@ -69,22 +69,22 @@
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 444,
-      "end": 461,
+      "start": 454,
+      "end": 471,
       "name": "test_setup_removes_a_marked_file_this_version_no_longer_ships: setup and check write, check and remove only the files caliper ships",
       "fingerprint": "7497a433765883fe"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 484,
-      "end": 487,
+      "start": 494,
+      "end": 497,
       "name": "test_no_file_is_written_at_the_root: setup and check write, check and remove only the files caliper ships",
       "fingerprint": "964c27fecfbc4fc5"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 529,
-      "end": 546,
+      "start": 539,
+      "end": 556,
       "name": "test_the_repos_own_rules_are_never_touched_wherever_it_keeps_them: a repo keeps its own rules wherever it likes",
       "fingerprint": "20ab1b11a4fcb4da"
     }

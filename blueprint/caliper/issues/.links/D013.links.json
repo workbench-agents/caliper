@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "c61b2102a0fad02e",
   "anchors": [
     {
@@ -11,15 +11,15 @@
     },
     {
       "file": "src/caliper/issues/github.py",
-      "start": 187,
-      "end": 188,
+      "start": 189,
+      "end": 190,
       "name": "set_draft: gh pr ready, or --undo: ready <n> marks the PR ready",
       "fingerprint": "e5f3d5c267e9ba66"
     },
     {
       "file": "src/caliper/issues/github.py",
-      "start": 217,
-      "end": 236,
+      "start": 219,
+      "end": 238,
       "name": "set_status: the option on the issue's item: ready moves the issue to In Review",
       "fingerprint": "b4ac6a3b022645bb"
     },
@@ -83,29 +83,29 @@
   "proofs": [
     {
       "file": "tests/issues/test_github.py",
-      "start": 22,
-      "end": 33,
+      "start": 40,
+      "end": 51,
       "name": "test_github_marks_a_pr_ready_and_draft: ready <n> marks the PR ready",
       "fingerprint": "5037bab083977f3a"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 127,
-      "end": 144,
+      "start": 158,
+      "end": 175,
       "name": "test_github_set_status_edits_the_issue_item_with_one_read: ready moves the issue to In Review",
       "fingerprint": "112585d8d51db1a6"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 812,
-      "end": 819,
+      "start": 821,
+      "end": 828,
       "name": "test_ready_marks_the_pr_ready_and_moves_the_issue_to_in_review: ready <n> marks the PR ready; test_ready_marks_the_pr_ready_and_moves_the_issue_to_in_review: ready moves the issue to In Review",
       "fingerprint": "f60b2c2100aeff31"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 830,
-      "end": 839,
+      "start": 839,
+      "end": 848,
       "name": "test_draft_undoes_ready: draft <n> undoes both",
       "fingerprint": "d3b84e6629307de0"
     }

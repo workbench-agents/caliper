@@ -305,6 +305,16 @@ def test_no_text_passes_for_a_letter_s_facts(desk: Desk, text: str) -> None:
     assert desk.send(title=title, text=text)["error"] == "letter_exists"
 
 
+def test_the_facts_are_hidden_from_people(desk: Desk) -> None:
+    desk.send()
+    desk.run("reply", "1", stdin={"text": "On it."})
+
+    facts = [line for line in desk.gh.body().split("\n") if '"session"' in line]
+
+    assert len(facts) == 2
+    assert all(line.startswith("<!-- ") and line.endswith(" -->") for line in facts)
+
+
 # reply
 
 
@@ -749,12 +759,22 @@ def test_a_sent_letter_that_was_deleted_is_named(desk: Desk) -> None:
     assert (found["letter"], found["error"]) == (FIRST, "no_such_letter")
 
 
+def test_a_sent_letter_that_was_deleted_hides_no_other(desk: Desk) -> None:
+    desk.send(title="one")
+    desk.send(title="two")
+    del desk.gh.hub.comments[0]
+
+    found = desk.run("list", "--sent")["letters"]
+
+    assert [(f["title"], f.get("error")) for f in found] == [("one", "no_such_letter"), ("two", None)]
+
+
 def test_a_kept_file_that_cannot_be_read_hides_no_other(desk: Desk) -> None:
     desk.send()
     folder = sent.folder("s-1")
     (folder / "empty.json").touch()
     (folder / "short.json").write_text('{"letter": "x"}')
-    (folder / "odd.json").write_text('{"letter": "ftp://x", "title": "odd", "sent": "2027"}')
+    (folder / "odd.json").write_text('{"letter": "ftp://x", "title": "odd", "sent": "9999"}')
     newer = {**json.loads((folder / "octocat.tool.1.json").read_text()), "shown": 3}  # a later version's
     (folder / "octocat.tool.1.json").write_text(json.dumps(newer))
 
@@ -764,8 +784,11 @@ def test_a_kept_file_that_cannot_be_read_hides_no_other(desk: Desk) -> None:
     assert [Path(p).name for p in result["unread"]] == ["empty.json", "short.json"]
 
 
-def test_the_sent_letters_are_kept_under_the_home_folder(desk: Desk, tmp_path: Path) -> None:
-    desk.monkeypatch.setenv("XDG_STATE_HOME", "relative")
+@pytest.mark.parametrize("state_home", [None, "relative"])
+def test_the_sent_letters_are_kept_under_the_home_folder(desk: Desk, tmp_path: Path, state_home: str | None) -> None:
+    desk.monkeypatch.delenv("XDG_STATE_HOME")
+    if state_home is not None:
+        desk.monkeypatch.setenv("XDG_STATE_HOME", state_home)
     desk.monkeypatch.setenv("HOME", str(tmp_path / "home"))
 
     desk.send()
@@ -809,6 +832,25 @@ def test_send_and_list_call_only_the_rest_api(checkout: Path, monkeypatch: pytes
     assert all(argv[0] == "api" and "graphql" not in argv for argv, _, _ in calls)
     [posted] = [stdin for argv, stdin, _ in calls if "POST" in argv]
     assert json.loads(posted)["body"].startswith(letters.LETTER)
+
+
+def test_a_letter_to_another_repo_is_written_and_read_there(checkout: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    body = letters.render(letters.Letter(letters.Sender("s-9", None), "2026-12-28T10:00:00Z", "Hi", "There"))
+    theirs = {**comment(body), "url": f"https://github.com/{THERE}/issues/3#issuecomment-1"}
+    answers = {
+        f"-X POST repos/{THERE}/issues/3/comments": theirs,
+        f"--paginate repos/{THERE}/issues/3/comments": json.dumps(theirs),
+        f"repos/{THERE}/issues/3": {"state": "open", "pr": False},
+        f"repos/{THERE}": {"name": THERE, "push": True},
+        "repos/{owner}/{repo}": {"name": HERE, "push": True},
+    }
+    fake_gh(checkout, monkeypatch, answers)
+
+    sent_reply = json.loads(caliper(checkout, "letter", "send", f"{THERE}#3", stdin=json.dumps(TEXT)).stdout)
+    listed = json.loads(caliper(checkout, "letter", "list", f"{THERE}#3").stdout)
+
+    assert (sent_reply.get("issue"), sent_reply["ok"]) == (f"{THERE}#3", True), sent_reply
+    assert [f["issue"] for f in listed["letters"]] == [f"{THERE}#3"]
 
 
 def test_an_issue_github_gives_as_closed_takes_no_letter(checkout: Path, monkeypatch: pytest.MonkeyPatch) -> None:

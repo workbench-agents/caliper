@@ -1,5 +1,9 @@
+import time
+from datetime import UTC, datetime, timedelta
+
 import pytest
 
+from caliper.core.github import ISO
 from caliper.issues import claims
 from tests.support import (
     MAY_WRITE,
@@ -23,6 +27,24 @@ def test_start_leaves_a_claim_comment_naming_the_session(world: World) -> None:
     assert result["claim"]["since"] in body
     assert "claude --resume s-1" in body
     assert claims.find_claim(world.gh, 7) == (1, claims.Claim("s-1", result["claim"]["since"]))
+
+
+def test_a_claim_says_in_utc_when_start_ran(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    before = datetime.now(UTC)
+    with monkeypatch.context() as m:
+        m.setenv("TZ", "JST-9")
+        time.tzset()
+        since = world.run("start", "7", "work")["claim"]["since"]
+    time.tzset()
+
+    ran = datetime.strptime(since, ISO).replace(tzinfo=UTC)
+    assert before - timedelta(seconds=1) <= ran <= datetime.now(UTC)  # it is written to the second
+
+
+def test_an_empty_session_id_is_no_session(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    as_session(monkeypatch, "")
+
+    assert world.run("start", "7", "work")["error"] == "no_session"
 
 
 def test_a_claim_left_without_a_session_holds_the_issue(world: World, monkeypatch: pytest.MonkeyPatch) -> None:

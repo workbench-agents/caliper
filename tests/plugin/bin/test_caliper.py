@@ -16,7 +16,7 @@ python3 -c 'import json, sys; print(json.dumps({"ok": True, "argv": sys.argv[1:]
 exit "${FAKE_STATUS:-0}"
 """
 SILENT_UVX = "#!/bin/sh\necho 'error: failed to fetch' >&2\nexit 2\n"
-COMMIT = "c" * 40
+COMMIT = "0c1d2e3f4a" * 4
 # A git whose ls-remote finds every tag at COMMIT, and logs each call; FAKE_NO_TAG makes it find none.
 FAKE_GIT = f"""#!/bin/sh
 echo "$*" >> "$HOME/git.log"
@@ -163,6 +163,15 @@ def test_without_a_pin_it_runs_the_latest_release(tmp_path: Path, uvx: Path, tex
     repo.mkdir()
     if text is not None:
         (repo / ".workbench.toml").write_text(text)
+
+    assert "git+https://github.com/workbench-agents/caliper@release" in called(run(repo, uvx))
+
+
+def test_a_settings_file_without_a_pin_is_not_passed_over_for_one_above_it(tmp_path: Path, uvx: Path) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (tmp_path / ".workbench.toml").write_text('[caliper]\nversion = "2.0.0"\n')
+    (repo / ".workbench.toml").write_text('[level]\nversion = "1.0.0"\n')
 
     assert "git+https://github.com/workbench-agents/caliper@release" in called(run(repo, uvx))
 

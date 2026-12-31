@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "6ee95cfd0f9f8335",
   "anchors": [
     {
@@ -62,15 +62,15 @@
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 296,
-      "end": 297,
+      "start": 305,
+      "end": 306,
       "name": "test_the_launcher_is_executable: it puts a caliper launcher on the agent's PATH",
       "fingerprint": "e7d0410790d6af8d"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 306,
-      "end": 310,
+      "start": 315,
+      "end": 319,
       "name": "test_the_manifest_names_the_plugin_and_sets_no_version: caliper installs as a Claude Code plugin",
       "fingerprint": "302f506c3accca62"
     },
@@ -111,36 +111,36 @@
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 182,
-      "end": 188,
+      "start": 195,
+      "end": 201,
       "name": "test_a_caliper_ahead_of_the_plugins_at_another_version_is_named: it checks at session start what caliper needs",
       "fingerprint": "d8f2192188ca78cb"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 204,
-      "end": 208,
+      "start": 217,
+      "end": 221,
       "name": "test_macos_and_linux_pass: it checks at session start what caliper needs",
       "fingerprint": "3d4e59af0960f452"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 211,
-      "end": 215,
+      "start": 224,
+      "end": 228,
       "name": "test_another_system_is_named: it checks at session start what caliper needs",
       "fingerprint": "5470cfb9641ca3e3"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 241,
-      "end": 248,
+      "start": 254,
+      "end": 261,
       "name": "test_the_hook_is_registered_in_exec_form_and_executable: it checks at session start what caliper needs",
       "fingerprint": "0b2fbd2db1ba7d9c"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 251,
-      "end": 253,
+      "start": 264,
+      "end": 266,
       "name": "test_the_hook_has_15_seconds: it checks at session start what caliper needs",
       "fingerprint": "2ef7cdaec40490f9"
     }

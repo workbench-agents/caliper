@@ -3,6 +3,13 @@
   "wording": "7ac4198b548b16ec",
   "anchors": [
     {
+      "file": "src/caliper/issues/github.py",
+      "start": 171,
+      "end": 184,
+      "name": "prs_of_branch: a fork's PR is not the branch's: Every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "2224fa790d17be94"
+    },
+    {
       "file": "src/caliper/issues/issue.py",
       "start": 94,
       "end": 102,
@@ -75,6 +82,13 @@
   ],
   "proofs": [
     {
+      "file": "tests/issues/test_github.py",
+      "start": 93,
+      "end": 100,
+      "name": "test_a_forks_pr_from_a_branch_of_the_same_name_is_not_the_branchs: Every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "bc6fa0295d17ae7f"
+    },
+    {
       "file": "tests/issues/test_issue.py",
       "start": 85,
       "end": 92,
@@ -118,17 +132,24 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 655,
-      "end": 666,
+      "start": 664,
+      "end": 675,
       "name": "test_finish_checks_the_parent_before_deleting_anything: start and finish delete nothing unless every check passed",
       "fingerprint": "f9a2f2ade1feccf4"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 691,
-      "end": 701,
+      "start": 700,
+      "end": 710,
       "name": "test_finish_of_a_parent_whose_sub_issues_were_closed_by_hand: The one exception: finish removes a split parent's branch, which has no PR",
       "fingerprint": "f3c00cce910e63d7"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 189,
+      "end": 209,
+      "name": "test_start_keeps_the_branch_of_an_unmerged_pr_while_a_letter_is_open: start and finish delete nothing unless every check passed",
+      "fingerprint": "54907624ee4843c4"
     },
     {
       "file": "tests/issues/test_worktrees.py",
@@ -139,57 +160,57 @@
     },
     {
       "file": "tests/issues/test_worktrees.py",
-      "start": 58,
-      "end": 69,
+      "start": 68,
+      "end": 79,
       "name": "the copy on origin too: Every branch matches the head its merged or closed PR recorded",
       "fingerprint": "817112cb25cd434b"
     },
     {
       "file": "tests/issues/test_worktrees.py",
-      "start": 72,
-      "end": 82,
+      "start": 82,
+      "end": 92,
       "name": "test_commits_after_a_merge_keep_the_branch: Every branch matches the head its merged or closed PR recorded",
       "fingerprint": "55484ffd1fa72c23"
     },
     {
       "file": "tests/issues/test_worktrees.py",
-      "start": 85,
-      "end": 94,
+      "start": 95,
+      "end": 104,
       "name": "test_finish_refuses_locked_worktree_before_deleting: Every worktree they would remove is clean",
       "fingerprint": "cc2a3821343cf495"
     },
     {
       "file": "tests/issues/test_worktrees.py",
-      "start": 97,
-      "end": 105,
+      "start": 107,
+      "end": 115,
       "name": "test_finish_refuses_a_worktree_deleted_by_hand: Every worktree they would remove is clean",
       "fingerprint": "ee952e0819f06f4f"
     },
     {
       "file": "tests/issues/test_worktrees.py",
-      "start": 108,
-      "end": 119,
+      "start": 118,
+      "end": 129,
       "name": "test_finish_refuses_a_branch_checked_out_in_the_main_checkout: Every worktree they would remove is clean",
       "fingerprint": "80dd44d9b8102350"
     },
     {
       "file": "tests/issues/test_worktrees.py",
-      "start": 122,
-      "end": 130,
+      "start": 132,
+      "end": 140,
       "name": "test_start_refuses_dirty_worktree_of_closed_pr_before_deleting: Every worktree they would remove is clean",
       "fingerprint": "5bbbcf5c958d8a5c"
     },
     {
       "file": "tests/issues/test_worktrees.py",
-      "start": 182,
-      "end": 195,
+      "start": 192,
+      "end": 205,
       "name": "test_the_head_reported_for_a_split_issue_is_the_local_one: finish names the head it removed",
       "fingerprint": "0a7f01c4f7b86287"
     },
     {
       "file": "tests/issues/test_worktrees.py",
-      "start": 198,
-      "end": 207,
+      "start": 208,
+      "end": 217,
       "name": "one only on origin: finish names the head it removed",
       "fingerprint": "9c038de8c5998cb9"
     }

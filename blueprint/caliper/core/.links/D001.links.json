@@ -69,8 +69,8 @@
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 484,
-      "end": 487,
+      "start": 494,
+      "end": 497,
       "name": "test_no_file_is_written_at_the_root: a repo holds no copy",
       "fingerprint": "964c27fecfbc4fc5"
     },
@@ -83,28 +83,18 @@
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 89,
-      "end": 100,
+      "start": 90,
+      "end": 101,
       "name": "test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo: the plugin's hooks load the pinned version's",
       "fingerprint": "7bedb362f002c54d"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 170,
-      "end": 172,
+      "start": 182,
+      "end": 184,
       "name": "test_the_hook_runs_the_plugin_s_own_launcher: the plugin's hooks load the pinned version's",
       "fingerprint": "bedcec3f9a094fa4"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "A repo holds no copy of the contracts",
-      "note": "P4 lists the root's entries alone: a copy written under .github/ or .githooks/ leaves it green."
-    },
-    {
-      "claim": "The plugin's hooks load the version the repo pins",
-      "note": "With cd \"$root\" dropped at contracts.sh:71, a session below or outside the repo's root runs the launcher from the wrong folder: P6 runs at the root and stays green. test_outside_a_repo_that_uses_caliper_... would catch it."
-    }
-  ]
+  "references": {}
 }

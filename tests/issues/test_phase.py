@@ -1,16 +1,36 @@
 import json
+
+
 import subprocess
+
+
 import sys
+
+
 from dataclasses import dataclass, field
+
+
 from pathlib import Path
+
+
 from typing import Any
+
 
 import pytest
 
+
 from caliper.issues import phase
+
+
 from caliper.core import github
+
+
 from caliper.core.reply import CommandFailedError
+
+
 from caliper.issues.phase import GitHub, Phase, execute
+
+
 from tests.support import (
     MAY_WRITE,
     READ_ONLY,
@@ -23,6 +43,7 @@ from tests.support import (
     headings,
     recorded_gh,
 )
+
 
 GOAL = {"goal": "It works.", "done_when": ["Every sub-issue is closed."]}
 
@@ -691,6 +712,25 @@ def test_the_command_runs_against_gh(tmp_path: Path, monkeypatch: pytest.MonkeyP
     assert "--paginate" in read
     assert {"owner={owner}", "name={repo}"} <= set(read)  # gh fills in the repo it runs in
     assert "states:" not in " ".join(read)  # closed phases too
+
+
+def test_the_phases_are_read_to_the_last_page(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = recorded_gh(monkeypatch, {})
+
+    GitHub(Path(), SETTINGS).phases()
+
+    assert "--paginate" in calls[0]
+    query = next(a for a in calls[0] if a.startswith("query="))
+    assert "first: 100, after: $endCursor" in query
+    assert "pageInfo { hasNextPage endCursor }" in query  # gh --paginate stops at the first page without it
+
+
+def test_the_phases_are_the_issues_labelled_phase(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = recorded_gh(monkeypatch, {})
+
+    GitHub(Path(), SETTINGS).phases()
+
+    assert 'issues(labels: ["phase"],' in next(a for a in calls[0] if a.startswith("query="))
 
 
 def test_the_id_of_the_item_is_read_from_what_gh_prints(monkeypatch: pytest.MonkeyPatch) -> None:
