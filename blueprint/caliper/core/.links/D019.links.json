@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 178,
-      "end": 179,
+      "start": 194,
+      "end": 195,
       "name": "execute: both obey the pin",
       "fingerprint": "6b0cabcae6bde53f"
     },
@@ -87,6 +87,13 @@
       "end": 82,
       "name": "test_the_commands_obey_the_pin: both obey the pin",
       "fingerprint": "b060f28ce3bc6a95"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 104,
+      "end": 111,
+      "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: part takes a number from 1 to 5",
+      "fingerprint": "92d39a21a5098953"
     }
   ],
   "references": {}

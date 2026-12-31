@@ -10,11 +10,46 @@
       "fingerprint": "ce50c7c4b83e20eb"
     },
     {
+      "file": "src/caliper/issues/claims.py",
+      "start": 70,
+      "end": 96,
+      "name": "find_claim, claim_in: the latest claim: marks the claim finished",
+      "fingerprint": "4ab80326339313a2"
+    },
+    {
       "file": "src/caliper/issues/github.py",
-      "start": 193,
-      "end": 197,
+      "start": 150,
+      "end": 154,
+      "name": "issue_state: closes the issue with the right reason",
+      "fingerprint": "0fa8a9af04e364b3"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 171,
+      "end": 184,
+      "name": "prs_of_branch: whether one merged: closes the issue with the right reason; prs_of_branch: removes the issue's worktrees and branches",
+      "fingerprint": "2224fa790d17be94"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 195,
+      "end": 199,
       "name": "close and reopen: closes the issue with the right reason",
       "fingerprint": "5df212f71d479306"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 240,
+      "end": 245,
+      "name": "comments: the claim is read from them: marks the claim finished",
+      "fingerprint": "52bf9be995f5d82a"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 250,
+      "end": 251,
+      "name": "edit_comment: marks the claim finished",
+      "fingerprint": "3ca555abfe7612c7"
     },
     {
       "file": "src/caliper/issues/issue.py",
@@ -111,10 +146,45 @@
   "proofs": [
     {
       "file": "tests/issues/test_github.py",
-      "start": 75,
-      "end": 86,
+      "start": 61,
+      "end": 77,
+      "name": "test_github_reads_issue_and_pr_state: closes the issue with the right reason",
+      "fingerprint": "54745e70a0537c90"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 80,
+      "end": 90,
+      "name": "test_github_reads_prs_of_a_branch: closes the issue with the right reason; test_github_reads_prs_of_a_branch: removes the issue's worktrees and branches",
+      "fingerprint": "a983f4f36adb1037"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 93,
+      "end": 100,
+      "name": "test_a_forks_pr_from_a_branch_of_the_same_name_is_not_the_branchs: removes the issue's worktrees and branches",
+      "fingerprint": "bc6fa0295d17ae7f"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 103,
+      "end": 114,
       "name": "test_github_makes_an_issues_linked_branch_and_closes_and_reopens_it: closes the issue with the right reason",
       "fingerprint": "fd79cb68ec17739f"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 136,
+      "end": 155,
+      "name": "test_github_reads_and_writes_comments: marks the claim finished",
+      "fingerprint": "ccae63eab02f5c26"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 435,
+      "end": 439,
+      "name": "test_github_reads_the_state_of_an_issue_of_another_repo_there: closes the issue with the right reason",
+      "fingerprint": "8c7bb11b753cc48e"
     },
     {
       "file": "tests/issues/test_issue.py",
@@ -122,6 +192,13 @@
       "end": 264,
       "name": "test_finish_marks_the_claim_finished: marks the claim finished",
       "fingerprint": "939b38df3f354a0e"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 278,
+      "end": 287,
+      "name": "test_start_after_a_finished_claim_leaves_a_new_one: marks the claim finished",
+      "fingerprint": "6486dbc63b8be717"
     },
     {
       "file": "tests/issues/test_issue.py",
@@ -183,22 +260,36 @@
       "file": "tests/issues/test_issue.py",
       "start": 438,
       "end": 447,
-      "name": "test_finish_not_planned_closes_an_open_issue_and_its_closed_pr_branches: finish <n> [--not-planned]; test_finish_not_planned_closes_an_open_issue_and_its_closed_pr_branches: removes the issue's worktrees and branches; test_finish_not_planned_closes_an_open_issue_and_its_closed_pr_branches: closes the issue with the right reason",
+      "name": "test_finish_not_planned_closes_an_open_issue_and_its_closed_pr_branches: closes the issue with the right reason; test_finish_not_planned_closes_an_open_issue_and_its_closed_pr_branches: removes the issue's worktrees and branches; test_finish_not_planned_closes_an_open_issue_and_its_closed_pr_branches: finish <n> [--not-planned]",
       "fingerprint": "5c8bb0e106ee3b86"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 797,
-      "end": 806,
+      "start": 742,
+      "end": 763,
+      "name": "test_a_rerun_of_finish_closes_the_phase_the_first_run_failed_on: closes the issue with the right reason",
+      "fingerprint": "62984fee3fff7bd7"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 806,
+      "end": 815,
       "name": "test_finish_with_main_not_checked_out_leaves_it: first fast-forwards main when it is checked out there",
       "fingerprint": "94eb46a3eed64400"
     },
     {
       "file": "tests/issues/test_worktrees.py",
-      "start": 151,
-      "end": 179,
+      "start": 161,
+      "end": 189,
       "name": "test_finish_counts_a_remote_branch_github_deleted_after_the_fetch_as_gone: a remote branch GitHub already deleted counts as removed",
       "fingerprint": "ec92a24590321c6b"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "start": 220,
+      "end": 251,
+      "name": "test_a_failed_removal_reports_only_what_was_deleted: a remote branch GitHub already deleted counts as removed",
+      "fingerprint": "96cdd753aed5ac3a"
     }
   ],
   "references": {}

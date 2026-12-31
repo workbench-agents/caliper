@@ -116,7 +116,8 @@ def find(cwd: Path) -> Path:
 def load(cwd: Path) -> Settings:
     path = find(cwd.resolve())
     try:
-        text = path.read_text(encoding="utf-8")
+        # As bytes: read_text would turn a lone "\r" into a line end, which neither TOML nor the plugin's shell does.
+        text = path.read_bytes().decode("utf-8")
     except (OSError, UnicodeDecodeError) as e:
         raise SettingsError(
             message=f"{path} cannot be read: {e}.", hint="Make it a readable UTF-8 file, then run the command again."

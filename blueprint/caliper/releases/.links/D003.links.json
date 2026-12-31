@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "8bf5f20cfb111c10",
+  "wording": "4d995dd2f4127e69",
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
@@ -55,7 +55,7 @@
       "file": "src/caliper/releases/commits.py",
       "start": 68,
       "end": 68,
-      "name": "MERGE: git's own merge subjects are exempt",
+      "name": "MERGE: git's subject for merging a branch, tag or commit is exempt",
       "fingerprint": "ef78a24aa1163883"
     },
     {
@@ -69,7 +69,7 @@
       "file": "src/caliper/releases/commits.py",
       "start": 218,
       "end": 241,
-      "name": "parse: <type>(<scope>)!: <subject>; parse: the type is one of the seven; parse: the scope is optional and lowercase; parse: ! is a breaking change; parse: git's own merge subjects are exempt",
+      "name": "parse: the type is one of the seven; parse: <type>(<scope>)!: <subject>; parse: the scope is optional and lowercase; parse: ! is a breaking change; parse: git's subject for merging a branch, tag or commit is exempt",
       "fingerprint": "c62e9613f13264b4"
     },
     {
@@ -148,14 +148,14 @@
       "file": "tests/releases/test_commits.py",
       "start": 88,
       "end": 109,
-      "name": "test_a_merge_commit_is_exempt: git's own merge subjects are exempt",
+      "name": "test_a_merge_commit_is_exempt: git's subject for merging a branch, tag or commit is exempt",
       "fingerprint": "f97870117d22ef1b"
     },
     {
       "file": "tests/releases/test_commits.py",
       "start": 112,
       "end": 135,
-      "name": "test_free_text_is_refused_with_the_form: <type>(<scope>)!: <subject>; test_free_text_is_refused_with_the_form: git's own merge subjects are exempt",
+      "name": "test_free_text_is_refused_with_the_form: <type>(<scope>)!: <subject>; test_free_text_is_refused_with_the_form: git's subject for merging a branch, tag or commit is exempt",
       "fingerprint": "b4f753f3a8b2da8c"
     },
     {
@@ -190,7 +190,7 @@
       "file": "tests/releases/test_commits.py",
       "start": 259,
       "end": 266,
-      "name": "test_git_takes_the_merge_commit_it_writes: git's own merge subjects are exempt",
+      "name": "test_git_takes_the_merge_commit_it_writes: git's subject for merging a branch, tag or commit is exempt",
       "fingerprint": "c53830667542123d"
     },
     {
@@ -209,16 +209,16 @@
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 496,
-      "end": 508,
+      "start": 504,
+      "end": 516,
       "name": "test_the_check_commit_format_fails_on_a_refusal_and_says_why: the check commit-format refuses any other PR title",
       "fingerprint": "5d35102af7807e22"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 511,
-      "end": 515,
-      "name": "test_the_check_commit_format_runs_again_on_an_edited_title_under_the_name_the_ruleset_requires: the check commit-format refuses any other PR title; test_the_check_commit_format_runs_again_on_an_edited_title_under_the_name_the_ruleset_requires: the check is required",
+      "start": 519,
+      "end": 523,
+      "name": "test_the_check_commit_format_runs_again_on_an_edited_title_under_the_name_the_ruleset_requires: the check is required; test_the_check_commit_format_runs_again_on_an_edited_title_under_the_name_the_ruleset_requires: the check commit-format refuses any other PR title",
       "fingerprint": "ea2d69abcaa03f07"
     }
   ],

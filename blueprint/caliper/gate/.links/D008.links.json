@@ -62,20 +62,26 @@
   "proofs": [
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 159,
-      "end": 161,
+      "start": 168,
+      "end": 170,
       "name": "test_the_hook_runs_the_tests_in_parallel_where_the_repo_has_pytest_xdist: except how many tests run at once",
       "fingerprint": "bb809af49d340625"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 308,
-      "end": 310,
+      "start": 324,
+      "end": 326,
       "name": "test_the_tests_run_on_the_oldest_python_supported: .python-version sets the oldest Python the repo supports",
       "fingerprint": "486f33a6a0a9abd9"
     }
   ],
   "references": {
     "gate:D009": "75dd6b5ac5b25942"
-  }
+  },
+  "unproven": [
+    {
+      "claim": "required-version sets the uv",
+      "note": "Drop required-version (pyproject.toml:28), or put it outside [tool.uv]: any uv runs, and every test stays green. No test in tests/ names required-version; P2 reads requires-python and .python-version only."
+    }
+  ]
 }

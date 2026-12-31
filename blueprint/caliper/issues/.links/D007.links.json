@@ -11,6 +11,13 @@
     },
     {
       "file": "src/caliper/issues/claims.py",
+      "start": 52,
+      "end": 53,
+      "name": "this_session: refuses outside a Claude Code session (no_session)",
+      "fingerprint": "6df3a1f6c96ff93a"
+    },
+    {
+      "file": "src/caliper/issues/claims.py",
       "start": 59,
       "end": 67,
       "name": "names the holder and how to take it over",
@@ -25,8 +32,8 @@
     },
     {
       "file": "src/caliper/issues/github.py",
-      "start": 245,
-      "end": 246,
+      "start": 247,
+      "end": 248,
       "name": "add_comment: start posts one comment with the start time and the session's id",
       "fingerprint": "6263dff560d1fdf4"
     },
@@ -76,22 +83,36 @@
   "proofs": [
     {
       "file": "tests/issues/test_claims.py",
-      "start": 19,
-      "end": 25,
+      "start": 23,
+      "end": 29,
       "name": "test_start_leaves_a_claim_comment_naming_the_session: start posts one comment with the start time and the session's id",
       "fingerprint": "dbb8e725833bbebd"
     },
     {
       "file": "tests/issues/test_claims.py",
-      "start": 28,
-      "end": 37,
-      "name": "test_a_claim_left_without_a_session_holds_the_issue: refuses on an issue another session holds; test_a_claim_left_without_a_session_holds_the_issue: names the holder and how to take it over",
+      "start": 32,
+      "end": 41,
+      "name": "test_a_claim_says_in_utc_when_start_ran: start posts one comment with the start time and the session's id",
+      "fingerprint": "f9b1019f51ca8fb9"
+    },
+    {
+      "file": "tests/issues/test_claims.py",
+      "start": 44,
+      "end": 47,
+      "name": "test_an_empty_session_id_is_no_session: refuses outside a Claude Code session (no_session)",
+      "fingerprint": "9a578016c4a6d0a0"
+    },
+    {
+      "file": "tests/issues/test_claims.py",
+      "start": 50,
+      "end": 59,
+      "name": "test_a_claim_left_without_a_session_holds_the_issue: names the holder and how to take it over; test_a_claim_left_without_a_session_holds_the_issue: refuses on an issue another session holds",
       "fingerprint": "56179a5ca4de7e31"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 105,
-      "end": 124,
+      "start": 136,
+      "end": 155,
       "name": "test_github_reads_and_writes_comments: start posts one comment with the start time and the session's id",
       "fingerprint": "ccae63eab02f5c26"
     },
@@ -106,7 +127,7 @@
       "file": "tests/issues/test_issue.py",
       "start": 147,
       "end": 158,
-      "name": "test_start_refuses_an_issue_another_session_holds: refuses on an issue another session holds; test_start_refuses_an_issue_another_session_holds: names the holder and how to take it over",
+      "name": "test_start_refuses_an_issue_another_session_holds: names the holder and how to take it over; test_start_refuses_an_issue_another_session_holds: refuses on an issue another session holds",
       "fingerprint": "a19be48e40207035"
     },
     {

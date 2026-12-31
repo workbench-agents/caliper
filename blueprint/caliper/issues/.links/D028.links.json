@@ -4,85 +4,99 @@
   "anchors": [
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 102,
-      "end": 106,
+      "start": 82,
+      "end": 87,
+      "name": "every phase is read: open phases keep their numbers between them, dealt in the new order",
+      "fingerprint": "89b69cc0665f4d0d"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 103,
+      "end": 107,
       "name": "the issue filed: phase new files a phase from JSON on stdin",
       "fingerprint": "9cf976ce6cf2e9ee"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 108,
-      "end": 113,
+      "start": 109,
+      "end": 114,
       "name": "the id of its item: a new phase is placed by its item's id",
       "fingerprint": "8425aa58dae5fbbf"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 151,
-      "end": 151,
+      "start": 152,
+      "end": 152,
       "name": "the order they have, by the number of their titles: open phases keep their numbers between them, dealt in the new order",
       "fingerprint": "2df2b7321424f74f"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 173,
-      "end": 193,
+      "start": 174,
+      "end": 194,
       "name": "the renames: open phases keep their numbers between them, dealt in the new order",
       "fingerprint": "f5073e2296469a23"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 196,
-      "end": 205,
+      "start": 186,
+      "end": 193,
+      "name": "a number only once no other holds it: none alike meanwhile",
+      "fingerprint": "c99a6e17f826fe0b"
+    },
+    {
+      "file": "src/caliper/issues/phase.py",
+      "start": 197,
+      "end": 206,
       "name": "only the renames are written: only what differs changes",
       "fingerprint": "aaa8c3840b09a816"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 221,
-      "end": 224,
+      "start": 222,
+      "end": 225,
       "name": "the open phases alone: open phases keep their numbers between them, dealt in the new order",
       "fingerprint": "8d26f9c9cc1b8a98"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 227,
-      "end": 230,
+      "start": 228,
+      "end": 231,
       "name": "its place in the order: last or before a named one",
       "fingerprint": "716364d295c6f838"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 233,
-      "end": 276,
+      "start": 234,
+      "end": 277,
       "name": "the JSON read: phase new files a phase from JSON on stdin",
       "fingerprint": "7d058e79e204d377"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 279,
-      "end": 313,
+      "start": 280,
+      "end": 314,
       "name": "filed, then put in its place: phase new files a phase from JSON on stdin",
       "fingerprint": "977545b65b45268c"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 316,
-      "end": 322,
+      "start": 317,
+      "end": 323,
       "name": "move: phase move moves one",
       "fingerprint": "a27629906244429c"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 344,
-      "end": 348,
+      "start": 345,
+      "end": 349,
       "name": "standard input read: phase new files a phase from JSON on stdin",
       "fingerprint": "201cc69121b90880"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 357,
-      "end": 369,
+      "start": 358,
+      "end": 370,
       "name": "project sync run: the board is synced",
       "fingerprint": "a5cccafab4053001"
     },
@@ -97,99 +111,113 @@
   "proofs": [
     {
       "file": "tests/issues/test_phase.py",
-      "start": 127,
-      "end": 140,
+      "start": 148,
+      "end": 162,
       "name": "filed from JSON: phase new files a phase from JSON on stdin",
-      "fingerprint": "51b7fbced074d41b"
+      "fingerprint": "fb4b250e37234762"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 144,
-      "end": 150,
+      "start": 165,
+      "end": 171,
       "name": "new, last: last or before a named one",
       "fingerprint": "540247572c517ee7"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 153,
-      "end": 176,
+      "start": 174,
+      "end": 197,
       "name": "new, before one: last or before a named one",
       "fingerprint": "ed080828df88097a"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 202,
-      "end": 214,
+      "start": 223,
+      "end": 235,
       "name": "a closed phase takes no part: open phases keep their numbers between them, dealt in the new order",
       "fingerprint": "fe3911c147a7e919"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 309,
-      "end": 315,
+      "start": 330,
+      "end": 336,
       "name": "before one: phase move moves one",
       "fingerprint": "2663c4fcff474cfa"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 318,
-      "end": 323,
+      "start": 339,
+      "end": 344,
       "name": "last: phase move moves one",
       "fingerprint": "2d5fb8057b2f195a"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 326,
-      "end": 332,
+      "start": 347,
+      "end": 353,
       "name": "a phase in its place: only what differs changes",
       "fingerprint": "7da1aa0c48f9d873"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 335,
-      "end": 343,
+      "start": 356,
+      "end": 364,
       "name": "those not placed keep their order: open phases keep their numbers between them, dealt in the new order",
       "fingerprint": "b74e0c7a3a7764e0"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 356,
-      "end": 384,
+      "start": 377,
+      "end": 405,
       "name": "at every step: none alike meanwhile",
       "fingerprint": "816bad48dafe7a22"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 398,
-      "end": 406,
+      "start": 419,
+      "end": 427,
       "name": "the numbers they have, gaps too: open phases keep their numbers between them, dealt in the new order",
       "fingerprint": "ccd49b46feda608a"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 542,
-      "end": 552,
+      "start": 441,
+      "end": 445,
+      "name": "one written another way: open phases keep their numbers between them, dealt in the new order",
+      "fingerprint": "7b9323c7707fb1cf"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 563,
+      "end": 573,
       "name": "by project sync: the board is synced",
       "fingerprint": "9e1e0e004aa64bdd"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 555,
-      "end": 566,
+      "start": 576,
+      "end": 587,
       "name": "the sync is told of it: a new phase is placed by its item's id",
       "fingerprint": "20b73f6f124982c3"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 654,
-      "end": 693,
+      "start": 675,
+      "end": 714,
       "name": "the command itself, against gh: phase new files a phase from JSON on stdin",
       "fingerprint": "3e6f5a214944f117"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 696,
-      "end": 699,
+      "start": 717,
+      "end": 725,
+      "name": "every page of them: open phases keep their numbers between them, dealt in the new order",
+      "fingerprint": "955c3b23fc8e226b"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 736,
+      "end": 739,
       "name": "the id, as gh gives it: a new phase is placed by its item's id",
       "fingerprint": "75b828f1731d5ec4"
     },

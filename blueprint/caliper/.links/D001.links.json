@@ -1,11 +1,11 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "8046ca1a6b727a6a",
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 39,
-      "end": 66,
+      "start": 40,
+      "end": 67,
       "name": "the commands: caliper gives a repo commands that take work from an issue to a merged PR and a release",
       "fingerprint": "ef7ee85d603945e0"
     },
@@ -62,22 +62,22 @@
     },
     {
       "file": "tests/test_cli.py",
-      "start": 76,
-      "end": 117,
+      "start": 99,
+      "end": 140,
       "name": "each command goes to its piece: caliper gives a repo commands that take work from an issue to a merged PR and a release",
       "fingerprint": "d4cd70d0a3a69313"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 120,
-      "end": 140,
+      "start": 143,
+      "end": 163,
       "name": "the other issue and letter commands too: caliper gives a repo commands that take work from an issue to a merged PR and a release",
       "fingerprint": "a1a8cf60bd4e7b85"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 235,
-      "end": 239,
+      "start": 263,
+      "end": 267,
       "name": "contract show prints one: it gives contracts",
       "fingerprint": "000e41ea0504e55d"
     }

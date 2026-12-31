@@ -53,8 +53,8 @@
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 136,
-      "end": 160,
+      "start": 137,
+      "end": 161,
       "name": "the settings are read: core holds the settings, the contracts, the files a repo holds and what the pieces share",
       "fingerprint": "3fd763390565131b"
     }
@@ -69,36 +69,36 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 790,
-      "end": 811,
+      "start": 813,
+      "end": 834,
       "name": "letter goes to issues: issues holds issues, branches, worktrees, claims, letters and the board",
       "fingerprint": "8221cfb74e6b5c14"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 103,
-      "end": 110,
-      "name": "test_there_is_a_hook_for_each_part_for: the plugin is how caliper reaches Claude Code",
+      "start": 104,
+      "end": 111,
+      "name": "the hooks load the contracts: the plugin is how caliper reaches Claude Code",
       "fingerprint": "92d39a21a5098953"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 113,
-      "end": 117,
-      "name": "test_there_is_a_hook_for_each_part_after: the plugin is how caliper reaches Claude Code",
+      "start": 120,
+      "end": 124,
+      "name": "test_there_is_a_hook_for_each_part_after_each_tool_that_can_move_a_session: the plugin is how caliper reaches Claude Code",
       "fingerprint": "1833de4694d75361"
     },
     {
       "file": "tests/test_cli.py",
       "start": 99,
       "end": 140,
-      "name": "each command goes to its piece: issues holds issues, branches, worktrees, claims, letters and the board; each command goes to its piece: releases holds the commit form and releases; each command goes to its piece: gate holds the Python checks; each command goes to its piece: core holds the settings, the contracts, the files a repo holds and what the pieces share; each command goes to its piece: the router stands beside the pieces",
+      "name": "each command goes to its piece: core holds the settings, the contracts, the files a repo holds and what the pieces share; each command goes to its piece: the router stands beside the pieces; each command goes to its piece: issues holds issues, branches, worktrees, claims, letters and the board; each command goes to its piece: releases holds the commit form and releases; each command goes to its piece: gate holds the Python checks",
       "fingerprint": "d4cd70d0a3a69313"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 258,
-      "end": 262,
+      "start": 263,
+      "end": 267,
       "name": "contract goes to core: core holds the settings, the contracts, the files a repo holds and what the pieces share",
       "fingerprint": "000e41ea0504e55d"
     }

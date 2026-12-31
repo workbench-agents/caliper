@@ -104,25 +104,31 @@
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 189,
-      "end": 206,
+      "start": 198,
+      "end": 215,
       "name": "test_a_check_that_fails_is_shown_and_fails_the_script: the total must reach fail_under",
       "fingerprint": "6759bd758532e2e1"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 209,
-      "end": 216,
+      "start": 218,
+      "end": 225,
       "name": "test_the_hook_fails_when_a_source_file_was_never_run: a source file of which no statement ran is refused",
       "fingerprint": "f9be65b266554b87"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 219,
-      "end": 238,
+      "start": 228,
+      "end": 247,
       "name": "test_this_repos_coverage_counts_started_processes_and_files_no_test_runs: counts the lines of source the tests run, processes included; test_this_repos_coverage_counts_started_processes_and_files_no_test_runs: the total must reach fail_under; test_this_repos_coverage_counts_started_processes_and_files_no_test_runs: a source file of which no statement ran is refused",
       "fingerprint": "a4d35bf7701861da"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "Only lines these tests run count, not those of an earlier run whose data was left behind",
+      "note": "Drop `coverage erase` (githooks/pytest:8): the .coverage.* files of a run that was cut short are combined into this one. Tried: a file no test runs went from 0% to 100%, and the total from 0 to 100. No test names erase or leaves such a file, linked or not: P4 and P5 use a stand-in for uv, and P6 starts in a clean folder."
+    }
+  ]
 }

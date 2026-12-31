@@ -80,6 +80,13 @@
       "end": 367,
       "name": "test_a_version_without_a_tag_is_refused_before_it_writes: setup refuses before it writes or pins anything",
       "fingerprint": "ea7c4e961f1158ae"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 370,
+      "end": 377,
+      "name": "test_a_refusal_for_a_missing_tag_leaves_the_settings_and_gits_config: setup refuses before it writes or pins anything",
+      "fingerprint": "18e97bf69031300e"
     }
   ],
   "references": {}

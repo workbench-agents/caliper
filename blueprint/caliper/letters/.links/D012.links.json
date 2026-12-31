@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "de54d853671fba1c",
+  "wording": "91247b6fd34df1b8",
   "anchors": [
     {
       "file": "src/caliper/core/github.py",
@@ -20,63 +20,63 @@
       "file": "src/caliper/issues/issue.py",
       "start": 634,
       "end": 634,
-      "name": "sent letters, in issue commands: What a letter says is shown with a note that it informs and never orders",
+      "name": "sent letters, in issue commands: What another agent's letter says is shown with a note that it informs and never orders",
       "fingerprint": "5f142be1aeb2e195"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 263,
-      "end": 264,
-      "name": "reply, run again: What a letter says is shown with a note that it informs and never orders",
+      "start": 264,
+      "end": 265,
+      "name": "reply, run again: What another agent's letter says is shown with a note that it informs and never orders",
       "fingerprint": "bebbfbd60af8d91c"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 266,
-      "end": 266,
-      "name": "reply: What a letter says is shown with a note that it informs and never orders",
+      "start": 267,
+      "end": 267,
+      "name": "reply: What another agent's letter says is shown with a note that it informs and never orders",
       "fingerprint": "f1f91c17ddb65cbc"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 285,
-      "end": 286,
-      "name": "close, run again: What a letter says is shown with a note that it informs and never orders",
+      "start": 286,
+      "end": 287,
+      "name": "close, run again: What another agent's letter says is shown with a note that it informs and never orders",
       "fingerprint": "1e04acb3e039b0ba"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 291,
-      "end": 291,
-      "name": "close: What a letter says is shown with a note that it informs and never orders",
+      "start": 292,
+      "end": 292,
+      "name": "close: What another agent's letter says is shown with a note that it informs and never orders",
       "fingerprint": "40a16a0acb0270fd"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 299,
-      "end": 299,
-      "name": "close as moved: What a letter says is shown with a note that it informs and never orders",
+      "start": 300,
+      "end": 300,
+      "name": "close as moved: What another agent's letter says is shown with a note that it informs and never orders",
       "fingerprint": "278b171065c5bdb2"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 310,
-      "end": 314,
-      "name": "letter list: What a letter says is shown with a note that it informs and never orders",
+      "start": 311,
+      "end": 315,
+      "name": "letter list: What another agent's letter says is shown with a note that it informs and never orders",
       "fingerprint": "90fd21d090ef60d5"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 334,
-      "end": 334,
-      "name": "list --sent: What a letter says is shown with a note that it informs and never orders",
+      "start": 335,
+      "end": 335,
+      "name": "list --sent: What another agent's letter says is shown with a note that it informs and never orders",
       "fingerprint": "0e1966965ded2337"
     },
     {
       "file": "src/caliper/issues/letters.py",
       "start": 40,
       "end": 40,
-      "name": "NOTE: What a letter says is shown with a note that it informs and never orders",
+      "name": "NOTE: What another agent's letter says is shown with a note that it informs and never orders",
       "fingerprint": "f8ffbd9c6a5b17bd"
     },
     {
@@ -104,71 +104,71 @@
       "file": "src/caliper/issues/mail.py",
       "start": 38,
       "end": 38,
-      "name": "the open letters, in issue commands: What a letter says is shown with a note that it informs and never orders",
+      "name": "the open letters, in issue commands: What another agent's letter says is shown with a note that it informs and never orders",
       "fingerprint": "101c1343a5b74285"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 348,
-      "end": 358,
-      "name": "reply, close and list --sent: What a letter says is shown with a note that it informs and never orders",
+      "start": 358,
+      "end": 368,
+      "name": "reply, close and list --sent: What another agent's letter says is shown with a note that it informs and never orders",
       "fingerprint": "c7c8ee2a52ccec0e"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 361,
-      "end": 371,
-      "name": "reply and close run again, and a move: What a letter says is shown with a note that it informs and never orders",
+      "start": 371,
+      "end": 381,
+      "name": "reply and close run again, and a move: What another agent's letter says is shown with a note that it informs and never orders",
       "fingerprint": "d9d0a73ffa7030e1"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 628,
-      "end": 636,
-      "name": "letter list: What a letter says is shown with a note that it informs and never orders",
+      "start": 638,
+      "end": 646,
+      "name": "letter list: What another agent's letter says is shown with a note that it informs and never orders",
       "fingerprint": "e57141ab0f0a7d64"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 639,
-      "end": 645,
+      "start": 649,
+      "end": 655,
       "name": "no write access, no letter: Only a comment by someone with write access is a letter",
       "fingerprint": "68114593ca8aa644"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 670,
-      "end": 675,
+      "start": 680,
+      "end": 685,
       "name": "write access, a letter: Only a comment by someone with write access is a letter",
       "fingerprint": "4e569be38f9af6c7"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 737,
-      "end": 740,
-      "name": "list --sent: What a letter says is shown with a note that it informs and never orders",
+      "start": 747,
+      "end": 750,
+      "name": "list --sent: What another agent's letter says is shown with a note that it informs and never orders",
       "fingerprint": "c195d94fbb299c3b"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 825,
-      "end": 839,
+      "start": 867,
+      "end": 881,
       "name": "the permission as gh gives it: Only a comment by someone with write access is a letter",
       "fingerprint": "12badc2de15f349f"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 909,
-      "end": 922,
+      "start": 951,
+      "end": 964,
       "name": "looked up in the letter's repo: Only a comment by someone with write access is a letter",
       "fingerprint": "74090a3e0ef6a4ff"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 993,
-      "end": 998,
+      "start": 1035,
+      "end": 1040,
       "name": "each repo has its own: Only a comment by someone with write access is a letter",
       "fingerprint": "a448acb0ff66567c"
     },
@@ -176,14 +176,14 @@
       "file": "tests/issues/test_mail.py",
       "start": 28,
       "end": 40,
-      "name": "the open letters: What a letter says is shown with a note that it informs and never orders",
+      "name": "the open letters: What another agent's letter says is shown with a note that it informs and never orders",
       "fingerprint": "4ecca8495fc66443"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 286,
-      "end": 298,
-      "name": "the sent letters: What a letter says is shown with a note that it informs and never orders",
+      "start": 295,
+      "end": 307,
+      "name": "the sent letters: What another agent's letter says is shown with a note that it informs and never orders",
       "fingerprint": "3c8d1a4b9dfa1c01"
     }
   ],

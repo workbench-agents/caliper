@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "825d9fc1b13d8911",
   "anchors": [
     {
@@ -132,43 +132,43 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1121,
-      "end": 1139,
+      "start": 1132,
+      "end": 1150,
       "name": "test_issue_link_counts_only_the_issues_of_this_repo: Every change but Dependabot's starts from an issue",
       "fingerprint": "8a12572ba9cceca4"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1167,
-      "end": 1177,
+      "start": 1192,
+      "end": 1202,
       "name": "only Dependabot's needs none: Every change but Dependabot's starts from an issue",
       "fingerprint": "aba7169c6b340e7b"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1180,
-      "end": 1188,
+      "start": 1205,
+      "end": 1213,
       "name": "when issue-link runs: The checks issue-link and pr-labels",
       "fingerprint": "5efd2b19fa7cc5bd"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1194,
-      "end": 1219,
+      "start": 1219,
+      "end": 1244,
       "name": "what pr-labels does: The checks issue-link and pr-labels",
       "fingerprint": "3e28206567412b88"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1222,
-      "end": 1226,
+      "start": 1247,
+      "end": 1251,
       "name": "when pr-labels runs: The checks issue-link and pr-labels",
       "fingerprint": "44d0373070efdb12"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 790,
-      "end": 811,
+      "start": 813,
+      "end": 834,
       "name": "test_send_and_list_call_only_the_rest_api: The flow is the commands caliper issue, letter, project and phase",
       "fingerprint": "8221cfb74e6b5c14"
     },

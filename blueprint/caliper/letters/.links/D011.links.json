@@ -1,18 +1,18 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "1f67d5eca7d77c7e",
   "anchors": [
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 156,
-      "end": 161,
+      "start": 157,
+      "end": 162,
       "name": "reply and close look only at write access: a letter already there can be answered and closed",
       "fingerprint": "d7c1101306d92fc2"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 177,
-      "end": 183,
+      "start": 178,
+      "end": 184,
       "name": "addressee: send refuses a closed issue and says what to do instead",
       "fingerprint": "f6bd2a99e704c99a"
     },
@@ -34,22 +34,22 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 541,
-      "end": 546,
+      "start": 551,
+      "end": 556,
       "name": "answered and closed: a letter already there can be answered and closed",
       "fingerprint": "63d8b13af23a8800"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 595,
-      "end": 604,
+      "start": 605,
+      "end": 614,
       "name": "a move there is refused: a closed issue takes no new letter by a move either",
       "fingerprint": "143a045338d0b3b4"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 814,
-      "end": 822,
+      "start": 856,
+      "end": 864,
       "name": "as GitHub gives it, with what to do instead: send refuses a closed issue and says what to do instead",
       "fingerprint": "39f3e016eac4c2dd"
     }

@@ -18,6 +18,55 @@
     },
     {
       "file": "src/caliper/issues/project.py",
+      "start": 177,
+      "end": 182,
+      "name": "CREATE_FIELD: sync sets the Status, Priority and Size fields",
+      "fingerprint": "5887a084254d9ac3"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 229,
+      "end": 241,
+      "name": "CREATE_VIEW, UPDATE_VIEW: sync sets its views",
+      "fingerprint": "e21c3f6545e0073a"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 243,
+      "end": 247,
+      "name": "UPDATE_OPTIONS: sync sets the Status, Priority and Size fields",
+      "fingerprint": "fb19abebf2021a06"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 249,
+      "end": 253,
+      "name": "MOVE: sync sets the order of its items",
+      "fingerprint": "0ae352e5392de123"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 329,
+      "end": 336,
+      "name": "create_view, update_view: sync sets its views",
+      "fingerprint": "b4d8568c7a1e6220"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 338,
+      "end": 342,
+      "name": "set_options, create_select: sync sets the Status, Priority and Size fields",
+      "fingerprint": "46088215cdb983f2"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 344,
+      "end": 345,
+      "name": "move: sync sets the order of its items",
+      "fingerprint": "fd5b7b258375aec1"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
       "start": 352,
       "end": 366,
       "name": "the order of the items: sync sets the order of its items",
@@ -125,24 +174,31 @@
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 742,
-      "end": 754,
+      "start": 748,
+      "end": 760,
       "name": "test_statuses_out_of_order_are_put_in_order_with_their_ids: sync sets the Status, Priority and Size fields",
       "fingerprint": "2f606a50e9322b72"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 803,
-      "end": 815,
+      "start": 809,
+      "end": 821,
       "name": "test_a_missing_select_field_is_created_with_its_options: sync sets the Status, Priority and Size fields",
       "fingerprint": "589742abe93db58b"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 818,
-      "end": 825,
+      "start": 824,
+      "end": 831,
       "name": "test_a_new_project_gets_every_field_and_view_and_the_steps_left_to_do_by_hand: sync sets the Status, Priority and Size fields; test_a_new_project_gets_every_field_and_view_and_the_steps_left_to_do_by_hand: what the API cannot set, such as a view's grouping, it lists as steps in the web UI",
       "fingerprint": "bf1e0f9122f66ea7"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 853,
+      "end": 862,
+      "name": "test_a_size_added_by_hand_is_kept_after_the_sizes: sync sets the Status, Priority and Size fields",
+      "fingerprint": "8c677bb4d180635e"
     }
   ],
   "references": {}

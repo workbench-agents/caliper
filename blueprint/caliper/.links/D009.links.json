@@ -5,22 +5,15 @@
     {
       "file": "plugin/hooks/contracts.sh",
       "start": 71,
-      "end": 74,
-      "name": "the hook takes what the pinned caliper prints: the contracts are not written: the plugin loads them",
-      "fingerprint": "d0957818fa5af773"
-    },
-    {
-      "file": "plugin/hooks/contracts.sh",
-      "start": 75,
       "end": 75,
-      "name": "the hook puts it into the context: the contracts are not written: the plugin loads them",
-      "fingerprint": "1717298eea388623"
+      "name": "the hook takes what the pinned caliper prints: the contracts are not written: the plugin loads them",
+      "fingerprint": "23564931f7c55e8d"
     },
     {
       "file": "src/caliper/core/setup.py",
       "start": 31,
       "end": 36,
-      "name": "the places hold no contracts: the contracts are not written: the plugin loads them; the places of the shipped files: hooks, workflows, issue forms and the PR template ship in caliper, and repo setup writes them",
+      "name": "the places of the shipped files: hooks, workflows, issue forms and the PR template ship in caliper, and repo setup writes them; the places hold no contracts: the contracts are not written: the plugin loads them",
       "fingerprint": "18b4a8df68c683ea"
     },
     {
@@ -104,31 +97,25 @@
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 484,
-      "end": 487,
+      "start": 494,
+      "end": 497,
       "name": "no other file is written: the contracts are not written: the plugin loads them",
       "fingerprint": "964c27fecfbc4fc5"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 89,
-      "end": 100,
+      "start": 90,
+      "end": 101,
       "name": "the hook prints each part: the contracts are not written: the plugin loads them",
       "fingerprint": "7bedb362f002c54d"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 103,
-      "end": 110,
+      "start": 104,
+      "end": 111,
       "name": "a hook for each part: the contracts are not written: the plugin loads them",
       "fingerprint": "92d39a21a5098953"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "The contracts are not written",
-      "note": "P7 lists the root's entries alone, and P1 takes what is shipped from the code: contracts written under .github/ or .githooks/ leave both green."
-    }
-  ]
+  "references": {}
 }

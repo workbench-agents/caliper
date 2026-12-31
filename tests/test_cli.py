@@ -188,6 +188,11 @@ def test_other_arguments_are_refused_with_the_list(
     assert calls == []
 
 
+def test_the_refusal_of_an_unknown_command_names_it(repo: Path) -> None:
+    assert "caliper nope start" in execute(["nope", "start"], repo)["message"]
+    assert "caliper issue" in execute(["issue", "begin"], repo)["message"]
+
+
 @pytest.mark.parametrize("words", [["nope"], ["nope", "start"], ["issue", "begin"]])
 def test_help_after_an_unknown_command_is_refused_with_the_list(words: list[str]) -> None:
     result = execute([*words, "--help"], Path())
@@ -315,6 +320,20 @@ def test_a_git_dir_in_the_environment_does_not_change_the_repo(monkeypatch: pyte
     assert calls == [["next"]]
 
 
+@pytest.mark.parametrize("name", ["GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"])
+def test_a_git_variable_of_the_caller_does_not_hide_a_repo_inside_a_marked_one(
+    monkeypatch: pytest.MonkeyPatch, repo: Path, name: str
+) -> None:
+    calls = recorder(monkeypatch, cli.issue)
+    inner = repo / "inner"
+    inner.mkdir()
+    git(inner, "init", "-q")
+    monkeypatch.setenv(name, str(repo))
+
+    assert execute(["issue", "next"], inner)["error"] == "nested_repo"
+    assert calls == []
+
+
 # the pinned version
 
 
@@ -393,6 +412,18 @@ def test_the_module_prints_one_json_object_and_exits_by_its_status(repo: Path) -
         )
         assert result.returncode == code, result.stderr
         assert json.loads(result.stdout)["ok"] is (code == 0)
+
+
+@pytest.mark.parametrize("verb", ["setup", "check"])
+def test_what_git_prints_for_a_repo_command_stays_out_of_its_reply(repo: Path, verb: str) -> None:
+    # GitHub is out of reach, so the command ends right after it asked git where the repo is.
+    git(repo, "config", "--global", f"url.{repo.parent}/none/.insteadOf", "https://github.com/")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "caliper", "repo", verb], cwd=repo, check=False, capture_output=True, text=True
+    )
+
+    assert json.loads(result.stdout)["error"] == "no_release"
 
 
 def test_a_crash_outside_the_pieces_is_answered_as_internal(

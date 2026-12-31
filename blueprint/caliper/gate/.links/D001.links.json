@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "4040c9b407343d50",
   "anchors": [
     {
@@ -62,43 +62,43 @@
   "proofs": [
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 159,
-      "end": 161,
+      "start": 168,
+      "end": 170,
       "name": "test_the_hook_runs_the_tests_in_parallel_where_the_repo_has_pytest_xdist: pytest runs under coverage, whose total is checked",
       "fingerprint": "bb809af49d340625"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 179,
-      "end": 186,
+      "start": 188,
+      "end": 195,
       "name": "test_pre_commit_runs_the_short_checks: ruff format, ruff check and ty run locally through .githooks/",
       "fingerprint": "223ddc68c51d3be5"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 189,
-      "end": 206,
+      "start": 198,
+      "end": 215,
       "name": "test_a_check_that_fails_is_shown_and_fails_the_script: a change must pass them: the first that fails ends the hook; test_a_check_that_fails_is_shown_and_fails_the_script: pytest runs under coverage, whose total is checked",
       "fingerprint": "6759bd758532e2e1"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 209,
-      "end": 216,
+      "start": 218,
+      "end": 225,
       "name": "test_the_hook_fails_when_a_source_file_was_never_run: caliper gate uncovered runs on the report",
       "fingerprint": "f9be65b266554b87"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 219,
-      "end": 238,
+      "start": 228,
+      "end": 247,
       "name": "test_this_repos_coverage_counts_started_processes_and_files_no_test_runs: pytest runs under coverage, whose total is checked",
       "fingerprint": "a4d35bf7701861da"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 291,
-      "end": 300,
+      "start": 300,
+      "end": 309,
       "name": "test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: in CI through the required check tests",
       "fingerprint": "ac5a95fb74ba170c"
     }

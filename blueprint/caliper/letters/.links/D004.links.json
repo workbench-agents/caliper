@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "f0f0fbb899cd1875",
   "anchors": [
     {
@@ -11,29 +11,29 @@
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 117,
-      "end": 125,
+      "start": 118,
+      "end": 126,
       "name": "session: refused without one: it names its sender: the session",
       "fingerprint": "4bdaca1a82ad9f3b"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 128,
-      "end": 132,
+      "start": 129,
+      "end": 133,
       "name": "me: it names its sender: the session; me: and as owner/repo#n the issue whose worktree it was sent from, if any",
       "fingerprint": "77cdb98f5f924200"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 274,
-      "end": 274,
+      "start": 275,
+      "end": 275,
       "name": "move: the copy keeps it: it names its sender: the session",
       "fingerprint": "e8a30cdf88e4871f"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 362,
-      "end": 364,
+      "start": 363,
+      "end": 365,
       "name": "send takes an issue: addressed to an issue, never to one session",
       "fingerprint": "f9153c12c27c59bd"
     },
@@ -118,29 +118,29 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 325,
-      "end": 334,
+      "start": 335,
+      "end": 344,
       "name": "still named once the letter is answered: and as owner/repo#n the issue whose worktree it was sent from, if any",
       "fingerprint": "469c4fa19fd908bd"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 549,
-      "end": 560,
+      "start": 559,
+      "end": 570,
       "name": "a moved letter: it names its sender: the session",
       "fingerprint": "05d2e54793bc5736"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 777,
-      "end": 779,
+      "start": 800,
+      "end": 802,
       "name": "send takes nothing beside the issue: addressed to an issue, never to one session",
       "fingerprint": "13c90d778f4da6aa"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 967,
-      "end": 980,
+      "start": 1009,
+      "end": 1022,
       "name": "the full name GitHub gives: and as owner/repo#n the issue whose worktree it was sent from, if any",
       "fingerprint": "3fcdd6090ddaf4b6"
     },

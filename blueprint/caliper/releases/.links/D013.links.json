@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 62,
-      "end": 62,
+      "start": 63,
+      "end": 63,
       "name": "the arguments: when a title since the last release has !, prepare refuses until --upgrading <file> is given",
       "fingerprint": "785a217346dc473a"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 89,
-      "end": 92,
+      "start": 105,
+      "end": 108,
       "name": "release_argv: when a title since the last release has !, prepare refuses until --upgrading <file> is given",
       "fingerprint": "7924fd2f1e133499"
     },
@@ -24,93 +24,100 @@
       "fingerprint": "ae616354a7b61289"
     },
     {
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 117,
+      "end": 120,
+      "name": "the token gh reads the PR with: publish copies the section into the notes from the merged PR as it is then",
+      "fingerprint": "fc2d0de9e86007a2"
+    },
+    {
       "file": "src/caliper/releases/release.py",
-      "start": 169,
-      "end": 178,
+      "start": 170,
+      "end": 179,
       "name": "is_breaking, breaking_titles: when a title since the last release has !, prepare refuses until --upgrading <file> is given",
       "fingerprint": "8815be4b5af1ec0c"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 176,
-      "end": 178,
+      "start": 177,
+      "end": 179,
       "name": "breaking_titles: a first release needs none",
       "fingerprint": "b77d74ccad83135c"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 181,
-      "end": 209,
+      "start": 182,
+      "end": 210,
       "name": "in_code, upgrading_in: publish copies the section into the notes from the merged PR as it is then",
       "fingerprint": "85a174bca73efb82"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 219,
-      "end": 220,
+      "start": 220,
+      "end": 221,
       "name": "release_notes: the file gives the section Upgrading of the PR body",
       "fingerprint": "4eb5de3e0a3cf622"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 279,
-      "end": 285,
+      "start": 280,
+      "end": 286,
       "name": "upgrading_of: publish copies the section into the notes from the merged PR as it is then",
       "fingerprint": "e181d664e9524a5d"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 286,
-      "end": 299,
+      "start": 287,
+      "end": 300,
       "name": "upgrading_of: publish refuses without one",
       "fingerprint": "2fc10cd55aed211c"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 318,
-      "end": 318,
+      "start": 320,
+      "end": 320,
       "name": "publish: publish copies the section into the notes from the merged PR as it is then",
       "fingerprint": "afd7186d73033a10"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 358,
-      "end": 362,
+      "start": 360,
+      "end": 364,
       "name": "merged_pr: publish copies the section into the notes from the merged PR as it is then",
       "fingerprint": "e3a97f331bc3953f"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 589,
-      "end": 607,
+      "start": 591,
+      "end": 609,
       "name": "read_upgrading: the file gives the section Upgrading of the PR body",
       "fingerprint": "a809ecde1e3fc2b8"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 610,
-      "end": 625,
+      "start": 612,
+      "end": 627,
       "name": "check_upgrading: when a title since the last release has !, prepare refuses until --upgrading <file> is given",
       "fingerprint": "a230ddb3b18dd927"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 628,
-      "end": 635,
+      "start": 630,
+      "end": 637,
       "name": "pr_body: the file gives the section Upgrading of the PR body",
       "fingerprint": "faf25235ae6ae716"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 727,
-      "end": 727,
+      "start": 729,
+      "end": 729,
       "name": "prepare: when a title since the last release has !, prepare refuses until --upgrading <file> is given",
       "fingerprint": "d784190036605bc4"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 757,
-      "end": 760,
+      "start": 759,
+      "end": 762,
       "name": "dispatch: when a title since the last release has !, prepare refuses until --upgrading <file> is given",
       "fingerprint": "0834f4ede110649c"
     }
@@ -146,50 +153,57 @@
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 667,
-      "end": 690,
+      "start": 679,
+      "end": 702,
       "name": "test_a_breaking_release_is_refused_until_it_says_how_to_upgrade: when a title since the last release has !, prepare refuses until --upgrading <file> is given; test_a_breaking_release_is_refused_until_it_says_how_to_upgrade: the file gives the section Upgrading of the PR body",
       "fingerprint": "9b5efc19acfcb7b5"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 693,
-      "end": 719,
+      "start": 705,
+      "end": 731,
       "name": "test_an_upgrading_file_that_cannot_be_the_section_is_refused: the file gives the section Upgrading of the PR body",
       "fingerprint": "33da4ab1ee4e4521"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 722,
-      "end": 742,
-      "name": "test_the_text_on_upgrading_reaches_the_notes_as_it_was_written: the file gives the section Upgrading of the PR body; test_the_text_on_upgrading_reaches_the_notes_as_it_was_written: publish copies the section into the notes from the merged PR as it is then",
+      "start": 734,
+      "end": 754,
+      "name": "test_the_text_on_upgrading_reaches_the_notes_as_it_was_written: publish copies the section into the notes from the merged PR as it is then; test_the_text_on_upgrading_reaches_the_notes_as_it_was_written: the file gives the section Upgrading of the PR body",
       "fingerprint": "b5f5a153c41f0569"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 770,
-      "end": 776,
+      "start": 782,
+      "end": 788,
       "name": "test_a_breaking_title_before_the_first_release_asks_for_no_text_on_upgrading: a first release needs none",
       "fingerprint": "5d891e099ca64d43"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 896,
-      "end": 902,
+      "start": 908,
+      "end": 914,
       "name": "test_a_level_given_before_the_text_on_upgrading_is_the_step: when a title since the last release has !, prepare refuses until --upgrading <file> is given",
       "fingerprint": "9d689a314e7ce25d"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1541,
-      "end": 1543,
+      "start": 1582,
+      "end": 1585,
+      "name": "test_the_step_that_publishes_has_a_token_to_read_the_release_pr_with: publish copies the section into the notes from the merged PR as it is then",
+      "fingerprint": "0963b3a3878f7c16"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1588,
+      "end": 1590,
       "name": "test_the_release_job_may_read_the_release_pr: publish copies the section into the notes from the merged PR as it is then",
       "fingerprint": "ccb4498324788cb7"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 76,
-      "end": 117,
+      "start": 99,
+      "end": 140,
       "name": "test_a_command_goes_to_its_piece: when a title since the last release has !, prepare refuses until --upgrading <file> is given",
       "fingerprint": "d4cd70d0a3a69313"
     }

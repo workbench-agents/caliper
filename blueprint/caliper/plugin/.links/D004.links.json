@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "739674742bc511e5",
   "anchors": [
     {
@@ -11,8 +11,8 @@
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 17,
-      "end": 18,
+      "start": 21,
+      "end": 22,
       "name": "the contracts hook sources lib/: the plugin is the launcher bin/caliper with its hooks and the shell they share in lib/",
       "fingerprint": "489999f295866298"
     },
@@ -48,8 +48,8 @@
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 78,
-      "end": 89,
+      "start": 90,
+      "end": 101,
       "name": "test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo: the plugin is the launcher bin/caliper with its hooks and the shell they share in lib/",
       "fingerprint": "7bedb362f002c54d"
     },

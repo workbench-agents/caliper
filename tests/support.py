@@ -420,8 +420,8 @@ def caliper(tmp: Path, *argv: str, stdin: str = "") -> subprocess.CompletedProce
 
 def caliper_on_path(folder: Path) -> str:
     """A folder holding a `uvx` that runs `uvx ... --from <source> caliper ...` as this checkout's caliper, as the
-    hooks call it, and refuses any other call; returns a PATH with it first. No `caliper` is on it, so a hook that
-    called one would fail."""
+    hooks call it, and refuses any other call; returns a PATH with it first. Under `uv run` the rest of
+    the PATH has a `caliper`, so a hook that called one is not caught here."""
     folder.mkdir(parents=True, exist_ok=True)
     uvx = folder / "uvx"
     # Only as the hooks call it: --from the pinned source, then caliper and its arguments.

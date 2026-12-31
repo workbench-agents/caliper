@@ -4,22 +4,22 @@
   "anchors": [
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 156,
-      "end": 161,
+      "start": 157,
+      "end": 162,
       "name": "writable: reply, close and list need write access there: One the user can write to",
       "fingerprint": "d7c1101306d92fc2"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 184,
-      "end": 185,
+      "start": 185,
+      "end": 186,
       "name": "addressee: send and move need write access there: One the user can write to",
       "fingerprint": "9013ca7df596c310"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 311,
-      "end": 313,
+      "start": 312,
+      "end": 314,
       "name": "letter list: A letter in another form is named as unread",
       "fingerprint": "29189d20134f38e0"
     },
@@ -50,6 +50,20 @@
       "end": 297,
       "name": "about: whether the login may write: Write access is judged on that repo",
       "fingerprint": "0e9b1bd5ed47a74c"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 309,
+      "end": 311,
+      "name": "posts: they are read there: A letter can go to an issue of another repo",
+      "fingerprint": "bf61699f8d7960f9"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 322,
+      "end": 324,
+      "name": "add: it is written there: A letter can go to an issue of another repo",
+      "fingerprint": "bc8a09515a74d546"
     },
     {
       "file": "src/caliper/issues/letters.py",
@@ -104,78 +118,85 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 458,
-      "end": 465,
+      "start": 468,
+      "end": 475,
       "name": "reply and close refuse a repo the login may not write to: One the user can write to",
       "fingerprint": "229c2fac762c9117"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 549,
-      "end": 560,
+      "start": 559,
+      "end": 570,
       "name": "a move there, with that repo's name: A letter can go to an issue of another repo",
       "fingerprint": "05d2e54793bc5736"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 657,
-      "end": 660,
+      "start": 667,
+      "end": 670,
       "name": "list: One the user can write to",
       "fingerprint": "3ab424262c0bad99"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 692,
-      "end": 699,
+      "start": 702,
+      "end": 709,
       "name": "a letter in another form is named as unread: A letter in another form is named as unread",
       "fingerprint": "7b875aa5d9af2956"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 702,
-      "end": 710,
+      "start": 712,
+      "end": 720,
       "name": "the letters around it are read: It blocks nothing",
       "fingerprint": "8b86aaa991c10add"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 790,
-      "end": 811,
+      "start": 813,
+      "end": 834,
       "name": "a letter is posted as a comment: Only a comment is written there",
       "fingerprint": "8221cfb74e6b5c14"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 842,
-      "end": 857,
+      "start": 837,
+      "end": 853,
+      "name": "written and read there, as gh is asked: A letter can go to an issue of another repo",
+      "fingerprint": "e716b843fbc47838"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 884,
+      "end": 899,
       "name": "an answer goes to that repo: A letter can go to an issue of another repo",
       "fingerprint": "358ed308ffe3cf80"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 909,
-      "end": 922,
+      "start": 951,
+      "end": 964,
       "name": "a permission is looked up in the letter's own repo: Write access is judged on that repo",
       "fingerprint": "74090a3e0ef6a4ff"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 967,
-      "end": 980,
+      "start": 1009,
+      "end": 1022,
       "name": "an answer edits that comment: Only a comment is written there",
       "fingerprint": "3fcdd6090ddaf4b6"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 983,
-      "end": 990,
+      "start": 1025,
+      "end": 1032,
       "name": "as GitHub says it: One the user can write to",
       "fingerprint": "f58ad40a46283c27"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 993,
-      "end": 998,
+      "start": 1035,
+      "end": 1040,
       "name": "not taken over from another repo: Write access is judged on that repo",
       "fingerprint": "a448acb0ff66567c"
     },

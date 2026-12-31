@@ -32,10 +32,24 @@
     },
     {
       "file": "src/caliper/issues/letters.py",
+      "start": 125,
+      "end": 130,
+      "name": "the lines below the facts: The rest is for people",
+      "fingerprint": "22466532cd1c6128"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
       "start": 134,
       "end": 139,
       "name": "render_answer: Each answer opens with one of its own: who and when",
       "fingerprint": "34da8040c48cc0a3"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 142,
+      "end": 143,
+      "name": "the text below them: The rest is for people",
+      "fingerprint": "03931b71ef2bb3f9"
     }
   ],
   "proofs": [
@@ -62,31 +76,45 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 311,
-      "end": 322,
+      "start": 308,
+      "end": 315,
+      "name": "the comment is opened and closed: The first line is JSON in an HTML comment: sender, sent, open, outcome; the comment is opened and closed: Each answer opens with one of its own: who and when",
+      "fingerprint": "feca189b0e72b3bb"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 321,
+      "end": 332,
       "name": "who wrote it: Each answer opens with one of its own: who and when",
       "fingerprint": "5d56161ba6ab0c26"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 325,
-      "end": 334,
+      "start": 335,
+      "end": 344,
       "name": "the sender's issue, kept in an answered letter: The first line is JSON in an HTML comment: sender, sent, open, outcome; the writer's issue: Each answer opens with one of its own: who and when",
       "fingerprint": "469c4fa19fd908bd"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 337,
-      "end": 345,
+      "start": 347,
+      "end": 355,
       "name": "when, read back: Each answer opens with one of its own: who and when",
       "fingerprint": "f5b73a670309777a"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 497,
-      "end": 506,
+      "start": 507,
+      "end": 516,
       "name": "open or closed, and the outcome: The first line is JSON in an HTML comment: sender, sent, open, outcome",
       "fingerprint": "e48fc1b92502105d"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 702,
+      "end": 709,
+      "name": "the marks, spelled out: The first line is JSON in an HTML comment: sender, sent, open, outcome",
+      "fingerprint": "7b875aa5d9af2956"
     }
   ],
   "references": {

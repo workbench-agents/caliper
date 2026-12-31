@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "dc34b41a5c3aa709",
   "anchors": [
     {
@@ -132,8 +132,8 @@
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 311,
-      "end": 321,
+      "start": 343,
+      "end": 353,
       "name": "finish with a letter sent to another issue: a letter it sent elsewhere does not count",
       "fingerprint": "d68813b79e4a8df3"
     }

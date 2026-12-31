@@ -68,6 +68,13 @@
       "fingerprint": "54dffe41c727188b"
     },
     {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 114,
+      "end": 117,
+      "name": "test_claude_code_runs_every_hook_as_a_command_and_for_every_subagent: launcher: check at session start what caliper needs",
+      "fingerprint": "f5205d538c2546d9"
+    },
+    {
       "file": "tests/plugin/hooks/test_requirements.py",
       "start": 107,
       "end": 120,
@@ -104,29 +111,29 @@
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 182,
-      "end": 188,
+      "start": 195,
+      "end": 201,
       "name": "test_a_caliper_ahead_of_the_plugins_at_another_version_is_named: launcher: check at session start what caliper needs",
       "fingerprint": "d8f2192188ca78cb"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 204,
-      "end": 208,
+      "start": 217,
+      "end": 221,
       "name": "test_macos_and_linux_pass: launcher: check at session start what caliper needs",
       "fingerprint": "3d4e59af0960f452"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 211,
-      "end": 215,
+      "start": 224,
+      "end": 228,
       "name": "test_another_system_is_named: launcher: check at session start what caliper needs",
       "fingerprint": "5470cfb9641ca3e3"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 241,
-      "end": 248,
+      "start": 254,
+      "end": 261,
       "name": "test_the_hook_is_registered_in_exec_form_and_executable: launcher: check at session start what caliper needs",
       "fingerprint": "0b2fbd2db1ba7d9c"
     }

@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "f69dbb4345dd6f5b",
   "anchors": [
     {
@@ -27,8 +27,8 @@
   "proofs": [
     {
       "file": "tests/issues/test_claims.py",
-      "start": 19,
-      "end": 25,
+      "start": 23,
+      "end": 29,
       "name": "test_start_leaves_a_claim_comment_naming_the_session: a claim says which session holds the issue and since when",
       "fingerprint": "dbb8e725833bbebd"
     },

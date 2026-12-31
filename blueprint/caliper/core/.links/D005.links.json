@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 33,
-      "end": 37,
+      "start": 34,
+      "end": 38,
       "name": "imports: the router stands beside the pieces and imports them all",
       "fingerprint": "d0c38afba9e1c351"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 95,
-      "end": 108,
+      "start": 111,
+      "end": 124,
       "name": "ROUTES: the router sends caliper <noun> <verb> to its piece",
       "fingerprint": "f275ad005522d1e3"
     },
@@ -33,9 +33,9 @@
     {
       "file": "src/caliper/core/settings.py",
       "start": 106,
-      "end": 160,
+      "end": 161,
       "name": "find and load: core finds and reads [caliper] in .workbench.toml",
-      "fingerprint": "d14f080cfe30ad8f"
+      "fingerprint": "dfec35ffc8e6460e"
     },
     {
       "file": "src/caliper/core/setup.py",
@@ -53,6 +53,13 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/core/test_contract.py",
+      "start": 73,
+      "end": 82,
+      "name": "test_the_commands_obey_the_pin: the router sends caliper <noun> <verb> to its piece",
+      "fingerprint": "b060f28ce3bc6a95"
+    },
     {
       "file": "tests/core/test_settings.py",
       "start": 23,
@@ -76,8 +83,8 @@
     },
     {
       "file": "tests/core/test_settings.py",
-      "start": 155,
-      "end": 162,
+      "start": 162,
+      "end": 169,
       "name": "test_the_sections_of_other_tools_are_ignored: core finds and reads [caliper] in .workbench.toml",
       "fingerprint": "b7b10813d807b253"
     },
@@ -104,29 +111,29 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 790,
-      "end": 811,
+      "start": 813,
+      "end": 834,
       "name": "test_send_and_list_call_only_the_rest_api: the router sends caliper <noun> <verb> to its piece",
       "fingerprint": "8221cfb74e6b5c14"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 76,
-      "end": 117,
+      "start": 99,
+      "end": 140,
       "name": "test_a_command_goes_to_its_piece: the router sends caliper <noun> <verb> to its piece",
       "fingerprint": "d4cd70d0a3a69313"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 120,
-      "end": 140,
+      "start": 143,
+      "end": 163,
       "name": "test_the_other_issue_and_letter_commands_go_to_their_piece: the router sends caliper <noun> <verb> to its piece",
       "fingerprint": "a1a8cf60bd4e7b85"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 235,
-      "end": 239,
+      "start": 263,
+      "end": 267,
       "name": "test_contract_show_runs_where_no_repo_uses_caliper_and_says_its_version: the router sends caliper <noun> <verb> to its piece",
       "fingerprint": "000e41ea0504e55d"
     }

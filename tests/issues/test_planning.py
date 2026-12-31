@@ -639,6 +639,17 @@ def test_next_passes_over_an_issue_of_another_repo_in_a_phase(world: World) -> N
     assert (result["next"]["number"], result["skipped"]) == (71, [SKIPPED])
 
 
+def test_next_takes_no_blocker_of_an_issue_here_for_one_of_a_piece_in_another_repo(world: World) -> None:
+    another_repos_8(world)
+    plan(world, 30, "Phase 1: first", [7, 71])
+    world.gh.subs[7] = [THEIRS]
+    world.gh.blocked_by[8] = [71]  # this repo's 8
+
+    result = world.run("next")
+
+    assert (result["next"]["number"], result["skipped"]) == (71, [SKIPPED])
+
+
 def test_next_names_a_blocker_in_another_repo_and_does_not_look_for_it_here(world: World) -> None:
     another_repos_8(world)
     plan(world, 30, "Phase 1: first", [7])

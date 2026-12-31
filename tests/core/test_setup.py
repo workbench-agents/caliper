@@ -367,6 +367,16 @@ def test_a_version_without_a_tag_is_refused_before_it_writes(repo: Path, monkeyp
     assert not (repo / ".githooks").exists()
 
 
+def test_a_refusal_for_a_missing_tag_leaves_the_settings_and_gits_config(
+    repo: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    before = (repo / ".workbench.toml").read_bytes(), (repo / ".git" / "config").read_bytes()
+    monkeypatch.setattr(setup, "resolve", lambda _version: None)
+
+    assert execute([], repo, "9.9.9")["error"] == "no_release"
+    assert ((repo / ".workbench.toml").read_bytes(), (repo / ".git" / "config").read_bytes()) == before
+
+
 class Installed:
     """caliper's metadata, as an install leaves it."""
 

@@ -76,15 +76,22 @@
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 788,
-      "end": 794,
+      "start": 481,
+      "end": 501,
+      "name": "test_the_version_is_read_at_the_merge_base_and_the_head_of_the_pr: commit-format refuses a feat or fix PR that changes none of them",
+      "fingerprint": "89f453e1826b2ece"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 796,
+      "end": 802,
       "name": "test_the_paths_decide_what_a_feat_must_change: feat and fix describe the project, the paths [caliper.release] paths names",
       "fingerprint": "9150e7098a753ec7"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 797,
-      "end": 800,
+      "start": 805,
+      "end": 808,
       "name": "test_a_path_is_matched_whole_not_as_a_prefix: feat and fix describe the project, the paths [caliper.release] paths names",
       "fingerprint": "cbdf4169316d1c33"
     }

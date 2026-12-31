@@ -1,7 +1,7 @@
 {
   "id": "D025",
   "title": "ready and draft check first, and a rerun finishes them",
-  "statement": "ready and draft run every check before their first write, but for whether the issue is on the Project, which only its move finds. Each write is safe to repeat, so a second run is harmless and a rerun finishes one that failed halfway.",
+  "statement": "ready and draft run every check before their first write, but for what is wrong with the Project or the issue's place on it, which only the move finds. Each write is safe to repeat, so a second run is harmless and a rerun finishes one that failed halfway.",
   "why": "A command that stops between marking the PR and moving the issue would otherwise leave the PR and the board apart (blueprint PR 157).",
   "topic": "interface",
   "section": "failure"

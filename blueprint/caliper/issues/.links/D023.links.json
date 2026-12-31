@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "fae656483af7c6a8",
   "anchors": [
     {
@@ -25,8 +25,8 @@
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 108,
-      "end": 113,
+      "start": 109,
+      "end": 114,
       "name": "a phase is only added to the board: a phase gets no Priority or Size",
       "fingerprint": "8425aa58dae5fbbf"
     },
@@ -39,8 +39,8 @@
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 376,
-      "end": 382,
+      "start": 378,
+      "end": 384,
       "name": "it is filed on the board with a label alone: a release's issue gets no Priority or Size",
       "fingerprint": "6f523fa03edb8f9b"
     }
@@ -48,22 +48,22 @@
   "proofs": [
     {
       "file": "tests/issues/test_github.py",
-      "start": 127,
-      "end": 144,
+      "start": 158,
+      "end": 175,
       "name": "the Status is set on it: the Project [caliper.repo] names holds them",
       "fingerprint": "112585d8d51db1a6"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 144,
-      "end": 150,
+      "start": 165,
+      "end": 171,
       "name": "phase new writes the issue and its item, no more: a phase gets no Priority or Size",
       "fingerprint": "540247572c517ee7"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 654,
-      "end": 693,
+      "start": 675,
+      "end": 714,
       "name": "a phase is put on it: the Project [caliper.repo] names holds them",
       "fingerprint": "3e6f5a214944f117"
     },
@@ -83,29 +83,29 @@
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 803,
-      "end": 815,
+      "start": 809,
+      "end": 821,
       "name": "Priority and Size are created: Status, Priority (P0, P1, P2) and Size (XS to XL)",
       "fingerprint": "589742abe93db58b"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 828,
-      "end": 832,
+      "start": 834,
+      "end": 838,
       "name": "the names of Priority: Status, Priority (P0, P1, P2) and Size (XS to XL)",
       "fingerprint": "994201d1d4b19ebd"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 847,
-      "end": 856,
+      "start": 853,
+      "end": 862,
       "name": "the names of Size: Status, Priority (P0, P1, P2) and Size (XS to XL)",
       "fingerprint": "8c677bb4d180635e"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1433,
-      "end": 1445,
+      "start": 1456,
+      "end": 1468,
       "name": "filed on the board: a release's issue gets no Priority or Size",
       "fingerprint": "8662f8058c18412f"
     }

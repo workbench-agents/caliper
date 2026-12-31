@@ -4,8 +4,8 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 97,
-      "end": 97,
+      "start": 113,
+      "end": 113,
       "name": "the route: caliper letter writes and reads letters",
       "fingerprint": "f2f404751432efaf"
     },
@@ -25,15 +25,15 @@
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 220,
-      "end": 220,
+      "start": 221,
+      "end": 221,
       "name": "send: a letter is a message one agent leaves on an issue",
       "fingerprint": "5d73ba65aa63672a"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 361,
-      "end": 378,
+      "start": 362,
+      "end": 379,
       "name": "dispatch: caliper letter writes and reads letters",
       "fingerprint": "9a24ce3da2dc2923"
     },
@@ -55,8 +55,8 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 790,
-      "end": 811,
+      "start": 813,
+      "end": 834,
       "name": "the comment is posted to the issue: a letter is a message one agent leaves on an issue; send and list through the process: caliper letter writes and reads letters",
       "fingerprint": "8221cfb74e6b5c14"
     },

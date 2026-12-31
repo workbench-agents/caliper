@@ -69,22 +69,29 @@
   "proofs": [
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 151,
-      "end": 156,
-      "name": "test_the_hook_clears_the_tools_variables_and_keeps_the_rest: the hooks and .githooks/pytest all do it; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: clear git's GIT_* variables; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: each check runs on the repo's config alone; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: clear those that set pytest's options, plugins and processes; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: clear those that name a ty or uv config file; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: clear COVERAGE_*; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: the repo's own variables are left for its tests to clear",
+      "start": 152,
+      "end": 157,
+      "name": "test_the_hook_clears_the_tools_variables_and_keeps_the_rest: the hooks and .githooks/pytest all do it; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: clear git's GIT_* variables; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: each check runs on the repo's config alone; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: clear those that name a ty or uv config file; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: clear those that set pytest's options, plugins and processes; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: clear COVERAGE_*; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: the repo's own variables are left for its tests to clear",
       "fingerprint": "1bb20d73937b837b"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 246,
-      "end": 251,
+      "start": 160,
+      "end": 165,
+      "name": "test_commit_msg_clears_the_tools_variables_and_hides_the_users_config_too: the hooks and .githooks/pytest all do it",
+      "fingerprint": "8e80e43c2323317e"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 255,
+      "end": 260,
       "name": "test_the_hook_removes_its_config_home_and_keeps_the_users: the hooks and .githooks/pytest all do it; test_the_hook_removes_its_config_home_and_keeps_the_users: each check runs on the repo's config alone; test_the_hook_removes_its_config_home_and_keeps_the_users: point XDG_CONFIG_HOME at an empty folder",
       "fingerprint": "8f1413fe18554a62"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 254,
-      "end": 260,
+      "start": 263,
+      "end": 269,
       "name": "test_the_config_home_is_empty_and_goes_with_the_report_in_the_one_folder_removed: each check runs on the repo's config alone; test_the_config_home_is_empty_and_goes_with_the_report_in_the_one_folder_removed: point XDG_CONFIG_HOME at an empty folder",
       "fingerprint": "b48770cdd151e487"
     },

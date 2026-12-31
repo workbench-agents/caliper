@@ -5,9 +5,44 @@
     {
       "file": "src/caliper/files/contracts/gate.md",
       "start": 15,
+      "end": 15,
+      "name": "C8, the title: behaviour stated in a decision or a Done when has a test that fails when it breaks",
+      "fingerprint": "888a92d96e5f0e9f"
+    },
+    {
+      "file": "src/caliper/files/contracts/gate.md",
+      "start": 17,
+      "end": 17,
+      "name": "C8, what it binds: other code is left to other rules",
+      "fingerprint": "59a37e814128cc55"
+    },
+    {
+      "file": "src/caliper/files/contracts/gate.md",
+      "start": 18,
+      "end": 18,
+      "name": "C8, when it counts: it counts as tested once a small, plausible break and the test that would fail can be named",
+      "fingerprint": "58557aa5736f6123"
+    },
+    {
+      "file": "src/caliper/files/contracts/gate.md",
+      "start": 19,
+      "end": 19,
+      "name": "C8, limits: limits are tried on both sides",
+      "fingerprint": "a21cf9d1dae2f19c"
+    },
+    {
+      "file": "src/caliper/files/contracts/gate.md",
+      "start": 20,
+      "end": 20,
+      "name": "C8, several: several things are tried with more than one",
+      "fingerprint": "13d33c8e9b5654bc"
+    },
+    {
+      "file": "src/caliper/files/contracts/gate.md",
+      "start": 21,
       "end": 21,
-      "name": "C8: what is bound, when it counts as tested, limits, several things, each thing stated",
-      "fingerprint": "58e5b18cfb010f01"
+      "name": "C8, each statement: each thing stated has its assertion",
+      "fingerprint": "6c09de95dc3cee97"
     }
   ],
   "proofs": [],

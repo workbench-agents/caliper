@@ -44,6 +44,16 @@ def test_a_reused_branch_name_is_not_taken_for_its_old_pr(world: World) -> None:
     assert world.run("finish", "7", "--not-planned")["error"] == "open_pr"
 
 
+@pytest.mark.parametrize("push", [False, True])
+def test_a_reused_branch_name_is_not_taken_for_its_old_pr_when_it_is_in_one_place(world: World, push: bool) -> None:
+    world.open_pr(started(world)).state = "CLOSED"
+    assert world.run("finish", "7", "--not-planned")["ok"]
+    # 7-work again, only on origin or only here.
+    git(world.main, *(["push", "-q", "origin", "main:refs/heads/7-work"] if push else ["branch", "7-work"]))
+
+    assert world.run("status", "7")["branches"] == [{"branch": "7-work", "worktree": None, "pr": None}]
+
+
 @pytest.mark.parametrize("how", ["merge", "squash"])
 def test_a_branch_cut_after_a_merge_is_not_taken_for_the_merged_pr(world: World, how: str) -> None:
     world.merge(world.open_pr(started(world)), how)

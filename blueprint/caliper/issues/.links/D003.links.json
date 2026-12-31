@@ -55,43 +55,57 @@
   "proofs": [
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1121,
-      "end": 1139,
+      "start": 1132,
+      "end": 1150,
       "name": "test_issue_link_counts_only_the_issues_of_this_repo: linked to issue n; test_issue_link_counts_only_the_issues_of_this_repo: no other open PR is linked to it",
       "fingerprint": "8a12572ba9cceca4"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1142,
-      "end": 1148,
+      "start": 1153,
+      "end": 1159,
       "name": "test_issue_link_refuses_a_branch_not_named_after_its_issue: passes a PR only from branch <n>-<slug>",
       "fingerprint": "fab2ecd00486a41f"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1151,
-      "end": 1156,
+      "start": 1162,
+      "end": 1167,
       "name": "test_issue_link_refuses_a_closed_issue: issue n is open",
       "fingerprint": "4e2f4b30041a11a7"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1159,
-      "end": 1164,
+      "start": 1170,
+      "end": 1175,
       "name": "test_issue_link_counts_another_open_pr_whatever_else_it_closes_and_no_closed_one: no other open PR is linked to it",
       "fingerprint": "c6c7ab264f361ab8"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1167,
-      "end": 1177,
+      "start": 1178,
+      "end": 1184,
+      "name": "test_issue_link_finds_the_other_open_pr_among_many: no other open PR is linked to it",
+      "fingerprint": "f0b83b2bda6bf838"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 1187,
+      "end": 1189,
+      "name": "test_issue_link_asks_an_issue_of_dependabots_pr_from_a_branch_of_another_name: but for Dependabot's",
+      "fingerprint": "311c3276b1d6c503"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 1192,
+      "end": 1202,
       "name": "test_issue_link_passes_only_dependabots_own_pr_with_no_issue: but for Dependabot's",
       "fingerprint": "aba7169c6b340e7b"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1180,
-      "end": 1188,
+      "start": 1205,
+      "end": 1213,
       "name": "test_a_required_check_of_a_pr_runs_as_it_is_on_main_at_every_change_of_the_pr: runs when the PR changes, and not when the issue or another PR does",
       "fingerprint": "5efd2b19fa7cc5bd"
     }

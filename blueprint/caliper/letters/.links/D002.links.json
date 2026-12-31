@@ -18,29 +18,29 @@
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 264,
-      "end": 266,
+      "start": 265,
+      "end": 267,
       "name": "reply: the note: a letter informs and never orders; its reader decides",
       "fingerprint": "53656f3267937615"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 288,
-      "end": 303,
+      "start": 289,
+      "end": 304,
       "name": "close: the note: a letter informs and never orders; its reader decides",
       "fingerprint": "d85985659eb81ba9"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 310,
-      "end": 314,
+      "start": 311,
+      "end": 315,
       "name": "list: the note: a letter informs and never orders; its reader decides",
       "fingerprint": "90fd21d090ef60d5"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 334,
-      "end": 334,
+      "start": 335,
+      "end": 335,
       "name": "list --sent: the note: a letter informs and never orders; its reader decides",
       "fingerprint": "0e1966965ded2337"
     },
@@ -62,15 +62,22 @@
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 348,
-      "end": 358,
+      "start": 358,
+      "end": 368,
       "name": "reply, close and list --sent carry the note: a letter informs and never orders; its reader decides; the note says so: a letter is never the user's approval",
       "fingerprint": "c7c8ee2a52ccec0e"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 628,
-      "end": 636,
+      "start": 371,
+      "end": 381,
+      "name": "a move and a command run again carry the note: a letter informs and never orders; its reader decides",
+      "fingerprint": "d9d0a73ffa7030e1"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 638,
+      "end": 646,
       "name": "list carries the note: a letter informs and never orders; its reader decides",
       "fingerprint": "e57141ab0f0a7d64"
     },
@@ -83,8 +90,8 @@
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 286,
-      "end": 298,
+      "start": 295,
+      "end": 307,
       "name": "the note with sent letters: a letter informs and never orders; its reader decides",
       "fingerprint": "3c8d1a4b9dfa1c01"
     }

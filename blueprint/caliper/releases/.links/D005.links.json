@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "34cf7a7e67ab3f02",
   "anchors": [
     {
@@ -53,8 +53,8 @@
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 224,
-      "end": 227,
+      "start": 225,
+      "end": 228,
       "name": "titles_since: the title is the one commit on main the release reads",
       "fingerprint": "563ab5d3e68e9971"
     }
@@ -97,8 +97,8 @@
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 417,
-      "end": 427,
+      "start": 429,
+      "end": 439,
       "name": "test_the_notes_name_a_merge_and_not_the_commits_it_brings: the title is the one commit on main the release reads",
       "fingerprint": "e6f901ec7c8419fb"
     }

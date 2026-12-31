@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "7b6c404920df8ef4",
   "anchors": [
     {
@@ -76,8 +76,8 @@
   "proofs": [
     {
       "file": "tests/issues/test_claims.py",
-      "start": 19,
-      "end": 25,
+      "start": 23,
+      "end": 29,
       "name": "test_start_leaves_a_claim_comment_naming_the_session: It covers claims",
       "fingerprint": "dbb8e725833bbebd"
     },
@@ -90,15 +90,15 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1194,
-      "end": 1219,
+      "start": 1219,
+      "end": 1244,
       "name": "the label is set or removed: It covers PR labels",
       "fingerprint": "3e28206567412b88"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1222,
-      "end": 1226,
+      "start": 1247,
+      "end": 1251,
       "name": "when: It covers PR labels",
       "fingerprint": "44d0373070efdb12"
     },

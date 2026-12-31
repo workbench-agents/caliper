@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "9cb2e08255ac4907",
   "anchors": [
     {
@@ -125,29 +125,29 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 680,
-      "end": 688,
+      "start": 689,
+      "end": 697,
       "name": "test_finish_refuses_an_issue_with_open_sub_issues: finish refuses an issue whose sub-issues are open",
       "fingerprint": "a1f306f872182cb0"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 691,
-      "end": 701,
+      "start": 700,
+      "end": 710,
       "name": "test_finish_of_a_parent_whose_sub_issues_were_closed_by_hand: Completed if a sub-issue was",
       "fingerprint": "f3c00cce910e63d7"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 715,
-      "end": 730,
+      "start": 724,
+      "end": 739,
       "name": "test_finish_passes_through_a_parent_already_closed: Completed if a sub-issue was",
       "fingerprint": "c79f8a0407ffab1b"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 785,
-      "end": 794,
+      "start": 794,
+      "end": 803,
       "name": "test_a_parent_whose_sub_issues_were_all_dropped_is_not_planned: Completed if a sub-issue was",
       "fingerprint": "4fa9c93f83652a40"
     },

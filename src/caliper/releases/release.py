@@ -19,8 +19,9 @@ push have passed: when the version in the version file differs between <sha> and
 tags <commit> `<name>--v<version>`, fast-forwards the branch `release` to it, and replies with the
 release notes: the section "Upgrading" of the merged PR's body as it is then, without which a breaking release
 is refused, and the PR titles on main since the previous tag grouped by type (E7). It also gives the flags the GitHub
-release is created with. The workflow then creates it: while the version's major is 0, a pre-release that
-is not Latest. Running it again for one version is harmless, and after a refusal it releases.
+release is created with. A push that brings the first version, as the first of a new repo does, releases nothing unless
+<commit> is titled `chore(release): <version>`. The workflow then creates it: while the version's major is 0, a
+pre-release that is not Latest. Running it again for one version is harmless, and after a refusal it releases.
 
 In a repo without `[caliper.release]`, which releases nothing, the first refuses and `publish` finds nothing changed.
 
@@ -305,7 +306,8 @@ def publish(repo: Repo, release: ReleaseSettings, commit_arg: str, before: str, 
     # The job runs on every push to main; only one that changes the version is a release.
     new = repo.version_at(commit, spec)
     old = None if NO_COMMIT.fullmatch(before) else repo.version_at(resolve(repo, before), spec)
-    if new == old:
+    # With no version before, as on the first push of a new repo, only a release PR's commit asks for a release.
+    if new == old or (old is None and release_of(repo.git("log", "-1", "--format=%s", commit).strip()) != new):
         return {"version": new, "changed": False}
     version = check_version(new, old, commit, spec)
     # The state of origin as it is now, not as the checkout found it.

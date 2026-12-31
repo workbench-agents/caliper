@@ -48,50 +48,50 @@
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 272,
-      "end": 279,
+      "start": 281,
+      "end": 288,
       "name": "test_without_uv_it_answers_in_the_envelope: the launcher and the hooks are POSIX sh",
       "fingerprint": "08903273ffbc3adb"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 282,
-      "end": 293,
+      "start": 291,
+      "end": 302,
       "name": "test_when_uvx_gives_no_reply_it_answers_in_the_envelope: the launcher and the hooks are POSIX sh",
       "fingerprint": "ede9b9c0999e74a3"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 300,
-      "end": 303,
+      "start": 309,
+      "end": 312,
       "name": "test_every_script_is_run_by_plain_sh: the launcher and the hooks are POSIX sh",
       "fingerprint": "1d9fd342217e0738"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 78,
-      "end": 89,
+      "start": 90,
+      "end": 101,
       "name": "test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo: the launcher and the hooks are POSIX sh",
       "fingerprint": "7bedb362f002c54d"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 106,
-      "end": 130,
+      "start": 136,
+      "end": 160,
       "name": "test_a_part_caliper_does_not_print_is_told_with_the_reason: the launcher and the hooks are POSIX sh",
       "fingerprint": "5e1c13995ad6c323"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 133,
-      "end": 149,
+      "start": 163,
+      "end": 179,
       "name": "test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: the launcher and the hooks are POSIX sh",
       "fingerprint": "72c21594bfb71438"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 165,
-      "end": 170,
+      "start": 195,
+      "end": 200,
       "name": "test_with_no_pin_the_first_part_alone_says_so: the launcher and the hooks are POSIX sh",
       "fingerprint": "72627629bd35e7eb"
     },
@@ -111,15 +111,15 @@
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 405,
-      "end": 413,
+      "start": 426,
+      "end": 435,
       "name": "test_a_caliper_on_the_path_that_hangs_is_given_up_on_and_named: the launcher and the hooks are POSIX sh",
-      "fingerprint": "4252a5f23084625d"
+      "fingerprint": "eaadf8d344e88f23"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 421,
-      "end": 430,
+      "start": 443,
+      "end": 452,
       "name": "test_a_problem_and_a_newer_release_make_one_note: the launcher and the hooks are POSIX sh",
       "fingerprint": "4a5d18dc2840108b"
     },

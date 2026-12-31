@@ -3,6 +3,34 @@
   "wording": "d714ff733a97936c",
   "anchors": [
     {
+      "file": "src/caliper/core/github.py",
+      "start": 90,
+      "end": 93,
+      "name": "every page is read: not_on_project names each open issue the board does not list",
+      "fingerprint": "c95934e845e059cb"
+    },
+    {
+      "file": "src/caliper/core/github.py",
+      "start": 95,
+      "end": 97,
+      "name": "the issues of the repo it runs in: of the repo",
+      "fingerprint": "653921328e9368c9"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 184,
+      "end": 191,
+      "name": "the items of the board: not_on_project names each open issue the board does not list",
+      "fingerprint": "d752712c5c87524c"
+    },
+    {
+      "file": "src/caliper/issues/project.py",
+      "start": 201,
+      "end": 206,
+      "name": "the phases: and the closed ones of a phase",
+      "fingerprint": "c8ebad5a791ec458"
+    },
+    {
       "file": "src/caliper/issues/project.py",
       "start": 212,
       "end": 221,
@@ -13,7 +41,7 @@
       "file": "src/caliper/issues/project.py",
       "start": 326,
       "end": 327,
-      "name": "read with that query: not_on_project names each open issue the board does not list",
+      "name": "read with that query: not_on_project names each open issue the board does not list; no look at the author: whoever filed it",
       "fingerprint": "287b92aa72ccd26c"
     },
     {
@@ -46,6 +74,13 @@
     }
   ],
   "proofs": [
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 269,
+      "end": 305,
+      "name": "every page is asked for: not_on_project names each open issue the board does not list",
+      "fingerprint": "0057286dd34a491a"
+    },
     {
       "file": "tests/issues/test_project.py",
       "start": 225,
@@ -90,15 +125,22 @@
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 769,
-      "end": 775,
+      "start": 677,
+      "end": 680,
+      "name": "every page can be asked for: not_on_project names each open issue the board does not list",
+      "fingerprint": "a850d433c7f6f00f"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 775,
+      "end": 781,
       "name": "another repo's is not named: of the repo",
       "fingerprint": "7777e5a595ff2c42"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 791,
-      "end": 797,
+      "start": 797,
+      "end": 803,
       "name": "an outsider's: whoever filed it",
       "fingerprint": "5fe7900d7cf05b42"
     }

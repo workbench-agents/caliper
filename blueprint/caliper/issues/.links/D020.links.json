@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "0ced996cf1f7e5c4",
   "anchors": [
     {
@@ -46,15 +46,15 @@
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 384,
-      "end": 385,
+      "start": 385,
+      "end": 386,
       "name": "caliper letter replies through failure: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
       "fingerprint": "c26c1a5888f4f337"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 378,
-      "end": 386,
+      "start": 379,
+      "end": 387,
       "name": "caliper phase and issue place reply through failure: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
       "fingerprint": "d4a2966236d7a4c9"
     },
@@ -90,15 +90,15 @@
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 427,
-      "end": 436,
+      "start": 448,
+      "end": 457,
       "name": "test_a_rate_limit_on_the_way_says_when_to_rerun_and_what_finishes_it: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
       "fingerprint": "41e228124e63899a"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 724,
-      "end": 733,
+      "start": 777,
+      "end": 786,
       "name": "test_a_rate_limited_gh_is_refused_with_when_to_rerun: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
       "fingerprint": "88841b059639f9a2"
     },
@@ -111,8 +111,8 @@
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 691,
-      "end": 709,
+      "start": 697,
+      "end": 715,
       "name": "test_a_rate_limited_gh_is_refused_with_when_to_rerun: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
       "fingerprint": "d4fbf7d6e8f42dae"
     }
