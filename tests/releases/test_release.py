@@ -438,6 +438,7 @@ def test_a_release_branch_that_diverged_from_main_is_refused_and_nothing_is_push
 
     assert reply["ok"] is False
     assert reply["error"] == "not_fast_forward"
+    assert "protect-release" in reply["hint"]
     assert reply["hint"]
     assert world.ref("refs/heads/release") == stray
     assert world.tags() == []
