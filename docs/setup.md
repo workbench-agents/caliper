@@ -107,5 +107,5 @@ parallel = true
 | core | `caliper`, `caliper repo setup`, `caliper repo check`, `caliper contract …`, `.workbench.toml` | E2, E10 |
 | issue flow | `caliper issue …`, `caliper project sync`, `caliper phase …`, the workflows issue-link and pr-labels, the forms Ask, Chore and Phase, the PR template | E1, E3 to E5, E9, I2, I3 |
 | commits and release | `caliper commit check`, `caliper pr check`, `caliper release …`, the workflow commit-format and the job release of tests | E7, E8 |
-| Python gate | `caliper gate …`, the hooks, the workflow tests | C4 |
+| Python gate | `caliper gate …`, the hooks, the workflow tests | C4, C8 |
 | hygiene | the workflows outsider-forms and lock-own-threads, the forms Proposal and Bug report | none yet |
