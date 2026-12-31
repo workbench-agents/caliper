@@ -3,25 +3,32 @@
   "wording": "76e3ef1bfdf3418a",
   "anchors": [
     {
-      "file": "plugin/hooks/contracts.sh",
-      "start": 19,
-      "end": 21,
-      "name": "the repo of the session's folder: put the pinned version's text into the context",
-      "fingerprint": "85bd84e9bf4fdc9f"
+      "file": "plugin/bin/caliper",
+      "start": 21,
+      "end": 50,
+      "name": "the version is the one the repo pins",
+      "fingerprint": "470c951d837fac3e"
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 24,
-      "end": 27,
+      "start": 36,
+      "end": 43,
+      "name": "the repo of the session's folder: put the pinned version's text into the context",
+      "fingerprint": "23d3ebcc0cc7811c"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 46,
+      "end": 49,
       "name": "what a hook says goes into the context: put the pinned version's text into the context",
       "fingerprint": "535029aa8f322f94"
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 42,
-      "end": 46,
+      "start": 71,
+      "end": 75,
       "name": "the text the pinned caliper prints: put the pinned version's text into the context",
-      "fingerprint": "b0ec931edbad2bb6"
+      "fingerprint": "23564931f7c55e8d"
     },
     {
       "file": "plugin/hooks/hooks.json",
@@ -35,7 +42,7 @@
       "start": 67,
       "end": 117,
       "name": "SubagentStart, a hook for each part: a SessionStart hook (startup, resume, clear, compact, fork) and a SubagentStart hook",
-      "fingerprint": "ba3a2eb1947a5cb9"
+      "fingerprint": "e9977c06edfb8eeb"
     },
     {
       "file": "src/caliper/core/contract.py",
@@ -82,30 +89,37 @@
       "fingerprint": "2af1012cc280249b"
     },
     {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 60,
+      "end": 71,
+      "name": "test_it_runs_the_release_the_repo_pins_by_its_commit: the version is the one the repo pins",
+      "fingerprint": "0c9c9c2076897a65"
+    },
+    {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 78,
-      "end": 89,
+      "start": 89,
+      "end": 100,
       "name": "test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo: put the pinned version's text into the context",
       "fingerprint": "7bedb362f002c54d"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 92,
-      "end": 99,
+      "start": 103,
+      "end": 110,
       "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: a SessionStart hook (startup, resume, clear, compact, fork) and a SubagentStart hook; test_there_is_a_hook_for_each_part_for_sessions_and_subagents: in up to five parts of under 9,500 characters, cut where a rule starts",
       "fingerprint": "92d39a21a5098953"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 152,
-      "end": 154,
+      "start": 175,
+      "end": 177,
       "name": "test_the_hook_runs_the_plugin_s_own_launcher: put the pinned version's text into the context",
       "fingerprint": "bedcec3f9a094fa4"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 157,
-      "end": 162,
+      "start": 180,
+      "end": 185,
       "name": "test_a_session_started_inside_a_git_hook_still_gets_the_contracts: put the pinned version's text into the context",
       "fingerprint": "3057c578868b3847"
     }
