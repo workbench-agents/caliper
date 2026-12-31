@@ -5,50 +5,50 @@
     {
       "file": "plugin/hooks/hooks.json",
       "start": 3,
-      "end": 118,
-      "name": "the plugin's hooks on Claude Code's events: the plugin is how caliper reaches Claude Code",
-      "fingerprint": "fd2c4680cfe8fbd5"
+      "end": 170,
+      "name": "the plugin is how caliper reaches Claude Code",
+      "fingerprint": "44f347a7a9f84069"
     },
     {
       "file": "src/caliper/cli.py",
       "start": 96,
       "end": 99,
-      "name": "issue, letter, project and phase go to issues: issues holds issues, branches, worktrees, claims, letters and the board",
+      "name": "issues holds issues, branches, worktrees, claims, letters and the board",
       "fingerprint": "38235b99be14e0fa"
     },
     {
       "file": "src/caliper/cli.py",
       "start": 100,
       "end": 104,
-      "name": "commit, pr and release go to releases: releases holds commit form and releases",
+      "name": "releases holds commit form and releases",
       "fingerprint": "472a39047e4f8326"
     },
     {
       "file": "src/caliper/cli.py",
       "start": 105,
       "end": 105,
-      "name": "gate goes to the gate piece: gate holds the Python checks",
+      "name": "gate holds the Python checks",
       "fingerprint": "dd40fd785556015f"
     },
     {
       "file": "src/caliper/cli.py",
       "start": 106,
       "end": 107,
-      "name": "contract and repo go to core: core holds the settings, the files a repo holds and what the pieces share",
+      "name": "core holds the settings, the files a repo holds and what the pieces share",
       "fingerprint": "ad43068273636426"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 159,
-      "end": 175,
-      "name": "execute: the router stands beside the pieces",
+      "start": 168,
+      "end": 184,
+      "name": "the router stands beside the pieces",
       "fingerprint": "10d2bab4ac67c831"
     },
     {
       "file": "src/caliper/core/reply.py",
       "start": 1,
       "end": 1,
-      "name": "core.reply: what every piece shares: core holds the settings, the files a repo holds and what the pieces share",
+      "name": "core holds the settings, the files a repo holds and what the pieces share",
       "fingerprint": "be552e5dfe8d61ac"
     }
   ],
@@ -57,7 +57,7 @@
       "file": "tests/test_cli.py",
       "start": 74,
       "end": 115,
-      "name": "test_a_command_goes_to_its_piece: the router stands beside the pieces; test_a_command_goes_to_its_piece: issues holds issues, branches, worktrees, claims, letters and the board; test_a_command_goes_to_its_piece: releases holds commit form and releases; test_a_command_goes_to_its_piece: gate holds the Python checks",
+      "name": "issues holds issues, branches, worktrees, claims, letters and the board; releases holds commit form and releases; gate holds the Python checks; the router stands beside the pieces",
       "fingerprint": "d4cd70d0a3a69313"
     }
   ],
