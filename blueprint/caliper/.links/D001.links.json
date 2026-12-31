@@ -55,8 +55,8 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 136,
-      "end": 144,
+      "start": 143,
+      "end": 151,
       "name": "start and claim need a session: it is for a repo worked by Claude Code",
       "fingerprint": "166cf58ed51ce42d"
     },

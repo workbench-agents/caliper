@@ -132,15 +132,15 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 800,
-      "end": 802,
+      "start": 808,
+      "end": 810,
       "name": "send takes nothing beside the issue: addressed to an issue, never to one session",
       "fingerprint": "13c90d778f4da6aa"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 1009,
-      "end": 1022,
+      "start": 1017,
+      "end": 1030,
       "name": "the full name GitHub gives: and as owner/repo#n the issue whose worktree it was sent from, if any",
       "fingerprint": "3fcdd6090ddaf4b6"
     },

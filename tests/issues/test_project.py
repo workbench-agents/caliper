@@ -260,13 +260,14 @@ def test_phase_10_goes_after_phase_2() -> None:
 
 def test_a_phase_with_a_title_of_another_form_goes_after_the_numbered_ones() -> None:
     board = FakeBoard()
-    board.add(5, 6, 7)
+    board.add(5, 6, 7, 8)
     board.phase(7, "Someday", [])
+    board.phase(8, "Old Phase 0: x", [])
     board.phase(6, "Phase 1: First", [])
 
     sync(board)
 
-    assert board.order() == [6, 7, 5]
+    assert board.order() == [6, 7, 8, 5]
 
 
 @pytest.mark.parametrize("who", ["NONE", *READ_ONLY])
@@ -398,6 +399,17 @@ def test_an_open_issue_in_no_phase_that_is_not_on_the_project_is_named() -> None
     assert any("rerun caliper project sync" in step and "item-add" in step for step in result["manual"])
 
 
+def test_an_issue_off_the_project_is_added_by_hand_only_when_a_rerun_still_names_it() -> None:
+    board = FakeBoard()
+    board.off = {5}
+
+    [step] = sync(board)["manual"]
+
+    rerun, _, then = step.partition("; ")
+    assert rerun.startswith("rerun caliper project sync")
+    assert then.startswith("add each issue still in not_on_project")
+
+
 def test_an_issue_the_project_lists_late_is_named_until_it_does() -> None:
     board = FakeBoard()
     board.add(1, 2)
@@ -451,6 +463,16 @@ def test_a_missing_status_is_added_in_its_place_and_the_others_keep_their_ids() 
     assert result["options_added"] == {"Status": ["In Review"]}
     assert [o["name"] for o in board.options] == ["Todo", "In Progress", "In Review", "Done", "Blocked"]
     assert [o["id"] for o in board.options] == ["O0", "O1", "new-In Review", "O3", "O9"]
+
+
+def test_when_a_status_is_added_the_others_keep_their_color_and_description() -> None:
+    board = FakeBoard()
+    todo = board.options[0] | {"color": "PINK", "description": "Not started"}
+    board.options = [todo]
+
+    sync(board)
+
+    assert board.options[0] == todo
 
 
 def test_an_owner_github_does_not_know_is_refused_naming_the_setting(tmp_path: Path) -> None:
@@ -508,6 +530,21 @@ def test_a_view_that_differs_is_updated() -> None:
     assert result["views_updated"] == ["Phases", "Board", "Not planned"]
     assert result["views_created"] == []
     assert board.calls == ["update Phases", "update Board", "update Not planned"]
+
+
+def test_a_view_put_right_is_as_it_should_be_and_stays_so() -> None:
+    board = FakeBoard()
+    board.views[2] |= {"layout": "TABLE_LAYOUT", "filter": "label:phase", "fields": ["Title"]}
+
+    assert sync(board)["views_updated"] == [VIEWS[2].name]
+
+    view = board.views[2]
+    assert (view["layout"], view["filter"], tuple(view["fields"])) == (
+        VIEWS[2].layout,
+        VIEWS[2].filter,
+        VIEWS[2].fields,
+    )
+    assert sync(board)["views_updated"] == []
 
 
 def test_other_views_are_kept_and_named() -> None:
@@ -678,6 +715,10 @@ def test_the_issues_looked_for_on_the_board_are_the_open_ones(monkeypatch: pytes
 def test_the_items_the_phases_and_the_open_issues_are_read_to_the_last_page(query: str) -> None:
     assert "first: 100, after: $endCursor" in query
     assert "pageInfo { hasNextPage endCursor }" in query  # gh --paginate stops at the first page without it
+
+
+def test_github_is_asked_who_filed_a_phase_and_for_its_title_and_sub_issues() -> None:
+    assert "nodes { number title authorAssociation author { login } subIssues(first: 100) {" in PHASES_QUERY
 
 
 def test_a_failing_gh_is_reported(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

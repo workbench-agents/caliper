@@ -69,36 +69,36 @@
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 444,
-      "end": 453,
+      "start": 456,
+      "end": 465,
       "name": "the names of Status: Status, Priority (P0, P1, P2) and Size (XS to XL)",
       "fingerprint": "d1ff3277fce28058"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 622,
-      "end": 656,
+      "start": 659,
+      "end": 693,
       "name": "the sync reads the project of the settings: the Project [caliper.repo] names holds them",
       "fingerprint": "6e74d03b7ce5d414"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 809,
-      "end": 821,
+      "start": 850,
+      "end": 862,
       "name": "Priority and Size are created: Status, Priority (P0, P1, P2) and Size (XS to XL)",
       "fingerprint": "589742abe93db58b"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 834,
-      "end": 838,
+      "start": 875,
+      "end": 879,
       "name": "the names of Priority: Status, Priority (P0, P1, P2) and Size (XS to XL)",
       "fingerprint": "994201d1d4b19ebd"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 853,
-      "end": 862,
+      "start": 894,
+      "end": 903,
       "name": "the names of Size: Status, Priority (P0, P1, P2) and Size (XS to XL)",
       "fingerprint": "8c677bb4d180635e"
     },

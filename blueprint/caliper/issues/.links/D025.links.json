@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "da9e6c1e672516ca",
   "anchors": [
     {
@@ -55,43 +55,43 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 831,
-      "end": 836,
+      "start": 838,
+      "end": 843,
       "name": "a second ready: each write is safe to repeat",
       "fingerprint": "e52f87fd2d3b6812"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 839,
-      "end": 848,
+      "start": 846,
+      "end": 855,
       "name": "a second draft: each write is safe to repeat",
       "fingerprint": "d3b84e6629307de0"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 861,
-      "end": 870,
+      "start": 868,
+      "end": 877,
       "name": "a refusal writes nothing: every check runs before the first write",
       "fingerprint": "eaf585d5e070013c"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 908,
-      "end": 922,
+      "start": 915,
+      "end": 929,
       "name": "a rerun after a failed ready: a rerun finishes one that failed halfway",
       "fingerprint": "b4e64ab539456140"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 925,
-      "end": 942,
+      "start": 932,
+      "end": 949,
       "name": "the PR is marked, then the move refuses: but for what is wrong with the Project or the issue's place on it, which only the move finds; a rerun after a failed move, of both: a rerun finishes one that failed halfway",
       "fingerprint": "887ea9dcfdaae3ef"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1022,
-      "end": 1027,
+      "start": 1029,
+      "end": 1034,
       "name": "all checks, then all writes: every check runs before the first write",
       "fingerprint": "7ebc95025bebdd2f"
     },

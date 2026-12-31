@@ -1,7 +1,7 @@
 {
   "id": "D013",
   "title": "A crash is answered as internal",
-  "statement": "The CLI catches a crash in any piece and answers it as internal, in the reply's shape, with no traceback.",
+  "statement": "The CLI catches a crash in any piece and answers it as internal, in the reply's shape, with no traceback. One while an issue command looks up the letters the session sent is told in the reply, and fails no command.",
   "why": "Even a bug leaves the agent a reply it can read, not a traceback (caliper#3); the shape of a refusal is caliper:D007.",
   "topic": "interface",
   "section": "failure"

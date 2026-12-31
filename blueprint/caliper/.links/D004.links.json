@@ -62,8 +62,8 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 46,
-      "end": 59,
+      "start": 48,
+      "end": 61,
       "name": "start makes a branch and a worktree: caliper reads and writes the repo's git state",
       "fingerprint": "c998740648d9d5a1"
     },
@@ -76,8 +76,8 @@
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 622,
-      "end": 656,
+      "start": 659,
+      "end": 693,
       "name": "the board is read and written: it reads and writes GitHub's issues, PRs, labels and Project through gh",
       "fingerprint": "6e74d03b7ce5d414"
     },

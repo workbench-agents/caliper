@@ -55,8 +55,8 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 813,
-      "end": 834,
+      "start": 821,
+      "end": 842,
       "name": "the comment is posted to the issue: a letter is a message one agent leaves on an issue; send and list through the process: caliper letter writes and reads letters",
       "fingerprint": "8221cfb74e6b5c14"
     },

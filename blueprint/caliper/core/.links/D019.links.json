@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "1b2d18b36e75145e",
   "anchors": [
     {
@@ -90,8 +90,8 @@
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 104,
-      "end": 111,
+      "start": 105,
+      "end": 112,
       "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: part takes a number from 1 to 5",
       "fingerprint": "92d39a21a5098953"
     }

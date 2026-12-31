@@ -48,15 +48,15 @@
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 622,
-      "end": 656,
+      "start": 659,
+      "end": 693,
       "name": "test_the_script_runs_as_a_file_against_gh: [caliper.repo] owner names the account of the Project, project its number; test_the_script_runs_as_a_file_against_gh: caliper does not read them from the git remote",
       "fingerprint": "6e74d03b7ce5d414"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 659,
-      "end": 667,
+      "start": 696,
+      "end": 704,
       "name": "test_the_items_are_those_of_the_project_the_settings_name: caliper does not read them from the git remote",
       "fingerprint": "fefc132b2b3966b3"
     },

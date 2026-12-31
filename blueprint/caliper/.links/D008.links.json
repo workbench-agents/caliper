@@ -62,15 +62,15 @@
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 360,
-      "end": 367,
+      "start": 369,
+      "end": 376,
       "name": "a version without a tag is refused: the pin is a released version",
       "fingerprint": "ea7c4e961f1158ae"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 442,
-      "end": 451,
+      "start": 451,
+      "end": 460,
       "name": "setup reads the tag's commit: it is installed from its tag caliper--v<version>",
       "fingerprint": "7ed21b2040525aaa"
     },
@@ -97,22 +97,22 @@
     },
     {
       "file": "tests/test_cli.py",
-      "start": 345,
-      "end": 350,
+      "start": 357,
+      "end": 362,
       "name": "the pinned version runs: [caliper] version in .workbench.toml pins the release a repo uses",
       "fingerprint": "cfead256aa2c3016"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 353,
-      "end": 363,
+      "start": 365,
+      "end": 375,
       "name": "another version is refused: [caliper] version in .workbench.toml pins the release a repo uses",
       "fingerprint": "a264f4eb3ee211c1"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 380,
-      "end": 385,
+      "start": 392,
+      "end": 397,
       "name": "repo check too runs only as the pinned version: [caliper] version in .workbench.toml pins the release a repo uses",
       "fingerprint": "fbb9e84d421cc6ac"
     }

@@ -83,36 +83,36 @@
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 360,
-      "end": 367,
+      "start": 369,
+      "end": 376,
       "name": "test_a_version_without_a_tag_is_refused_before_it_writes: no release for the pin: no_release",
       "fingerprint": "ea7c4e961f1158ae"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 390,
-      "end": 402,
+      "start": 399,
+      "end": 411,
       "name": "test_check_takes_the_commit_from_its_own_install_and_asks_no_network: repo check takes the commit from caliper's own install, with no network",
       "fingerprint": "9eb0179adf02d293"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 405,
-      "end": 415,
+      "start": 414,
+      "end": 424,
       "name": "test_check_asks_for_no_tag_when_its_install_recorded_the_commit: repo check takes the commit from caliper's own install, with no network",
       "fingerprint": "f6b05ae0fbad14f5"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 418,
-      "end": 429,
+      "start": 427,
+      "end": 438,
       "name": "test_a_move_writes_the_commit_of_the_new_versions_tag_whatever_the_install_recorded: repo setup resolves the pinned tag to its commit",
       "fingerprint": "a1dfba62508cc6e0"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 442,
-      "end": 451,
+      "start": 451,
+      "end": 460,
       "name": "test_resolve_reads_the_commit_of_the_versions_tag: repo setup resolves the pinned tag to its commit",
       "fingerprint": "7ed21b2040525aaa"
     },

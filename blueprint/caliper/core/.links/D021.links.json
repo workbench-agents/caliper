@@ -34,15 +34,15 @@
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 522,
-      "end": 525,
+      "start": 531,
+      "end": 534,
       "name": "test_a_move_down_links_the_older_version_first: changes is the GitHub comparison of the two tags",
       "fingerprint": "f8f6f097e7e7b6c1"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 528,
-      "end": 536,
+      "start": 537,
+      "end": 545,
       "name": "test_a_move_to_another_version_says_where_to_read_what_changed: changes is the GitHub comparison of the two tags; test_a_move_to_another_version_says_where_to_read_what_changed: setup's reply has changes when it moves the pin from another version",
       "fingerprint": "3e42f0ec435ca6cd"
     }

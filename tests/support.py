@@ -232,15 +232,19 @@ class FakeMail(letters.GitHub):
     def permission(self, login: str) -> str:
         return PEOPLE[login][1]
 
+    @property
+    def name(self) -> str:
+        return self.at or "octocat/blueprint"
+
     @cached_property
     def about(self) -> letters.RepoFacts:
-        return letters.RepoFacts("octocat/blueprint", True)
+        return letters.RepoFacts(self.name, True)
 
     def target(self, n: int) -> letters.Target:
         return letters.Target(self.hub.issues[n][0] == "OPEN", False)
 
     def posts(self, n: int) -> list[letters.Post]:
-        root = f"https://github.com/octocat/blueprint/issues/{n}#issuecomment-"
+        root = f"https://github.com/{self.name}/issues/{n}#issuecomment-"
         return [letters.Post(c.id, f"{root}{c.id}", c.body, c.author) for c in self.hub.comments_of(n)]
 
     def post(self, comment: int) -> letters.Post:

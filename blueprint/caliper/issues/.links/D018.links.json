@@ -11,6 +11,13 @@
     },
     {
       "file": "src/caliper/core/github.py",
+      "start": 69,
+      "end": 72,
+      "name": "Author.of: a writer is the owner, or a member or collaborator whose permission, looked up, is write or more",
+      "fingerprint": "d73f313686af63b9"
+    },
+    {
+      "file": "src/caliper/core/github.py",
       "start": 103,
       "end": 106,
       "name": "the permission GitHub gives: a writer is the owner, or a member or collaborator whose permission, looked up, is write or more",
@@ -59,6 +66,13 @@
       "fingerprint": "faadacd5fb09ca73"
     },
     {
+      "file": "src/caliper/issues/github.py",
+      "start": 241,
+      "end": 245,
+      "name": "comments: who wrote each: a claim counts only from a writer",
+      "fingerprint": "d3dd8bad6fdc2b05"
+    },
+    {
       "file": "src/caliper/issues/phase.py",
       "start": 149,
       "end": 149,
@@ -71,6 +85,13 @@
       "end": 106,
       "name": "next passes over an outsider's phase: a phase counts only from a writer",
       "fingerprint": "1c6bd53785e55f44"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 114,
+      "end": 119,
+      "name": "line: the issues it is under, to the top: next lists an outsider's issue for triage until one of them places it",
+      "fingerprint": "16dd6ab409a42ee2"
     },
     {
       "file": "src/caliper/issues/planning.py",
@@ -145,6 +166,48 @@
       "fingerprint": "298657ae545effc3"
     },
     {
+      "file": "tests/issues/test_github.py",
+      "start": 136,
+      "end": 155,
+      "name": "test_github_reads_and_writes_comments: a claim counts only from a writer",
+      "fingerprint": "ccae63eab02f5c26"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 269,
+      "end": 305,
+      "name": "test_github_reads_what_next_plans_from_in_one_query: a writer is the owner, or a member or collaborator whose permission, looked up, is write or more",
+      "fingerprint": "0057286dd34a491a"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 308,
+      "end": 315,
+      "name": "test_github_asks_for_every_open_issue_next_plans_from_page_by_page: next lists an outsider's issue for triage until one of them places it",
+      "fingerprint": "e7d96e96650839c9"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 318,
+      "end": 330,
+      "name": "test_github_is_asked_for_each_thing_next_reads_of_an_issue: a phase counts only from a writer; test_github_is_asked_for_each_thing_next_reads_of_an_issue: an issue next returns counts only from a writer",
+      "fingerprint": "3f68b63447c36fca"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 349,
+      "end": 360,
+      "name": "test_github_reads_open_issues_with_their_comments_in_one_query: a writer is the owner, or a member or collaborator whose permission, looked up, is write or more",
+      "fingerprint": "2cc97a8e085aed57"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 1269,
+      "end": 1280,
+      "name": "test_outsider_forms_takes_a_member_with_no_permission_for_an_outsider: outsider-forms.yml labels one on an author-only form a proposal and closes it",
+      "fingerprint": "def76fc65d8a92ca"
+    },
+    {
       "file": "tests/issues/test_phase.py",
       "start": 493,
       "end": 501,
@@ -153,45 +216,59 @@
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 383,
-      "end": 394,
-      "name": "test_an_outsiders_issue_is_listed_for_triage_and_never_named: an issue next returns counts only from a writer; test_an_outsiders_issue_is_listed_for_triage_and_never_named: next lists an outsider's issue for triage until one of them places it",
+      "start": 384,
+      "end": 391,
+      "name": "test_an_outsiders_issue_is_taken_in_at_any_depth: next lists an outsider's issue for triage until one of them places it",
+      "fingerprint": "63ab0bf1a90e6589"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 394,
+      "end": 405,
+      "name": "test_an_outsiders_issue_is_listed_for_triage_and_never_named: next lists an outsider's issue for triage until one of them places it; test_an_outsiders_issue_is_listed_for_triage_and_never_named: an issue next returns counts only from a writer",
       "fingerprint": "032c85c26da1b83e"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 397,
-      "end": 403,
+      "start": 408,
+      "end": 414,
       "name": "test_an_outsiders_issue_placed_in_a_phase_is_taken_in: next lists an outsider's issue for triage until one of them places it",
       "fingerprint": "5c3118c3eee0ed62"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 406,
-      "end": 413,
+      "start": 417,
+      "end": 424,
       "name": "test_our_issue_under_an_outsiders_is_ours: next lists an outsider's issue for triage until one of them places it",
       "fingerprint": "bfa0ff2727e40066"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 562,
-      "end": 576,
+      "start": 573,
+      "end": 587,
       "name": "test_next_passes_over_a_phase_an_outsider_filed_and_reports_it: a phase counts only from a writer",
       "fingerprint": "3386c37a18e75292"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 597,
-      "end": 607,
+      "start": 608,
+      "end": 618,
       "name": "test_what_a_member_or_collaborator_with_read_access_filed_is_an_outsiders: a phase counts only from a writer",
       "fingerprint": "b288bf5057c37294"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 272,
-      "end": 281,
+      "start": 273,
+      "end": 282,
       "name": "test_an_outsiders_phase_is_not_a_phase: a phase counts only from a writer",
       "fingerprint": "f54dfc450c26def1"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 720,
+      "end": 721,
+      "name": "test_github_is_asked_who_filed_a_phase_and_for_its_title_and_sub_issues: a phase counts only from a writer",
+      "fingerprint": "7e807549e7159770"
     }
   ],
   "references": {}

@@ -62,7 +62,7 @@
       "file": "src/caliper/issues/planning.py",
       "start": 133,
       "end": 134,
-      "name": "an issue taken into no phase of ours: an issue may stay outside any phase; next names those last, unless D011 puts one first",
+      "name": "an issue taken into no phase of ours: an issue may stay outside any phase, and next names those last, unless D011 puts one first",
       "fingerprint": "91377ac9a709314c"
     },
     {
@@ -76,7 +76,7 @@
       "file": "src/caliper/issues/planning.py",
       "start": 202,
       "end": 206,
-      "name": "issues outside any phase come last: an issue may stay outside any phase; next names those last, unless D011 puts one first",
+      "name": "issues outside any phase come last: an issue may stay outside any phase, and next names those last, unless D011 puts one first",
       "fingerprint": "d7b3dcd79bff0576"
     },
     {
@@ -124,6 +124,20 @@
       "fingerprint": "0057286dd34a491a"
     },
     {
+      "file": "tests/issues/test_github.py",
+      "start": 308,
+      "end": 315,
+      "name": "test_github_asks_for_every_open_issue_next_plans_from_page_by_page: next lists them in every reply",
+      "fingerprint": "e7d96e96650839c9"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 318,
+      "end": 330,
+      "name": "test_github_is_asked_for_each_thing_next_reads_of_an_issue: a phase is an issue labelled phase",
+      "fingerprint": "3f68b63447c36fca"
+    },
+    {
       "file": "tests/issues/test_phase.py",
       "start": 148,
       "end": 162,
@@ -143,6 +157,13 @@
       "end": 521,
       "name": "test_a_phase_with_a_title_of_another_form_is_refused: titled Phase <n>: <name>",
       "fingerprint": "9f4f287994af2a6c"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "start": 717,
+      "end": 725,
+      "name": "test_the_phases_are_read_to_the_last_page: a phase is an issue labelled phase",
+      "fingerprint": "955c3b23fc8e226b"
     },
     {
       "file": "tests/issues/test_phase.py",
@@ -167,36 +188,36 @@
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 179,
-      "end": 186,
-      "name": "test_a_free_issue_of_a_phase_comes_before_one_outside_of_a_higher_priority: an issue may stay outside any phase; next names those last, unless D011 puts one first; test_a_free_issue_of_a_phase_comes_before_one_outside_of_a_higher_priority: next lists them in every reply",
+      "start": 190,
+      "end": 197,
+      "name": "test_a_free_issue_of_a_phase_comes_before_one_outside_of_a_higher_priority: an issue may stay outside any phase, and next names those last, unless D011 puts one first; test_a_free_issue_of_a_phase_comes_before_one_outside_of_a_higher_priority: next lists them in every reply",
       "fingerprint": "f03373a64f16357e"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 189,
-      "end": 198,
-      "name": "test_when_nothing_in_the_phase_is_free_an_issue_outside_is_named: an issue may stay outside any phase; next names those last, unless D011 puts one first",
+      "start": 200,
+      "end": 209,
+      "name": "test_when_nothing_in_the_phase_is_free_an_issue_outside_is_named: an issue may stay outside any phase, and next names those last, unless D011 puts one first",
       "fingerprint": "04e183e8da67b88b"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 229,
-      "end": 235,
-      "name": "test_an_issue_whose_phase_was_closed_is_outside_any: an issue may stay outside any phase; next names those last, unless D011 puts one first",
+      "start": 240,
+      "end": 246,
+      "name": "test_an_issue_whose_phase_was_closed_is_outside_any: an issue may stay outside any phase, and next names those last, unless D011 puts one first",
       "fingerprint": "c6894b954d1177f4"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 544,
-      "end": 553,
+      "start": 555,
+      "end": 564,
       "name": "test_next_refuses_a_phase_titled_otherwise: titled Phase <n>: <name>",
       "fingerprint": "209418d2cd136ac8"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 562,
-      "end": 576,
+      "start": 573,
+      "end": 587,
       "name": "test_next_passes_over_a_phase_an_outsider_filed_and_reports_it: filed by someone with write access",
       "fingerprint": "3386c37a18e75292"
     },
@@ -216,22 +237,29 @@
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 272,
-      "end": 281,
+      "start": 273,
+      "end": 282,
       "name": "test_an_outsiders_phase_is_not_a_phase: filed by someone with write access",
       "fingerprint": "f54dfc450c26def1"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 622,
-      "end": 656,
+      "start": 659,
+      "end": 693,
       "name": "test_the_script_runs_as_a_file_against_gh: a phase is an issue labelled phase",
       "fingerprint": "6e74d03b7ce5d414"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 737,
-      "end": 745,
+      "start": 714,
+      "end": 717,
+      "name": "test_the_items_the_phases_and_the_open_issues_are_read_to_the_last_page: a phase is an issue labelled phase",
+      "fingerprint": "a850d433c7f6f00f"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 778,
+      "end": 786,
       "name": "test_phases_go_by_their_title_not_their_issue_number: the phases go by their numbers",
       "fingerprint": "6dd6e36fcd2e0135"
     }

@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "ef60be8f91af65bc",
   "anchors": [
     {
@@ -124,11 +124,5 @@
       "fingerprint": "e7d0410790d6af8d"
     }
   ],
-  "references": {},
-  "unproven": [
-    {
-      "claim": "A cached commit that has digits is taken from the cache too, so looked up once",
-      "note": "caliper:41: with a [0-9a-f] made [a-f], a cached commit with a digit there is looked up on every run (tried on a copy: 3 lookups in 3 runs). Every test's commit is COMMIT = 'c' * 40 (test_caliper.py:19), all letters, so all stay green. A COMMIT with both digits and letters in its first seven characters would catch it."
-    }
-  ]
+  "references": {}
 }

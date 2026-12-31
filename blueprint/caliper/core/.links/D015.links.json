@@ -132,8 +132,8 @@
     },
     {
       "file": "tests/test_cli.py",
-      "start": 388,
-      "end": 396,
+      "start": 400,
+      "end": 408,
       "name": "test_a_bad_settings_file_is_refused_before_the_command: the refusal is bad_settings, its field the key's path, its hint what to write",
       "fingerprint": "93c3f3672872c73e"
     }

@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "bbc95dd7fdd7e7b2",
   "anchors": [
     {
@@ -69,22 +69,22 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 813,
-      "end": 834,
+      "start": 821,
+      "end": 842,
       "name": "letter goes to issues: issues holds issues, branches, worktrees, claims, letters and the board",
       "fingerprint": "8221cfb74e6b5c14"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 104,
-      "end": 111,
+      "start": 105,
+      "end": 112,
       "name": "the hooks load the contracts: the plugin is how caliper reaches Claude Code",
       "fingerprint": "92d39a21a5098953"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 120,
-      "end": 124,
+      "start": 121,
+      "end": 125,
       "name": "test_there_is_a_hook_for_each_part_after_each_tool_that_can_move_a_session: the plugin is how caliper reaches Claude Code",
       "fingerprint": "1833de4694d75361"
     },

@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "91247b6fd34df1b8",
   "anchors": [
     {
@@ -153,22 +153,22 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 867,
-      "end": 881,
+      "start": 875,
+      "end": 889,
       "name": "the permission as gh gives it: Only a comment by someone with write access is a letter",
       "fingerprint": "12badc2de15f349f"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 951,
-      "end": 964,
+      "start": 959,
+      "end": 972,
       "name": "looked up in the letter's repo: Only a comment by someone with write access is a letter",
       "fingerprint": "74090a3e0ef6a4ff"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 1035,
-      "end": 1040,
+      "start": 1043,
+      "end": 1048,
       "name": "each repo has its own: Only a comment by someone with write access is a letter",
       "fingerprint": "a448acb0ff66567c"
     },
@@ -181,8 +181,8 @@
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 295,
-      "end": 307,
+      "start": 342,
+      "end": 354,
       "name": "the sent letters: What another agent's letter says is shown with a note that it informs and never orders",
       "fingerprint": "3c8d1a4b9dfa1c01"
     }

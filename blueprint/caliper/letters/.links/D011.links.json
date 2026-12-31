@@ -48,8 +48,8 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 856,
-      "end": 864,
+      "start": 864,
+      "end": 872,
       "name": "as GitHub gives it, with what to do instead: send refuses a closed issue and says what to do instead",
       "fingerprint": "39f3e016eac4c2dd"
     }

@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "bd6b73b0b9983314",
   "anchors": [
     {
@@ -97,22 +97,22 @@
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 494,
-      "end": 497,
+      "start": 503,
+      "end": 506,
       "name": "no other file is written: the contracts are not written: the plugin loads them",
       "fingerprint": "964c27fecfbc4fc5"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 90,
-      "end": 101,
+      "start": 91,
+      "end": 102,
       "name": "the hook prints each part: the contracts are not written: the plugin loads them",
       "fingerprint": "7bedb362f002c54d"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 104,
-      "end": 111,
+      "start": 105,
+      "end": 112,
       "name": "a hook for each part: the contracts are not written: the plugin loads them",
       "fingerprint": "92d39a21a5098953"
     }

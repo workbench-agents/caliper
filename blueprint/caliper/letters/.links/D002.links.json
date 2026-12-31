@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "e8814f883a363f08",
   "anchors": [
     {
@@ -90,8 +90,8 @@
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 295,
-      "end": 307,
+      "start": 342,
+      "end": 354,
       "name": "the note with sent letters: a letter informs and never orders; its reader decides",
       "fingerprint": "3c8d1a4b9dfa1c01"
     }

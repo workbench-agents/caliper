@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "d45df157b672533c",
   "anchors": [
     {
@@ -32,13 +32,6 @@
     }
   ],
   "proofs": [
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 291,
-      "end": 305,
-      "name": "by a session that answered before: written again when the answer is missing",
-      "fingerprint": "3140ed9779bbf64e"
-    },
     {
       "file": "tests/issues/test_letter.py",
       "start": 399,
@@ -83,8 +76,8 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 884,
-      "end": 899,
+      "start": 892,
+      "end": 907,
       "name": "tried WRITES times through gh: written again when the answer is missing",
       "fingerprint": "358ed308ffe3cf80"
     }

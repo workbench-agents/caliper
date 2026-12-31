@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "d714ff733a97936c",
   "anchors": [
     {
@@ -90,57 +90,64 @@
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 376,
-      "end": 385,
+      "start": 377,
+      "end": 386,
       "name": "a sub-issue that is not open: and the closed ones of a phase",
       "fingerprint": "9460346138167512"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 388,
-      "end": 398,
+      "start": 389,
+      "end": 399,
       "name": "in a phase or not: not_on_project names each open issue the board does not list",
       "fingerprint": "a51bea668411ab9a"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 401,
-      "end": 412,
+      "start": 402,
+      "end": 410,
+      "name": "test_an_issue_off_the_project_is_added_by_hand_only_when_a_rerun_still_names_it: manual says to rerun the sync, then add those still missing",
+      "fingerprint": "5afa40681bff21c7"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 413,
+      "end": 424,
       "name": "gone once it is listed: manual says to rerun the sync, then add those still missing",
       "fingerprint": "77b4f2585bf28232"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 415,
-      "end": 420,
+      "start": 427,
+      "end": 432,
       "name": "another repo's of the same number: not_on_project names each open issue the board does not list",
       "fingerprint": "8476891a08bbcb2f"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 670,
-      "end": 674,
+      "start": 707,
+      "end": 711,
       "name": "the open ones, as asked of gh: not_on_project names each open issue the board does not list",
       "fingerprint": "6d2e37aff68f2c9d"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 677,
-      "end": 680,
+      "start": 714,
+      "end": 717,
       "name": "every page can be asked for: not_on_project names each open issue the board does not list",
       "fingerprint": "a850d433c7f6f00f"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 775,
-      "end": 781,
+      "start": 816,
+      "end": 822,
       "name": "another repo's is not named: of the repo",
       "fingerprint": "7777e5a595ff2c42"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 797,
-      "end": 803,
+      "start": 838,
+      "end": 844,
       "name": "an outsider's: whoever filed it",
       "fingerprint": "5fe7900d7cf05b42"
     }

@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "1defa06f58df28f2",
   "anchors": [
     {
@@ -223,8 +223,8 @@
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 351,
-      "end": 362,
+      "start": 352,
+      "end": 363,
       "name": "placed before it is listed: a new phase is placed by its item's id",
       "fingerprint": "57be1e6d46bff684"
     }

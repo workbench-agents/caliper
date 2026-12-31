@@ -34,8 +34,8 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 147,
-      "end": 158,
+      "start": 154,
+      "end": 165,
       "name": "test_start_refuses_an_issue_another_session_holds: to ask it something, an agent leaves a letter and looks for the answer later",
       "fingerprint": "a19be48e40207035"
     }

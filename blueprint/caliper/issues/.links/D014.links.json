@@ -41,15 +41,15 @@
   "proofs": [
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1219,
-      "end": 1244,
+      "start": 1234,
+      "end": 1259,
       "name": "test_pr_labels_follows_whether_a_rule_is_edited: It adds pr:contract-change while the PR edits .claude/rules/, and removes it when it no longer does",
       "fingerprint": "3e28206567412b88"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1247,
-      "end": 1251,
+      "start": 1262,
+      "end": 1266,
       "name": "test_pr_labels_runs_when_a_pr_opens_or_reopens_and_on_each_push: It runs when a PR opens or reopens, and on each push to it",
       "fingerprint": "44d0373070efdb12"
     }

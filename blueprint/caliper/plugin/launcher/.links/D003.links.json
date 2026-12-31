@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "f72cc2390d623bcb",
   "anchors": [
     {
@@ -182,9 +182,9 @@
     {
       "file": "tests/plugin/hooks/test_requirements.py",
       "start": 160,
-      "end": 161,
+      "end": 166,
       "name": "test_git_is_asked_in_the_session_s_folder_not_the_hook_s_own: checks the hooks path; test_git_is_asked_in_the_session_s_folder_not_the_hook_s_own: checks git's identity and gh's login",
-      "fingerprint": "ef98130fb3225d1b"
+      "fingerprint": "a3315d3f30e79c05"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
@@ -234,6 +234,13 @@
       "end": 228,
       "name": "test_another_system_is_named: checks the OS",
       "fingerprint": "5470cfb9641ca3e3"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 231,
+      "end": 235,
+      "name": "test_without_git_the_repo_checks_that_need_it_are_skipped: checks the hooks path",
+      "fingerprint": "c75b7d36e0167fd6"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",

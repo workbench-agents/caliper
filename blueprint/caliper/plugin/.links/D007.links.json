@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "2c7564c54df92dbe",
   "anchors": [
     {
@@ -69,31 +69,45 @@
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 90,
-      "end": 101,
+      "start": 91,
+      "end": 102,
       "name": "test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo: the launcher and the hooks are POSIX sh",
       "fingerprint": "7bedb362f002c54d"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 136,
-      "end": 160,
+      "start": 137,
+      "end": 161,
       "name": "test_a_part_caliper_does_not_print_is_told_with_the_reason: the launcher and the hooks are POSIX sh",
       "fingerprint": "5e1c13995ad6c323"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 163,
-      "end": 179,
+      "start": 164,
+      "end": 180,
       "name": "test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: the launcher and the hooks are POSIX sh",
       "fingerprint": "72c21594bfb71438"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 195,
-      "end": 200,
+      "start": 196,
+      "end": 201,
       "name": "test_with_no_pin_the_first_part_alone_says_so: the launcher and the hooks are POSIX sh",
       "fingerprint": "72627629bd35e7eb"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 223,
+      "end": 234,
+      "name": "test_a_session_that_moves_into_a_repo_gets_its_contracts_once: the launcher and the hooks are POSIX sh",
+      "fingerprint": "801613cdc8592156"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 312,
+      "end": 316,
+      "name": "test_with_no_cache_to_write_a_move_loads_nothing_and_a_start_still_does: the launcher and the hooks are POSIX sh",
+      "fingerprint": "4a4360ec9726b111"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
@@ -108,6 +122,27 @@
       "end": 120,
       "name": "test_a_missing_tool_is_named_with_its_fix: the launcher and the hooks are POSIX sh",
       "fingerprint": "2da64c2b338fbed9"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 135,
+      "end": 144,
+      "name": "test_in_a_caliper_repo_its_own_needs_are_checked: the launcher and the hooks are POSIX sh",
+      "fingerprint": "22d27789479e01e5"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 195,
+      "end": 201,
+      "name": "test_a_caliper_ahead_of_the_plugins_at_another_version_is_named: the launcher and the hooks are POSIX sh",
+      "fingerprint": "d8f2192188ca78cb"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 416,
+      "end": 423,
+      "name": "test_with_every_ask_hanging_the_hook_still_prints_its_other_notes: the launcher and the hooks are POSIX sh",
+      "fingerprint": "5b6ef61d74c0327f"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
@@ -129,6 +164,13 @@
       "end": 27,
       "name": "test_a_command_that_ends_keeps_its_output_and_status_and_is_not_waited_past: the launcher and the hooks are POSIX sh",
       "fingerprint": "c2b8d810e4e8e8a9"
+    },
+    {
+      "file": "tests/plugin/lib/test_bounded.py",
+      "start": 30,
+      "end": 34,
+      "name": "test_a_command_has_all_its_seconds: the launcher and the hooks are POSIX sh",
+      "fingerprint": "30ed7ff730847a82"
     },
     {
       "file": "tests/plugin/lib/test_bounded.py",

@@ -334,6 +334,18 @@ def test_a_git_variable_of_the_caller_does_not_hide_a_repo_inside_a_marked_one(
     assert calls == []
 
 
+def test_a_piece_s_own_git_calls_act_on_the_repo_it_is_run_in(monkeypatch: pytest.MonkeyPatch, repo: Path) -> None:
+    monkeypatch.setattr(cli.setup, "resolve", lambda _version: "c" * 40)
+    other = repo.parent / "other"
+    git(repo.parent, "init", "-q", str(other))
+    with monkeypatch.context() as hook:  # as in a git hook of the other repo
+        hook.setenv("GIT_DIR", str(other / ".git"))
+        assert execute(["repo", "setup"], repo)["ok"] is True
+
+    assert "hookspath = .githooks" in (repo / ".git" / "config").read_text().lower()
+    assert "hookspath" not in (other / ".git" / "config").read_text().lower()
+
+
 # the pinned version
 
 
@@ -426,6 +438,24 @@ def test_what_git_prints_for_a_repo_command_stays_out_of_its_reply(repo: Path, v
     assert json.loads(result.stdout)["error"] == "no_release"
 
 
+def test_the_path_git_prints_for_a_file_no_longer_shipped_stays_out_of_the_reply(repo: Path) -> None:
+    upstream = repo.parent / "upstream"
+    git(repo.parent, "init", "-q", str(upstream))
+    git(upstream, "commit", "-q", "--allow-empty", "-m", "chore: start")
+    git(upstream, "tag", f"caliper--v{cli.version()}")
+    git(repo, "config", "--global", f"url.{upstream}.insteadOf", cli.setup.REPO_URL)
+    retired = repo / ".githooks" / "retired"
+    retired.parent.mkdir()
+    retired.write_text(f"#!/bin/sh\n# caliper 0.2.0 {cli.setup.MARK}\n")
+    git(repo, "add", "-A")
+
+    result = subprocess.run(
+        [sys.executable, "-m", "caliper", "repo", "setup"], cwd=repo, check=False, capture_output=True, text=True
+    )
+
+    assert json.loads(result.stdout)["removed"] == [".githooks/retired"]
+
+
 def test_a_crash_outside_the_pieces_is_answered_as_internal(
     monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -436,6 +466,23 @@ def test_a_crash_outside_the_pieces_is_answered_as_internal(
 
     assert cli.main() == 1
     assert json.loads(capsys.readouterr().out)["error"] == "internal"
+
+
+def test_a_crash_while_the_sent_letters_are_looked_up_fails_no_command(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, repo: Path
+) -> None:
+    monkeypatch.setattr(cli.issue, "dispatch", lambda *_: {"next": 7})
+    monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "state"))
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "s-1")
+    kept = tmp_path / "state" / "caliper" / "letters" / "s-1"
+    kept.mkdir(parents=True)
+    for name, sent in (("a", "2026-01-01"), ("b", 5)):  # damaged: the two times cannot be put in order
+        (kept / f"{name}.json").write_text(json.dumps({"letter": name, "title": name, "sent": sent}))
+
+    result = execute(["issue", "next"], repo)
+
+    assert (result["ok"], result["next"]) == (True, 7)
+    assert "TypeError" in result["sent_letters_errors"][0]
 
 
 @pytest.mark.parametrize(

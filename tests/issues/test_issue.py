@@ -18,6 +18,7 @@ from tests.support import (
     World,
     as_session,
     clear_git_variables,
+    fake_gh,
     git,
     held_by_another,
     held_by_s1,
@@ -25,6 +26,7 @@ from tests.support import (
     plan,
     split,
     started,
+    step_script,
     two_closed_branches,
 )
 
@@ -57,6 +59,11 @@ def test_start_creates_linked_branch_and_worktree(world: World) -> None:
     assert git(world.worktree("7-work"), "branch", "--show-current") == "7-work"
     assert world.branches() == (["7-work", "main"], ["7-work", "main"])
     assert world.gh.status == {7: "In Progress"}
+
+
+def test_start_takes_a_slug_of_several_words(world: World) -> None:
+    assert world.run("start", "7", "fix-login-2")["branch"] == "7-fix-login-2"
+    assert world.branches() == (["7-fix-login-2", "main"], ["7-fix-login-2", "main"])
 
 
 def test_start_points_git_at_the_committed_hooks(world: World) -> None:
@@ -1160,6 +1167,14 @@ def test_issue_link_refuses_a_branch_not_named_after_its_issue(tmp_path: Path, b
 
 
 @needs_jq
+@pytest.mark.parametrize(("branch", "passes"), [("12-add-tests-2", True), ("12-add_tests", False), ("12-a/b", False)])
+def test_issue_link_reads_the_whole_slug(tmp_path: Path, branch: str, passes: bool) -> None:
+    proc = run_issue_link(tmp_path, {5: [f"{HERE}/12"]}, BRANCH=branch)
+
+    assert (proc.returncode == 0) == passes, proc.stdout + proc.stderr
+
+
+@needs_jq
 def test_issue_link_refuses_a_closed_issue(tmp_path: Path) -> None:
     proc = run_issue_link(tmp_path, {5: [f"{HERE}/12"]}, issue_state="CLOSED")
 
@@ -1249,3 +1264,17 @@ def test_pr_labels_runs_when_a_pr_opens_or_reopens_and_on_each_push() -> None:
     assert re.findall(r"^on:\n  pull_request:\n    types: \[(.*)\]\n\n", workflow, re.MULTILINE) == [
         "opened, reopened, synchronize"
     ]
+
+
+@needs_jq
+def test_outsider_forms_takes_a_member_with_no_permission_for_an_outsider(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    log = fake_gh(tmp_path, monkeypatch, {"collaborators/ann/permission": "none", "issue ": ""})
+    event = {"GH_REPO": "o/r", "NUMBER": "7", "LABELS": '["ask"]', "AUTHOR": "ann", "ASSOCIATION": "MEMBER"}
+
+    script = step_script("outsider-forms.yml", "label as a proposal, close, comment")
+    subprocess.run(["bash", "-e", "-c", script], env={**os.environ, **event}, stdin=subprocess.DEVNULL, check=True)
+
+    calls = [json.loads(line)[0] for line in log.read_text().splitlines()]
+    assert [argv[:3] for argv in calls[1:]] == [["issue", verb, "7"] for verb in ("edit", "close", "comment")]

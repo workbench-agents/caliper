@@ -797,6 +797,14 @@ def test_the_sent_letters_are_kept_under_the_home_folder(desk: Desk, tmp_path: P
     assert [p.name for p in kept.iterdir()] == ["octocat.tool.1.json"]
 
 
+def test_the_sent_letters_are_kept_in_the_state_folder_the_user_set(desk: Desk, tmp_path: Path) -> None:
+    desk.monkeypatch.setenv("XDG_STATE_HOME", str(tmp_path / "mine"))
+
+    desk.send()
+
+    assert (tmp_path / "mine" / "caliper" / "letters" / "s-1" / "octocat.tool.1.json").exists()
+
+
 @pytest.mark.parametrize("argv", [[], ["send"], ["send", "7", "8"], ["list"], ["list", "7", "--sent"], ["show", "7"]])
 def test_unknown_arguments_are_refused(desk: Desk, argv: list[str]) -> None:
     assert desk.run(*argv)["error"] == "usage"

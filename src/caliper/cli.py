@@ -125,11 +125,9 @@ ROUTES: dict[str, Callable[[str, list[str], Path], dict[str, Any]]] = {
 
 
 def git_top(cwd: Path) -> Path | None:
-    env = {k: v for k, v in os.environ.items() if k not in {"GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"}}
+    command = ["git", "rev-parse", "--show-toplevel"]
     try:
-        result = subprocess.run(
-            ["git", "rev-parse", "--show-toplevel"], cwd=cwd, env=env, capture_output=True, text=True, check=False
-        )
+        result = subprocess.run(command, cwd=cwd, capture_output=True, text=True, check=False)
     except FileNotFoundError:  # no git on the PATH
         return None
     return Path(result.stdout.strip()).resolve() if result.returncode == 0 else None
@@ -137,6 +135,8 @@ def git_top(cwd: Path) -> Path | None:
 
 def find_root(cwd: Path, *, needed: bool = True) -> Path | dict[str, Any] | None:
     """The root of the repo caliper acts on, or a refusal; None when there is none and it is not needed."""
+    for name in ("GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"):
+        os.environ.pop(name, None)  # a git hook's: every git and gh run would take the repo they name
     here = cwd.resolve()
     root = next((d for d in [here, *here.parents] if (d / settings.FILE).is_file()), None)
     if root is None and not needed:

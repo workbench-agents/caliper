@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "67852c44f2926f21",
   "anchors": [
     {
@@ -69,8 +69,8 @@
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 114,
-      "end": 117,
+      "start": 115,
+      "end": 118,
       "name": "test_claude_code_runs_every_hook_as_a_command_and_for_every_subagent: launcher: check at session start what caliper needs",
       "fingerprint": "f5205d538c2546d9"
     },

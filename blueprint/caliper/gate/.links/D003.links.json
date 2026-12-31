@@ -69,8 +69,8 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 62,
-      "end": 65,
+      "start": 69,
+      "end": 72,
       "name": "test_start_points_git_at_the_committed_hooks: the short checks run on each commit: git runs the hooks",
       "fingerprint": "c427491717847969"
     }

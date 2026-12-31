@@ -176,6 +176,17 @@ def test_with_no_phase_next_is_the_first_issue_by_priority_then_number(world: Wo
     ]  # fmt: skip
 
 
+def test_with_no_phase_an_issue_that_is_not_free_is_passed_over_for_the_next(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    held_by_s1(world, monkeypatch)
+
+    result = world.run("next")
+
+    assert result["next"] == {"number": 8, "title": "issue 8", "from": "unphased"}
+    assert [(s["issue"], s["reason"]) for s in result["skipped"]] == [(7, "held")]
+
+
 def test_a_free_issue_of_a_phase_comes_before_one_outside_of_a_higher_priority(world: World) -> None:
     plan(world, 30, "Phase 1: first", [7])
     world.gh.priorities = {7: "P2", 8: "P1"}
@@ -317,7 +328,7 @@ def test_a_p0_waits_with_the_highest_blocked_issue_it_is_a_piece_of(world: World
 
 
 def test_a_p0_piece_does_not_wait_for_a_closed_blocker(world: World) -> None:
-    split(world, 7, [71])
+    split(world, 7, [70, 71])
     world.gh.priorities = {71: "P0"}
     world.gh.blocked_by[7] = [9]
     world.gh.issues[9] = ("CLOSED", "COMPLETED")
