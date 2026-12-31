@@ -56,6 +56,8 @@ USAGE = (
     "caliper letter send <issue> | reply <letter> | close <letter> --as done|moved|not-acted-on [--to <issue>]"
     " | list <issue> | list --sent"
 )
+SEND_INPUT = '{"title": "<a line>", "text": "<text>"}'
+TEXT_INPUT = '{"text": "<text>"}'  # what reply and close take
 TITLE_MAX = 120
 BODY_MAX = 65536  # characters GitHub takes in a comment
 TO_CLOSE = 2000  # of them kept free, so that a letter can always be closed
@@ -92,8 +94,7 @@ def parse_letter(arg: str) -> Place:
 
 
 def parse_input(text: str | None, keys: tuple[str, ...]) -> dict[str, str]:
-    example = json.dumps(dict.fromkeys(keys, "..."))
-    hint = f"pass {example} on standard input"
+    hint = f"pass {SEND_INPUT if 'title' in keys else TEXT_INPUT} on standard input"
     try:
         data = json.loads(text or "")
     except ValueError as e:

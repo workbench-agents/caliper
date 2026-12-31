@@ -48,6 +48,7 @@ def test_no_arguments_lists_every_command_and_the_version() -> None:
     assert "caliper issue start <n> <slug>" in result["commands"]
     assert "caliper repo setup" in result["commands"]
     assert len(result["commands"]) == sum(len(v) for v in COMMANDS.values())
+    assert set(result["stdin"]) == {f"caliper {name}" for name in cli.STDIN}
 
 
 def test_help_lists_every_command() -> None:
@@ -69,8 +70,30 @@ def test_help_after_a_command_gives_its_usage_in_any_folder(
 ) -> None:
     calls = recorder(monkeypatch, cli.issue)
 
-    assert execute([*words, "--help"], tmp_path) == {"ok": True, "version": cli.version(), "commands": commands}
+    result = execute([*words, "--help"], tmp_path)
+
+    assert (result["ok"], result["version"], result["commands"]) == (True, cli.version(), commands)
     assert calls == []
+
+
+@pytest.mark.parametrize(
+    ("words", "forms"),
+    [
+        (["repo", "setup"], None),
+        (["phase", "new"], {"caliper phase new": cli.phase.INPUT}),
+        (["phase"], {"caliper phase new": cli.phase.INPUT}),
+        (
+            ["letter"],
+            {
+                "caliper letter send": '{"title": "<a line>", "text": "<text>"}',
+                "caliper letter reply": '{"text": "<text>"}',
+                "caliper letter close": '{"text": "<text>"}',
+            },
+        ),
+    ],
+)
+def test_help_gives_the_json_a_command_reads(tmp_path: Path, words: list[str], forms: dict[str, str] | None) -> None:
+    assert execute([*words, "--help"], tmp_path).get("stdin") == forms
 
 
 @pytest.mark.parametrize(

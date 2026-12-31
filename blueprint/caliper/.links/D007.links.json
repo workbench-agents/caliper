@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 168,
-      "end": 184,
+      "start": 184,
+      "end": 200,
       "name": "execute: every sequence of steps that must run in order is a command of one CLI, caliper <noun> <verb>",
-      "fingerprint": "10d2bab4ac67c831"
+      "fingerprint": "b1693d0d9420b5fb"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 187,
-      "end": 195,
+      "start": 203,
+      "end": 211,
       "name": "main: every command prints one JSON object",
       "fingerprint": "319265a02c29b41c"
     },
@@ -102,15 +102,15 @@
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 383,
-      "end": 383,
+      "start": 384,
+      "end": 384,
       "name": "the result of letter: a result has ok true",
       "fingerprint": "8ea5b8f67c2bc850"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 380,
-      "end": 380,
+      "start": 381,
+      "end": 381,
       "name": "the result of phase and place: a result has ok true",
       "fingerprint": "d185cd3b7e121c22"
     },
@@ -251,50 +251,50 @@
     },
     {
       "file": "tests/test_cli.py",
-      "start": 76,
-      "end": 117,
+      "start": 99,
+      "end": 140,
       "name": "each command goes to its piece: every sequence of steps that must run in order is a command of one CLI, caliper <noun> <verb>",
       "fingerprint": "d4cd70d0a3a69313"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 120,
-      "end": 140,
+      "start": 143,
+      "end": 163,
       "name": "the other issue and letter commands go to their piece: every sequence of steps that must run in order is a command of one CLI, caliper <noun> <verb>",
       "fingerprint": "a1a8cf60bd4e7b85"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 143,
-      "end": 165,
+      "start": 166,
+      "end": 188,
       "name": "anything else is refused: every sequence of steps that must run in order is a command of one CLI, caliper <noun> <verb>; a refusal has a hint: a refusal has error, message and usually a hint",
       "fingerprint": "074f7666de6f2281"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 235,
-      "end": 239,
+      "start": 258,
+      "end": 262,
       "name": "contract goes to its piece: every sequence of steps that must run in order is a command of one CLI, caliper <noun> <verb>; contract goes to its piece: a result has ok true",
       "fingerprint": "000e41ea0504e55d"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 366,
-      "end": 372,
+      "start": 389,
+      "end": 395,
       "name": "the process prints one object: every command prints one JSON object",
       "fingerprint": "f55569f5b7cf900e"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 375,
-      "end": 384,
+      "start": 398,
+      "end": 407,
       "name": "a crash too: every command prints one JSON object",
       "fingerprint": "1930078aefaa010d"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 387,
-      "end": 415,
+      "start": 410,
+      "end": 438,
       "name": "an interrupted command too: every command prints one JSON object",
       "fingerprint": "c2a4183d4d719fda"
     }

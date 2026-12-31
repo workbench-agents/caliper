@@ -1,6 +1,7 @@
 """caliper, a repo's own tooling (caliper's contract core, E2): `caliper <noun> <verb>`, each noun sent to its piece.
 
-    caliper                               lists the commands; --help after a noun, or a noun and a verb, only those
+    caliper                               lists the commands; --help after a noun, or a noun and a verb, only those,
+                                          with the JSON that they read on standard input
     caliper issue <verb> ...              caliper.issues.issue (E4, E5)
     caliper issue place ...               caliper.issues.place (I3)
     caliper letter <verb> ...             caliper.issues.letter (E11)
@@ -65,6 +66,14 @@ COMMANDS = {
     "repo": ["setup", "check"],
 }
 
+# The form of the JSON a command reads on standard input.
+STDIN = {
+    "phase new": phase.INPUT,
+    "letter send": letter.SEND_INPUT,
+    "letter reply": letter.TEXT_INPUT,
+    "letter close": letter.TEXT_INPUT,
+}
+
 
 def version() -> str:
     return installed_version("caliper")
@@ -74,6 +83,13 @@ def listing(*words: str) -> list[str]:
     """Every command, or those whose first words, the noun and the verb, are these."""
     commands = [f"{noun} {verb}" for noun, verbs in COMMANDS.items() for verb in verbs]
     return [f"caliper {command}" for command in commands if command.split()[: len(words)] == list(words)]
+
+
+def described(*words: str) -> dict[str, Any]:
+    """The commands `listing` gives, and the JSON on standard input that those of them that read any take."""
+    commands = listing(*words)
+    forms = {f"caliper {name}": form for name, form in STDIN.items() if name.split()[: len(words)] == list(words)}
+    return {"ok": True, "version": version(), "commands": commands, **({"stdin": forms} if forms else {})}
 
 
 def usage(message: str) -> dict[str, Any]:
@@ -168,9 +184,9 @@ def pinned(root: Path) -> dict[str, Any] | None:
 def execute(argv: list[str], cwd: Path) -> dict[str, Any]:
     match argv:
         case []:
-            return {"ok": True, "version": version(), "commands": listing()}
-        case [*words, "--help"] if commands := listing(*words[:2]):
-            return {"ok": True, "version": version(), "commands": commands}
+            return described()
+        case [*words, "--help"] if listing(*words[:2]):
+            return described(*words[:2])
         case [noun, verb, *rest] if verb in {v.split()[0] for v in COMMANDS.get(noun, [])}:
             root = find_root(cwd, needed=[noun, verb] != ["contract", "show"])
             if isinstance(root, dict):

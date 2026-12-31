@@ -11,92 +11,92 @@
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 94,
-      "end": 114,
+      "start": 95,
+      "end": 115,
       "name": "parse_input: the agent gives a title and a text",
-      "fingerprint": "d1e2895ba811fb85"
+      "fingerprint": "8c996634cd627b06"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 195,
-      "end": 203,
+      "start": 196,
+      "end": 204,
       "name": "remember: or with --sent those the session sent",
       "fingerprint": "d8a90c2e2a923c0a"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 207,
-      "end": 207,
+      "start": 208,
+      "end": 208,
       "name": "send: the agent gives a title and a text",
       "fingerprint": "06e97cfe2555e193"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 210,
-      "end": 210,
+      "start": 211,
+      "end": 211,
       "name": "send: sender: they set the sender and the times",
       "fingerprint": "e29175cdac709bf6"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 214,
-      "end": 214,
+      "start": 215,
+      "end": 215,
       "name": "send: one a cut-short run left out: or with --sent those the session sent",
       "fingerprint": "2f6857910cd38608"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 220,
-      "end": 220,
+      "start": 221,
+      "end": 221,
       "name": "send: time: they set the sender and the times",
       "fingerprint": "5d73ba65aa63672a"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 241,
-      "end": 243,
+      "start": 242,
+      "end": 244,
       "name": "write_answer: they do the editing",
       "fingerprint": "a39d50a7965ff7a7"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 256,
-      "end": 257,
+      "start": 257,
+      "end": 258,
       "name": "reply: the agent gives a title and a text",
       "fingerprint": "620155751b45e389"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 265,
-      "end": 266,
+      "start": 266,
+      "end": 267,
       "name": "reply: they set the sender and the times",
       "fingerprint": "568c28003ed2cc58"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 277,
-      "end": 278,
+      "start": 278,
+      "end": 279,
       "name": "close: the agent gives a title and a text",
       "fingerprint": "26b56c0f1e7656a7"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 288,
-      "end": 290,
+      "start": 289,
+      "end": 291,
       "name": "close: they set the sender and the times",
       "fingerprint": "6a2b302176744aba"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 308,
-      "end": 311,
+      "start": 309,
+      "end": 312,
       "name": "list_on: list shows an issue's letters, open ones first",
       "fingerprint": "a7f7682b888e03db"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 317,
-      "end": 334,
+      "start": 318,
+      "end": 335,
       "name": "list_sent: or with --sent those the session sent",
       "fingerprint": "9ee87a0c7dda1cbb"
     },
