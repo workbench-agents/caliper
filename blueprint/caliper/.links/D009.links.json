@@ -4,23 +4,23 @@
   "anchors": [
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 42,
-      "end": 45,
+      "start": 71,
+      "end": 74,
       "name": "the hook takes what the pinned caliper prints: the contracts are not written: the plugin loads them",
       "fingerprint": "d0957818fa5af773"
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 46,
-      "end": 46,
+      "start": 75,
+      "end": 75,
       "name": "the hook puts it into the context: the contracts are not written: the plugin loads them",
-      "fingerprint": "bcd6d0b9f3fa7ec2"
+      "fingerprint": "1717298eea388623"
     },
     {
       "file": "src/caliper/core/setup.py",
       "start": 31,
       "end": 36,
-      "name": "the places of the shipped files: hooks, workflows, issue forms and the PR template ship in caliper, and repo setup writes them; the places hold no contracts: the contracts are not written: the plugin loads them",
+      "name": "the places hold no contracts: the contracts are not written: the plugin loads them; the places of the shipped files: hooks, workflows, issue forms and the PR template ship in caliper, and repo setup writes them",
       "fingerprint": "18b4a8df68c683ea"
     },
     {
@@ -111,18 +111,24 @@
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 78,
-      "end": 89,
+      "start": 89,
+      "end": 100,
       "name": "the hook prints each part: the contracts are not written: the plugin loads them",
       "fingerprint": "7bedb362f002c54d"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 92,
-      "end": 99,
+      "start": 103,
+      "end": 110,
       "name": "a hook for each part: the contracts are not written: the plugin loads them",
       "fingerprint": "92d39a21a5098953"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The contracts are not written",
+      "note": "P7 lists the root's entries alone, and P1 takes what is shipped from the code: contracts written under .github/ or .githooks/ leave both green."
+    }
+  ]
 }

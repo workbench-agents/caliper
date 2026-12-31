@@ -1,7 +1,7 @@
 {
   "id": "D010",
   "title": "The pinned caliper prints its contracts for the hooks",
-  "statement": "Each hook runs the pinned caliper's contract part <number> through the launcher and puts the text of the reply into the context, stopped after 45 of the hook's 60 seconds. Nothing is kept: no copy of the contracts, and no note of a failure.",
+  "statement": "Each hook runs the pinned caliper's contract part <number> through the launcher and puts the text of the reply into the context, stopped after 45 of the hook's 60 seconds. No copy of the contracts is kept. A failure is not tried again until the next start.",
   "why": "The rules always match the pin (the user's decision, #243). uv keeps a version it has fetched: nine calls side by side took 0.7 seconds, and worked offline (#243). A hook Claude Code stops at 60 seconds says nothing, so it gives up before that (#144).",
   "of": "D008"
 }

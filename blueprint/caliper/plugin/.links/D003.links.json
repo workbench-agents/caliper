@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "5512a8c1901e60ab",
+  "wording": "281e2742b92560d4",
   "anchors": [
     {
       "file": "plugin/bin/caliper",
@@ -18,24 +18,24 @@
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 20,
-      "end": 20,
+      "start": 39,
+      "end": 39,
       "name": "git rev-parse: the hooks call git and gh",
-      "fingerprint": "04fe811facd1e825"
+      "fingerprint": "89bf88af77454117"
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 42,
-      "end": 42,
+      "start": 71,
+      "end": 71,
       "name": "caliper contract part: the hooks call the launcher",
       "fingerprint": "dc90b6e9357f47bc"
     },
     {
       "file": "plugin/hooks/hooks.json",
       "start": 4,
-      "end": 117,
-      "name": "the hooks of both events: Claude Code runs its SessionStart and SubagentStart hooks",
-      "fingerprint": "eb3a64f97f2da900"
+      "end": 169,
+      "name": "the hooks of each event: Claude Code runs its SessionStart, SubagentStart and PostToolUse hooks",
+      "fingerprint": "50aa563c7a7e1722"
     },
     {
       "file": "plugin/hooks/requirements.sh",
@@ -90,22 +90,29 @@
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 92,
-      "end": 99,
-      "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: Claude Code runs its SessionStart and SubagentStart hooks",
+      "start": 103,
+      "end": 110,
+      "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: Claude Code runs its SessionStart, SubagentStart and PostToolUse hooks",
       "fingerprint": "92d39a21a5098953"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 152,
-      "end": 154,
+      "start": 113,
+      "end": 117,
+      "name": "Claude Code runs its SessionStart, SubagentStart and PostToolUse hooks",
+      "fingerprint": "1833de4694d75361"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 170,
+      "end": 172,
       "name": "test_the_hook_runs_the_plugin_s_own_launcher: the hooks call the launcher",
       "fingerprint": "bedcec3f9a094fa4"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 157,
-      "end": 162,
+      "start": 175,
+      "end": 180,
       "name": "test_a_session_started_inside_a_git_hook_still_gets_the_contracts: the hooks call git and gh",
       "fingerprint": "3057c578868b3847"
     },
@@ -134,7 +141,7 @@
       "file": "tests/plugin/hooks/test_requirements.py",
       "start": 241,
       "end": 248,
-      "name": "test_the_hook_is_registered_in_exec_form_and_executable: Claude Code runs its SessionStart and SubagentStart hooks",
+      "name": "test_the_hook_is_registered_in_exec_form_and_executable: Claude Code runs its SessionStart, SubagentStart and PostToolUse hooks",
       "fingerprint": "0b2fbd2db1ba7d9c"
     },
     {
@@ -145,5 +152,15 @@
       "fingerprint": "c684467e738ef419"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "Claude Code runs its SessionStart, SubagentStart and PostToolUse hooks",
+      "note": "P3 does not assert the command of the PostToolUse hooks (P2 does for the other two events): a wrong path there leaves every test green."
+    },
+    {
+      "claim": "They call no other outside program",
+      "note": "True on reading the launcher and both hooks; no linked test would fail if one more, such as curl with its errors hidden, were called."
+    }
+  ]
 }

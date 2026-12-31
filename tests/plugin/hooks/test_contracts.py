@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -30,15 +31,25 @@ sys.exit(cli.main())
 
 
 def run(
-    project: Path, event: str = "SessionStart", part: int = 1, env: dict[str, str] | None = None, hook: Path = HOOK
+    project: Path,
+    event: str = "SessionStart",
+    part: int = 1,
+    env: dict[str, str] | None = None,
+    hook: Path = HOOK,
+    started: Path | None = None,
+    agent: str | None = None,
 ) -> dict[str, Any] | None:
+    """The hook's reply in this folder, in a session that started there or in the folder `started`."""
+    event_input = {"session_id": "abc-1", "cwd": str(project)} | ({"agent_id": agent} if agent else {})
+    start = started or project
     result = subprocess.run(
         [str(hook), event, str(part)],
-        input="{}",
+        cwd=project,
+        input=json.dumps(event_input),
         capture_output=True,
         text=True,
         check=True,
-        env={"PATH": "/usr/bin:/bin", "HOME": str(project), "CLAUDE_PROJECT_DIR": str(project), **(env or {})},
+        env={"PATH": "/usr/bin:/bin", "HOME": str(start), "CLAUDE_PROJECT_DIR": str(start), **(env or {})},
     )
     return json.loads(result.stdout) if result.stdout else None
 
@@ -97,6 +108,18 @@ def test_there_is_a_hook_for_each_part_for_sessions_and_subagents() -> None:
         assert [h["args"] for h in entry["hooks"]] == [[event, str(k)] for k in range(1, contract.PARTS + 1)]
         assert {h["command"] for h in entry["hooks"]} == {"${CLAUDE_PLUGIN_ROOT}/hooks/contracts.sh"}
         assert {h["timeout"] for h in entry["hooks"]} == {60}
+
+
+def test_there_is_a_hook_for_each_part_after_each_tool_that_can_move_a_session() -> None:
+    [move] = json.loads((PLUGIN / "hooks" / "hooks.json").read_text())["hooks"]["PostToolUse"]
+    assert move["matcher"] == "Bash|EnterWorktree"
+    assert [h["args"] for h in move["hooks"]] == [["PostToolUse", str(k)] for k in range(1, contract.PARTS + 1)]
+    assert {h["timeout"] for h in move["hooks"]} == {60}
+
+
+def test_the_hooks_after_a_tool_call_run_the_same_script() -> None:
+    [move] = json.loads((PLUGIN / "hooks" / "hooks.json").read_text())["hooks"]["PostToolUse"]
+    assert {h["command"] for h in move["hooks"]} == {"${CLAUDE_PLUGIN_ROOT}/hooks/contracts.sh"}
 
 
 def test_the_hook_is_executable() -> None:
@@ -168,3 +191,87 @@ def test_with_no_pin_the_first_part_alone_says_so(repo: Path) -> None:
     assert text.startswith("caliper's contracts, the rules of this repo's tooling, were not loaded")
     assert "pins no version of caliper" in text
     assert run(repo, part=2) is None
+
+
+# A caliper that prints the version the repo it runs in pins.
+PRINTS_ITS_PIN = r"""#!/bin/sh
+printf '{\n  "ok": true,\n  "text": "rules of %s"\n}\n' "$(sed -n 's/^version = "\(.*\)"/\1/p' .workbench.toml)"
+"""
+
+
+def pinned(folder: Path, version: str) -> Path:
+    subprocess.run(["git", "init", "-q", str(folder)], check=True)
+    (folder / ".workbench.toml").write_text(f'[caliper]\nversion = "{version}"\n')
+    return folder
+
+
+def test_a_session_that_moves_into_a_repo_gets_its_contracts_once(tmp_path: Path, tools: Path) -> None:
+    env, repo = caliper(tools, PRINTS_ITS_PIN), pinned(tmp_path / "repo", "1.2.3")
+    assert run(tmp_path, env=env) is None
+    assert run(tmp_path, "PostToolUse", env=env) is None
+
+    reply = run(repo, "PostToolUse", env=env, started=tmp_path)
+    assert reply is not None
+    assert reply["hookSpecificOutput"]["hookEventName"] == "PostToolUse"
+    assert context(reply).startswith("This session is now in a repo that pins caliper 1.2.3. In it, these")
+    assert context(reply).endswith("\n\nrules of 1.2.3")
+    assert run(repo, "PostToolUse", env=env, started=tmp_path) is None
+    assert run(repo, "PostToolUse", 2, env, started=tmp_path) is not None  # each part is loaded on its own
+
+
+def test_a_move_loads_contracts_only_for_a_version_the_session_does_not_have(tmp_path: Path, tools: Path) -> None:
+    env = caliper(tools, PRINTS_ITS_PIN)
+    first, same, other = (pinned(tmp_path / name, v) for name, v in (("a", "1.2.3"), ("b", "1.2.3"), ("c", "2.0.0")))
+    assert context(run(first, env=env)) == "rules of 1.2.3"
+    assert run(first, "PostToolUse", env=env) is None
+    assert run(same, "PostToolUse", env=env, started=first) is None
+    assert "rules of 2.0.0" in context(run(other, "PostToolUse", env=env, started=first))
+    assert run(first, "PostToolUse", env=env) is None
+
+
+def test_a_compaction_and_a_subagent_load_the_contracts_of_the_repo_the_session_moved_to(
+    tmp_path: Path, tools: Path
+) -> None:
+    env = caliper(tools, PRINTS_ITS_PIN)
+    first, other = pinned(tmp_path / "a", "1.2.3"), pinned(tmp_path / "b", "2.0.0")
+    run(first, env=env)
+    assert context(run(other, "SubagentStart", env=env, started=first)) == "rules of 2.0.0"
+    # What the subagent loaded, the session does not have.
+    assert "rules of 2.0.0" in context(run(other, "PostToolUse", env=env, started=first))
+    assert context(run(other, env=env, started=first)) == "rules of 2.0.0"
+    # The compaction dropped the first repo's.
+    assert "rules of 1.2.3" in context(run(first, "PostToolUse", env=env))
+
+
+def test_outside_a_repo_that_uses_caliper_the_session_keeps_the_contracts_it_started_with(
+    tmp_path: Path, tools: Path
+) -> None:
+    env, repo = caliper(tools, PRINTS_ITS_PIN), pinned(tmp_path / "repo", "1.2.3")
+    assert context(run(tmp_path, env=env, started=repo)) == "rules of 1.2.3"
+    assert run(tmp_path, "PostToolUse", env=env, started=repo) is None
+
+
+def test_a_subagent_s_command_loads_nothing(repo: Path, tools: Path) -> None:
+    assert run(repo, "PostToolUse", env=caliper(tools, PRINTS_ITS_PIN), agent="a1") is None
+
+
+@pytest.mark.parametrize("event", ["SessionStart", "PostToolUse"])
+def test_contracts_that_fail_to_load_are_told_once_until_the_next_start(repo: Path, tools: Path, event: str) -> None:
+    env = caliper(tools, "#!/bin/sh\nexit 3\n")
+    assert "not loaded into this session" in context(run(repo, event, env=env))
+    assert run(repo, "PostToolUse", env=env) is None
+    assert "not loaded into this session" in context(run(repo, env=env))
+
+
+def test_with_no_cache_to_write_a_move_loads_nothing_and_a_start_still_does(repo: Path, tools: Path) -> None:
+    env = caliper(tools, PRINTS_ITS_PIN) | {"XDG_CACHE_HOME": "/dev/null"}
+    assert context(run(repo, env=env)) == "rules of 1.2.3"
+    assert run(repo, "PostToolUse", env=env) is None
+
+
+def test_of_calls_side_by_side_one_loads_the_contracts(tmp_path: Path, tools: Path) -> None:
+    env, repo = caliper(tools, PRINTS_ITS_PIN), pinned(tmp_path / "repo", "1.2.3")
+    run(tmp_path, "SessionStart", env=env)
+    with ThreadPoolExecutor(8) as pool:
+        replies = list(pool.map(lambda _: run(repo, "PostToolUse", env=env, started=tmp_path), range(8)))
+    assert sum(reply is not None for reply in replies) == 1

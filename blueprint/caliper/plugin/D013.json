@@ -1,0 +1,7 @@
+{
+  "id": "D013",
+  "title": "A session that moves to another repo gets that repo's contracts",
+  "statement": "The hooks take the repo the agent is in, else the session's first. After Bash or EnterWorktree they load the contracts if it pins a version not loaded since the last start or compaction, noted in the user's cache; if it can't be, a move loads none. A subagent loads only at its start. Delegated (U4).",
+  "why": "CLAUDE_PROJECT_DIR stays the first folder, and CwdChanged cannot add to the context. By version, as repos on one pin have the same contracts. Claude Code undoes a cd out of the session's folders, and any cd of a subagent, so the hooks see no move there (tests, #298).",
+  "of": "D008"
+}

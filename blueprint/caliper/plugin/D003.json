@@ -1,7 +1,7 @@
 {
   "id": "D003",
   "title": "The plugin talks to Claude Code, uv, git and GitHub",
-  "statement": "Claude Code loads the plugin and runs its SessionStart and SubagentStart hooks. The launcher runs uvx and git ls-remote; the hooks call git, gh, git ls-remote on caliper's repo, the launcher, and a caliper they find on the PATH.",
+  "statement": "Claude Code loads the plugin and runs its SessionStart, SubagentStart and PostToolUse hooks. The launcher runs uvx and git ls-remote; the hooks call git, gh, git ls-remote on caliper's repo, the launcher, and a caliper they find on the PATH.",
   "why": "Each is a tool caliper itself needs (caliper#21, caliper#27, caliper#44).",
   "topic": "scope",
   "section": "context"
