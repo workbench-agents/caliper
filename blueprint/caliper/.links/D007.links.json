@@ -4,15 +4,15 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 159,
-      "end": 175,
+      "start": 175,
+      "end": 191,
       "name": "execute: every multi-step sequence is a command of one CLI, caliper <noun> <verb>",
-      "fingerprint": "10d2bab4ac67c831"
+      "fingerprint": "b1693d0d9420b5fb"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 178,
-      "end": 184,
+      "start": 194,
+      "end": 200,
       "name": "main: every command prints one JSON object",
       "fingerprint": "55798a53d493f9a6"
     },
@@ -41,29 +41,29 @@
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 74,
-      "end": 115,
+      "start": 96,
+      "end": 137,
       "name": "test_a_command_goes_to_its_piece: every multi-step sequence is a command of one CLI, caliper <noun> <verb>",
       "fingerprint": "d4cd70d0a3a69313"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 118,
-      "end": 140,
+      "start": 140,
+      "end": 162,
       "name": "test_other_arguments_are_refused_with_the_list: every multi-step sequence is a command of one CLI, caliper <noun> <verb>; test_other_arguments_are_refused_with_the_list: a result has ok true; a refusal has error, message and hint",
       "fingerprint": "074f7666de6f2281"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 257,
-      "end": 263,
+      "start": 279,
+      "end": 285,
       "name": "test_the_module_prints_one_json_object_and_exits_by_its_status: every command prints one JSON object",
       "fingerprint": "f55569f5b7cf900e"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 266,
-      "end": 275,
+      "start": 288,
+      "end": 297,
       "name": "test_a_crash_outside_the_pieces_is_answered_as_internal: every command prints one JSON object",
       "fingerprint": "1930078aefaa010d"
     }

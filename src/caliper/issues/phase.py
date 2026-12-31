@@ -1,7 +1,8 @@
 """File a phase and reorder the phases (caliper's contract issue-forms, I3).
 
     caliper phase new [--before <phase>]            the phase as JSON on standard input:
-                                                    {"name": "...", "goal": "...", "done_when": ["...", ...]}
+                                                    {"name": "<a line>", "goal": "<text>",
+                                                     "done_when": ["<outcome, a line>", ...]}
     caliper phase move <phase> [--before <phase>]
 
 <phase> is the phase's issue number. A phase goes last, or before the one named. The open phases keep the
@@ -34,7 +35,7 @@ from caliper.issues.github import PHASE_LABEL, PHASE_TITLE
 
 USAGE = "caliper phase new [--before <phase>] | move <phase> [--before <phase>]"
 NAME_MAX = 200  # GitHub takes a title of 256 characters
-INPUT = '{"name": "<a line>", "goal": "<text>", "done_when": ["<outcome>", ...]}'
+INPUT = '{"name": "<a line>", "goal": "<text>", "done_when": ["<outcome, a line>", ...]}'
 
 
 class ErrorCode(StrEnum):

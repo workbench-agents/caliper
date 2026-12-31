@@ -19,7 +19,7 @@ caliper is a repo's own tooling: every change starts from an issue on the repo's
 - `caliper issue status <n>` and `caliper issue list`: who holds what, and the branches, worktrees and PRs.
 - `caliper letter list <issue>`: the letters other agents left on an issue, whole. The issue commands show the open ones, and `ready` and `finish` wait until each is closed. `caliper letter reply <letter>` answers one, and `caliper letter close <letter> --as done|not-acted-on`, or `--as moved --to <issue>`, ends it with what came of it; both take `{"text"}` as JSON on standard input, and `<letter>` is the URL that `list` gives. `caliper letter send <issue>`, with `{"title", "text"}`, leaves one for whoever works another issue; `caliper letter list --sent` shows what came of yours.
 - `caliper project sync` after you file or close an issue, or reorder sub-issues.
-- `caliper phase new [--before <phase>]`, the phase as JSON on standard input (`{"name", "goal", "done_when"}`): files a phase, last or before the one named by its issue number. `caliper phase move <phase> [--before <phase>]` reorders them. Both renumber the open phases and sync the board.
+- `caliper phase new [--before <phase>]`, the phase as JSON on standard input (`{"name": "<a line>", "goal": "<text>", "done_when": ["<outcome, a line>", ...]}`): files a phase, last or before the one named by its issue number. `caliper phase move <phase> [--before <phase>]` reorders them. Both renumber the open phases and sync the board.
 - `caliper issue place <n> --phase <phase> [--before <issue>]`: puts an open issue in a phase, last or before the sub-issue named, and syncs the board.
 
 Do not take over an issue another session holds (`caliper issue claim`) without the user's word.

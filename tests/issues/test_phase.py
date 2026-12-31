@@ -665,6 +665,13 @@ def test_the_command_runs_against_gh(tmp_path: Path, monkeypatch: pytest.MonkeyP
     assert "states:" not in " ".join(read)  # closed phases too
 
 
+@pytest.mark.parametrize(
+    "path", ["src/caliper/files/contracts/issue-forms.md", "plugin/skills/caliper/SKILL.md"], ids=["I3", "skill"]
+)
+def test_the_rule_and_the_skill_show_the_form_new_takes(path: str) -> None:
+    assert f"`{phase.INPUT}`" in (Path(__file__).parents[2] / path).read_text()
+
+
 def test_a_closed_standard_input_is_refused(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     fake_gh(tmp_path, monkeypatch, {})
 
