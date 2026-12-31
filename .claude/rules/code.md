@@ -17,7 +17,7 @@ caliper's own architecture, conventions and how it is tested. The rules it ships
 
 ## P3. Behaviour is tested through the command, and the tests mirror the code
 
-- A test calls a piece's `execute` (or the CLI's) and asserts on the reply, against a temporary git repo and a fake GitHub, so it holds when the code behind the command is rearranged. The tests of `src/caliper/<path>/<module>.py` are in `tests/<path>/test_<module>.py`; a folder of tests holds only those, plus `__init__.py`, and `tests/` also `conftest.py` and `support.py`.
+- A test calls a piece's `execute` (or the CLI's) and asserts on the reply, against a temporary git repo and a fake GitHub as far as the command uses them, so it holds when the code behind the command is rearranged. The tests of `src/caliper/<path>/<module>.py` are in `tests/<path>/test_<module>.py`; a folder of tests holds only those, plus `__init__.py`, and `tests/` also `conftest.py` and `support.py`.
 - Every error code a change introduces a producer for gets a test that produces it. A hook or workflow caliper ships is tested where it can run locally, through the command it calls.
 - **Why:** the reply and the files `repo setup` writes are the contract every repo depends on; the internals are free to change.
 - **Enforced by:** the check `tests` (caliper's contract gate, C4). That a code has its test — nothing (judgement).
