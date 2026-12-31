@@ -1,0 +1,7 @@
+{
+  "id": "R009",
+  "title": "Stacked PRs for two issues",
+  "statement": "The second issue's PR would target the first one's branch, as a GitHub stack.",
+  "why": "GitHub's docs say it links an issue only to a PR into the default branch, and issue-link needs that link. A stack was not tried: worth another look when issues often wait on each other (#300).",
+  "of": "D033"
+}

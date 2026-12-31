@@ -53,64 +53,64 @@
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 135,
-      "end": 136,
+      "start": 149,
+      "end": 150,
       "name": "a phase or an outsider's issue holds nothing up: a P0 first, wherever it is",
-      "fingerprint": "f1b1ef6ec03f4880"
+      "fingerprint": "ee8147605fbdc8d2"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 137,
-      "end": 137,
+      "start": 151,
+      "end": 151,
       "name": "the open issues of Priority P0: a P0 first, wherever it is",
       "fingerprint": "9c2911f0e1a78381"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 138,
-      "end": 138,
+      "start": 152,
+      "end": 152,
       "name": "outside any phase: by Priority, then number: else outside any phase, by Priority",
       "fingerprint": "bea86b935c0966da"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 148,
-      "end": 166,
+      "start": 162,
+      "end": 180,
       "name": "first_free: blockers next, one level deep: what blocks a P0 or the phase's issues comes before the next step, one level deep",
       "fingerprint": "cd8df205a77e86c4"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 169,
-      "end": 172,
+      "start": 183,
+      "end": 186,
       "name": "first_urgent: the first free P0: a P0 first, wherever it is; first_urgent: it lists those skipped",
       "fingerprint": "f8670be1ae8eddac"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 175,
-      "end": 191,
+      "start": 189,
+      "end": 205,
       "name": "first_phased: the lowest phase with an open sub-issue only: else, in order, of the lowest phase with an open sub-issue",
       "fingerprint": "0f9b925c9bd9d8db"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 196,
-      "end": 201,
+      "start": 210,
+      "end": 215,
       "name": "next_issue: P0, then the phase: a P0 first, wherever it is",
       "fingerprint": "2fdcf531099f8b46"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 202,
-      "end": 206,
+      "start": 216,
+      "end": 220,
       "name": "the first free one outside any phase: else outside any phase, by Priority",
       "fingerprint": "d7b3dcd79bff0576"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 210,
-      "end": 211,
+      "start": 224,
+      "end": 225,
       "name": "skipped, each issue once: it lists those skipped",
       "fingerprint": "e42b023c9fa550e8"
     }

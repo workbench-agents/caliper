@@ -88,22 +88,22 @@
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 114,
-      "end": 119,
+      "start": 110,
+      "end": 115,
       "name": "line: the issues it is under, to the top: next lists an outsider's issue for triage until one of them places it",
-      "fingerprint": "16dd6ab409a42ee2"
+      "fingerprint": "cbd554121f493064"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 127,
-      "end": 132,
+      "start": 141,
+      "end": 146,
       "name": "an outsider's issue is no work until taken in: an issue next returns counts only from a writer",
       "fingerprint": "80b17ab2195494db"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 213,
-      "end": 220,
+      "start": 227,
+      "end": 234,
       "name": "triage, in every reply: next lists an outsider's issue for triage until one of them places it",
       "fingerprint": "55b5bf08a01016d8"
     },
@@ -202,8 +202,8 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1269,
-      "end": 1280,
+      "start": 1367,
+      "end": 1378,
       "name": "test_outsider_forms_takes_a_member_with_no_permission_for_an_outsider: outsider-forms.yml labels one on an author-only form a proposal and closes it",
       "fingerprint": "def76fc65d8a92ca"
     },

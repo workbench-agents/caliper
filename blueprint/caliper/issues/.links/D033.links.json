@@ -1,0 +1,100 @@
+{
+  "state": "implemented",
+  "wording": "70508593c39495f7",
+  "anchors": [
+    {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 26,
+      "end": 26,
+      "name": "waits; --blocked for when the user wants it now; merges the other branch in; a draft until that one merged",
+      "fingerprint": "70718e3ef1bbe5bd"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 174,
+      "end": 188,
+      "name": "refuses with blocked while it, or one it is a piece of, has an open blocker; a blocked phase holds nothing up; --blocked lifts it",
+      "fingerprint": "f5d5ff1b2f8704a7"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 283,
+      "end": 283,
+      "name": "checked before anything is written",
+      "fingerprint": "979f644503e327a1"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 613,
+      "end": 621,
+      "name": "the argument --blocked",
+      "fingerprint": "292b70732115d104"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "start": 118,
+      "end": 128,
+      "name": "the issues it is a piece of that hold it up; a blocked phase holds nothing up",
+      "fingerprint": "a61b7a9f6f6b5695"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 82,
+      "end": 92,
+      "name": "refused with an open blocker, nothing written",
+      "fingerprint": "fa066972651cfc81"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 95,
+      "end": 99,
+      "name": "not refused once the blockers are closed",
+      "fingerprint": "93d5c5284c03b99f"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 102,
+      "end": 109,
+      "name": "--blocked starts it from main",
+      "fingerprint": "bc2da02c6c168e4a"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 112,
+      "end": 115,
+      "name": "--blocked lifts no other refusal",
+      "fingerprint": "b36177bd482fe28b"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 118,
+      "end": 127,
+      "name": "a piece waits as the issue it is a piece of",
+      "fingerprint": "b7010711c533dc19"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 131,
+      "end": 141,
+      "name": "a parent that holds nothing up in next holds nothing up here",
+      "fingerprint": "d5cf3127c5f0c971"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 144,
+      "end": 151,
+      "name": "refused for an open blocker of another repo",
+      "fingerprint": "d18c3d1936b99d3e"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 171,
+      "end": 177,
+      "name": "a blocked phase holds nothing up",
+      "fingerprint": "ffb569042ae71d6f"
+    }
+  ],
+  "references": {}
+}

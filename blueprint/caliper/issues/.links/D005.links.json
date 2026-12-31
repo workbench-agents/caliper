@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "59ddac503fa6d6ba",
   "anchors": [
     {
@@ -25,94 +25,94 @@
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 179,
-      "end": 195,
+      "start": 200,
+      "end": 216,
       "name": "It first removes what closed or merged PRs of the issue left",
       "fingerprint": "2f7bf5f402189846"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 212,
-      "end": 214,
+      "start": 233,
+      "end": 235,
       "name": "It first removes what closed or merged PRs of the issue left",
       "fingerprint": "542ad346d1a70996"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 224,
-      "end": 224,
+      "start": 245,
+      "end": 245,
       "name": "start <n> <slug> creates the linked branch <n>-<slug>",
       "fingerprint": "0ec511203cbecb18"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 225,
-      "end": 227,
+      "start": 246,
+      "end": 248,
       "name": "Its worktree is at ../<repo>-worktrees/<repo>-<n>-<slug>",
       "fingerprint": "960316d21a3ffa0c"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 240,
-      "end": 241,
+      "start": 261,
+      "end": 262,
       "name": "It leaves a claim",
       "fingerprint": "22217a433232a445"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 244,
-      "end": 246,
+      "start": 265,
+      "end": 267,
       "name": "It points git at .githooks/",
       "fingerprint": "ff9ae04ad6b765cd"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 249,
-      "end": 251,
+      "start": 270,
+      "end": 272,
       "name": "It moves the issue to In Progress",
       "fingerprint": "ee6d13eca3adffef"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 260,
-      "end": 262,
+      "start": 281,
+      "end": 285,
       "name": "the order: It first removes what closed or merged PRs of the issue left",
-      "fingerprint": "d8c1fa4b3c254609"
+      "fingerprint": "342391439edb752f"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 264,
-      "end": 264,
+      "start": 287,
+      "end": 287,
       "name": "It leaves a claim",
       "fingerprint": "280631a817d4ee78"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 265,
-      "end": 265,
+      "start": 288,
+      "end": 288,
       "name": "It points git at .githooks/",
       "fingerprint": "60b03e54854f067e"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 265,
-      "end": 266,
+      "start": 288,
+      "end": 289,
       "name": "It moves the issue to In Progress",
       "fingerprint": "6a959089e4faab4e"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 271,
-      "end": 272,
+      "start": 294,
+      "end": 295,
       "name": "start <n> <slug> creates the linked branch <n>-<slug>",
-      "fingerprint": "5be1fb07b801504e"
+      "fingerprint": "76949646b014449e"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 590,
-      "end": 598,
+      "start": 613,
+      "end": 621,
       "name": "the arguments: start <n> <slug> creates the linked branch <n>-<slug>",
-      "fingerprint": "7a589d0948bbf3d2"
+      "fingerprint": "292b70732115d104"
     },
     {
       "file": "src/caliper/issues/worktrees.py",
@@ -202,15 +202,15 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 109,
-      "end": 124,
+      "start": 207,
+      "end": 222,
       "name": "test_start_removes_closed_pr_branch_and_reuses_its_slug: It first removes what closed or merged PRs of the issue left",
       "fingerprint": "905935c45f87d1e7"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 127,
-      "end": 133,
+      "start": 225,
+      "end": 231,
       "name": "test_start_removes_every_branch_that_closed_prs_left: It first removes what closed or merged PRs of the issue left",
       "fingerprint": "f635bfc90e5e2a2c"
     },

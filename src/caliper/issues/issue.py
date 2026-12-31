@@ -1,6 +1,6 @@
 """Start or finish work on an issue (caliper's contract issues, E4), and mark its PR reviewed and ready (E5).
 
-    caliper issue start <n> <slug>
+    caliper issue start <n> <slug> [--blocked]
     caliper issue status <n>
     caliper issue claim <n> [--force]
     caliper issue next
@@ -11,6 +11,8 @@
 
 An issue split into sub-issues is worked through them: start refuses it, next steps into it,
 and the finish of its last open sub-issue closes it and removes its branch.
+
+An issue that waits for another is not started; --blocked starts it all the same, from main as always.
 
 Only issues and comments by people with write access to the repo count as phases and claims.
 
@@ -41,7 +43,7 @@ from caliper.issues.claims import (
     this_session,
 )
 from caliper.issues.github import PR, GitHub, Issue
-from caliper.issues.planning import next_issue
+from caliper.issues.planning import holding, next_issue
 from caliper.issues.status import list_held, status
 from caliper.issues.worktrees import Repo
 
@@ -58,6 +60,7 @@ class ErrorCode(StrEnum):
     SUB_ISSUES_CLOSED = "sub_issues_closed"
     NO_SESSION = "no_session"
     NOT_STARTED = "not_started"
+    BLOCKED = "blocked"
 
 
 def numbers(issues: list[Issue]) -> str:
@@ -165,6 +168,24 @@ class StartContext(HeldContext):
     branch: str
     path: Path
     stale: list[tuple[str, PR]] = field(default_factory=list)
+    blocked: bool = field(default=False, kw_only=True)  # start it while it waits for another issue
+
+
+def nothing_blocks_it(c: StartContext) -> None:
+    # What it waits for is not in main yet, where its branch would start. A piece waits as the issue it is a piece of
+    # does, in `next` too.
+    if c.blocked:
+        return
+    for i in [None, *holding(c.gh, c.n)]:
+        n = c.n if i is None else i.number
+        if still := [b for b in c.gh.blockers(n) if b.state == "OPEN"]:
+            piece = "" if i is None else f" is a piece of #{n}, which"
+            raise RefusalError(
+                ErrorCode.BLOCKED,
+                f"issue #{c.n}{piece} is blocked by {numbers(still)}, still open",
+                hint="work on another issue until then (caliper issue next names one); if the user wants this one "
+                f"started now, caliper issue start {c.n} <slug> --blocked",
+            )
 
 
 def no_open_pr(c: StartContext) -> None:
@@ -258,6 +279,8 @@ START: list[Step[StartContext]] = [
     Step("no other session holds it", check=no_other_session_holds_it),
     Step("no open PR", check=no_open_pr),
     Step("stale branches", check=stale_branches_are_removable, apply=remove_stale_branches),
+    # After the checks that say to go on in a branch the issue has: that work is under way.
+    Step("nothing blocks it", check=nothing_blocks_it),
     Step("letters", check=no_letter_may_name_a_stale_branch),
     Step("worktree", check=path_is_free, apply=create_worktree),
     # Written as soon as the worktree exists, so a later failure leaves the work claimed.
@@ -267,9 +290,9 @@ START: list[Step[StartContext]] = [
 ]
 
 
-def start(repo: Repo, gh: GitHub, n: int, slug: str) -> dict[str, Any]:
+def start(repo: Repo, gh: GitHub, n: int, slug: str, *, blocked: bool = False) -> dict[str, Any]:
     branch = f"{n}-{slug}"
-    c = StartContext(repo, gh, n, branch, repo.worktree_path(branch))
+    c = StartContext(repo, gh, n, branch, repo.worktree_path(branch), blocked=blocked)
     run_steps(START, c)
     return {
         "issue": n,
@@ -580,14 +603,14 @@ def parse_issue_number(arg: str) -> int:
 
 
 USAGE = (
-    "caliper issue start <n> <slug> | status <n> | claim <n> [--force] | next | list | ready <n> | draft <n>"
-    " | finish <n> [--not-planned] | place <n> --phase <phase> [--before <issue>]"
+    "caliper issue start <n> <slug> [--blocked] | status <n> | claim <n> [--force] | next | list | ready <n>"
+    " | draft <n> | finish <n> [--not-planned] | place <n> --phase <phase> [--before <issue>]"
 )
 
 
 def dispatch(argv: list[str], repo: Repo, connect: Callable[[], GitHub]) -> dict[str, Any]:
     match argv:
-        case ["start", n, slug]:
+        case ["start", n, slug, *rest] if rest in ([], ["--blocked"]):
             if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", slug):
                 raise RefusalError(
                     ErrorCode.USAGE,
@@ -595,7 +618,7 @@ def dispatch(argv: list[str], repo: Repo, connect: Callable[[], GitHub]) -> dict
                     field="slug",
                 )
             number = parse_issue_number(n)
-            return start(repo, connect(), number, slug)
+            return start(repo, connect(), number, slug, blocked=bool(rest))
         case ["status", n]:
             number = parse_issue_number(n)
             return status(repo, connect(), number)

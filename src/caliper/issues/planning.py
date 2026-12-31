@@ -107,23 +107,37 @@ def open_phases(gh: GitHub, found: list[OpenIssue], skipped: list[dict[str, Any]
     return [p for _, p in sorted(by_ordinal(ours).items())]
 
 
+def line(found: dict[int, OpenIssue], i: OpenIssue) -> list[OpenIssue]:
+    """The issue, its open parent, and so on up; found is by number."""
+    up = [i]
+    while (p := found.get(up[-1].parent or 0)) is not None:
+        up.append(p)
+    return up
+
+
+def holding(gh: GitHub, n: int) -> list[Issue]:
+    """The open issues that issue n is a piece of, the nearest first, whose blockers hold it up as they do in `next`:
+    an outsider's that no one took in, or a phase, holds nothing up."""
+    found = {i.issue.number: i for i in gh.issues_to_plan()}
+    if n not in found:
+        return []
+    return [
+        a.issue
+        for a in line(found, found[n])[1:]
+        if not a.is_phase and any(gh.is_writer(up.author) for up in line(found, a))
+    ]
+
+
 def plan_from(gh: GitHub, found: list[OpenIssue], skipped: list[dict[str, Any]]) -> Plan:
     phases = open_phases(gh, found, skipped)
     by_number = {i.issue.number: i for i in found}
-
-    def line(i: OpenIssue) -> list[OpenIssue]:
-        """The issue, its open parent, and so on up."""
-        up = [i]
-        while (p := by_number.get(up[-1].parent or 0)) is not None:
-            up.append(p)
-        return up
 
     work: dict[int, OpenIssue] = {}
     triage, unphased = [], []
     for i in sorted(found, key=lambda i: i.issue.number):
         if i.is_phase:
             continue
-        above = line(i)[1:]
+        above = line(by_number, i)[1:]
         # An outsider's issue is ours once someone with write access took it into an issue or a phase.
         taken_in = any(gh.is_writer(a.author) for a in above)
         if not taken_in and not gh.is_writer(i.author):
@@ -133,7 +147,7 @@ def plan_from(gh: GitHub, found: list[OpenIssue], skipped: list[dict[str, Any]])
         if not taken_in:
             unphased.append(i)
     # An outsider's issue, or a phase, that ours is under holds nothing up.
-    ancestors = {n: [a.issue for a in line(i)[1:] if a.issue.number in work] for n, i in work.items()}
+    ancestors = {n: [a.issue for a in line(by_number, i)[1:] if a.issue.number in work] for n, i in work.items()}
     urgent = [i.issue for i in work.values() if i.priority == URGENT]
     unphased.sort(key=lambda i: (i.priority is None, i.priority or "", i.issue.number))
     return Plan(phases, urgent, unphased, triage, ancestors)
