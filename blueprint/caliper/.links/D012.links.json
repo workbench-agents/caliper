@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "ec89fbc3b7a62e2e",
   "anchors": [
     {
@@ -7,7 +7,7 @@
       "start": 20,
       "end": 20,
       "name": "P3: a test calls the command: each command is tested through the command",
-      "fingerprint": "967d0aab9793030a"
+      "fingerprint": "f8332bf16e36be34"
     },
     {
       "file": ".claude/rules/code.md",
