@@ -23,6 +23,7 @@ Prints one JSON object: {"ok": true, ...} or {"ok": false, "error", "message", "
 
 import json
 import os
+import shlex
 import subprocess
 import sys
 from collections.abc import Callable
@@ -120,15 +121,21 @@ def find_root(cwd: Path, *, needed: bool = True) -> Path | dict[str, Any] | None
     """The root of the repo caliper acts on, or a refusal; None when there is none and it is not needed."""
     here = cwd.resolve()
     root = next((d for d in [here, *here.parents] if (d / settings.FILE).is_file()), None)
+    if root is None and not needed:
+        return None
+    top = git_top(here)
     if root is None:
-        if not needed:
-            return None
+        hint = f"Run caliper from inside a repo that has {settings.FILE} at its root."
+        if top is not None:
+            hint = (
+                f"If the PR that added {settings.FILE} to this repo has merged, main is not pulled yet: on main, run "
+                f"git -C {shlex.quote(str(top))} pull --ff-only, then rerun. Otherwise: {hint}"
+            )
         return refusal(
             "no_repo",
             f"{here} is not in a repo caliper acts on: no {settings.FILE} in it or any folder above.",
-            f"Run caliper from inside a repo that has {settings.FILE} at its root.",
+            hint,
         )
-    top = git_top(here)
     if top is not None and top != root:
         return refusal(
             "nested_repo",
