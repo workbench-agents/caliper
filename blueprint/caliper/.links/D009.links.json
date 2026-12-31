@@ -4,89 +4,124 @@
   "anchors": [
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 41,
+      "start": 42,
       "end": 45,
-      "name": "the hook puts what the pinned caliper prints into the context: the contracts are not written",
-      "fingerprint": "74f9609df5509034"
+      "name": "the hook takes what the pinned caliper prints: the contracts are not written: the plugin loads them",
+      "fingerprint": "d0957818fa5af773"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 46,
+      "end": 46,
+      "name": "the hook puts it into the context: the contracts are not written: the plugin loads them",
+      "fingerprint": "bcd6d0b9f3fa7ec2"
     },
     {
       "file": "src/caliper/core/setup.py",
       "start": 31,
       "end": 36,
-      "name": "the places of the shipped files: hooks, workflows, issue forms and the PR template ship in caliper; the places of the shipped files: the contracts are not written: the plugin loads them",
+      "name": "the places of the shipped files: hooks, workflows, issue forms and the PR template ship in caliper, and repo setup writes them; the places hold no contracts: the contracts are not written: the plugin loads them",
       "fingerprint": "18b4a8df68c683ea"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 88,
+      "end": 89,
+      "name": "what is marked: a file without the mark is the repo's own",
+      "fingerprint": "770759d9b164de6b"
     },
     {
       "file": "src/caliper/core/setup.py",
       "start": 92,
       "end": 99,
-      "name": "render puts the mark first, or after a shebang: repo setup writes them with a mark at the top, after a shebang",
+      "name": "render: they carry a mark at the top, after a script's shebang",
       "fingerprint": "a8d1ddc667864f90"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 140,
-      "end": 155,
-      "name": "write rewrites a marked file: each version rewrites a marked file",
-      "fingerprint": "077f72c01fa24a56"
+      "start": 144,
+      "end": 145,
+      "name": "write keeps an unmarked file: a file without the mark is the repo's own",
+      "fingerprint": "14a3ce8a23431340"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 143,
-      "end": 145,
-      "name": "an unmarked file is kept: a file without the mark is the repo's own",
-      "fingerprint": "e7c3a7fd917e4c4f"
+      "start": 146,
+      "end": 152,
+      "name": "write rewrites a marked file: each version rewrites a marked file",
+      "fingerprint": "81287d198b6757ca"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "start": 213,
+      "end": 213,
+      "name": "setup writes each: hooks, workflows, issue forms and the PR template ship in caliper, and repo setup writes them",
+      "fingerprint": "a219fa6dc906889d"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 34,
-      "end": 40,
-      "name": "every shipped file is written with the mark: repo setup writes them with a mark at the top, after a shebang",
+      "start": 36,
+      "end": 42,
+      "name": "every file has the mark: they carry a mark at the top, after a script's shebang",
       "fingerprint": "8a591d2b0c9a6aeb"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 43,
-      "end": 56,
-      "name": "setup writes a file of each piece: hooks, workflows, issue forms and the PR template ship in caliper",
+      "start": 45,
+      "end": 58,
+      "name": "setup writes a file of each piece: hooks, workflows, issue forms and the PR template ship in caliper, and repo setup writes them",
       "fingerprint": "0744ca6c2886a8e9"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 59,
-      "end": 64,
-      "name": "a hook keeps its shebang first: repo setup writes them with a mark at the top, after a shebang",
+      "start": 74,
+      "end": 79,
+      "name": "a hook keeps its shebang first: they carry a mark at the top, after a script's shebang",
       "fingerprint": "a4ada990ec33f4e2"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 173,
-      "end": 181,
-      "name": "another version updates the marked files: each version rewrites a marked file",
-      "fingerprint": "11d7951da28d387f"
+      "start": 82,
+      "end": 86,
+      "name": "any other file has it on its first line: they carry a mark at the top, after a script's shebang",
+      "fingerprint": "c3b3a03ea167d0b4"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 183,
-      "end": 191,
-      "name": "a file without the mark is kept: a file without the mark is the repo's own",
+      "start": 220,
+      "end": 227,
+      "name": "another version updates the marked files: each version rewrites a marked file",
+      "fingerprint": "dc2690fb213eaa51"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 230,
+      "end": 238,
+      "name": "an unmarked file is kept: a file without the mark is the repo's own",
       "fingerprint": "5fa05180d023ddee"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 355,
-      "end": 359,
-      "name": "no file is written at the root: the contracts are not written: the plugin loads them",
-      "fingerprint": "d530f70cb2853b4a"
+      "start": 484,
+      "end": 487,
+      "name": "no other file is written: the contracts are not written: the plugin loads them",
+      "fingerprint": "964c27fecfbc4fc5"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
       "start": 78,
       "end": 89,
-      "name": "the pinned caliper prints them: the contracts are not written: the plugin loads them",
+      "name": "the hook prints each part: the contracts are not written: the plugin loads them",
       "fingerprint": "7bedb362f002c54d"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 92,
+      "end": 99,
+      "name": "a hook for each part: the contracts are not written: the plugin loads them",
+      "fingerprint": "92d39a21a5098953"
     }
   ],
   "references": {}

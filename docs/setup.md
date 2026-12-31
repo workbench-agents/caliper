@@ -12,7 +12,7 @@ The short way is the plugin and `/caliper:init`, as the [README](../README.md) s
 | `caliper issue finish 12` | The branch and worktree removed, and the issue closed. |
 | `caliper release prepare` | A release PR, its version computed from the PR titles on `main`. |
 
-`caliper` alone lists every command. Each replies with one JSON object, and a refusal carries a hint that says what to do instead.
+`caliper` alone lists every command. Each replies with one JSON object, and a refusal usually carries a hint that says what to do instead.
 
 ## What the plugin does
 

@@ -6,49 +6,63 @@
       "file": "src/caliper/issues/place.py",
       "start": 73,
       "end": 79,
-      "name": "made a sub-issue of the phase, out of the one it was in",
+      "name": "the sub-issue added: makes an open issue a sub-issue of an open phase",
       "fingerprint": "0eff7f35655fa824"
+    },
+    {
+      "file": "src/caliper/issues/place.py",
+      "start": 81,
+      "end": 87,
+      "name": "the move: last or before a named sub-issue",
+      "fingerprint": "809153d23ce77c04"
+    },
+    {
+      "file": "src/caliper/issues/place.py",
+      "start": 126,
+      "end": 131,
+      "name": "what is read of the issue: makes an open issue a sub-issue of an open phase",
+      "fingerprint": "359bfd88de00f3fd"
     },
     {
       "file": "src/caliper/issues/place.py",
       "start": 144,
       "end": 148,
-      "name": "an open phase, an open issue",
+      "name": "an open phase, an open issue: makes an open issue a sub-issue of an open phase",
       "fingerprint": "c7f9500778f9813d"
     },
     {
       "file": "src/caliper/issues/place.py",
       "start": 149,
       "end": 160,
-      "name": "a phase is refused",
+      "name": "the refusal: a phase is refused",
       "fingerprint": "a097533a70833c43"
     },
     {
       "file": "src/caliper/issues/place.py",
       "start": 161,
       "end": 168,
-      "name": "a piece of a split issue is refused",
+      "name": "the refusal: a piece of a split issue is refused",
       "fingerprint": "5a5ac0bd7c51ba95"
     },
     {
       "file": "src/caliper/issues/place.py",
       "start": 169,
       "end": 183,
-      "name": "last, or before a named sub-issue",
+      "name": "its place in the order: last or before a named sub-issue",
       "fingerprint": "4c411be29c0f39a9"
     },
     {
       "file": "src/caliper/issues/place.py",
       "start": 184,
       "end": 193,
-      "name": "only what differs changes",
+      "name": "add and move only when needed: changes only what differs",
       "fingerprint": "de35d95fe4d1ae16"
     },
     {
       "file": "src/caliper/issues/place.py",
       "start": 225,
       "end": 225,
-      "name": "the board is synced",
+      "name": "project sync run: syncs the board",
       "fingerprint": "46c1821ec18506b1"
     }
   ],
@@ -57,43 +71,85 @@
       "file": "tests/issues/test_place.py",
       "start": 85,
       "end": 100,
-      "name": "an issue goes last; the board is synced",
+      "name": "it goes in, last: makes an open issue a sub-issue of an open phase; what the sync did is in the reply: syncs the board",
       "fingerprint": "e88ca8bc61595930"
     },
     {
       "file": "tests/issues/test_place.py",
       "start": 103,
       "end": 110,
-      "name": "before the one named",
+      "name": "before one: last or before a named sub-issue",
       "fingerprint": "fbc332fc4757dba1"
     },
     {
       "file": "tests/issues/test_place.py",
       "start": 120,
       "end": 126,
-      "name": "it leaves the phase it was in",
+      "name": "it leaves the other phase: out of the phase it was in",
       "fingerprint": "2a2f9a0967497a77"
+    },
+    {
+      "file": "tests/issues/test_place.py",
+      "start": 129,
+      "end": 143,
+      "name": "within its phase: last or before a named sub-issue",
+      "fingerprint": "b2d25772b12944ef"
     },
     {
       "file": "tests/issues/test_place.py",
       "start": 146,
       "end": 151,
-      "name": "an issue in its place is left there",
+      "name": "one in its place: changes only what differs",
       "fingerprint": "454ebeeb16c2ca75"
+    },
+    {
+      "file": "tests/issues/test_place.py",
+      "start": 169,
+      "end": 174,
+      "name": "one that is last already: changes only what differs",
+      "fingerprint": "c7f5cdacb113d972"
     },
     {
       "file": "tests/issues/test_place.py",
       "start": 193,
       "end": 203,
-      "name": "a rerun does what is left",
+      "name": "a rerun does what is left: changes only what differs",
       "fingerprint": "21fb5c730fb2063d"
     },
     {
       "file": "tests/issues/test_place.py",
       "start": 209,
       "end": 235,
-      "name": "a phase, a piece, a closed issue or phase refused",
+      "name": "what is refused: makes an open issue a sub-issue of an open phase; a phase, whoever filed it: a phase is refused",
       "fingerprint": "fcc0555885ef7633"
+    },
+    {
+      "file": "tests/issues/test_place.py",
+      "start": 294,
+      "end": 316,
+      "name": "the command itself, against gh: makes an open issue a sub-issue of an open phase",
+      "fingerprint": "c865293959fd59e2"
+    },
+    {
+      "file": "tests/issues/test_place.py",
+      "start": 319,
+      "end": 326,
+      "name": "last, against gh: last or before a named sub-issue",
+      "fingerprint": "a095a56113f553ec"
+    },
+    {
+      "file": "tests/issues/test_place.py",
+      "start": 337,
+      "end": 348,
+      "name": "state and labels, as gh gives them: makes an open issue a sub-issue of an open phase",
+      "fingerprint": "6c0a6d08ed15b64e"
+    },
+    {
+      "file": "tests/issues/test_place.py",
+      "start": 373,
+      "end": 379,
+      "name": "a parent that is no phase, as gh gives it: a piece of a split issue is refused",
+      "fingerprint": "6b83b657c02c1ed4"
     }
   ],
   "references": {}

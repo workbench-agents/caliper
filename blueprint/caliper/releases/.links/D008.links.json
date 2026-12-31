@@ -4,82 +4,159 @@
   "anchors": [
     {
       "file": "src/caliper/files/workflows/tests.yml",
+      "start": 12,
+      "end": 15,
+      "name": "when it runs: On a push to main, the job release runs once the job tests has passed",
+      "fingerprint": "2c0e0549d6301cba"
+    },
+    {
+      "file": "src/caliper/files/workflows/tests.yml",
       "start": 85,
-      "end": 88,
-      "name": "the job release, after the tests of a push to main",
-      "fingerprint": "ac954e5532f884dc"
+      "end": 87,
+      "name": "the job release: On a push to main, the job release runs once the job tests has passed; the job release: On failed tests nothing is published",
+      "fingerprint": "8412e3066eb26ae7"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
       "start": 117,
       "end": 120,
-      "name": "the job runs caliper release publish first",
+      "name": "the job runs publish: publish tags the commit <name>--v<version>",
       "fingerprint": "fc2d0de9e86007a2"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
       "start": 122,
       "end": 142,
-      "name": "then creates the GitHub release from publish's reply",
+      "name": "create the GitHub release: The job creates the GitHub release",
       "fingerprint": "45c7623bc8de23b3"
     },
     {
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 127,
+      "end": 130,
+      "name": "the job: Only when the push changed the version",
+      "fingerprint": "eb728e5240aecc16"
+    },
+    {
       "file": "src/caliper/releases/commits.py",
-      "start": 88,
-      "end": 90,
-      "name": "the tag prefix <name>--v",
+      "start": 90,
+      "end": 92,
+      "name": "tag_prefix: publish tags the commit <name>--v<version>",
       "fingerprint": "f106e44a32768c34"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 301,
-      "end": 304,
-      "name": "only a change of the version is a release",
+      "start": 45,
+      "end": 45,
+      "name": "BRANCH: It moves the branch release to it",
+      "fingerprint": "7906b75c90a4015d"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 261,
+      "end": 269,
+      "name": "branch_action: It moves the branch release to it",
+      "fingerprint": "a14a20dff0499d77"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 306,
+      "end": 309,
+      "name": "publish: Only when the push changed the version",
       "fingerprint": "a4969814312ec4e9"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 308,
-      "end": 320,
-      "name": "tags <name>--v<version> and moves the branch release, in one atomic push",
-      "fingerprint": "fbeb441cacf7aa8d"
+      "start": 313,
+      "end": 313,
+      "name": "the tag: publish tags the commit <name>--v<version>",
+      "fingerprint": "bbd6970198f4337a"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 320,
+      "end": 322,
+      "name": "the tag, made: publish tags the commit <name>--v<version>",
+      "fingerprint": "b2d2587a25b659b9"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 323,
+      "end": 325,
+      "name": "the push: It moves the branch release to it",
+      "fingerprint": "c8cc4a5d14f247f6"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 325,
+      "end": 325,
+      "name": "the push: publish tags the commit <name>--v<version>",
+      "fingerprint": "a8f553bb153ead37"
     }
   ],
   "proofs": [
     {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 291,
+      "end": 300,
+      "name": "a push to main starts it: On a push to main, the job release runs once the job tests has passed",
+      "fingerprint": "ac5a95fb74ba170c"
+    },
+    {
       "file": "tests/releases/test_release.py",
-      "start": 120,
-      "end": 143,
-      "name": "a release tags <name>--v<version> and creates the branch release",
+      "start": 122,
+      "end": 145,
+      "name": "test_a_first_release_tags_the_commit_creates_release_and_lists_every_title: publish tags the commit <name>--v<version>; test_a_first_release_tags_the_commit_creates_release_and_lists_every_title: It moves the branch release to it",
       "fingerprint": "0fbb116b2a08e7e6"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 146,
-      "end": 167,
-      "name": "the next release fast-forwards release",
+      "start": 148,
+      "end": 169,
+      "name": "test_the_next_release_lists_the_titles_since_the_previous_tag_and_fast_forwards_release: It moves the branch release to it",
       "fingerprint": "a01c76b823bdc114"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 284,
-      "end": 292,
-      "name": "no version change, no release",
+      "start": 286,
+      "end": 294,
+      "name": "test_a_manifest_change_that_keeps_the_version_releases_nothing: Only when the push changed the version",
       "fingerprint": "50f2fb1350829a0b"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 546,
-      "end": 555,
-      "name": "publish runs as the workflow runs it, and asks GitHub nothing for a release that breaks nothing",
+      "start": 549,
+      "end": 558,
+      "name": "test_publish_runs_as_the_workflow_runs_it: publish tags the commit <name>--v<version>",
       "fingerprint": "690fda702e5e00a7"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1369,
-      "end": 1373,
-      "name": "test_a_release_is_made_only_after_the_tests_of_a_push_to_main",
-      "fingerprint": "e70bdc45481eecfd"
+      "start": 1388,
+      "end": 1399,
+      "name": "test_publish_reads_a_toml_version_and_tags_with_the_name: publish tags the commit <name>--v<version>",
+      "fingerprint": "fce5ab3a1261d794"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1492,
+      "end": 1498,
+      "name": "test_a_release_is_made_only_after_the_tests_of_a_push_to_main: On a push to main, the job release runs once the job tests has passed; test_a_release_is_made_only_after_the_tests_of_a_push_to_main: Only when the push changed the version; test_a_release_is_made_only_after_the_tests_of_a_push_to_main: On failed tests nothing is published",
+      "fingerprint": "4948423318c44e79"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1516,
+      "end": 1528,
+      "name": "test_the_job_creates_the_github_release_with_the_notes_and_the_flags_publish_gives: The job creates the GitHub release",
+      "fingerprint": "0f435301588e1800"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1531,
+      "end": 1538,
+      "name": "test_the_job_passes_and_creates_no_github_release_when_publish_finds_nothing_changed: Only when the push changed the version",
+      "fingerprint": "e34a5665d3c63d49"
     }
   ],
   "references": {}

@@ -1,12 +1,12 @@
 {
   "state": "implemented",
-  "wording": "a1a059181916ec35",
+  "wording": "d26fa2792e60b53e",
   "anchors": [
     {
       "file": "src/caliper/files/CONTRACTS.md",
       "start": 3,
       "end": 3,
-      "name": "the index: each rule's Record line names its units, at main: each rule's Record line names its units, linked on caliper's main",
+      "name": "the index: the reasons are in the records: the records hold the decisions behind the shipped rules, and the contracts implement them; the index says how a Record line is read, with the link: each rule's Record line names its units, linked on caliper's main",
       "fingerprint": "90ec171ac0fc4e97"
     }
   ],

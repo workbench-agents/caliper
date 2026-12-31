@@ -6,31 +6,52 @@
       "file": "src/caliper/issues/letter.py",
       "start": 156,
       "end": 161,
-      "name": "reply and close look only at write access, not the issue",
+      "name": "reply and close look only at write access: a letter already there can be answered and closed",
       "fingerprint": "d7c1101306d92fc2"
     },
     {
       "file": "src/caliper/issues/letter.py",
       "start": 177,
       "end": 183,
-      "name": "send refuses a closed issue; write to an open one or file one",
+      "name": "addressee: send refuses a closed issue and says what to do instead",
       "fingerprint": "f6bd2a99e704c99a"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 299,
+      "end": 307,
+      "name": "target: open as GitHub says: send refuses a closed issue and says what to do instead",
+      "fingerprint": "85ef465be154d9c5"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 170,
-      "end": 184,
-      "name": "a closed issue is refused",
+      "start": 188,
+      "end": 202,
+      "name": "a closed issue is refused: send refuses a closed issue and says what to do instead",
       "fingerprint": "65b11e0347277c65"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 453,
-      "end": 458,
-      "name": "a letter there can be answered and closed",
+      "start": 541,
+      "end": 546,
+      "name": "answered and closed: a letter already there can be answered and closed",
       "fingerprint": "63d8b13af23a8800"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 595,
+      "end": 604,
+      "name": "a move there is refused: a closed issue takes no new letter by a move either",
+      "fingerprint": "143a045338d0b3b4"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 814,
+      "end": 822,
+      "name": "as GitHub gives it, with what to do instead: send refuses a closed issue and says what to do instead",
+      "fingerprint": "39f3e016eac4c2dd"
     }
   ],
   "references": {}

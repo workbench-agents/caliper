@@ -82,6 +82,14 @@ def test_the_commit_is_looked_up_once_per_version(tmp_path: Path, uvx: Path) -> 
     assert len((repo / "git.log").read_text().splitlines()) == 1
 
 
+def test_a_new_pin_is_looked_up_though_the_one_before_it_is_cached(tmp_path: Path, uvx: Path) -> None:
+    for pin in ("1.2.3", "1.2.4"):
+        (tmp_path / ".workbench.toml").write_text(f'[caliper]\nversion = "{pin}"\n')
+        called(run(tmp_path, uvx))
+
+    assert "refs/tags/caliper--v1.2.4" in (tmp_path / "git.log").read_text()
+
+
 def test_when_the_commit_cannot_be_found_it_runs_the_tag(tmp_path: Path, uvx: Path) -> None:
     repo = tmp_path / "repo"
     repo.mkdir()
@@ -125,6 +133,20 @@ def test_it_reads_the_pin_from_a_folder_below_the_root(tmp_path: Path, uvx: Path
     assert "refs/tags/caliper--v1.9.0" in (repo / "a" / "b" / "git.log").read_text()
 
 
+def test_the_nearest_settings_file_gives_the_pin_whose_tag_is_looked_up_in_calipers_repo(
+    tmp_path: Path, uvx: Path
+) -> None:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    (tmp_path / ".workbench.toml").write_text('[caliper]\nversion = "2.0.0"\n')
+    (repo / ".workbench.toml").write_text('[caliper]\nversion = "1.9.0"\n')
+
+    called(run(repo, uvx))
+
+    asked = "ls-remote https://github.com/workbench-agents/caliper refs/tags/caliper--v1.9.0\n"
+    assert (repo / "git.log").read_text() == asked
+
+
 @pytest.mark.parametrize(
     "text",
     [
@@ -132,6 +154,7 @@ def test_it_reads_the_pin_from_a_folder_below_the_root(tmp_path: Path, uvx: Path
         '[caliper.repo]\nowner = "o"\n',  # no [caliper] table
         '[caliper.release]\nversion = { file = "x.json", key = "version" }\n',  # a version key in another table
         '[caliper.release]\nversion = "1.0.0"\n[level]\nversion = "2.0.0"\n',  # nor that of another tool
+        '[caliper]\n[level]\nversion = "2.0.0"\n',  # a [caliper] with no version, before one that has it
         '[caliper.x]\nversion = "1.0.0"\n',  # a table whose name only starts with caliper
     ],
 )
@@ -142,6 +165,17 @@ def test_without_a_pin_it_runs_the_latest_release(tmp_path: Path, uvx: Path, tex
         (repo / ".workbench.toml").write_text(text)
 
     assert "git+https://github.com/workbench-agents/caliper@release" in called(run(repo, uvx))
+
+
+def test_in_a_folder_that_is_gone_it_still_ends(tmp_path: Path, uvx: Path) -> None:
+    # There pwd prints nothing.
+    result = subprocess.run(
+        ["sh", "-c", 'pwd() { :; }; . "$0"', str(LAUNCHER)],
+        env={"PATH": f"{uvx}{os.pathsep}/usr/bin:/bin", "HOME": str(tmp_path)}, cwd=tmp_path,
+        capture_output=True, text=True, check=False, timeout=10,
+    )  # fmt: skip
+
+    assert "git+https://github.com/workbench-agents/caliper@release" in called(result)
 
 
 PIN = Path(__file__).parents[3] / "plugin" / "lib" / "pin.sh"
@@ -197,6 +231,30 @@ def test_a_pin_in_a_form_the_shell_does_not_follow_is_refused(tmp_path: Path, te
     assert 'version = "9.9.9"' in str(e.value.hint)
 
 
+@pytest.mark.parametrize("version", ["10.11.12", "0.2.10"])
+def test_the_shell_reads_a_number_of_two_digits(tmp_path: Path, version: str) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text(f'[caliper]\nversion = "{version}"\n{REPO_TABLE}')
+
+    assert read_by_the_shell(path) == [version, "section"]
+    assert settings.load(tmp_path).pin == version
+
+
+def test_the_shell_finds_the_section_and_the_pin_in_a_file_with_crlf(tmp_path: Path) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_bytes(b'[caliper]\r\nversion = "1.2.3"\r\n')
+
+    assert read_by_the_shell(path) == ["1.2.3", "section"]
+
+
+@pytest.mark.parametrize("version", ["latest", "1.2", "1.2.3-rc1"])
+def test_the_shell_reads_no_pin_that_is_not_three_numbers(tmp_path: Path, version: str) -> None:
+    path = tmp_path / ".workbench.toml"
+    path.write_text(f'[caliper]\nversion = "{version}"\n')
+
+    assert read_by_the_shell(path) == ["section"]
+
+
 def test_a_list_that_names_the_tool_is_not_its_section(tmp_path: Path) -> None:
     path = tmp_path / ".workbench.toml"
     path.write_text('[other]\nx = [\n["caliper"],\n]\nversion = "8.8.8"\n')
@@ -216,6 +274,7 @@ def test_without_uv_it_answers_in_the_envelope(tmp_path: Path) -> None:
 
     assert result.returncode == 1
     reply = json.loads(result.stdout)
+    assert reply["ok"] is False
     assert reply["error"] == "environment"
     assert "uv" in reply["hint"]
 
@@ -228,6 +287,7 @@ def test_when_uvx_gives_no_reply_it_answers_in_the_envelope(tmp_path: Path) -> N
 
     assert result.returncode == 1
     reply = json.loads(result.stdout)
+    assert reply["ok"] is False
     assert reply["error"] == "environment"
     assert "exit status 2" in reply["message"]
     assert "failed to fetch" in result.stderr
@@ -235,6 +295,19 @@ def test_when_uvx_gives_no_reply_it_answers_in_the_envelope(tmp_path: Path) -> N
 
 def test_the_launcher_is_executable() -> None:
     assert os.access(LAUNCHER, os.X_OK)
+
+
+def test_every_script_is_run_by_plain_sh() -> None:
+    plugin = LAUNCHER.parents[1]
+    for script in (LAUNCHER, *(plugin / "hooks").glob("*.sh")):
+        assert script.read_text().startswith("#!/bin/sh\n"), script
+
+
+def test_the_manifest_names_the_plugin_and_sets_no_version() -> None:
+    manifest = json.loads((LAUNCHER.parents[1] / ".claude-plugin" / "plugin.json").read_text())
+
+    assert manifest["name"] == "caliper"
+    assert "version" not in manifest  # Claude Code would keep the old plugin until it changed
 
 
 @pytest.mark.parametrize("name", ["LICENSE", "NOTICE"])

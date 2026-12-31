@@ -10,14 +10,13 @@ from pathlib import Path
 from typing import Any
 
 from caliper.core import settings
-from caliper.core.reply import CommandFailedError, RefusalError, json_lines, run
+from caliper.core.reply import CommandFailedError, RefusalError, internal, json_lines, run
 
 
 class ErrorCode(StrEnum):
     RATE_LIMITED = "rate_limited"
     COMMAND_FAILED = "command_failed"
     INTERRUPTED = "interrupted"
-    INTERNAL = "internal"
 
 
 RATE_LIMIT = re.compile(r"rate limit", re.IGNORECASE)  # gh says "API rate limit exceeded" or "secondary rate limit"
@@ -139,5 +138,5 @@ def failure(e: BaseException, cwd: Path) -> dict[str, Any]:
             return rate_limited(e, cwd) or failed
         case KeyboardInterrupt():
             return {"ok": False, "error": ErrorCode.INTERRUPTED, "message": "interrupted"}
-        case _:  # the caller gets an envelope, never a traceback
-            return {"ok": False, "error": ErrorCode.INTERNAL, "message": f"{type(e).__name__}: {e}"}
+        case _:
+            return internal(e)

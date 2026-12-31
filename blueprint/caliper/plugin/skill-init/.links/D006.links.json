@@ -4,33 +4,48 @@
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 59,
-      "end": 66,
-      "name": "allow pull_request_target for the three checks only, on a public repo",
+      "start": 60,
+      "end": 67,
+      "name": "the policy: On a public repo, init allows pull_request_target only for issue-link and commit-format",
       "fingerprint": "eda507f1501c99a0"
     },
     {
       "file": "src/caliper/files/workflows/commit-format.yml",
-      "start": 5,
-      "end": 12,
-      "name": "commit-format: pull_request_target, never runs PR code",
-      "fingerprint": "8027f6935b0377a0"
+      "start": 11,
+      "end": 13,
+      "name": "commit-format runs on it: On a public repo, init allows pull_request_target only for issue-link and commit-format",
+      "fingerprint": "2ca67c8ba704a915"
     },
     {
       "file": "src/caliper/files/workflows/commit-format.yml",
       "start": 24,
-      "end": 27,
-      "name": "commit-format: checks out the base branch only",
-      "fingerprint": "d721caf4dc6ccb35"
+      "end": 35,
+      "name": "commit-format checks out main, runs the pinned caliper: Neither runs code from the PR",
+      "fingerprint": "8327c7828c9e8b5f"
     },
     {
       "file": "src/caliper/files/workflows/issue-link.yml",
-      "start": 5,
+      "start": 9,
       "end": 11,
-      "name": "issue-link: pull_request_target, never checks out the PR",
-      "fingerprint": "ea83348ce4e70571"
+      "name": "issue-link runs on it: On a public repo, init allows pull_request_target only for issue-link and commit-format",
+      "fingerprint": "2ca67c8ba704a915"
+    },
+    {
+      "file": "src/caliper/files/workflows/issue-link.yml",
+      "start": 28,
+      "end": 46,
+      "name": "issue-link only calls the API: Neither runs code from the PR",
+      "fingerprint": "c86d02f9a23f4ef0"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 1180,
+      "end": 1188,
+      "name": "both run on it: On a public repo, init allows pull_request_target only for issue-link and commit-format; both run as on main, with no checkout of the PR: Neither runs code from the PR",
+      "fingerprint": "5efd2b19fa7cc5bd"
+    }
+  ],
   "references": {}
 }

@@ -4,60 +4,109 @@
   "anchors": [
     {
       "file": "src/caliper/core/github.py",
-      "start": 79,
-      "end": 82,
-      "name": "the Project [repo] names",
+      "start": 78,
+      "end": 81,
+      "name": "the owner and number of the settings: the Project [caliper.repo] names holds them",
       "fingerprint": "879d83b82f90fe97"
+    },
+    {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 17,
+      "end": 17,
+      "name": "an issue is filed on the Project: each issue's",
+      "fingerprint": "3889428acd9236b8"
+    },
+    {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 19,
+      "end": 19,
+      "name": "every issue gets a Priority and a Size: each issue's",
+      "fingerprint": "4afdb76fa81ce80f"
     },
     {
       "file": "src/caliper/issues/phase.py",
       "start": 108,
       "end": 113,
-      "name": "a phase is put on the board with no Priority or Size",
+      "name": "a phase is only added to the board: a phase gets no Priority or Size",
       "fingerprint": "8425aa58dae5fbbf"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 41,
-      "end": 62,
-      "name": "Status, Priority P0-P2 and Size XS-XL on the Project",
-      "fingerprint": "9b95361ab29a877a"
+      "start": 45,
+      "end": 65,
+      "name": "the fields and their options: Status, Priority (P0, P1, P2) and Size (XS to XL)",
+      "fingerprint": "0b60ed6593e733ae"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 371,
-      "end": 377,
-      "name": "a release's issue is filed on the board with no Priority or Size",
+      "start": 376,
+      "end": 382,
+      "name": "it is filed on the board with a label alone: a release's issue gets no Priority or Size",
       "fingerprint": "6f523fa03edb8f9b"
     }
   ],
   "proofs": [
     {
+      "file": "tests/issues/test_github.py",
+      "start": 127,
+      "end": 144,
+      "name": "the Status is set on it: the Project [caliper.repo] names holds them",
+      "fingerprint": "112585d8d51db1a6"
+    },
+    {
       "file": "tests/issues/test_phase.py",
-      "start": 132,
-      "end": 138,
-      "name": "phase new writes no Priority or Size",
+      "start": 144,
+      "end": 150,
+      "name": "phase new writes the issue and its item, no more: a phase gets no Priority or Size",
       "fingerprint": "540247572c517ee7"
     },
     {
+      "file": "tests/issues/test_phase.py",
+      "start": 654,
+      "end": 693,
+      "name": "a phase is put on it: the Project [caliper.repo] names holds them",
+      "fingerprint": "3e6f5a214944f117"
+    },
+    {
       "file": "tests/issues/test_project.py",
-      "start": 393,
-      "end": 402,
-      "name": "Status options put in place",
+      "start": 444,
+      "end": 453,
+      "name": "the names of Status: Status, Priority (P0, P1, P2) and Size (XS to XL)",
       "fingerprint": "d1ff3277fce28058"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 727,
-      "end": 738,
-      "name": "Priority and Size created with their options",
-      "fingerprint": "694db14c84fd7f24"
+      "start": 622,
+      "end": 656,
+      "name": "the sync reads the project of the settings: the Project [caliper.repo] names holds them",
+      "fingerprint": "6e74d03b7ce5d414"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 803,
+      "end": 815,
+      "name": "Priority and Size are created: Status, Priority (P0, P1, P2) and Size (XS to XL)",
+      "fingerprint": "589742abe93db58b"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 828,
+      "end": 832,
+      "name": "the names of Priority: Status, Priority (P0, P1, P2) and Size (XS to XL)",
+      "fingerprint": "994201d1d4b19ebd"
+    },
+    {
+      "file": "tests/issues/test_project.py",
+      "start": 847,
+      "end": 856,
+      "name": "the names of Size: Status, Priority (P0, P1, P2) and Size (XS to XL)",
+      "fingerprint": "8c677bb4d180635e"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1348,
-      "end": 1360,
-      "name": "release issue filed on the board",
+      "start": 1433,
+      "end": 1445,
+      "name": "filed on the board: a release's issue gets no Priority or Size",
       "fingerprint": "8662f8058c18412f"
     }
   ],

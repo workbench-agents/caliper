@@ -55,6 +55,20 @@ def test_a_branch_cut_after_a_merge_is_not_taken_for_the_merged_pr(world: World,
     assert world.run("finish", "7", "--not-planned")["error"] == "branch_without_pr"
 
 
+def test_commits_only_origin_has_keep_the_branch(world: World) -> None:
+    pr = world.open_pr(started(world))
+    pr.state = "CLOSED"
+    world.push_commit("7-work")
+    git(world.worktree("7-work"), "reset", "-q", "--hard", pr.head)  # as when the commit was pushed from elsewhere
+
+    for command in (("start", "7", "other"), ("finish", "7", "--not-planned")):
+        result = world.run(*command)
+
+        assert result["error"] == "branch_moved"
+        assert "refs/remotes/origin/7-work has commits since PR #100" in result["message"]
+    assert world.branches() == (["7-work", "main"], ["7-work", "main"])
+
+
 def test_commits_after_a_merge_keep_the_branch(world: World) -> None:
     world.merge(world.open_pr(started(world)))
     wt = world.worktree("7-work")
@@ -179,6 +193,18 @@ def test_the_head_reported_for_a_split_issue_is_the_local_one(world: World) -> N
     gone = result["removed"][1]
     assert git(world.main, "show", "-s", "--format=%s", gone["head"]) == "draft"
     assert gone["remote_head"] == git(world.main, "rev-parse", "main~1")  # where start created the branch
+
+
+def test_the_head_of_a_split_issue_s_branch_that_is_only_on_origin_is_reported(world: World) -> None:
+    git(world.main, "push", "-q", "origin", "main:refs/heads/7-work")
+    split(world, 7, [71])
+    piece_merged(world, 71)
+
+    result = world.run("finish", "71")
+
+    # The branch was made before the piece was merged into main.
+    head = git(world.main, "rev-parse", "origin/main~1")
+    assert result["removed"][1] == {"branch": "7-work", "remote": "deleted", "head": head}
 
 
 @pytest.mark.parametrize(

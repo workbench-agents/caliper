@@ -75,7 +75,7 @@ def caliper(tools: Path, script: str = CALIPER) -> dict[str, str]:
     """The environment that names a caliper which is this script."""
     (tools / "caliper").write_text(script, encoding="utf-8")
     (tools / "caliper").chmod(0o755)
-    return {"CALIPER": str(tools / "caliper"), "LOG": str(tools / "log")}
+    return {"CALIPER_IN_TESTS": str(tools / "caliper"), "LOG": str(tools / "log")}
 
 
 def test_outside_a_repo_that_uses_caliper_it_says_nothing(tmp_path: Path) -> None:
@@ -108,6 +108,7 @@ def test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves() -> Non
     assert move["matcher"] == "Bash|EnterWorktree"  # the tools that can move a session to another folder
     for event, entry in (("SessionStart", loaders[0]), ("SubagentStart", subagent), ("PostToolUse", move)):
         assert [h["args"] for h in entry["hooks"]] == [[event, str(k)] for k in range(1, contract.PARTS + 1)]
+        assert {h["command"] for h in entry["hooks"]} == {"${CLAUDE_PLUGIN_ROOT}/hooks/contracts.sh"}
         assert {h["timeout"] for h in entry["hooks"]} == {60}
 
 
@@ -123,6 +124,11 @@ def test_the_hook_is_executable() -> None:
         ("exit 3", "It printed: nothing."),
         ("""echo '{"ok": true, "text": "on one line"}'""", '"ok": true'),
         ("""echo 'error: "text": ""'; exit 2""", "It printed: error:"),
+        # caliper's own refusals have a field on each line, and escape what they quote.
+        (
+            r"""printf '%s\n' '{' '  "ok": false,' '  "message": "no \"part\""' '}'; exit 1""",
+            'It printed: {\n  "ok": false,\n  "message": "no \\"part\\""\n}.',
+        ),
     ],
 )
 def test_a_part_caliper_does_not_print_is_told_with_the_reason(repo: Path, tools: Path, script: str, told: str) -> None:
@@ -143,7 +149,7 @@ def test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_u
     # The hook as shipped, but with a limit of 1 second, so the test need not wait it out.
     text = HOOK.read_text()
     [limit] = re.findall(r"^SECONDS_TO_ANSWER=(\d+)", text, re.MULTILINE)
-    assert int(limit) <= 50  # of the 60 that hooks.json gives
+    assert int(limit) == 45  # of the 60 that hooks.json gives; a first download needs most of them
     plugin = tmp_path_factory.mktemp("plugin")
     shutil.copytree(PLUGIN, plugin, dirs_exist_ok=True)
     hook = plugin / "hooks" / "contracts.sh"
@@ -158,6 +164,15 @@ def test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_u
 
 def test_the_hook_runs_the_plugin_s_own_launcher(repo: Path) -> None:
     assert "uv is not installed" in context(run(repo))
+    assert "uv is not installed" in context(run(repo, env={"CALIPER": "/bin/true"}))  # a user's own variable
+
+
+@pytest.mark.parametrize("name", ["GIT_DIR", "GIT_WORK_TREE"])
+def test_a_session_started_inside_a_git_hook_still_gets_the_contracts(repo: Path, tools: Path, name: str) -> None:
+    (repo / "sub").mkdir()
+    env = caliper(tools, "#!/bin/sh\npwd\n") | {name: str(repo / ".git")}
+
+    assert f"It printed: {repo.resolve()}." in context(run(repo / "sub", env=env))
 
 
 def test_with_no_pin_the_first_part_alone_says_so(repo: Path) -> None:

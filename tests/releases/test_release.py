@@ -1,6 +1,7 @@
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 from collections.abc import Callable
@@ -13,7 +14,8 @@ from caliper.releases import release
 from caliper.issues import worktrees
 from caliper.issues.github import Issue
 from caliper.releases.release import CommandFailedError, execute, release_notes
-from tests.support import FILES, MANIFEST, FakeGitHub, FakePR, copy_repos, write_settings
+from tests import support
+from tests.support import FILES, MANIFEST, FakeGitHub, FakePR, copy_repos, form_headings, headings, write_settings
 
 REPO = Path(__file__).parents[2]
 ZERO = "0" * 40
@@ -765,6 +767,15 @@ def test_the_first_release_needs_a_level_and_the_hint_says_so(world, hub):
     assert hub.calls == []
 
 
+def test_a_breaking_title_before_the_first_release_asks_for_no_text_on_upgrading(world, hub):
+    change_plugin(world, "feat!: start over (#5)")
+
+    reply = prepare(world, hub, "--level", "minor")
+
+    assert reply["ok"] is True, reply
+    assert "## Upgrading" not in hub.prs[0].body
+
+
 def test_the_first_release_with_a_level_files_the_issue_starts_it_and_opens_the_draft_pr(world, hub):
     world.land("feat(unit): create units (#92)")
     world.land("Contract rule C5 (#72)")
@@ -870,6 +881,27 @@ def test_the_level_overrides_the_step_the_titles_give(world, hub, level, version
     assert f"a {level} step, {how}" in hub.prs[0].body
 
 
+def test_the_last_release_is_the_highest_of_several_and_a_minor_step_starts_its_patches_at_0(world, hub):
+    released(world, "0.9.0")
+    change_plugin(world, "feat: a (#5)")
+    released(world, "0.10.1")
+    change_plugin(world, "feat: b (#6)")
+
+    reply = prepare(world, hub)
+
+    assert (reply["previous_tag"], reply["version"]) == ("blueprint--v0.10.1", "0.11.0"), reply
+    assert "a (#5)" not in hub.prs[0].body
+
+
+def test_a_level_given_before_the_text_on_upgrading_is_the_step(world, hub):
+    released(world, "0.2.1")
+    change_plugin(world, "feat!: a (#5)")
+
+    reply = prepare(world, hub, "--level", "major", *upgrading(world, ["feat!: a"]))
+
+    assert reply["version"] == "1.0.0", reply
+
+
 def test_a_release_of_refactors_alone_needs_a_level(world, hub):
     released(world, "0.2.0")
     change_plugin(world, "refactor(store): one file per unit (#5)")
@@ -956,6 +988,22 @@ def test_a_run_that_stopped_before_its_pr_is_finished_by_the_next_run(world, hub
     assert hub.calls == [f"create issue {n}", f"develop {n} {n}-release-0-2-1", f"create pr {reply['pr']}"]
     assert git(world.origin, "log", "--format=%s", f"main..{n}-release-0-2-1").splitlines() == ["chore(release): 0.2.1"]
     assert len(hub.bodies(n)) == 1  # one claim
+
+
+def test_an_interrupted_run_says_that_the_next_run_finishes_it(world, hub, monkeypatch):
+    released(world, "0.2.0")
+    change_plugin(world, "fix: a (#5)")
+
+    def stop(*_: object) -> None:
+        raise KeyboardInterrupt
+
+    with monkeypatch.context() as interrupted:
+        interrupted.setattr(FakeHub, "set_status", stop)
+        failed = prepare(world, hub)
+
+    assert failed["error"] == "interrupted"
+    assert "again finishes" in failed["hint"]
+    assert prepare(world, hub)["resumed"] is True
 
 
 def test_a_run_that_stopped_inside_start_is_finished_by_the_next_run(world, hub, monkeypatch):
@@ -1131,6 +1179,9 @@ def test_a_version_merged_but_not_published_is_refused(world, hub):
     assert "chore(release): 0.2.1 (#6)" in reply["message"]
     assert "blueprint--v0.2.1" in reply["message"]
     assert "tests.yml" in reply["hint"]
+    # The two ways out: rerun the tests, or skip the version.
+    assert "`gh run rerun <id> --failed`" in reply["hint"]
+    assert "`chore(release): <next version>`" in reply["hint"]
     assert hub.calls == []
 
 
@@ -1323,6 +1374,17 @@ def test_a_change_outside_the_paths_is_nothing_to_release(toml_world):
     assert "under src" in reply["message"]
 
 
+def test_a_first_release_with_nothing_under_the_paths_is_refused(toml_world):
+    hub = FakeHub(origin=toml_world.origin)
+    checkout = toml_checkout(toml_world)
+    write_settings(checkout, TOML_RELEASE.replace('"src"', '"lib"'))
+
+    reply = execute(["--level", "minor"], checkout, hub)
+
+    assert reply["error"] == "nothing_to_release", reply
+    assert "Nothing under lib is on main" in reply["message"]
+
+
 def test_publish_reads_a_toml_version_and_tags_with_the_name(toml_world):
     before = toml_world.land("feat: a function (#2)", path="src/more.py")
     (toml_world.dev / "pyproject.toml").write_text(PYPROJECT.replace("0.1.0", "0.2.0"))
@@ -1383,6 +1445,44 @@ def test_the_release_issue_is_filed_on_the_board_by_its_own_title(monkeypatch):
     assert calls[1][calls[1].index("--project") + 1] == "The board"
 
 
+def test_the_release_issue_is_a_chore_with_the_headings_of_its_form(world, hub, monkeypatch):
+    calls: list[tuple[str, ...]] = []
+
+    def gh(self: release.GitHub, *args: str, stdin: str | None = None) -> str:
+        calls.append(args)
+        return '{"title": "The board"}' if stdin is None else "https://github.com/o/r/issues/12\n"
+
+    monkeypatch.setattr(release.GitHub, "_gh", gh)
+    release.GitHub(Path(), release.settings.RepoSettings("octocat", 7)).create_issue("Release 0.2.0", "body")
+    assert calls[1][calls[1].index("--label") + 1] == "chore"
+
+    world.land("feat(unit): create units (#92)")
+    n = prepare(world, hub, "--level", "minor")["issue"]
+    assert headings(hub.issue_bodies[n]) == form_headings("chore.yml")
+
+
+def test_a_release_is_filed_as_a_chore_and_its_pr_opened_as_a_draft_into_main(monkeypatch):
+    calls: list[tuple[str, str | None]] = []
+
+    def gh(self: release.GitHub, *args: str, stdin: str | None = None) -> str:
+        calls.append((" ".join(args), stdin))
+        return '{"title": "The board"}' if args[0] == "project" else "https://github.com/o/r/pull/13\n"
+
+    monkeypatch.setattr(release.GitHub, "_gh", gh)
+    hub = release.GitHub(Path(), release.settings.RepoSettings("octocat", 7))
+
+    hub.create_issue("Release 0.2.0", "Why.")
+    assert hub.create_pr("12-release-0-2-0", "chore(release): 0.2.0", "Closes #12.") == 13
+
+    assert calls[1:] == [
+        ("issue create --title Release 0.2.0 --label chore --project The board --body-file -", "Why."),
+        (
+            "pr create --draft --base main --head 12-release-0-2-0 --title chore(release): 0.2.0 --body-file -",
+            "Closes #12.",
+        ),
+    ]
+
+
 def release_job() -> str:
     """The job that releases, the last of tests.yml."""
     _, _, job = (FILES / "workflows" / "tests.yml").read_text().partition("\n  release:\n")
@@ -1394,6 +1494,48 @@ def test_a_release_is_made_only_after_the_tests_of_a_push_to_main():
 
     assert job.startswith("    needs: tests\n    if: github.event_name == 'push' && github.ref == 'refs/heads/main'\n")
     assert 'caliper release publish "$AFTER" --before "$BEFORE"' in job
+    assert "\n      BEFORE: ${{ github.event.before }}\n      AFTER: ${{ github.event.after }}\n" in job
+    assert "\n        shell: bash" in job  # which sets pipefail, so a refusal piped through tee fails the step
+
+
+def create_the_github_release(world: World, monkeypatch: pytest.MonkeyPatch, reply: dict) -> list[list[str]]:
+    """Run the job's last step on what publish replied, where no such release exists; the calls of gh."""
+    log = support.fake_gh(world.tmp, monkeypatch, {"release create": ""})
+    (world.tmp / "release.json").write_text(json.dumps(reply))
+    monkeypatch.setenv("RUNNER_TEMP", str(world.tmp))
+    script = support.step_script("tests.yml", "create the GitHub release")
+    argv = ["bash", "-eo", "pipefail", "-c", script]
+    proc = subprocess.run(argv, input="", check=False, capture_output=True, text=True)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
+    return [json.loads(line)[0] for line in log.read_text().splitlines()] if log.exists() else []
+
+
+needs_jq = pytest.mark.skipif(shutil.which("jq") is None, reason="the step reads the reply with jq")
+
+
+@needs_jq
+@pytest.mark.parametrize(("version", "flags"), [("0.2.0", ["--prerelease", "--latest=false"]), ("1.0.0", [])])
+def test_the_job_creates_the_github_release_with_the_notes_and_the_flags_publish_gives(
+    world, monkeypatch, version, flags
+):
+    reply = world.publish(world.land(f"chore(release): {version} (#2)", version=version), ZERO)
+
+    calls = create_the_github_release(world, monkeypatch, reply)
+
+    tag, notes = f"blueprint--v{version}", world.tmp / "notes.md"
+    made = ["release", "create", tag, "--verify-tag", "--title", f"blueprint {version}", "--notes-file", str(notes)]
+    assert calls[-1] == [*made, *flags]
+    assert notes.read_text() == f"{reply['notes']}\n"
+
+
+@needs_jq
+def test_the_job_passes_and_creates_no_github_release_when_publish_finds_nothing_changed(world, monkeypatch):
+    before = world.land("feat: a feature (#1)")
+    checkout = world.checkout()
+    write_settings(checkout, "")  # it releases nothing
+    reply = world.publish(world.land("fix: b (#2)"), before, checkout)
+
+    assert create_the_github_release(world, monkeypatch, reply) == []
 
 
 def test_the_release_job_may_read_the_release_pr():

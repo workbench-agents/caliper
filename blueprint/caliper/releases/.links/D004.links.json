@@ -6,65 +6,86 @@
       "file": "src/caliper/files/contracts/releases.md",
       "start": 9,
       "end": 9,
-      "name": "feat and fix only for what ships",
+      "name": "E7: feat and fix describe the project, the paths [caliper.release] paths names; E7: a change that ships to no one is never feat or fix",
       "fingerprint": "48cf90f3d47794e7"
     },
     {
       "file": "src/caliper/releases/commits.py",
       "start": 97,
       "end": 98,
-      "name": "a file is in the project when under a path, matched whole",
+      "name": "covers: feat and fix describe the project, the paths [caliper.release] paths names",
       "fingerprint": "971a5c1d345a48b7"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 271,
-      "end": 273,
-      "name": "a renamed file counts under its old name too",
+      "start": 263,
+      "end": 265,
+      "name": "files: commit-format refuses a feat or fix PR that changes none of them",
       "fingerprint": "908995dadb6783d3"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 365,
-      "end": 373,
-      "name": "a feat or fix PR that changes no project path is refused",
+      "start": 313,
+      "end": 321,
+      "name": "judge_files: commit-format refuses a feat or fix PR that changes none of them",
       "fingerprint": "98044fc049c5861d"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 388,
+      "end": 394,
+      "name": "check_pr: commit-format refuses a feat or fix PR that changes none of them",
+      "fingerprint": "0416325ad35f7048"
     }
   ],
   "proofs": [
     {
       "file": "tests/releases/test_commits.py",
-      "start": 481,
-      "end": 490,
-      "name": "test_a_feat_or_fix_pr_that_changes_nothing_under_the_paths_fails",
+      "start": 356,
+      "end": 365,
+      "name": "test_a_pr_whose_title_is_conventional_passes_whatever_its_commits_say: commit-format refuses a feat or fix PR that changes none of them",
+      "fingerprint": "dcdc816f7c74510f"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 410,
+      "end": 419,
+      "name": "test_a_feat_or_fix_pr_that_changes_nothing_under_the_paths_fails: commit-format refuses a feat or fix PR that changes none of them",
       "fingerprint": "9843e273e1ac43d0"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 493,
-      "end": 497,
-      "name": "test_a_feat_or_fix_pr_that_changes_the_paths_passes",
+      "start": 422,
+      "end": 426,
+      "name": "test_a_feat_or_fix_pr_that_changes_the_paths_passes: commit-format refuses a feat or fix PR that changes none of them",
       "fingerprint": "e4729351da9e80c7"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 500,
-      "end": 508,
-      "name": "test_deleting_a_file_under_the_paths_changes_them",
+      "start": 429,
+      "end": 437,
+      "name": "test_deleting_a_file_under_the_paths_changes_them: commit-format refuses a feat or fix PR that changes none of them",
       "fingerprint": "0377ffa80dc8bfde"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 737,
-      "end": 743,
-      "name": "test_the_paths_decide_what_a_feat_must_change",
+      "start": 459,
+      "end": 470,
+      "name": "test_a_file_moved_out_of_the_project_changes_it: commit-format refuses a feat or fix PR that changes none of them",
+      "fingerprint": "76e5e05ffcf2fa4b"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 788,
+      "end": 794,
+      "name": "test_the_paths_decide_what_a_feat_must_change: feat and fix describe the project, the paths [caliper.release] paths names",
       "fingerprint": "9150e7098a753ec7"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 746,
-      "end": 749,
-      "name": "test_a_path_is_matched_whole_not_as_a_prefix",
+      "start": 797,
+      "end": 800,
+      "name": "test_a_path_is_matched_whole_not_as_a_prefix: feat and fix describe the project, the paths [caliper.release] paths names",
       "fingerprint": "cbdf4169316d1c33"
     }
   ],

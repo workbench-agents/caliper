@@ -33,6 +33,7 @@ case $event in
   PostToolUse) case $input in *'"agent_id":'*) exit 0 ;; esac ;;
 esac
 
+unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR  # set inside a git hook, they name a repo in place of the folder
 root=
 for folder in . "${CLAUDE_PROJECT_DIR:-.}"; do
   root=$(git -C "$folder" rev-parse --show-toplevel 2>/dev/null) &&
@@ -67,7 +68,7 @@ lead=
 [ -n "$pin" ] || [ "$part" = 1 ] || exit 0  # the same for every part, so it is told once
 [ -n "$pin" ] || fail "caliper's contracts, the rules of this repo's tooling, were" \
   "$SETTINGS pins no version of caliper that the plugin can read; caliper repo setup writes the pin."
-reply=$(cd "$root" && bounded "$SECONDS_TO_ANSWER" "${CALIPER:-$here/../bin/caliper}" contract part "$part" 2>&1)
+reply=$(cd "$root" && bounded "$SECONDS_TO_ANSWER" "${CALIPER_IN_TESTS:-$here/../bin/caliper}" contract part "$part" 2>&1)
 status=$?
 # caliper's reply is JSON with a field on each line, so the text is taken as it is, escaped.
 text=$(printf '%s\n' "$reply" | sed -n 's/^  "text": "\(.*\)",\{0,1\}$/\1/p')

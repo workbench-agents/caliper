@@ -4,103 +4,180 @@
   "anchors": [
     {
       "file": "src/caliper/issues/github.py",
-      "start": 198,
-      "end": 199,
-      "name": "linked branch: gh issue develop",
+      "start": 190,
+      "end": 191,
+      "name": "develop: start <n> <slug> creates the linked branch <n>-<slug>",
       "fingerprint": "1b884c3c4daacdcb"
     },
     {
+      "file": "src/caliper/issues/github.py",
+      "start": 199,
+      "end": 236,
+      "name": "set_status: It moves the issue to In Progress",
+      "fingerprint": "c8db039960eaf164"
+    },
+    {
       "file": "src/caliper/issues/issue.py",
-      "start": 184,
-      "end": 200,
-      "name": "what closed or merged PRs left",
+      "start": 179,
+      "end": 195,
+      "name": "It first removes what closed or merged PRs of the issue left",
       "fingerprint": "2f7bf5f402189846"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 217,
-      "end": 219,
-      "name": "removes what closed or merged PRs left",
+      "start": 212,
+      "end": 214,
+      "name": "It first removes what closed or merged PRs of the issue left",
       "fingerprint": "542ad346d1a70996"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 228,
-      "end": 232,
-      "name": "creates the linked branch and its worktree",
-      "fingerprint": "4e95e52452071edd"
+      "start": 224,
+      "end": 224,
+      "name": "start <n> <slug> creates the linked branch <n>-<slug>",
+      "fingerprint": "0ec511203cbecb18"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 245,
-      "end": 246,
-      "name": "leaves a claim",
+      "start": 225,
+      "end": 227,
+      "name": "Its worktree is at ../<repo>-worktrees/<repo>-<n>-<slug>",
+      "fingerprint": "960316d21a3ffa0c"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 240,
+      "end": 241,
+      "name": "It leaves a claim",
       "fingerprint": "22217a433232a445"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 244,
+      "end": 246,
+      "name": "It points git at .githooks/",
+      "fingerprint": "ff9ae04ad6b765cd"
     },
     {
       "file": "src/caliper/issues/issue.py",
       "start": 249,
       "end": 251,
-      "name": "points git at .githooks/",
-      "fingerprint": "ff9ae04ad6b765cd"
-    },
-    {
-      "file": "src/caliper/issues/issue.py",
-      "start": 254,
-      "end": 256,
-      "name": "moves the issue to In Progress",
+      "name": "It moves the issue to In Progress",
       "fingerprint": "ee6d13eca3adffef"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 259,
-      "end": 272,
-      "name": "the order: removal before the worktree",
-      "fingerprint": "9b06062b40dad633"
+      "start": 260,
+      "end": 262,
+      "name": "the order: It first removes what closed or merged PRs of the issue left",
+      "fingerprint": "d8c1fa4b3c254609"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 275,
-      "end": 286,
-      "name": "start <n> <slug>: branch <n>-<slug>",
-      "fingerprint": "ba25434ec5bd12b9"
+      "start": 264,
+      "end": 264,
+      "name": "It leaves a claim",
+      "fingerprint": "280631a817d4ee78"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 265,
+      "end": 265,
+      "name": "It points git at .githooks/",
+      "fingerprint": "60b03e54854f067e"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 265,
+      "end": 266,
+      "name": "It moves the issue to In Progress",
+      "fingerprint": "6a959089e4faab4e"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 271,
+      "end": 272,
+      "name": "start <n> <slug> creates the linked branch <n>-<slug>",
+      "fingerprint": "5be1fb07b801504e"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 590,
+      "end": 598,
+      "name": "the arguments: start <n> <slug> creates the linked branch <n>-<slug>",
+      "fingerprint": "7a589d0948bbf3d2"
     },
     {
       "file": "src/caliper/issues/worktrees.py",
       "start": 39,
       "end": 44,
-      "name": "worktree at ../<repo>-worktrees/<repo>-<n>-<slug>",
+      "name": "Its worktree is at ../<repo>-worktrees/<repo>-<n>-<slug>",
       "fingerprint": "5d8213f53af20838"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
+      "start": 152,
+      "end": 176,
+      "name": "remove_branch: It first removes what closed or merged PRs of the issue left",
+      "fingerprint": "95d81c2e150fe80e"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_claims.py",
-      "start": 28,
-      "end": 34,
-      "name": "start leaves a claim",
+      "start": 19,
+      "end": 25,
+      "name": "test_start_leaves_a_claim_comment_naming_the_session: It leaves a claim",
       "fingerprint": "dbb8e725833bbebd"
     },
     {
+      "file": "tests/issues/test_github.py",
+      "start": 75,
+      "end": 86,
+      "name": "test_github_makes_an_issues_linked_branch_and_closes_and_reopens_it: start <n> <slug> creates the linked branch <n>-<slug>",
+      "fingerprint": "fd79cb68ec17739f"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 127,
+      "end": 144,
+      "name": "test_github_set_status_edits_the_issue_item_with_one_read: It moves the issue to In Progress",
+      "fingerprint": "112585d8d51db1a6"
+    },
+    {
       "file": "tests/issues/test_issue.py",
-      "start": 47,
-      "end": 60,
-      "name": "branch, worktree path and In Progress",
+      "start": 46,
+      "end": 59,
+      "name": "test_start_creates_linked_branch_and_worktree: start <n> <slug> creates the linked branch <n>-<slug>; test_start_creates_linked_branch_and_worktree: Its worktree is at ../<repo>-worktrees/<repo>-<n>-<slug>; test_start_creates_linked_branch_and_worktree: It moves the issue to In Progress",
       "fingerprint": "c998740648d9d5a1"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 63,
-      "end": 66,
-      "name": "git points at .githooks",
+      "start": 62,
+      "end": 65,
+      "name": "test_start_points_git_at_the_committed_hooks: It points git at .githooks/",
       "fingerprint": "c427491717847969"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 93,
-      "end": 108,
-      "name": "a closed PR's branch and worktree are removed first",
+      "start": 102,
+      "end": 117,
+      "name": "test_start_removes_closed_pr_branch_and_reuses_its_slug: It first removes what closed or merged PRs of the issue left",
       "fingerprint": "905935c45f87d1e7"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 120,
+      "end": 126,
+      "name": "test_start_removes_every_branch_that_closed_prs_left: It first removes what closed or merged PRs of the issue left",
+      "fingerprint": "f635bfc90e5e2a2c"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "start": 47,
+      "end": 55,
+      "name": "test_a_branch_cut_after_a_merge_is_not_taken_for_the_merged_pr: It first removes what closed or merged PRs of the issue left",
+      "fingerprint": "e0d8fe933899d27d"
     }
   ],
   "references": {}

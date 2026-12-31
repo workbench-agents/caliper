@@ -1,6 +1,8 @@
 import json
 import subprocess
 import sys
+import tomllib
+from importlib.metadata import EntryPoint
 from pathlib import Path
 from typing import Any
 
@@ -113,6 +115,29 @@ def test_a_command_goes_to_its_piece(
     if module == "setup":
         assert result["check"] is (argv[1] == "check")  # check only reads
     assert calls == [sent]
+
+
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["issue", "status", "7"],
+        ["issue", "claim", "7", "--force"],
+        ["issue", "list"],
+        ["issue", "ready", "7"],
+        ["issue", "draft", "7"],
+        ["letter", "send", "7"],
+        ["letter", "reply", "URL"],
+        ["letter", "close", "URL", "--as", "done"],
+        ["letter", "list", "7"],
+    ],
+)
+def test_the_other_issue_and_letter_commands_go_to_their_piece(
+    monkeypatch: pytest.MonkeyPatch, repo: Path, argv: list[str]
+) -> None:
+    calls = recorder(monkeypatch, getattr(cli, argv[0]))
+
+    assert execute(argv, repo)["ok"] is True
+    assert calls == [argv[1:]]
 
 
 @pytest.mark.parametrize(
@@ -231,6 +256,42 @@ def test_a_git_repo_inside_a_marked_repo_is_refused(monkeypatch: pytest.MonkeyPa
     assert calls == []
 
 
+def test_a_repo_inside_another_that_uses_caliper_is_the_one_acted_on(
+    monkeypatch: pytest.MonkeyPatch, repo: Path
+) -> None:
+    calls = recorder(monkeypatch, cli.issue)
+    inner = repo / "worktrees" / "inner"
+    inner.mkdir(parents=True)
+    git(inner, "init", "-q")
+    write_settings(inner)
+
+    assert execute(["issue", "next"], inner)["ok"] is True
+    assert calls == [["next"]]
+
+
+@pytest.mark.parametrize("argv", [["issue", "next"], ["contract", "show", "core"]])
+def test_a_settings_file_below_the_root_of_the_git_repo_is_refused(tmp_path: Path, argv: list[str]) -> None:
+    git(tmp_path, "init", "-q")
+    below = tmp_path / "below"
+    below.mkdir()
+    write_settings(below)
+
+    result = execute(argv, below)
+
+    assert result["error"] == "nested_repo"
+    assert f".workbench.toml is in {below}, but the root of the git repo here is {tmp_path};" in result["message"]
+
+
+def test_a_git_dir_in_the_environment_does_not_change_the_repo(monkeypatch: pytest.MonkeyPatch, repo: Path) -> None:
+    calls = recorder(monkeypatch, cli.issue)
+    below = repo / "a"
+    below.mkdir()
+    monkeypatch.setenv("GIT_DIR", str(repo / ".git"))  # as git sets it for a hook
+
+    assert execute(["issue", "next"], below)["ok"] is True
+    assert calls == [["next"]]
+
+
 # the pinned version
 
 
@@ -258,6 +319,12 @@ def test_another_version_is_refused_with_how_to_install_the_pinned_one(
     assert result["error"] == "version_mismatch"
     assert "uvx --from git+https://github.com/workbench-agents/caliper@caliper--v99.0.0 caliper" in result["hint"]
     assert calls == []
+
+
+def test_the_hint_at_another_version_says_that_a_move_is_a_pr_of_its_own(repo: Path) -> None:
+    pin(repo, "99.0.0")
+
+    assert "Moving the repo to another version is a PR of its own" in execute(["issue", "next"], repo)["hint"]
 
 
 def test_repo_setup_runs_whatever_the_pin(monkeypatch: pytest.MonkeyPatch, repo: Path) -> None:
@@ -290,6 +357,12 @@ def test_a_bad_settings_file_is_refused_before_the_command(monkeypatch: pytest.M
 # the process
 
 
+def test_the_package_s_script_caliper_starts_the_cli() -> None:
+    project = tomllib.loads((Path(__file__).parents[1] / "pyproject.toml").read_text())["project"]
+
+    assert EntryPoint("caliper", project["scripts"]["caliper"], "console_scripts").load() is cli.main
+
+
 def test_the_module_prints_one_json_object_and_exits_by_its_status(repo: Path) -> None:
     for argv, code in (([], 0), (["nope"], 1), (["gate", "uncovered"], 1)):
         result = subprocess.run(
@@ -309,3 +382,34 @@ def test_a_crash_outside_the_pieces_is_answered_as_internal(
 
     assert cli.main() == 1
     assert json.loads(capsys.readouterr().out)["error"] == "internal"
+
+
+@pytest.mark.parametrize(
+    ("argv", "piece", "step"),
+    [
+        (["issue", "next"], cli.issue, "dispatch"),
+        (["commit", "check", "MSG"], cli.commits, "dispatch"),
+        (["release", "prepare"], cli.release, "dispatch"),
+        (["gate", "uncovered", "c.json"], cli.uncovered, "dispatch"),
+        (["contract", "show", "setup"], cli.contract, "show"),
+        (["repo", "setup"], cli.setup, "run"),
+    ],
+)
+def test_an_interrupted_command_still_prints_its_reply(
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    repo: Path,
+    argv: list[str],
+    piece: Any,
+    step: str,
+) -> None:
+    def stop(*_: object, **__: object) -> None:
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(piece, step, stop)
+    monkeypatch.setattr(sys, "argv", ["caliper", *argv])
+    monkeypatch.chdir(repo)
+
+    assert cli.main() == 1
+    reply = json.loads(capsys.readouterr().out)
+    assert (reply["ok"], reply["error"], reply["message"]) == (False, "interrupted", "interrupted")

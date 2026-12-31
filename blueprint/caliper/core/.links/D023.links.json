@@ -1,35 +1,42 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "b430f73637c53dbd",
   "anchors": [
     {
       "file": "src/caliper/files/CONTRACTS.md",
+      "start": 5,
+      "end": 7,
+      "name": "the index imports core: E2 is loaded in every session",
+      "fingerprint": "a57a2b7f8f9a4e84"
+    },
+    {
+      "file": "src/caliper/files/CONTRACTS.md",
       "start": 12,
       "end": 13,
-      "name": "setup is read on demand, not loaded",
+      "name": "the index: setup is read on demand",
       "fingerprint": "f13aec6eb985bd0b"
     },
     {
       "file": "src/caliper/files/contracts/core.md",
       "start": 14,
       "end": 14,
-      "name": "E2 says when to read setup",
+      "name": "E2: E2 says when to read it",
       "fingerprint": "6910d0209275a6a5"
     },
     {
       "file": "src/caliper/files/contracts/setup.md",
-      "start": 1,
-      "end": 3,
-      "name": "setup: what repo setup writes, the settings, moving versions; read on demand",
-      "fingerprint": "660c7ba66074c9d0"
+      "start": 8,
+      "end": 13,
+      "name": "E10: what setup writes, how settings are checked and how a repo moves are the contract setup",
+      "fingerprint": "007ce5d4ab6eca5a"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_contract.py",
-      "start": 109,
-      "end": 112,
-      "name": "a contract is either loaded or read on demand",
+      "start": 67,
+      "end": 70,
+      "name": "test_the_index_imports_every_contract_but_the_ones_it_says_to_read_on_demand: setup is read on demand; test_the_index_imports_every_contract_but_the_ones_it_says_to_read_on_demand: E2 is loaded in every session",
       "fingerprint": "71e3e8cba91bda9e"
     }
   ],

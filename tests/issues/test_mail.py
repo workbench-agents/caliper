@@ -4,7 +4,7 @@ from caliper.core import settings
 from caliper.core.reply import RefusalError
 from caliper.issues import issue, letters, sent
 from caliper.issues.github import Issue
-from tests.support import FakeMail, World, as_session, git, piece_merged, plan, split, started, write_settings
+from tests.support import FakeMail, World, as_session, author, git, piece_merged, plan, split, started, write_settings
 
 # Every test in this file is kept off the real git config.
 pytestmark = pytest.mark.usefixtures("isolated_git")
@@ -51,14 +51,16 @@ def test_a_parent_in_another_repo_is_not_looked_up(world: World) -> None:
 
 @pytest.mark.parametrize("argv", [["status", "7"], ["claim", "7", "--force"]])
 def test_status_and_claim_show_them_too(world: World, monkeypatch: pytest.MonkeyPatch, argv: list[str]) -> None:
+    split(world, 6, [7])
+    world.gh.issues[6] = ("OPEN", "")
     started(world)
-    url = send(world, 7)
+    urls = [send(world, 7), send(world, 6)]
     as_session(monkeypatch, "s-2")
 
     result = world.run(*argv)
 
     assert result["ok"]
-    assert [f["letter"] for f in result["letters"]["open"]] == [url]
+    assert [f["letter"] for f in result["letters"]["open"]] == urls
 
 
 def test_an_issue_without_letters_says_nothing_of_them(world: World) -> None:
@@ -113,6 +115,14 @@ def test_a_letter_that_cannot_be_read_is_named_and_stops_nothing(world: World) -
     assert result["letters"]["unread"] == [URL.format(7, 2)]
 
 
+def test_a_parent_s_letter_that_cannot_be_read_is_named_too(world: World) -> None:
+    split(world, 6, [7])
+    world.gh.issues[6] = ("OPEN", "")
+    world.gh.add_comment(6, '<!-- caliper letter {"form": 99} -->')
+
+    assert world.run("status", "7")["letters"]["unread"] == [URL.format(6, 1)]
+
+
 # finish
 
 
@@ -149,6 +159,20 @@ def test_a_parent_with_an_open_letter_stays_open_when_its_last_piece_is_finished
     assert [p["issue"] for p in world.run("finish", "6")["parents"]] == [1]
 
 
+def test_each_open_letter_that_holds_an_issue_up_is_named(world: World) -> None:
+    split(world, 6, [7])
+    world.gh.issues[6] = ("OPEN", "")
+    piece_merged(world, 7)
+    own, on_parent = ([send(world, n, "one"), send(world, n, "two")] for n in (7, 6))
+
+    refused = world.run("finish", "7")
+
+    assert all(url in refused["message"] for url in own)
+    for url in own:
+        close(world, url)
+    assert world.run("finish", "7")["parent_with_letters"]["letters"] == on_parent
+
+
 def test_a_parent_closed_already_is_passed_through_whatever_its_letters(world: World) -> None:
     plan(world, 1, "Phase 1: First", [6])
     split(world, 6, [7])
@@ -179,6 +203,7 @@ def test_start_keeps_the_branch_of_an_unmerged_pr_while_a_letter_is_open(world: 
     assert result["error"] == "open_letters"
     assert "7-work" in result["message"]
     assert "caliper issue claim 7" in result["hint"]
+    assert "caliper letter close" in result["hint"]
     assert world.worktree("7-work").exists()
     close(world, url)
     assert world.run("start", "7", "again")["ok"]
@@ -202,6 +227,60 @@ def test_any_issue_command_shows_a_new_answer_once(world: World, monkeypatch: py
     assert (found["letter"], found["state"]) == (url, "open")
     assert [a["text"] for a in found["new_answers"]] == ["The first.", "Or the second."]
     assert "sent_letters" not in again
+
+
+def test_each_later_answer_by_another_session_is_shown_once(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    url = world.letter("send", "8", title="One question", text="Which form?")["letter"]
+    shown = []
+    for session, text in [("s-2", "The first."), ("s-1", "Why?"), ("s-2", "It is shorter.")]:
+        as_session(monkeypatch, session)
+        world.letter("reply", url, text=text)
+        as_session(monkeypatch, "s-1")
+        for _ in range(2):
+            found = world.run("next").get("sent_letters", [])
+            shown.append([a["text"] for f in found for a in f["new_answers"]])
+
+    assert shown == [["The first."], [], [], [], ["It is shorter."], []]
+
+
+def test_new_answers_to_several_letters_are_all_shown(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    urls = [world.letter("send", "8", title=title, text="Which form?")["letter"] for title in ("First", "Second")]
+    as_session(monkeypatch, "s-2")
+    for url in urls:
+        world.letter("reply", url, text="The first.")
+    as_session(monkeypatch, "s-1")
+
+    assert sorted(f["letter"] for f in world.run("status", "7")["sent_letters"]) == urls
+
+
+def test_a_letter_listed_while_open_still_has_its_later_answers_shown(
+    world: World, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    url = world.letter("send", "8", title="One question", text="Which form?")["letter"]
+    assert world.letter("list", "--sent")["ok"]
+    as_session(monkeypatch, "s-2")
+    world.letter("reply", url, text="The first.")
+    as_session(monkeypatch, "s-1")
+
+    assert [f["letter"] for f in world.run("status", "7")["sent_letters"]] == [url]
+
+
+def test_new_answers_to_a_letter_in_another_repo_are_shown(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    url = "https://github.com/octocat/other/issues/3#issuecomment-1"
+    answer = letters.Answer("a1", letters.Sender("s-2", None), "2026-12-28T11:00:00Z", "The first.")
+    letter = letters.Letter(letters.Sender("s-1", None), "2026-12-28T10:00:00Z", "One question", "Which form?")
+    body = letters.with_answer(letters.render(letter), letter, answer, None)
+    sent.keep("s-1", sent.Sent(url, letter.title, letter.sent))
+
+    def post(mail: FakeMail, comment: int) -> letters.Post:
+        assert (mail.at, comment) == ("octocat/other", 1)
+        return letters.Post(comment, url, body, author("OWNER"))
+
+    monkeypatch.setattr(FakeMail, "post", post)
+
+    [found] = world.run("status", "7")["sent_letters"]
+
+    assert (found["letter"], [a["text"] for a in found["new_answers"]]) == (url, ["The first."])
 
 
 def test_a_letter_shown_as_closed_is_read_no_more(world: World, monkeypatch: pytest.MonkeyPatch) -> None:

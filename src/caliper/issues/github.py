@@ -15,6 +15,10 @@ from caliper.issues import letters
 
 class ErrorCode(StrEnum):
     NOT_ON_PROJECT = "not_on_project"
+    NO_STATUS_FIELD = "no_status_field"
+    NO_STATUS_OPTION = "no_status_option"
+    UNREADABLE_LINK = "unreadable_link"
+    TOO_MANY_LINKS = "too_many_links"
 
 
 PHASE_LABEL = "phase"
@@ -125,8 +129,11 @@ def linked_issue(node: dict[str, Any], beside: str) -> Issue:
     """An issue gh gives as linked to the one at the URL `beside`. gh names its repo in its URL alone."""
     if not node["url"]:
         # Its state is not known either: taken for closed, it would let its parent be closed.
-        msg = f"an issue linked to {beside} cannot be read with this gh login"
-        raise RuntimeError(msg)
+        raise RefusalError(
+            ErrorCode.UNREADABLE_LINK,
+            f"an issue linked to {beside} cannot be read with this gh login",
+            hint="log in to gh as someone who can read it, or unlink it",
+        )
     repo = repo_of(node["url"])
     return Issue(node["number"], node["state"], node["title"], repo if repo != repo_of(beside) else None)
 
@@ -202,16 +209,27 @@ class GitHub(BaseGitHub):
         project = data["repositoryOwner"]["projectV2"]
         status_field = project["field"]
         if status_field is None:
-            msg = f"project {self.project} has no Status field"
-            raise RuntimeError(msg)
+            raise RefusalError(
+                ErrorCode.NO_STATUS_FIELD,
+                f"project {self.project} has no Status field",
+                hint=f"a new project has one; check {settings.REPO}.project in {settings.FILE}",
+            )
         option = next((o for o in status_field["options"] if o["name"] == status), None)
         if option is None:
-            msg = f"project {self.project} has no Status option {status!r}"
-            raise RuntimeError(msg)
+            raise RefusalError(
+                ErrorCode.NO_STATUS_OPTION,
+                f"project {self.project} has no Status option {status!r}",
+                hint="run caliper project sync, which gives the project the options caliper uses",
+            )
         items = [i for i in data["repository"]["issue"]["projectItems"]["nodes"] if i]  # None: a project not readable
         item = next((i for i in items if i["project"]["id"] == project["id"]), None)
         if item is None:
-            raise RefusalError(ErrorCode.NOT_ON_PROJECT, f"issue #{n} is not on project {self.project}")
+            raise RefusalError(
+                ErrorCode.NOT_ON_PROJECT,
+                f"issue #{n} is not on project {self.project}",
+                hint=f"add it with gh project item-add {self.project} --owner {self.owner} --url <issue url>; "
+                "running caliper issue ready or draft again then finishes it",
+            )
         self._gh(
             "project", "item-edit", "--project-id", project["id"], "--id", item["id"],
             "--field-id", status_field["id"], "--single-select-option-id", option["id"],
@@ -270,8 +288,11 @@ class GitHub(BaseGitHub):
         data = read[kind]
         # gh reads one page; a longer list would be cut short without saying so.
         if data["totalCount"] > len(data["nodes"]):
-            msg = f"issue #{n} has {data['totalCount']} {kind}, more than gh returned ({len(data['nodes'])})"
-            raise RuntimeError(msg)
+            raise RefusalError(
+                ErrorCode.TOO_MANY_LINKS,
+                f"issue #{n} has {data['totalCount']} {kind}, more than gh returned ({len(data['nodes'])})",
+                hint="unlink some, so gh returns them all",
+            )
         return [linked_issue(i, read["url"]) for i in data["nodes"]]
 
     def sub_issues(self, n: int) -> list[Issue]:

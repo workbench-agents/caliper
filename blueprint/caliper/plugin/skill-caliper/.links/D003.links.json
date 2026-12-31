@@ -6,7 +6,7 @@
       "file": "plugin/skills/caliper/SKILL.md",
       "start": 3,
       "end": 3,
-      "name": "description: a [caliper] section in the root .workbench.toml; before an issue, a PR, a release, or picking a command",
+      "name": "description: for a repo with [caliper] in its root .workbench.toml; before an issue, a PR, a release, or working out which command",
       "fingerprint": "3d54b7baeab9f9d4"
     }
   ],

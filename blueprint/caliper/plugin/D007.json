@@ -1,7 +1,7 @@
 {
   "id": "D007",
-  "title": "The plugin needs only the shell and POSIX tools",
-  "statement": "The launcher and the hook are POSIX sh, run with the system's tools, uv, git and gh; they never need Python to start.",
+  "title": "The plugin's scripts are POSIX shell and need no Python to start",
+  "statement": "The launcher and the hooks are POSIX sh, run with the system's tools, uv, git and gh. They need no Python to start; only the caliper they run does.",
   "why": "They run on every session start and on every command, on macOS and Linux as they come; a dependency there is a delay and a failure point (caliper#27).",
   "topic": "conventions"
 }

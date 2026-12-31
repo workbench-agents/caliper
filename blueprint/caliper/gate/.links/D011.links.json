@@ -4,19 +4,62 @@
   "anchors": [
     {
       "file": "docs/setup.md",
-      "start": 73,
+      "start": 75,
+      "end": 86,
+      "name": "a repo adds a pytest test that runs the other code's build",
+      "fingerprint": "213e24a436aaf3fa"
+    },
+    {
+      "file": "docs/setup.md",
+      "start": 88,
+      "end": 88,
+      "name": "a broken build fails the check tests",
+      "fingerprint": "3b3541b709eda973"
+    },
+    {
+      "file": "docs/setup.md",
+      "start": 92,
+      "end": 92,
+      "name": "without the tools in CI, a required workflow of the repo's own runs it",
+      "fingerprint": "ef540d71b701ca8d"
+    },
+    {
+      "file": "docs/setup.md",
+      "start": 94,
       "end": 101,
-      "name": "how a repo adds the test, and what it costs",
-      "fingerprint": "dc60b6ba573fbd0c"
+      "name": "a repo with no Python still needs a uv project and one such test",
+      "fingerprint": "e58c12cb6befeafa"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 24,
       "end": 24,
-      "name": "init has the repo add the test",
+      "name": "a repo adds a pytest test that runs the other code's build; a repo with no Python still needs a uv project and one such test",
       "fingerprint": "8f74d58130403904"
+    },
+    {
+      "file": "src/caliper/files/githooks/isolate.sh",
+      "start": 2,
+      "end": 2,
+      "name": "a broken build fails the check tests",
+      "fingerprint": "aa90afd8f163fe0b"
+    },
+    {
+      "file": "src/caliper/files/githooks/pytest",
+      "start": 16,
+      "end": 16,
+      "name": "a broken build fails the check tests",
+      "fingerprint": "4cd58af682f8516e"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 189,
+      "end": 206,
+      "name": "test_a_check_that_fails_is_shown_and_fails_the_script: a broken build fails the check tests",
+      "fingerprint": "6759bd758532e2e1"
+    }
+  ],
   "references": {}
 }

@@ -5,9 +5,9 @@
     {
       "file": "plugin/bin/caliper",
       "start": 20,
-      "end": 52,
+      "end": 53,
       "name": "the pin, found from here up, run with uvx: launcher: run the pinned caliper",
-      "fingerprint": "acfabc6467304012"
+      "fingerprint": "06c7214b7a0bdbd6"
     },
     {
       "file": "plugin/hooks/hooks.json",
@@ -17,18 +17,39 @@
       "fingerprint": "779f92f9cadcdfe2"
     },
     {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 26,
+      "end": 45,
+      "name": "the system, uv, git and gh: launcher: check at session start what caliper needs",
+      "fingerprint": "5777a372121d8720"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 52,
+      "end": 84,
+      "name": "the hooks path, a caliper on the PATH and the token's scope: launcher: check at session start what caliper needs",
+      "fingerprint": "6c43af64b3981946"
+    },
+    {
       "file": "plugin/skills/caliper/SKILL.md",
       "start": 3,
       "end": 3,
-      "name": "the skill caliper's description: skill-caliper: how to work in a repo that uses caliper",
+      "name": "the skill's description: skill-caliper: how to work in a repo that uses caliper",
       "fingerprint": "3d54b7baeab9f9d4"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 3,
       "end": 3,
-      "name": "the skill init's description: skill-init: how to set a repo up for caliper, with the user",
+      "name": "the skill's description: skill-init: how to set a repo up for caliper, with the user",
       "fingerprint": "2cea12d654954ca7"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 8,
+      "end": 8,
+      "name": "one step at a time, with the user: skill-init: how to set a repo up for caliper, with the user",
+      "fingerprint": "7455f4b3fc4aae6f"
     }
   ],
   "proofs": [
@@ -36,14 +57,77 @@
       "file": "tests/plugin/bin/test_caliper.py",
       "start": 60,
       "end": 71,
-      "name": "the launcher runs the pinned release: launcher: run the pinned caliper",
+      "name": "test_it_runs_the_release_the_repo_pins_by_its_commit_with_the_arguments: launcher: run the pinned caliper",
       "fingerprint": "0c9c9c2076897a65"
     },
     {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 126,
+      "end": 133,
+      "name": "test_it_reads_the_pin_from_a_folder_below_the_root: launcher: run the pinned caliper",
+      "fingerprint": "54dffe41c727188b"
+    },
+    {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 214,
-      "end": 221,
-      "name": "the hook is registered on SessionStart: launcher: check at session start what caliper needs",
+      "start": 107,
+      "end": 120,
+      "name": "test_a_missing_tool_is_named_with_its_fix: launcher: check at session start what caliper needs",
+      "fingerprint": "2da64c2b338fbed9"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 123,
+      "end": 132,
+      "name": "test_a_setup_gap_is_named_with_its_fix: launcher: check at session start what caliper needs",
+      "fingerprint": "a4a70c1147053883"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 135,
+      "end": 144,
+      "name": "test_in_a_caliper_repo_its_own_needs_are_checked: launcher: check at session start what caliper needs",
+      "fingerprint": "22d27789479e01e5"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 147,
+      "end": 150,
+      "name": "test_the_settings_are_found_from_any_folder_below_them: launcher: check at session start what caliper needs",
+      "fingerprint": "88c74c60674fcb1c"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 153,
+      "end": 157,
+      "name": "test_git_is_asked_about_the_session_s_repo_not_one_its_variables_name: launcher: check at session start what caliper needs",
+      "fingerprint": "91c54250e1cd5d6a"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 182,
+      "end": 188,
+      "name": "test_a_caliper_ahead_of_the_plugins_at_another_version_is_named: launcher: check at session start what caliper needs",
+      "fingerprint": "d8f2192188ca78cb"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 204,
+      "end": 208,
+      "name": "test_macos_and_linux_pass: launcher: check at session start what caliper needs",
+      "fingerprint": "3d4e59af0960f452"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 211,
+      "end": 215,
+      "name": "test_another_system_is_named: launcher: check at session start what caliper needs",
+      "fingerprint": "5470cfb9641ca3e3"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 241,
+      "end": 248,
+      "name": "test_the_hook_is_registered_in_exec_form_and_executable: launcher: check at session start what caliper needs",
       "fingerprint": "0b2fbd2db1ba7d9c"
     }
   ],

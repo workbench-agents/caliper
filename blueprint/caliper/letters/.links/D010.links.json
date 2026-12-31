@@ -4,81 +4,172 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 100,
-      "end": 100,
-      "name": "place goes elsewhere",
+      "start": 96,
+      "end": 96,
+      "name": "place goes elsewhere: each issue command but place shows new answers and closings",
       "fingerprint": "168a154548192ae5"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 679,
-      "end": 692,
-      "name": "keyed by the session",
-      "fingerprint": "1c4975a27c181a84"
+      "start": 626,
+      "end": 628,
+      "name": "this session: kept under ~/.local/state/caliper, by session",
+      "fingerprint": "da921ef6e23b3106"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 702,
-      "end": 707,
-      "name": "each issue command, unless it refuses",
+      "start": 629,
+      "end": 636,
+      "name": "in the reply: each issue command but place shows new answers and closings",
+      "fingerprint": "8ff4d4758bf5a6cb"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "start": 646,
+      "end": 651,
+      "name": "after each command, unless it refuses: each issue command but place shows new answers and closings",
       "fingerprint": "3b4647be3fecbf9a"
     },
     {
       "file": "src/caliper/issues/letter.py",
       "start": 195,
       "end": 203,
-      "name": "a sent letter is kept",
+      "name": "a sent letter is kept: kept under ~/.local/state/caliper, by session",
       "fingerprint": "d8a90c2e2a923c0a"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 332,
+      "end": 333,
+      "name": "after list --sent: what the session was last shown is kept",
+      "fingerprint": "c420409fafd5119e"
     },
     {
       "file": "src/caliper/issues/mail.py",
       "start": 94,
+      "end": 110,
+      "name": "every letter still open: each issue command but place shows new answers and closings",
+      "fingerprint": "9f25a301111f95e0"
+    },
+    {
+      "file": "src/caliper/issues/mail.py",
+      "start": 113,
+      "end": 124,
+      "name": "read in its own repo, or gone: each issue command but place shows new answers and closings",
+      "fingerprint": "8470f80a03564423"
+    },
+    {
+      "file": "src/caliper/issues/mail.py",
+      "start": 125,
       "end": 130,
-      "name": "new answers and closings, once, not its own",
-      "fingerprint": "bae8c54e72d103a2"
+      "name": "what is new, not its own: each issue command but place shows new answers and closings",
+      "fingerprint": "8229b90ee301bfd7"
+    },
+    {
+      "file": "src/caliper/issues/mail.py",
+      "start": 133,
+      "end": 135,
+      "name": "after an issue command: what the session was last shown is kept",
+      "fingerprint": "b6a3bee2f99611da"
     },
     {
       "file": "src/caliper/issues/sent.py",
       "start": 14,
       "end": 26,
-      "name": "kept per session under ~/.local/state/caliper",
+      "name": "folder and file: kept under ~/.local/state/caliper, by session",
       "fingerprint": "89bfa44b0c80fbac"
     },
     {
       "file": "src/caliper/issues/sent.py",
       "start": 59,
       "end": 62,
-      "name": "what the session was last shown",
+      "name": "mark_shown: what the session was last shown is kept",
       "fingerprint": "a9403fcc5cd24656"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 642,
-      "end": 649,
-      "name": "kept under ~/.local/state/caliper",
+      "start": 717,
+      "end": 734,
+      "name": "list --sent marks them, and a repeated send forgets nothing: what the session was last shown is kept",
+      "fingerprint": "6b67894318cce158"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 767,
+      "end": 774,
+      "name": "the folder: kept under ~/.local/state/caliper, by session",
       "fingerprint": "09adcaf590fbe074"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 190,
-      "end": 204,
-      "name": "new answers once, to the sender only",
+      "start": 215,
+      "end": 229,
+      "name": "new answers once, to the sender only: once",
       "fingerprint": "7a6def3fcc496117"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 207,
-      "end": 219,
-      "name": "a closing is shown, then no more",
+      "start": 232,
+      "end": 243,
+      "name": "later answers, and none of its own: once",
+      "fingerprint": "37dbd8d9a90ac038"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 246,
+      "end": 253,
+      "name": "several letters at once: each issue command but place shows new answers and closings",
+      "fingerprint": "e03958b945139f23"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 256,
+      "end": 265,
+      "name": "listed while open, read again later: what the session was last shown is kept",
+      "fingerprint": "dde9694b137b0206"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 268,
+      "end": 283,
+      "name": "a letter in another repo: each issue command but place shows new answers and closings",
+      "fingerprint": "9c94c10306bf9b34"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 286,
+      "end": 298,
+      "name": "a closing, then no more: each issue command but place shows new answers and closings",
       "fingerprint": "3c8d1a4b9dfa1c01"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 305,
-      "end": 313,
-      "name": "a refused command shows none",
+      "start": 301,
+      "end": 308,
+      "name": "one that is gone, once: once",
+      "fingerprint": "6ac3d783bacb43f7"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 337,
+      "end": 350,
+      "name": "one not shown yet is kept for later: once",
+      "fingerprint": "66427be05fba091f"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 353,
+      "end": 369,
+      "name": "one that fails hides no other: each issue command but place shows new answers and closings",
+      "fingerprint": "fb72c68f65fc36af"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 384,
+      "end": 392,
+      "name": "a refused command shows none: unless it refuses",
       "fingerprint": "3049491277032915"
     }
   ],

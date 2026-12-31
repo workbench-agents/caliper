@@ -3,34 +3,69 @@
   "wording": "715ec6b6f3fc3ba4",
   "anchors": [
     {
+      "file": "src/caliper/files/contracts/releases.md",
+      "start": 18,
+      "end": 18,
+      "name": "E8: two ways out: rerun the tests, or fix main and skip the version with a chore(release) PR",
+      "fingerprint": "786d3df8fdc00096"
+    },
+    {
       "file": "src/caliper/files/workflows/tests.yml",
       "start": 85,
-      "end": 88,
-      "name": "the job needs the tests: when they fail, nothing is tagged",
-      "fingerprint": "ac954e5532f884dc"
+      "end": 87,
+      "name": "the job release: when the tests of a release commit fail, nothing is tagged",
+      "fingerprint": "8412e3066eb26ae7"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "start": 363,
+      "end": 365,
+      "name": "the PR that skips passes: two ways out: rerun the tests, or fix main and skip the version with a chore(release) PR",
+      "fingerprint": "eb6656e8f8dac5a8"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 483,
-      "end": 487,
-      "name": "prepare's hint for a merged, unpublished version: rerun, or fix main and skip it",
-      "fingerprint": "f4c0d144602bf45c"
+      "start": 466,
+      "end": 472,
+      "name": "version_setter: the hint of the next release prepare names both",
+      "fingerprint": "e5269e7db196f8a3"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "start": 482,
+      "end": 493,
+      "name": "the refusal: the hint of the next release prepare names both",
+      "fingerprint": "426da913dd3a3345"
     }
   ],
   "proofs": [
     {
-      "file": "tests/releases/test_release.py",
-      "start": 1100,
-      "end": 1111,
-      "name": "test_a_version_merged_but_not_published_is_refused",
-      "fingerprint": "bcca3c5862393ac3"
+      "file": "tests/releases/test_commits.py",
+      "start": 537,
+      "end": 543,
+      "name": "test_a_release_pr_that_changes_the_version_to_the_one_its_title_names_passes: two ways out: rerun the tests, or fix main and skip the version with a chore(release) PR",
+      "fingerprint": "63c04670d2a6a3d8"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1369,
-      "end": 1373,
-      "name": "test_a_release_is_made_only_after_the_tests_of_a_push_to_main",
-      "fingerprint": "e70bdc45481eecfd"
+      "start": 1171,
+      "end": 1185,
+      "name": "test_a_version_merged_but_not_published_is_refused: the hint of the next release prepare names both",
+      "fingerprint": "97d805a0442b85e8"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1188,
+      "end": 1199,
+      "name": "test_a_first_release_merged_but_not_published_is_refused: the hint of the next release prepare names both",
+      "fingerprint": "94c91ce77b059aa6"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1492,
+      "end": 1498,
+      "name": "test_a_release_is_made_only_after_the_tests_of_a_push_to_main: when the tests of a release commit fail, nothing is tagged",
+      "fingerprint": "4948423318c44e79"
     }
   ],
   "references": {}

@@ -6,7 +6,7 @@
       "file": "plugin/.claude-plugin/plugin.json",
       "start": 1,
       "end": 5,
-      "name": "the plugin's manifest: and a Claude Code plugin",
+      "name": "the plugin's manifest: and it is a Claude Code plugin",
       "fingerprint": "162980a93048c705"
     },
     {
@@ -20,7 +20,7 @@
       "file": "src/caliper/cli.py",
       "start": 33,
       "end": 37,
-      "name": "the router imports the four pieces: with a folder per piece: core, issues, releases and gate",
+      "name": "the router imports the four pieces: it has a folder per piece: core, issues, releases and gate",
       "fingerprint": "d0c38afba9e1c351"
     }
   ],

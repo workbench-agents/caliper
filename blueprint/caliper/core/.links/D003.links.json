@@ -1,28 +1,28 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "272ad9404fd9dc0e",
   "anchors": [
     {
       "file": "src/caliper/core/setup.py",
       "start": 31,
       "end": 36,
-      "name": "agent-contracts/ is not among the places setup touches",
+      "name": "PLACES: setup does not move or remove files from agent-contracts/",
       "fingerprint": "18b4a8df68c683ea"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 229,
-      "end": 236,
-      "name": "setup removes files only from its own places",
+      "start": 224,
+      "end": 231,
+      "name": "stale: setup does not move or remove files from agent-contracts/",
       "fingerprint": "32bf2e1a5aa4b282"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 403,
-      "end": 420,
-      "name": "a marked file in agent-contracts/ is neither removed nor moved",
+      "start": 529,
+      "end": 546,
+      "name": "test_the_repos_own_rules_are_never_touched_wherever_it_keeps_them: setup does not move or remove files from agent-contracts/",
       "fingerprint": "20ab1b11a4fcb4da"
     }
   ],

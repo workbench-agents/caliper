@@ -4,61 +4,159 @@
   "anchors": [
     {
       "file": "src/caliper/files/contracts/issues.md",
-      "start": 62,
-      "end": 62,
-      "name": "E11: addressed to the issue, never to a session; names its sender",
+      "start": 61,
+      "end": 61,
+      "name": "E11: addressed to an issue, never to one session",
       "fingerprint": "8f38f667643176a6"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 117,
+      "end": 125,
+      "name": "session: refused without one: it names its sender: the session",
+      "fingerprint": "4bdaca1a82ad9f3b"
     },
     {
       "file": "src/caliper/issues/letter.py",
       "start": 128,
       "end": 132,
-      "name": "me: the sender is the session and the issue of its worktree's branch",
+      "name": "me: it names its sender: the session; me: and as owner/repo#n the issue whose worktree it was sent from, if any",
       "fingerprint": "77cdb98f5f924200"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 274,
+      "end": 274,
+      "name": "move: the copy keeps it: it names its sender: the session",
+      "fingerprint": "e8a30cdf88e4871f"
     },
     {
       "file": "src/caliper/issues/letter.py",
       "start": 362,
       "end": 364,
-      "name": "send takes an issue, no session",
+      "name": "send takes an issue: addressed to an issue, never to one session",
       "fingerprint": "f9153c12c27c59bd"
     },
     {
       "file": "src/caliper/issues/letters.py",
       "start": 56,
       "end": 62,
-      "name": "Sender: session, and owner/repo#n if any",
+      "name": "Sender: it names its sender: the session; Sender: and as owner/repo#n the issue whose worktree it was sent from, if any",
       "fingerprint": "c74fa80bc9de5e9e"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 130,
+      "end": 130,
+      "name": "head: shown to people: it names its sender: the session",
+      "fingerprint": "e3b99cae7cfdd80e"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 178,
+      "end": 181,
+      "name": "read_answer: read back: and as owner/repo#n the issue whose worktree it was sent from, if any",
+      "fingerprint": "655ff841960efdae"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 209,
+      "end": 212,
+      "name": "parse: read back: it names its sender: the session; parse: read back: and as owner/repo#n the issue whose worktree it was sent from, if any",
+      "fingerprint": "25b47ccd5daa5980"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "start": 289,
+      "end": 297,
+      "name": "about: the full name: and as owner/repo#n the issue whose worktree it was sent from, if any",
+      "fingerprint": "145fbab142270ee1"
     },
     {
       "file": "src/caliper/issues/mail.py",
       "start": 51,
       "end": 54,
-      "name": "on: the issue's open letters, whoever sent them, shown to whoever runs the issue command",
+      "name": "on: whoever runs the command: whoever holds the issue reads it, or whoever picks it up later",
       "fingerprint": "4ce75bd59560b2d1"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 143,
-      "end": 153,
-      "name": "sender named with session and owner/repo#174",
+      "start": 146,
+      "end": 156,
+      "name": "the session: it names its sender: the session; the issue: and as owner/repo#n the issue whose worktree it was sent from, if any",
       "fingerprint": "6c4c6254562ad1f8"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 156,
-      "end": 159,
-      "name": "sent from no issue's worktree: session only",
-      "fingerprint": "0e42316514103373"
+      "start": 173,
+      "end": 177,
+      "name": "none: and as owner/repo#n the issue whose worktree it was sent from, if any",
+      "fingerprint": "d128446b991fee89"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 180,
+      "end": 185,
+      "name": "the repo it was sent from, not the one it goes to: and as owner/repo#n the issue whose worktree it was sent from, if any",
+      "fingerprint": "e942c68963c45d89"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 188,
+      "end": 202,
+      "name": "what names no issue is refused: addressed to an issue, never to one session",
+      "fingerprint": "65b11e0347277c65"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 234,
+      "end": 241,
+      "name": "no session, no letter: it names its sender: the session",
+      "fingerprint": "46a33f7cf16b00e8"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 325,
+      "end": 334,
+      "name": "still named once the letter is answered: and as owner/repo#n the issue whose worktree it was sent from, if any",
+      "fingerprint": "469c4fa19fd908bd"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 549,
+      "end": 560,
+      "name": "a moved letter: it names its sender: the session",
+      "fingerprint": "05d2e54793bc5736"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 777,
+      "end": 779,
+      "name": "send takes nothing beside the issue: addressed to an issue, never to one session",
+      "fingerprint": "13c90d778f4da6aa"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 967,
+      "end": 980,
+      "name": "the full name GitHub gives: and as owner/repo#n the issue whose worktree it was sent from, if any",
+      "fingerprint": "3fcdd6090ddaf4b6"
     },
     {
       "file": "tests/issues/test_mail.py",
       "start": 28,
       "end": 40,
-      "name": "another session's letter is shown to whoever starts the issue",
+      "name": "picked up later: whoever holds the issue reads it, or whoever picks it up later",
       "fingerprint": "4ecca8495fc66443"
+    },
+    {
+      "file": "tests/issues/test_mail.py",
+      "start": 52,
+      "end": 63,
+      "name": "another session looks or takes it over: whoever holds the issue reads it, or whoever picks it up later",
+      "fingerprint": "ee9cf96fbd49faf4"
     }
   ],
   "references": {}
