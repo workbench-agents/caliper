@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "cb310ac961fcef10",
   "anchors": [
     {
@@ -76,8 +76,8 @@
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 442,
-      "end": 451,
+      "start": 451,
+      "end": 460,
       "name": "test_resolve_reads_the_commit_of_the_versions_tag: users install from a release, never from main: its tag, or the branch release",
       "fingerprint": "7ed21b2040525aaa"
     },
@@ -146,8 +146,8 @@
     },
     {
       "file": "tests/test_cli.py",
-      "start": 353,
-      "end": 363,
+      "start": 365,
+      "end": 375,
       "name": "test_another_version_is_refused_with_how_to_install_the_pinned_one: users install from a release, never from main: its tag, or the branch release",
       "fingerprint": "a264f4eb3ee211c1"
     }

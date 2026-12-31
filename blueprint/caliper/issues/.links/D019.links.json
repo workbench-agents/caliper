@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "7ac4198b548b16ec",
   "anchors": [
     {
@@ -60,6 +60,13 @@
     },
     {
       "file": "src/caliper/issues/worktrees.py",
+      "start": 87,
+      "end": 99,
+      "name": "the issue's branches, here or on origin: Every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "69b5b1c2167c0a30"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
       "start": 115,
       "end": 122,
       "name": "the branch must match the head its PR recorded: Every branch matches the head its merged or closed PR recorded",
@@ -90,64 +97,71 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 85,
-      "end": 92,
+      "start": 92,
+      "end": 99,
       "name": "an open PR recorded none: Every branch matches the head its merged or closed PR recorded",
       "fingerprint": "ce3387c85c55f031"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 95,
-      "end": 99,
+      "start": 102,
+      "end": 106,
       "name": "test_start_refuses_branch_without_pr: Every branch matches the head its merged or closed PR recorded",
       "fingerprint": "f8ddc51e7b6d1e05"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 120,
-      "end": 126,
+      "start": 127,
+      "end": 133,
       "name": "start looks at every stale branch: start and finish delete nothing unless every check passed",
       "fingerprint": "f635bfc90e5e2a2c"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 450,
-      "end": 454,
+      "start": 217,
+      "end": 231,
+      "name": "test_a_claim_whose_branch_is_gone_can_be_taken_over_and_started: Every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "bf2ca1aee9863c77"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 457,
+      "end": 461,
       "name": "test_finish_refuses_open_pr: Every branch matches the head its merged or closed PR recorded",
       "fingerprint": "197d49da7630c21c"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 464,
-      "end": 471,
+      "start": 471,
+      "end": 478,
       "name": "test_finish_checks_every_branch_before_deleting_any: start and finish delete nothing unless every check passed",
       "fingerprint": "f9a47b96691e9e6a"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 508,
-      "end": 530,
+      "start": 515,
+      "end": 537,
       "name": "test_finish_of_the_last_sub_issue_closes_the_parent_and_removes_its_branch: The one exception: finish removes a split parent's branch, which has no PR; one here and on origin: finish names the head it removed",
       "fingerprint": "e6dbf915704f49d0"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 664,
-      "end": 675,
+      "start": 671,
+      "end": 682,
       "name": "test_finish_checks_the_parent_before_deleting_anything: start and finish delete nothing unless every check passed",
       "fingerprint": "f9a2f2ade1feccf4"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 700,
-      "end": 710,
+      "start": 707,
+      "end": 717,
       "name": "test_finish_of_a_parent_whose_sub_issues_were_closed_by_hand: The one exception: finish removes a split parent's branch, which has no PR",
       "fingerprint": "f3c00cce910e63d7"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 189,
-      "end": 209,
+      "start": 206,
+      "end": 226,
       "name": "test_start_keeps_the_branch_of_an_unmerged_pr_while_a_letter_is_open: start and finish delete nothing unless every check passed",
       "fingerprint": "54907624ee4843c4"
     },

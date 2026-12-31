@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "3a058bddf1d7cf22",
   "anchors": [
     {
@@ -118,29 +118,29 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 136,
-      "end": 144,
+      "start": 143,
+      "end": 151,
       "name": "test_a_claim_needs_a_session: refuses outside a Claude Code session (no_session)",
       "fingerprint": "166cf58ed51ce42d"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 147,
-      "end": 158,
+      "start": 154,
+      "end": 165,
       "name": "test_start_refuses_an_issue_another_session_holds: names the holder and how to take it over; test_start_refuses_an_issue_another_session_holds: refuses on an issue another session holds",
       "fingerprint": "a19be48e40207035"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 210,
-      "end": 224,
+      "start": 217,
+      "end": 231,
       "name": "test_a_claim_whose_branch_is_gone_can_be_taken_over_and_started: start posts one comment with the start time and the session's id",
       "fingerprint": "bf2ca1aee9863c77"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 278,
-      "end": 287,
+      "start": 285,
+      "end": 294,
       "name": "test_start_after_a_finished_claim_leaves_a_new_one: refuses on an issue another session holds",
       "fingerprint": "6486dbc63b8be717"
     }

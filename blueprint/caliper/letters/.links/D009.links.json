@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "d6db9053354be6c0",
   "anchors": [
     {
@@ -118,22 +118,22 @@
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 142,
-      "end": 159,
+      "start": 149,
+      "end": 166,
       "name": "finish: start, claim, status, ready and finish show the open letters",
       "fingerprint": "22a77d8a9fe067e5"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 189,
-      "end": 209,
+      "start": 206,
+      "end": 226,
       "name": "closed unmerged is kept, merged is not: while the issue has one, start refuses if it would remove the branch of a PR closed unmerged; claim the issue, and close the letter: its hint: claim the issue, or close the letter",
       "fingerprint": "54907624ee4843c4"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 212,
-      "end": 218,
+      "start": 229,
+      "end": 235,
       "name": "start, when it refuses for them: start, claim, status, ready and finish show the open letters",
       "fingerprint": "1964e4bd5a4a6a20"
     }

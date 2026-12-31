@@ -41,8 +41,8 @@
   "proofs": [
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1205,
-      "end": 1213,
+      "start": 1220,
+      "end": 1228,
       "name": "both run on it: On a public repo, init allows pull_request_target only for issue-link and commit-format; both run as on main, with no checkout of the PR: Neither runs code from the PR",
       "fingerprint": "5efd2b19fa7cc5bd"
     }

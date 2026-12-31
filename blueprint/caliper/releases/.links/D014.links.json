@@ -62,15 +62,15 @@
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1593,
-      "end": 1602,
+      "start": 1601,
+      "end": 1610,
       "name": "test_a_toml_version_whose_old_value_comes_earlier_on_its_line_is_told_from_it: in the one place where a reader then finds the new version and nothing else changed",
       "fingerprint": "84d30a65863a4910"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1605,
-      "end": 1615,
+      "start": 1613,
+      "end": 1623,
       "name": "test_a_release_keeps_the_line_endings_and_takes_a_file_that_holds_a_nan: prepare replaces the old version in the text of its file; test_a_release_keeps_the_line_endings_and_takes_a_file_that_holds_a_nan: in the one place where a reader then finds the new version and nothing else changed",
       "fingerprint": "dec181a4028ab702"
     }

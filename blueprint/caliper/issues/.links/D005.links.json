@@ -1,7 +1,14 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "59ddac503fa6d6ba",
   "anchors": [
+    {
+      "file": "src/caliper/issues/github.py",
+      "start": 171,
+      "end": 184,
+      "name": "prs_of_branch: It first removes what closed or merged PRs of the issue left",
+      "fingerprint": "2224fa790d17be94"
+    },
     {
       "file": "src/caliper/issues/github.py",
       "start": 192,
@@ -123,6 +130,13 @@
     },
     {
       "file": "src/caliper/issues/worktrees.py",
+      "start": 87,
+      "end": 99,
+      "name": "the issue's branches, here or on origin: It first removes what closed or merged PRs of the issue left",
+      "fingerprint": "69b5b1c2167c0a30"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
       "start": 152,
       "end": 176,
       "name": "remove_branch: It first removes what closed or merged PRs of the issue left",
@@ -136,6 +150,20 @@
       "end": 29,
       "name": "test_start_leaves_a_claim_comment_naming_the_session: It leaves a claim",
       "fingerprint": "dbb8e725833bbebd"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 80,
+      "end": 90,
+      "name": "test_github_reads_prs_of_a_branch: It first removes what closed or merged PRs of the issue left",
+      "fingerprint": "a983f4f36adb1037"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 93,
+      "end": 100,
+      "name": "test_a_forks_pr_from_a_branch_of_the_same_name_is_not_the_branchs: It first removes what closed or merged PRs of the issue left",
+      "fingerprint": "bc6fa0295d17ae7f"
     },
     {
       "file": "tests/issues/test_github.py",
@@ -153,36 +181,43 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 46,
-      "end": 59,
+      "start": 48,
+      "end": 61,
       "name": "test_start_creates_linked_branch_and_worktree: start <n> <slug> creates the linked branch <n>-<slug>; test_start_creates_linked_branch_and_worktree: It moves the issue to In Progress; test_start_creates_linked_branch_and_worktree: Its worktree is at ../<repo>-worktrees/<repo>-<n>-<slug>",
       "fingerprint": "c998740648d9d5a1"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 62,
-      "end": 65,
+      "start": 64,
+      "end": 66,
+      "name": "test_start_takes_a_slug_of_several_words: start <n> <slug> creates the linked branch <n>-<slug>",
+      "fingerprint": "a3ed13bb7cf5c3db"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 69,
+      "end": 72,
       "name": "test_start_points_git_at_the_committed_hooks: It points git at .githooks/",
       "fingerprint": "c427491717847969"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 102,
-      "end": 117,
+      "start": 109,
+      "end": 124,
       "name": "test_start_removes_closed_pr_branch_and_reuses_its_slug: It first removes what closed or merged PRs of the issue left",
       "fingerprint": "905935c45f87d1e7"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 120,
-      "end": 126,
+      "start": 127,
+      "end": 133,
       "name": "test_start_removes_every_branch_that_closed_prs_left: It first removes what closed or merged PRs of the issue left",
       "fingerprint": "f635bfc90e5e2a2c"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 356,
-      "end": 366,
+      "start": 403,
+      "end": 413,
       "name": "test_finish_from_the_worktree_it_removes_still_answers_ok: Its worktree is at ../<repo>-worktrees/<repo>-<n>-<slug>",
       "fingerprint": "dd845598ad246957"
     },
@@ -192,6 +227,13 @@
       "end": 65,
       "name": "test_a_branch_cut_after_a_merge_is_not_taken_for_the_merged_pr: It first removes what closed or merged PRs of the issue left",
       "fingerprint": "e0d8fe933899d27d"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "start": 149,
+      "end": 158,
+      "name": "test_an_issue_s_branches_are_named_its_number_a_dash_and_a_slug: It first removes what closed or merged PRs of the issue left",
+      "fingerprint": "a02cf89b99fdb87d"
     }
   ],
   "references": {}

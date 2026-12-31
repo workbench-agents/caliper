@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "ec89fbc3b7a62e2e",
   "anchors": [
     {
@@ -39,8 +39,8 @@
     },
     {
       "file": "tests/support.py",
-      "start": 270,
-      "end": 271,
+      "start": 274,
+      "end": 275,
       "name": "World.run: the issue command as the tests run it: each command is tested through the command",
       "fingerprint": "13deaafd08a1f220"
     }
@@ -55,15 +55,15 @@
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 461,
-      "end": 478,
+      "start": 476,
+      "end": 493,
       "name": "test_next_refuses_blockers_it_cannot_read_in_full: its refusals are tested",
       "fingerprint": "8e816c475f8cccfb"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 85,
-      "end": 92,
+      "start": 92,
+      "end": 99,
       "name": "a refusal of start: its refusals are tested",
       "fingerprint": "ce3387c85c55f031"
     },

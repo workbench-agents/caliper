@@ -1,7 +1,7 @@
 {
   "id": "D010",
   "title": "A session is shown what came of the letters it sent",
-  "statement": "caliper keeps, in ~/.local/state/caliper on this machine, the letters each session sent and what it was last shown of them. Each issue command but place, run by the session or its subagents, shows new answers and closings once, unless it refuses. After the session ends, they are only on the letter.",
+  "statement": "caliper keeps, in ~/.local/state/caliper (or $XDG_STATE_HOME), the letters each session sent and what it was last shown. Each issue command but place, run by the session or its subagents, shows new answers and closings once, unless it refuses. After the session ends, they are only on the letter.",
   "why": "The sender works on another issue, so it would never see an answer that stands only on the reader's (the user, issue 101). The session is the key, not its issue: a session goes on to its next issue, and a finished one gets no more commands.",
   "topic": "interface"
 }

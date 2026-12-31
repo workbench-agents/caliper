@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "d6a8cdd24539224d",
   "anchors": [
     {
@@ -48,15 +48,15 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 1009,
-      "end": 1022,
+      "start": 1017,
+      "end": 1030,
       "name": "write access is enough: letters need the gh access the issue commands need",
       "fingerprint": "3fcdd6090ddaf4b6"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 1025,
-      "end": 1032,
+      "start": 1033,
+      "end": 1040,
       "name": "what GitHub says of the login: letters need the gh access the issue commands need",
       "fingerprint": "f58ad40a46283c27"
     }

@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "9452454bda5b1634",
   "anchors": [
     {
@@ -69,8 +69,8 @@
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 494,
-      "end": 497,
+      "start": 503,
+      "end": 506,
       "name": "test_no_file_is_written_at_the_root: a repo holds no copy",
       "fingerprint": "964c27fecfbc4fc5"
     },
@@ -83,15 +83,15 @@
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 90,
-      "end": 101,
+      "start": 91,
+      "end": 102,
       "name": "test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo: the plugin's hooks load the pinned version's",
       "fingerprint": "7bedb362f002c54d"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 182,
-      "end": 184,
+      "start": 183,
+      "end": 185,
       "name": "test_the_hook_runs_the_plugin_s_own_launcher: the plugin's hooks load the pinned version's",
       "fingerprint": "bedcec3f9a094fa4"
     }

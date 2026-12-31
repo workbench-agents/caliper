@@ -62,36 +62,36 @@
   "proofs": [
     {
       "file": "tests/issues/test_issue.py",
-      "start": 176,
-      "end": 187,
+      "start": 183,
+      "end": 194,
       "name": "test_claim_moves_the_claim_to_this_session: claim <n> moves the claim to the running session; test_claim_moves_the_claim_to_this_session: keeps the branch and worktree",
       "fingerprint": "0fcd2c4c19ddf86b"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 200,
-      "end": 207,
+      "start": 207,
+      "end": 214,
       "name": "test_claim_of_an_issue_started_before_claims_existed: claim <n> moves the claim to the running session",
       "fingerprint": "904a7693b5687419"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 290,
-      "end": 299,
+      "start": 297,
+      "end": 306,
       "name": "test_claim_refuses_an_issue_another_session_holds: an issue another session holds is taken over only with --force",
       "fingerprint": "3d17e5f4c27b9f83"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 302,
-      "end": 315,
+      "start": 309,
+      "end": 322,
       "name": "test_claim_with_force_takes_the_issue_over_and_warns: the reply warns that the other session may still run",
       "fingerprint": "5a515d8427d17f5f"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 318,
-      "end": 322,
+      "start": 325,
+      "end": 329,
       "name": "test_claim_refuses_other_arguments: an issue another session holds is taken over only with --force",
       "fingerprint": "72a6658777e73d7e"
     }

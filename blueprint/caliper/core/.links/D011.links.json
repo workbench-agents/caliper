@@ -139,22 +139,22 @@
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 454,
-      "end": 471,
+      "start": 463,
+      "end": 480,
       "name": "test_setup_removes_a_marked_file_this_version_no_longer_ships: removes a marked file git tracks that the version no longer ships",
       "fingerprint": "7497a433765883fe"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 474,
-      "end": 480,
+      "start": 483,
+      "end": 489,
       "name": "test_a_retired_hook_is_found_by_the_mark_below_its_shebang: removes a marked file git tracks that the version no longer ships",
       "fingerprint": "0bfbcdfaef44b049"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 483,
-      "end": 491,
+      "start": 492,
+      "end": 500,
       "name": "test_setup_removes_every_file_this_version_no_longer_ships: removes a marked file git tracks that the version no longer ships",
       "fingerprint": "eebffba72cb3d642"
     }

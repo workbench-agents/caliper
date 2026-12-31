@@ -7,6 +7,7 @@ import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -243,6 +244,13 @@ def test_a_move_loads_contracts_only_for_a_version_the_session_does_not_have(tmp
     assert run(first, "PostToolUse", env=env) is None
 
 
+def test_a_move_after_a_start_of_several_parts_loads_none_of_them_again(repo: Path, tools: Path) -> None:
+    env = caliper(tools, PRINTS_ITS_PIN)
+    for part in (1, 2, 3):
+        assert run(repo, part=part, env=env) is not None
+    assert [run(repo, "PostToolUse", part, env) for part in (1, 2, 3)] == [None, None, None]
+
+
 def test_a_compaction_and_a_subagent_load_the_contracts_of_the_repo_the_session_moved_to(
     tmp_path: Path, tools: Path
 ) -> None:
@@ -255,6 +263,15 @@ def test_a_compaction_and_a_subagent_load_the_contracts_of_the_repo_the_session_
     assert context(run(other, env=env, started=first)) == "rules of 2.0.0"
     # The compaction dropped the first repo's.
     assert "rules of 1.2.3" in context(run(first, "PostToolUse", env=env))
+
+
+def test_sessions_are_told_apart_in_an_input_with_no_spaces(
+    tmp_path: Path, tools: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    env, repo = caliper(tools, PRINTS_ITS_PIN), pinned(tmp_path / "repo", "1.2.3")
+    monkeypatch.setattr(json, "dumps", partial(json.dumps, separators=(",", ":")))
+    for session in ("abc-1", "abc-2"):
+        assert run(repo, "PostToolUse", env=env, started=tmp_path, session=session) is not None
 
 
 def test_what_one_session_has_loaded_another_does_not_have(tmp_path: Path, tools: Path) -> None:
@@ -276,6 +293,10 @@ def test_outside_a_repo_that_uses_caliper_the_session_keeps_the_contracts_it_sta
     assert run(tmp_path, "PostToolUse", env=env, started=repo) is None
 
 
+def test_a_subagent_which_has_an_id_gets_the_contracts_at_its_start(repo: Path, tools: Path) -> None:
+    assert context(run(repo, "SubagentStart", env=caliper(tools, PRINTS_ITS_PIN), agent="a1")) == "rules of 1.2.3"
+
+
 def test_a_subagent_s_command_loads_nothing(repo: Path, tools: Path) -> None:
     assert run(repo, "PostToolUse", env=caliper(tools, PRINTS_ITS_PIN), agent="a1") is None
 
@@ -293,6 +314,11 @@ def test_with_no_cache_to_write_a_move_loads_nothing_and_a_start_still_does(repo
     assert context(run(repo, env=env)) == "rules of 1.2.3"
     assert run(repo, "PostToolUse", env=env) is None
     assert run(repo, "PostToolUse", env=env, session="abc-2") is None  # one that no start loaded into
+
+
+def test_with_no_cache_to_write_a_move_into_a_repo_with_no_valid_pin_says_nothing(repo: Path) -> None:
+    (repo / ".workbench.toml").write_text('[caliper]\nversion = "1.2"\n')
+    assert run(repo, "PostToolUse", env={"XDG_CACHE_HOME": "/dev/null"}) is None
 
 
 def test_of_calls_side_by_side_one_loads_the_contracts(tmp_path: Path, tools: Path) -> None:

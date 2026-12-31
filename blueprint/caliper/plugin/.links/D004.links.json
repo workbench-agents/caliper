@@ -48,8 +48,8 @@
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 90,
-      "end": 101,
+      "start": 91,
+      "end": 102,
       "name": "test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo: the plugin is the launcher bin/caliper with its hooks and the shell they share in lib/",
       "fingerprint": "7bedb362f002c54d"
     },

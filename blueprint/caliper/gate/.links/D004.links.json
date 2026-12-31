@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "117bbb7241e0f6df",
   "anchors": [
     {
@@ -94,13 +94,6 @@
       "end": 269,
       "name": "test_the_config_home_is_empty_and_goes_with_the_report_in_the_one_folder_removed: each check runs on the repo's config alone; test_the_config_home_is_empty_and_goes_with_the_report_in_the_one_folder_removed: point XDG_CONFIG_HOME at an empty folder",
       "fingerprint": "b48770cdd151e487"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 245,
-      "end": 249,
-      "name": "test_git_takes_a_conventional_commit_and_the_hook_says_nothing: the hooks and .githooks/pytest all do it",
-      "fingerprint": "a373b50b50a3b1ce"
     }
   ],
   "references": {}

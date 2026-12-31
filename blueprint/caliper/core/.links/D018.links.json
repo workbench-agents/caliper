@@ -62,8 +62,8 @@
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 494,
-      "end": 497,
+      "start": 503,
+      "end": 506,
       "name": "test_no_file_is_written_at_the_root: repo setup does not write it into repos",
       "fingerprint": "964c27fecfbc4fc5"
     },

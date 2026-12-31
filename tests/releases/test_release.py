@@ -1590,6 +1590,14 @@ def test_the_release_job_may_read_the_release_pr():
     assert "\n      pull-requests: read" in release_job()
 
 
+def test_the_release_job_may_push_has_all_of_mains_history_and_lets_gh_create_the_release():
+    head, _, step = release_job().partition("      - name: create the GitHub release\n")
+
+    assert "\n    permissions:\n      contents: write\n" in head
+    assert re.search(r"\n      - uses: actions/checkout@.*\n        with:\n          fetch-depth: 0 ", head)
+    assert step.startswith("        env:\n          GH_TOKEN: ${{ github.token }}\n        run: ")
+
+
 def test_a_toml_version_whose_old_value_comes_earlier_on_its_line_is_told_from_it(toml_world):
     (toml_world.dev / "pyproject.toml").write_text("project = { min = '0.1.0', version = '0.1.0' }  # not \"0.1.0\"\n")
     toml_world.land("chore: an inline table (#2)", path="src/more.py")

@@ -53,6 +53,13 @@
     },
     {
       "file": "src/caliper/issues/planning.py",
+      "start": 135,
+      "end": 136,
+      "name": "a phase or an outsider's issue holds nothing up: a P0 first, wherever it is",
+      "fingerprint": "f1b1ef6ec03f4880"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
       "start": 137,
       "end": 137,
       "name": "the open issues of Priority P0: a P0 first, wherever it is",
@@ -76,7 +83,7 @@
       "file": "src/caliper/issues/planning.py",
       "start": 169,
       "end": 172,
-      "name": "first_urgent: the first free P0: a P0 first, wherever it is",
+      "name": "first_urgent: the first free P0: a P0 first, wherever it is; first_urgent: it lists those skipped",
       "fingerprint": "f8670be1ae8eddac"
     },
     {
@@ -126,21 +133,28 @@
     {
       "file": "tests/issues/test_github.py",
       "start": 318,
-      "end": 323,
+      "end": 330,
+      "name": "test_github_is_asked_for_each_thing_next_reads_of_an_issue: a P0 first, wherever it is; test_github_is_asked_for_each_thing_next_reads_of_an_issue: else outside any phase, by Priority",
+      "fingerprint": "3f68b63447c36fca"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "start": 333,
+      "end": 338,
       "name": "test_a_priority_is_read_when_the_settings_write_the_owner_in_capitals: a P0 first, wherever it is",
       "fingerprint": "df8ef6e89881d79d"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 400,
-      "end": 416,
+      "start": 415,
+      "end": 431,
       "name": "test_github_reads_sub_issues_in_order: else, in order, of the lowest phase with an open sub-issue",
       "fingerprint": "88e75aded59c4b28"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 448,
-      "end": 455,
+      "start": 463,
+      "end": 470,
       "name": "test_github_reads_blockers: what blocks a P0 or the phase's issues comes before the next step, one level deep",
       "fingerprint": "97a9f4e86b9e6dd0"
     },
@@ -223,71 +237,127 @@
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 189,
-      "end": 198,
+      "start": 179,
+      "end": 187,
+      "name": "test_with_no_phase_an_issue_that_is_not_free_is_passed_over_for_the_next: else outside any phase, by Priority",
+      "fingerprint": "f1e8c7ffa63d0e7e"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 200,
+      "end": 209,
       "name": "test_when_nothing_in_the_phase_is_free_an_issue_outside_is_named: else outside any phase, by Priority",
       "fingerprint": "04e183e8da67b88b"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 209,
-      "end": 217,
+      "start": 220,
+      "end": 228,
       "name": "test_an_issue_of_a_later_phase_is_not_named_for_what_it_blocks_outside: else outside any phase, by Priority",
       "fingerprint": "fc218f92b4753348"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 249,
-      "end": 257,
+      "start": 260,
+      "end": 268,
       "name": "test_a_p0_comes_before_the_phases_wherever_it_is: a P0 first, wherever it is",
       "fingerprint": "e23804de59214a09"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 276,
-      "end": 284,
+      "start": 271,
+      "end": 277,
+      "name": "test_a_p0_of_a_later_phase_does_not_wait_for_the_phases_before: a P0 first, wherever it is",
+      "fingerprint": "01faf06a98d56269"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 287,
+      "end": 295,
       "name": "test_a_held_p0_is_named_once_and_the_phase_goes_on: a P0 first, wherever it is",
       "fingerprint": "dcc5bd0f42e6f0ce"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 287,
-      "end": 293,
+      "start": 298,
+      "end": 304,
       "name": "test_what_blocks_a_p0_is_urgent_too: what blocks a P0 or the phase's issues comes before the next step, one level deep",
       "fingerprint": "69657b67808bef1b"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 328,
-      "end": 340,
+      "start": 307,
+      "end": 315,
+      "name": "test_a_p0_piece_of_a_blocked_issue_waits_for_what_blocks_that_issue: it lists those skipped",
+      "fingerprint": "c6a9b44ac1fa8af0"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 318,
+      "end": 327,
+      "name": "test_a_p0_waits_with_the_highest_blocked_issue_it_is_a_piece_of: it lists those skipped",
+      "fingerprint": "8fc4c67253e2d25d"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 330,
+      "end": 336,
+      "name": "test_a_p0_piece_does_not_wait_for_a_closed_blocker: a P0 first, wherever it is",
+      "fingerprint": "65473f8e1fc48479"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 339,
+      "end": 351,
       "name": "test_a_blocker_that_is_a_piece_of_a_blocked_issue_waits_with_it: else outside any phase, by Priority",
       "fingerprint": "782259979f9528df"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 442,
-      "end": 451,
+      "start": 357,
+      "end": 372,
+      "name": "test_an_outsiders_phase_that_blocks_ours_is_never_named: what blocks a P0 or the phase's issues comes before the next step, one level deep",
+      "fingerprint": "7dc9b38147de6729"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 375,
+      "end": 381,
+      "name": "test_our_p0_does_not_wait_for_what_blocks_an_outsiders_issue_it_is_under: a P0 first, wherever it is",
+      "fingerprint": "f8e193135038791a"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 444,
+      "end": 450,
+      "name": "test_a_blocker_that_is_a_phase_is_never_returned: what blocks a P0 or the phase's issues comes before the next step, one level deep",
+      "fingerprint": "f4ebc8629b7227d4"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "start": 453,
+      "end": 462,
       "name": "test_next_steps_into_a_split_issue_whoever_holds_the_parent: it steps into a split issue",
       "fingerprint": "4f554db15c4d0f74"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 454,
-      "end": 463,
+      "start": 465,
+      "end": 474,
       "name": "test_next_passes_a_split_issue_with_no_free_sub_issue: it steps into a split issue",
       "fingerprint": "3e1f4693a8cdc880"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 477,
-      "end": 492,
+      "start": 488,
+      "end": 503,
       "name": "test_next_passes_a_split_issue_whose_sub_issues_are_all_closed: it lists those skipped",
       "fingerprint": "9783d8b533a83dd2"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 495,
-      "end": 504,
+      "start": 506,
+      "end": 515,
       "name": "test_a_sub_issues_blocker_from_outside_the_phase_comes_first: what blocks a P0 or the phase's issues comes before the next step, one level deep",
       "fingerprint": "f40c884f4e2ac1bb"
     }

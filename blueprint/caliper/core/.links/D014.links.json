@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "6bc41798e3d83672",
   "anchors": [
     {
@@ -48,43 +48,43 @@
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 241,
-      "end": 245,
+      "start": 250,
+      "end": 254,
       "name": "test_arguments_are_refused: setup refuses before it writes or pins anything",
       "fingerprint": "2e2cd4187b13b85f"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 260,
-      "end": 264,
+      "start": 269,
+      "end": 273,
       "name": "test_a_folder_where_a_file_goes_is_answered_as_internal: a folder where setup writes a file is internal, by repo check too",
       "fingerprint": "13cfe75ea10161fb"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 267,
-      "end": 270,
+      "start": 276,
+      "end": 279,
       "name": "test_a_file_where_a_folder_goes_is_answered_as_internal_by_setup: a file where setup needs a folder is internal",
       "fingerprint": "17572e9a37521085"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 273,
-      "end": 280,
+      "start": 282,
+      "end": 289,
       "name": "test_outside_a_git_repo_it_refuses_before_it_writes: setup refuses outside a git repo with no_git; test_outside_a_git_repo_it_refuses_before_it_writes: setup refuses before it writes or pins anything",
       "fingerprint": "4b4c2b7db8f94b0c"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 360,
-      "end": 367,
+      "start": 369,
+      "end": 376,
       "name": "test_a_version_without_a_tag_is_refused_before_it_writes: setup refuses before it writes or pins anything",
       "fingerprint": "ea7c4e961f1158ae"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 370,
-      "end": 377,
+      "start": 379,
+      "end": 386,
       "name": "test_a_refusal_for_a_missing_tag_leaves_the_settings_and_gits_config: setup refuses before it writes or pins anything",
       "fingerprint": "18e97bf69031300e"
     }

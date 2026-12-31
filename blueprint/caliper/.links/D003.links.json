@@ -118,15 +118,15 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 46,
-      "end": 59,
+      "start": 48,
+      "end": 61,
       "name": "start makes a branch and worktree in a git repo: caliper works with a repo on GitHub, through git and gh",
       "fingerprint": "c998740648d9d5a1"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 136,
-      "end": 144,
+      "start": 143,
+      "end": 151,
       "name": "start and claim need a session: it is run by an agent in Claude Code",
       "fingerprint": "166cf58ed51ce42d"
     },

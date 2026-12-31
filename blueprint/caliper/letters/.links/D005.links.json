@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "aef4b9a67484d7af",
   "anchors": [
     {
@@ -139,15 +139,15 @@
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 884,
-      "end": 899,
+      "start": 892,
+      "end": 907,
       "name": "the comment is edited: caliper letter reply adds an answer to that comment",
       "fingerprint": "358ed308ffe3cf80"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 1009,
-      "end": 1022,
+      "start": 1017,
+      "end": 1030,
       "name": "the letter is posted with its text: one comment on the issue per letter; GitHub is sent the comment with the answer: caliper letter reply adds an answer to that comment",
       "fingerprint": "3fcdd6090ddaf4b6"
     }

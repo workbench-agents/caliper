@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "4ef55659542db2f0",
   "anchors": [
     {
@@ -76,57 +76,57 @@
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 90,
-      "end": 101,
+      "start": 91,
+      "end": 102,
       "name": "test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo: each hook runs the pinned caliper's contract part <number> through the launcher; test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo: and puts the text of the reply into the context",
       "fingerprint": "7bedb362f002c54d"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 104,
-      "end": 111,
+      "start": 105,
+      "end": 112,
       "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: each hook runs the pinned caliper's contract part <number> through the launcher; test_there_is_a_hook_for_each_part_for_sessions_and_subagents: stopped after 45 of the hook's 60 seconds",
       "fingerprint": "92d39a21a5098953"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 114,
-      "end": 117,
+      "start": 115,
+      "end": 118,
       "name": "test_claude_code_runs_every_hook_as_a_command_and_for_every_subagent: each hook runs the pinned caliper's contract part <number> through the launcher",
       "fingerprint": "f5205d538c2546d9"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 120,
-      "end": 124,
+      "start": 121,
+      "end": 125,
       "name": "test_there_is_a_hook_for_each_part_after_each_tool_that_can_move_a_session: each hook runs the pinned caliper's contract part <number> through the launcher; test_there_is_a_hook_for_each_part_after_each_tool_that_can_move_a_session: stopped after 45 of the hook's 60 seconds",
       "fingerprint": "1833de4694d75361"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 127,
-      "end": 129,
+      "start": 128,
+      "end": 130,
       "name": "test_the_hooks_after_a_tool_call_run_the_same_script: each hook runs the pinned caliper's contract part <number> through the launcher",
       "fingerprint": "55b042dbd7557f38"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 163,
-      "end": 179,
+      "start": 164,
+      "end": 180,
       "name": "test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: stopped after 45 of the hook's 60 seconds",
       "fingerprint": "72c21594bfb71438"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 182,
-      "end": 184,
+      "start": 183,
+      "end": 185,
       "name": "test_the_hook_runs_the_plugin_s_own_launcher: each hook runs the pinned caliper's contract part <number> through the launcher",
       "fingerprint": "bedcec3f9a094fa4"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 283,
-      "end": 288,
+      "start": 304,
+      "end": 309,
       "name": "test_contracts_that_fail_to_load_are_told_once_until_the_next_start: a failure is not tried again until the next start",
       "fingerprint": "4a9d87859ea251f0"
     }

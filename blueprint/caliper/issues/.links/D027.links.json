@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "9719e2722162a52c",
   "anchors": [
     {
@@ -41,8 +41,8 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 388,
-      "end": 400,
+      "start": 395,
+      "end": 407,
       "name": "a worktree with an ignored .venv: issue finish removes it with the worktree",
       "fingerprint": "4f97daeb4686c8f8"
     }

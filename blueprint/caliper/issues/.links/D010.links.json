@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "cf07cb962b3f1bdc",
   "anchors": [
     {
@@ -132,43 +132,43 @@
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 334,
-      "end": 345,
+      "start": 349,
+      "end": 360,
       "name": "test_github_reads_open_issues_with_their_comments_in_one_query: reads all claims in one GraphQL query",
       "fingerprint": "2cc97a8e085aed57"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 348,
-      "end": 356,
+      "start": 363,
+      "end": 371,
       "name": "test_github_asks_for_every_open_issue_page_by_page_with_100_comments_each: but for an issue with over 100 comments; test_github_asks_for_every_open_issue_page_by_page_with_100_comments_each: list does the same for every open issue with a claim or a branch",
       "fingerprint": "58dd6656688075aa"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 359,
-      "end": 372,
+      "start": 374,
+      "end": 387,
       "name": "test_github_reads_all_comments_of_an_issue_with_more_than_one_page: but for an issue with over 100 comments",
       "fingerprint": "e0778a063453a278"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 210,
-      "end": 224,
+      "start": 217,
+      "end": 231,
       "name": "test_a_claim_whose_branch_is_gone_can_be_taken_over_and_started: looked up live, the issue's branches, worktrees and PRs",
       "fingerprint": "bf2ca1aee9863c77"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 254,
-      "end": 264,
+      "start": 261,
+      "end": 271,
       "name": "test_finish_marks_the_claim_finished: status <n> reports the claim",
       "fingerprint": "939b38df3f354a0e"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 278,
-      "end": 287,
+      "start": 285,
+      "end": 294,
       "name": "test_start_after_a_finished_claim_leaves_a_new_one: status <n> reports the claim",
       "fingerprint": "6486dbc63b8be717"
     },

@@ -123,6 +123,13 @@ def test_a_parent_s_letter_that_cannot_be_read_is_named_too(world: World) -> Non
     assert world.run("status", "7")["letters"]["unread"] == [URL.format(6, 1)]
 
 
+def test_a_letter_that_cannot_be_read_keeps_no_stale_branch(world: World) -> None:
+    world.open_pr(started(world)).state = "CLOSED"
+    world.gh.add_comment(7, '<!-- caliper letter {"form": 99} -->')
+
+    assert [r["branch"] for r in world.run("start", "7", "again")["removed"]] == ["7-work"]
+
+
 # finish
 
 
@@ -157,6 +164,16 @@ def test_a_parent_with_an_open_letter_stays_open_when_its_last_piece_is_finished
     assert world.run("finish", "6")["error"] == "open_letters"
     close(world, url)
     assert [p["issue"] for p in world.run("finish", "6")["parents"]] == [1]
+
+
+def test_a_parent_s_letter_that_cannot_be_read_does_not_keep_it_open(world: World) -> None:
+    split(world, 6, [7])
+    world.gh.issues[6] = ("OPEN", "")
+    piece_merged(world, 7)
+    world.gh.add_comment(6, '<!-- caliper letter {"form": 99} -->')
+
+    assert [p["issue"] for p in world.run("finish", "7")["parents"]] == [6]
+    assert world.gh.issues[6][0] == "CLOSED"
 
 
 def test_each_open_letter_that_holds_an_issue_up_is_named(world: World) -> None:
@@ -290,6 +307,36 @@ def test_new_answers_to_a_letter_in_another_repo_are_shown(world: World, monkeyp
     [found] = world.run("status", "7")["sent_letters"]
 
     assert (found["letter"], [a["text"] for a in found["new_answers"]]) == (url, ["The first."])
+
+
+def test_a_letter_crosses_to_a_repo_with_any_ordinary_name(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    there = "My-Org2/Tool-2.js#8"
+    letter = world.letter("send", there, title="One question", text="Which form?")
+    as_session(monkeypatch, "s-2")
+    assert world.letter("reply", letter["letter"], text="The first.")["ok"]
+    as_session(monkeypatch, "s-1")
+
+    [found] = world.run("status", "7")["sent_letters"]
+
+    assert (letter["issue"], found["issue"]) == (there, there)
+    assert [a["text"] for a in found["new_answers"]] == ["The first."]
+
+
+def test_what_list_sent_showed_is_not_shown_again(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    urls = [world.letter("send", n, title="One question", text="Which form?")["letter"] for n in ("7", "8")]
+    as_session(monkeypatch, "s-2")
+    world.letter("reply", urls[0], text="The first.")
+    close(world, urls[1])
+    as_session(monkeypatch, "s-1")
+
+    listed = world.letter("list", "--sent")["letters"]
+
+    assert sorted((f["letter"], f["state"], len(f["answers"])) for f in listed) == [
+        (urls[0], "open", 1),
+        (urls[1], "closed", 1),
+    ]
+    world.gh.comments_by_issue.pop(8)  # a closed letter is not asked for again, so its loss goes unseen
+    assert "sent_letters" not in world.run("next")
 
 
 def test_a_letter_shown_as_closed_is_read_no_more(world: World, monkeypatch: pytest.MonkeyPatch) -> None:

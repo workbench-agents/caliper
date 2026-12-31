@@ -238,6 +238,15 @@ def test_a_file_without_the_mark_is_the_repos_own_and_is_kept(repo: Path) -> Non
     assert ask.read_text() == "name: Ask\n# my own\n"
 
 
+def test_from_a_folder_below_the_root_setup_and_check_act_on_the_root(repo: Path) -> None:
+    (repo / "sub").mkdir()
+
+    assert set(execute([], repo / "sub", "1.2.3")["written"]) == SHIPPED
+    assert all((repo / target).is_file() for target in SHIPPED)
+    assert list((repo / "sub").iterdir()) == []
+    assert execute([], repo / "sub", "1.2.3", check=True)["ok"] is True
+
+
 def test_arguments_are_refused(repo: Path) -> None:
     result = execute(["--force"], repo, "1.2.3")
 

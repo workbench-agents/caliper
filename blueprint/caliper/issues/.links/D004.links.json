@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "d4afdea379bf85d7",
   "anchors": [
     {
@@ -34,22 +34,22 @@
   "proofs": [
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1187,
-      "end": 1189,
+      "start": 1202,
+      "end": 1204,
       "name": "test_issue_link_asks_an_issue_of_dependabots_pr_from_a_branch_of_another_name: a Dependabot PR from a dependabot/ branch passes",
       "fingerprint": "311c3276b1d6c503"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1192,
-      "end": 1202,
+      "start": 1207,
+      "end": 1217,
       "name": "test_issue_link_passes_only_dependabots_own_pr_with_no_issue: a Dependabot PR from a dependabot/ branch passes",
       "fingerprint": "aba7169c6b340e7b"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1205,
-      "end": 1213,
+      "start": 1220,
+      "end": 1228,
       "name": "test_a_required_check_of_a_pr_runs_as_it_is_on_main_at_every_change_of_the_pr: runs on pull_request_target; test_a_required_check_of_a_pr_runs_as_it_is_on_main_at_every_change_of_the_pr: never checks out the PR",
       "fingerprint": "5efd2b19fa7cc5bd"
     }

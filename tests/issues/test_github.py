@@ -315,6 +315,21 @@ def test_github_asks_for_every_open_issue_next_plans_from_page_by_page(monkeypat
     assert "pageInfo { hasNextPage endCursor }" in query  # gh --paginate stops at the first page without it
 
 
+def test_github_is_asked_for_each_thing_next_reads_of_an_issue(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls = recorded_gh(monkeypatch, {})
+
+    GitHub(Path(), SETTINGS).issues_to_plan()
+
+    query = " ".join(next(a for a in calls[0] if a.startswith("query=")).split())
+    for asked in (
+        "nodes { number title authorAssociation author { login } repository { nameWithOwner }",
+        "labels(first: 100) { nodes { name } }",
+        "parent { number repository { nameWithOwner } }",
+        "project { number owner { ... on Organization { login } ... on User { login } } }",
+    ):
+        assert asked in query
+
+
 def test_a_priority_is_read_when_the_settings_write_the_owner_in_capitals(monkeypatch: pytest.MonkeyPatch) -> None:
     items = {"nodes": [on_project(7, "octocat", "P0")]}
     recorded_gh(monkeypatch, {"api graphql": plan_node(61, projectItems=items)})

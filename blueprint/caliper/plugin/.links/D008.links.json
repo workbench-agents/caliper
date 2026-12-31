@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "76e3ef1bfdf3418a",
   "anchors": [
     {
@@ -8,6 +8,13 @@
       "end": 50,
       "name": "the version is the one the repo pins",
       "fingerprint": "470c951d837fac3e"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 33,
+      "end": 33,
+      "name": "the event told apart: only a move is left out for a subagent: put the pinned version's text into the context",
+      "fingerprint": "ac7c69868539dc46"
     },
     {
       "file": "plugin/hooks/contracts.sh",
@@ -50,6 +57,13 @@
       "end": 117,
       "name": "SubagentStart, a hook for each part: a SessionStart hook (startup, resume, clear, compact, fork) and a SubagentStart hook",
       "fingerprint": "e9977c06edfb8eeb"
+    },
+    {
+      "file": "plugin/lib/pin.sh",
+      "start": 20,
+      "end": 24,
+      "name": "has_section: put the pinned version's text into the context",
+      "fingerprint": "f57425eaf13932ef"
     },
     {
       "file": "src/caliper/core/contract.py",
@@ -103,44 +117,72 @@
       "fingerprint": "0c9c9c2076897a65"
     },
     {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 219,
+      "end": 240,
+      "name": "test_a_pin_in_a_form_the_shell_does_not_follow_is_refused: put the pinned version's text into the context",
+      "fingerprint": "750f3f405df78f9a"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 252,
+      "end": 256,
+      "name": "test_the_shell_finds_the_section_and_the_pin_in_a_file_with_crlf: put the pinned version's text into the context",
+      "fingerprint": "4a6288c1de29e650"
+    },
+    {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 90,
-      "end": 101,
+      "start": 91,
+      "end": 102,
       "name": "test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo: put the pinned version's text into the context",
       "fingerprint": "7bedb362f002c54d"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 104,
-      "end": 111,
+      "start": 105,
+      "end": 112,
       "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: a SessionStart hook (startup, resume, clear, compact, fork) and a SubagentStart hook; test_there_is_a_hook_for_each_part_for_sessions_and_subagents: in up to five parts of under 9,500 characters, cut where a rule starts",
       "fingerprint": "92d39a21a5098953"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 114,
-      "end": 117,
+      "start": 115,
+      "end": 118,
       "name": "test_claude_code_runs_every_hook_as_a_command_and_for_every_subagent: a SessionStart hook (startup, resume, clear, compact, fork) and a SubagentStart hook",
       "fingerprint": "f5205d538c2546d9"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 182,
-      "end": 184,
+      "start": 183,
+      "end": 185,
       "name": "test_the_hook_runs_the_plugin_s_own_launcher: put the pinned version's text into the context",
       "fingerprint": "bedcec3f9a094fa4"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 187,
-      "end": 192,
+      "start": 188,
+      "end": 193,
       "name": "test_a_session_started_inside_a_git_hook_still_gets_the_contracts: put the pinned version's text into the context",
       "fingerprint": "3057c578868b3847"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 291,
-      "end": 295,
+      "start": 254,
+      "end": 265,
+      "name": "test_a_compaction_and_a_subagent_load_the_contracts_of_the_repo_the_session_moved_to: put the pinned version's text into the context",
+      "fingerprint": "154f1815ff122aaa"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 296,
+      "end": 297,
+      "name": "test_a_subagent_which_has_an_id_gets_the_contracts_at_its_start: put the pinned version's text into the context",
+      "fingerprint": "08f6138e0e12b0fa"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 312,
+      "end": 316,
       "name": "test_with_no_cache_to_write_a_move_loads_nothing_and_a_start_still_does: put the pinned version's text into the context",
       "fingerprint": "4a4360ec9726b111"
     }

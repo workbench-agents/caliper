@@ -97,15 +97,15 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 821,
-      "end": 828,
+      "start": 828,
+      "end": 835,
       "name": "test_ready_marks_the_pr_ready_and_moves_the_issue_to_in_review: ready <n> marks the PR ready; test_ready_marks_the_pr_ready_and_moves_the_issue_to_in_review: ready moves the issue to In Review",
       "fingerprint": "f60b2c2100aeff31"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 839,
-      "end": 848,
+      "start": 846,
+      "end": 855,
       "name": "test_draft_undoes_ready: draft <n> undoes both",
       "fingerprint": "d3b84e6629307de0"
     }

@@ -83,22 +83,22 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 46,
-      "end": 59,
+      "start": 48,
+      "end": 61,
       "name": "test_start_creates_linked_branch_and_worktree: It covers branches and worktrees",
       "fingerprint": "c998740648d9d5a1"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1219,
-      "end": 1244,
+      "start": 1234,
+      "end": 1259,
       "name": "the label is set or removed: It covers PR labels",
       "fingerprint": "3e28206567412b88"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1247,
-      "end": 1251,
+      "start": 1262,
+      "end": 1266,
       "name": "when: It covers PR labels",
       "fingerprint": "44d0373070efdb12"
     },

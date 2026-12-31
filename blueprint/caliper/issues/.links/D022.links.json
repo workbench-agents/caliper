@@ -90,36 +90,36 @@
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 176,
-      "end": 187,
+      "start": 183,
+      "end": 194,
       "name": "a claim that moves rewrites the same comment: a claim is one comment on the issue",
       "fingerprint": "0fcd2c4c19ddf86b"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 254,
-      "end": 264,
+      "start": 261,
+      "end": 271,
       "name": "finish marks the claim finished: finish marks it finished",
       "fingerprint": "939b38df3f354a0e"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 267,
-      "end": 275,
+      "start": 274,
+      "end": 282,
       "name": "who held it and since when stay: the history stays on the issue",
       "fingerprint": "68575c57f0b4b175"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 278,
-      "end": 287,
+      "start": 285,
+      "end": 294,
       "name": "the finished claim stays; a new start adds one: the history stays on the issue",
       "fingerprint": "6486dbc63b8be717"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 508,
-      "end": 530,
+      "start": 515,
+      "end": 537,
       "name": "the claim of a parent it closes too: finish marks it finished",
       "fingerprint": "e6dbf915704f49d0"
     }

@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "ef346ac4a8d0fffa",
   "anchors": [
     {
@@ -181,101 +181,108 @@
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 435,
-      "end": 439,
+      "start": 450,
+      "end": 454,
       "name": "test_github_reads_the_state_of_an_issue_of_another_repo_there: closes the issue with the right reason",
       "fingerprint": "8c7bb11b753cc48e"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 254,
-      "end": 264,
+      "start": 261,
+      "end": 271,
       "name": "test_finish_marks_the_claim_finished: marks the claim finished",
       "fingerprint": "939b38df3f354a0e"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 278,
-      "end": 287,
+      "start": 285,
+      "end": 294,
       "name": "test_start_after_a_finished_claim_leaves_a_new_one: marks the claim finished",
       "fingerprint": "6486dbc63b8be717"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 328,
-      "end": 347,
-      "name": "test_finish_after_merge_removes_everything_and_fast_forwards_main: first fast-forwards main when it is checked out there; test_finish_after_merge_removes_everything_and_fast_forwards_main: removes the issue's worktrees and branches",
+      "start": 335,
+      "end": 354,
+      "name": "test_finish_after_merge_removes_everything_and_fast_forwards_main: removes the issue's worktrees and branches; test_finish_after_merge_removes_everything_and_fast_forwards_main: first fast-forwards main when it is checked out there",
       "fingerprint": "b59629032f1840c7"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 350,
-      "end": 356,
+      "start": 357,
+      "end": 363,
       "name": "test_finish_removes_every_branch_of_the_issue_also_one_only_on_origin: removes the issue's worktrees and branches",
       "fingerprint": "87dce025f6c888d5"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 359,
-      "end": 365,
+      "start": 366,
+      "end": 372,
       "name": "test_finish_fast_forwards_main_before_it_checks_the_rest: first fast-forwards main when it is checked out there",
       "fingerprint": "54c5f9f4bbd2d538"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 368,
-      "end": 376,
+      "start": 375,
+      "end": 383,
       "name": "test_finish_goes_on_and_warns_when_main_cannot_be_fast_forwarded: first fast-forwards main when it is checked out there",
       "fingerprint": "dc2e277aa06d4cc5"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 379,
-      "end": 385,
+      "start": 386,
+      "end": 392,
       "name": "test_finish_closes_an_issue_left_open_by_its_merge_as_completed: closes the issue with the right reason",
       "fingerprint": "5be8a9cd76ff3b1c"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 403,
-      "end": 411,
+      "start": 410,
+      "end": 418,
       "name": "test_finish_not_planned_rewrites_the_completed_close_of_a_merge: closes the issue with the right reason",
       "fingerprint": "8d2dc7c8aa751907"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 414,
-      "end": 422,
+      "start": 421,
+      "end": 429,
       "name": "test_finish_keeps_a_close_reason_set_by_hand: closes the issue with the right reason",
       "fingerprint": "e53ab74730ee4b59"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 425,
-      "end": 435,
+      "start": 432,
+      "end": 442,
       "name": "test_finish_refuses_completed_close_without_merge_before_deleting: closes the issue with the right reason",
       "fingerprint": "ab573238698ed702"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 438,
-      "end": 447,
+      "start": 445,
+      "end": 454,
       "name": "test_finish_not_planned_closes_an_open_issue_and_its_closed_pr_branches: closes the issue with the right reason; test_finish_not_planned_closes_an_open_issue_and_its_closed_pr_branches: removes the issue's worktrees and branches; test_finish_not_planned_closes_an_open_issue_and_its_closed_pr_branches: finish <n> [--not-planned]",
       "fingerprint": "5c8bb0e106ee3b86"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 742,
-      "end": 763,
+      "start": 749,
+      "end": 770,
       "name": "test_a_rerun_of_finish_closes_the_phase_the_first_run_failed_on: closes the issue with the right reason",
       "fingerprint": "62984fee3fff7bd7"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 806,
-      "end": 815,
+      "start": 813,
+      "end": 822,
       "name": "test_finish_with_main_not_checked_out_leaves_it: first fast-forwards main when it is checked out there",
       "fingerprint": "94eb46a3eed64400"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "start": 149,
+      "end": 158,
+      "name": "test_an_issue_s_branches_are_named_its_number_a_dash_and_a_slug: removes the issue's worktrees and branches",
+      "fingerprint": "a02cf89b99fdb87d"
     },
     {
       "file": "tests/issues/test_worktrees.py",

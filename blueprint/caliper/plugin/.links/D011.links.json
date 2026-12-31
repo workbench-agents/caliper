@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "6726eac4ac9a8430",
   "anchors": [
     {
@@ -53,6 +53,13 @@
     },
     {
       "file": "plugin/lib/pin.sh",
+      "start": 11,
+      "end": 15,
+      "name": "pin_of: with no valid pin the first part's hook says the contracts were not loaded",
+      "fingerprint": "bfe242a5eeb46dac"
+    },
+    {
+      "file": "plugin/lib/pin.sh",
       "start": 20,
       "end": 24,
       "name": "has_section, also for a header the shell reads no pin below: with no valid pin the first part's hook says the contracts were not loaded",
@@ -61,46 +68,74 @@
   ],
   "proofs": [
     {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 219,
+      "end": 240,
+      "name": "test_a_pin_in_a_form_the_shell_does_not_follow_is_refused: with no valid pin the first part's hook says the contracts were not loaded",
+      "fingerprint": "750f3f405df78f9a"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 252,
+      "end": 256,
+      "name": "test_the_shell_finds_the_section_and_the_pin_in_a_file_with_crlf: with no valid pin the first part's hook says the contracts were not loaded",
+      "fingerprint": "4a6288c1de29e650"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 259,
+      "end": 264,
+      "name": "test_the_shell_reads_no_pin_that_is_not_three_numbers: with no valid pin the first part's hook says the contracts were not loaded",
+      "fingerprint": "d5e6ce740042747c"
+    },
+    {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 136,
-      "end": 160,
-      "name": "test_a_part_caliper_does_not_print_is_told_with_the_reason: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply; test_a_part_caliper_does_not_print_is_told_with_the_reason: as when it is too old or its download hangs; test_a_part_caliper_does_not_print_is_told_with_the_reason: each has the agent tell the user",
+      "start": 137,
+      "end": 161,
+      "name": "test_a_part_caliper_does_not_print_is_told_with_the_reason: each has the agent tell the user; test_a_part_caliper_does_not_print_is_told_with_the_reason: as when it is too old or its download hangs; test_a_part_caliper_does_not_print_is_told_with_the_reason: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply",
       "fingerprint": "5e1c13995ad6c323"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 163,
-      "end": 179,
-      "name": "test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply; test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: as when it is too old or its download hangs",
+      "start": 164,
+      "end": 180,
+      "name": "test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: as when it is too old or its download hangs; test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply",
       "fingerprint": "72c21594bfb71438"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 195,
-      "end": 200,
+      "start": 196,
+      "end": 201,
       "name": "test_with_no_pin_the_first_part_alone_says_so: with no valid pin the first part's hook says the contracts were not loaded",
       "fingerprint": "72627629bd35e7eb"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 203,
-      "end": 207,
+      "start": 204,
+      "end": 208,
       "name": "test_a_section_whose_pin_the_shell_cannot_read_is_told_too: with no valid pin the first part's hook says the contracts were not loaded",
       "fingerprint": "760a90bfb262c98f"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 283,
-      "end": 288,
+      "start": 304,
+      "end": 309,
       "name": "test_contracts_that_fail_to_load_are_told_once_until_the_next_start: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply",
       "fingerprint": "4a9d87859ea251f0"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 291,
-      "end": 295,
+      "start": 312,
+      "end": 316,
       "name": "test_with_no_cache_to_write_a_move_loads_nothing_and_a_start_still_does: a move with no writable cache is silent",
       "fingerprint": "4a4360ec9726b111"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 319,
+      "end": 321,
+      "name": "test_with_no_cache_to_write_a_move_into_a_repo_with_no_valid_pin_says_nothing: a move with no writable cache is silent",
+      "fingerprint": "3732152916a596a1"
     }
   ],
   "references": {}

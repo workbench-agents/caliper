@@ -1,5 +1,5 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "a8f1d1e75395c454",
   "anchors": [
     {
@@ -15,6 +15,20 @@
       "end": 87,
       "name": "the job release: On a push to main, the job release runs once the job tests has passed; the job release: On failed tests nothing is published",
       "fingerprint": "8412e3066eb26ae7"
+    },
+    {
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 90,
+      "end": 92,
+      "name": "the job may push: publish tags the commit <name>--v<version>",
+      "fingerprint": "3015d9c70a7b72ea"
+    },
+    {
+      "file": "src/caliper/files/workflows/tests.yml",
+      "start": 109,
+      "end": 109,
+      "name": "the history publish reads: publish tags the commit <name>--v<version>",
+      "fingerprint": "9c2acd0397ed0dce"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
@@ -171,6 +185,13 @@
       "end": 1579,
       "name": "test_the_job_hands_the_step_that_makes_the_github_release_what_publish_replied: publish tags the commit <name>--v<version>; test_the_job_hands_the_step_that_makes_the_github_release_what_publish_replied: The job creates the GitHub release",
       "fingerprint": "fdf4e3ad7a22414f"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "start": 1593,
+      "end": 1598,
+      "name": "test_the_release_job_may_push_has_all_of_mains_history_and_lets_gh_create_the_release: publish tags the commit <name>--v<version>; test_the_release_job_may_push_has_all_of_mains_history_and_lets_gh_create_the_release: The job creates the GitHub release",
+      "fingerprint": "259342c1395411a1"
     }
   ],
   "references": {}
