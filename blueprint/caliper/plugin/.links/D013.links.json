@@ -1,27 +1,41 @@
 {
   "state": "implemented",
-  "wording": "8307f36e77629081",
+  "wording": "c3cf25e53d26c2a6",
   "anchors": [
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 27,
+      "end": 27,
+      "name": "the folder: noted in the user's cache",
+      "fingerprint": "0e67a44f63d23ae8"
+    },
     {
       "file": "plugin/hooks/contracts.sh",
       "start": 30,
       "end": 33,
-      "name": "the contracts load if that repo pins a version not loaded since the session started or was compacted; a subagent loads at its start alone",
+      "name": "the contracts load if the repo pins a version not loaded since the last start or compaction; a subagent loads at its start alone",
       "fingerprint": "20e67d0b6c23bd42"
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 37,
+      "start": 38,
       "end": 43,
-      "name": "the repo the agent is in, else the one the session started in",
-      "fingerprint": "658eaafb5617d042"
+      "name": "the repo the agent is in, else the session's first",
+      "fingerprint": "7b20445a672baada"
     },
     {
       "file": "plugin/hooks/contracts.sh",
       "start": 63,
       "end": 65,
-      "name": "the contracts load if that repo pins a version not loaded since the session started or was compacted; a subagent loads at its start alone; noted in the user's cache",
+      "name": "the contracts load if the repo pins a version not loaded since the last start or compaction; noted in the user's cache; if the cache can't be written, a move loads none; a subagent loads at its start alone",
       "fingerprint": "2cb76f4453431267"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "start": 17,
+      "end": 17,
+      "name": "a compaction counts as a start",
+      "fingerprint": "06b4d251d8c053c9"
     },
     {
       "file": "plugin/hooks/hooks.json",
@@ -29,63 +43,84 @@
       "end": 169,
       "name": "after a Bash or EnterWorktree call",
       "fingerprint": "14779bb934e3f2de"
+    },
+    {
+      "file": "plugin/lib/pin.sh",
+      "start": 30,
+      "end": 35,
+      "name": "the tool's folder in the cache: noted in the user's cache",
+      "fingerprint": "f696540b2f95c06d"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 81,
+      "end": 86,
+      "name": "test_outside_a_repo_that_uses: the repo the agent is in, else the session's first",
+      "fingerprint": "5fc81403adeb6bd5"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 103,
+      "end": 110,
+      "name": "test_there_is_a_hook_for_each_part_for: a compaction counts as a start",
+      "fingerprint": "92d39a21a5098953"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
       "start": 113,
       "end": 117,
-      "name": "after a Bash or EnterWorktree call",
+      "name": "test_there_is_a_hook_for_each_part_after: after a Bash or EnterWorktree call",
       "fingerprint": "1833de4694d75361"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 203,
-      "end": 214,
-      "name": "the contracts load if that repo pins a version not loaded since the session started or was compacted",
+      "start": 120,
+      "end": 122,
+      "name": "test_the_hooks_after_a_tool: after a Bash or EnterWorktree call",
+      "fingerprint": "55b042dbd7557f38"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 208,
+      "end": 219,
+      "name": "test_a_session_that_moves: the contracts load if the repo pins a version not loaded since the last start or compaction",
       "fingerprint": "801613cdc8592156"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 217,
-      "end": 224,
-      "name": "the contracts load if that repo pins a version not loaded since the session started or was compacted",
+      "start": 222,
+      "end": 229,
+      "name": "test_a_move_loads: the contracts load if the repo pins a version not loaded since the last start or compaction",
       "fingerprint": "b8ea202b463145e5"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 227,
-      "end": 238,
-      "name": "the contracts load if that repo pins a version not loaded since the session started or was compacted; a subagent loads at its start alone; the repo the agent is in, else the one the session started in",
+      "start": 232,
+      "end": 243,
+      "name": "test_a_compaction: the repo the agent is in, else the session's first; test_a_compaction: the contracts load if the repo pins a version not loaded since the last start or compaction; test_a_compaction: a subagent loads at its start alone",
       "fingerprint": "154f1815ff122aaa"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 241,
-      "end": 246,
-      "name": "the repo the agent is in, else the one the session started in",
-      "fingerprint": "fcbc142b2a2f3d86"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 249,
-      "end": 250,
-      "name": "a subagent loads at its start alone",
+      "start": 254,
+      "end": 255,
+      "name": "test_a_subagent: a subagent loads at its start alone",
       "fingerprint": "06fda9ad745924fa"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 259,
-      "end": 262,
-      "name": "noted in the user's cache",
+      "start": 266,
+      "end": 269,
+      "name": "test_with_no_cache: noted in the user's cache; test_with_no_cache: if the cache can't be written, a move loads none",
       "fingerprint": "f479c151061b237a"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 265,
-      "end": 270,
-      "name": "the contracts load if that repo pins a version not loaded since the session started or was compacted",
+      "start": 272,
+      "end": 277,
+      "name": "test_of_calls: the contracts load if the repo pins a version not loaded since the last start or compaction",
       "fingerprint": "a5a36f5bc99143a8"
     }
   ],

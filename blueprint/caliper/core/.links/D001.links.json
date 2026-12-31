@@ -96,5 +96,15 @@
       "fingerprint": "bedcec3f9a094fa4"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "A repo holds no copy of the contracts",
+      "note": "P4 lists the root's entries alone: a copy written under .github/ or .githooks/ leaves it green."
+    },
+    {
+      "claim": "The plugin's hooks load the version the repo pins",
+      "note": "With cd \"$root\" dropped at contracts.sh:71, a session below or outside the repo's root runs the launcher from the wrong folder: P6 runs at the root and stays green. test_outside_a_repo_that_uses_caliper_... would catch it."
+    }
+  ]
 }

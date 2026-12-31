@@ -152,5 +152,15 @@
       "fingerprint": "c684467e738ef419"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "Claude Code runs its SessionStart, SubagentStart and PostToolUse hooks",
+      "note": "P3 does not assert the command of the PostToolUse hooks (P2 does for the other two events): a wrong path there leaves every test green."
+    },
+    {
+      "claim": "They call no other outside program",
+      "note": "True on reading the launcher and both hooks; no linked test would fail if one more, such as curl with its errors hidden, were called."
+    }
+  ]
 }

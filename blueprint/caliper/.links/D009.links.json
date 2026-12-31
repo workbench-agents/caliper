@@ -124,5 +124,11 @@
       "fingerprint": "92d39a21a5098953"
     }
   ],
-  "references": {}
+  "references": {},
+  "unproven": [
+    {
+      "claim": "The contracts are not written",
+      "note": "P7 lists the root's entries alone, and P1 takes what is shipped from the code: contracts written under .github/ or .githooks/ leave both green."
+    }
+  ]
 }

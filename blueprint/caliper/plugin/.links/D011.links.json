@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "b3b292649944c6da",
+  "wording": "6726eac4ac9a8430",
   "anchors": [
     {
       "file": "plugin/hooks/contracts.sh",
@@ -8,6 +8,13 @@
       "end": 58,
       "name": "every such note ends so: each has the agent tell the user",
       "fingerprint": "463e071360b20fb2"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 63,
+      "end": 65,
+      "name": "a move with no writable cache is silent",
+      "fingerprint": "2cb76f4453431267"
     },
     {
       "file": "plugin/hooks/contracts.sh",
@@ -20,7 +27,7 @@
       "file": "plugin/hooks/contracts.sh",
       "start": 71,
       "end": 72,
-      "name": "stopped when it hangs: as when it is too old to know the command or its first download hangs",
+      "name": "stopped when it hangs: as when it is too old or its download hangs",
       "fingerprint": "e3fde36a0370bd6f"
     },
     {
@@ -34,31 +41,38 @@
       "file": "plugin/hooks/contracts.sh",
       "start": 78,
       "end": 78,
-      "name": "told that it was stopped: as when it is too old to know the command or its first download hangs",
+      "name": "told that it was stopped: as when it is too old or its download hangs",
       "fingerprint": "2363218752f826d3"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 124,
-      "end": 148,
-      "name": "test_a_part_caliper_does_not_print_is_told_with_the_reason: each has the agent tell the user; test_a_part_caliper_does_not_print_is_told_with_the_reason: as when it is too old to know the command or its first download hangs; test_a_part_caliper_does_not_print_is_told_with_the_reason: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply",
+      "start": 125,
+      "end": 149,
+      "name": "test_a_part_caliper_does_not_print_is_told_with_the_reason: each has the agent tell the user; test_a_part_caliper_does_not_print_is_told_with_the_reason: as when it is too old or its download hangs; test_a_part_caliper_does_not_print_is_told_with_the_reason: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply",
       "fingerprint": "5e1c13995ad6c323"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 151,
-      "end": 167,
-      "name": "test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: as when it is too old to know the command or its first download hangs; test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply",
+      "start": 152,
+      "end": 168,
+      "name": "test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: as when it is too old or its download hangs; test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply",
       "fingerprint": "72c21594bfb71438"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 183,
-      "end": 188,
+      "start": 184,
+      "end": 189,
       "name": "test_with_no_pin_the_first_part_alone_says_so: with no valid pin the first part's hook says the contracts were not loaded",
       "fingerprint": "72627629bd35e7eb"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 262,
+      "end": 265,
+      "name": "test_with_no_cache: a move with no writable cache is silent",
+      "fingerprint": "f479c151061b237a"
     }
   ],
   "references": {}

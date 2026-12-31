@@ -3,6 +3,13 @@
   "wording": "76e3ef1bfdf3418a",
   "anchors": [
     {
+      "file": "plugin/bin/caliper",
+      "start": 21,
+      "end": 50,
+      "name": "the version is the one the repo pins",
+      "fingerprint": "470c951d837fac3e"
+    },
+    {
       "file": "plugin/hooks/contracts.sh",
       "start": 36,
       "end": 43,
@@ -82,6 +89,13 @@
       "fingerprint": "2af1012cc280249b"
     },
     {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "start": 60,
+      "end": 71,
+      "name": "test_it_runs_the_release_the_repo_pins_by_its_commit: the version is the one the repo pins",
+      "fingerprint": "0c9c9c2076897a65"
+    },
+    {
       "file": "tests/plugin/hooks/test_contracts.py",
       "start": 89,
       "end": 100,
@@ -97,15 +111,15 @@
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 170,
-      "end": 172,
+      "start": 175,
+      "end": 177,
       "name": "test_the_hook_runs_the_plugin_s_own_launcher: put the pinned version's text into the context",
       "fingerprint": "bedcec3f9a094fa4"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 175,
-      "end": 180,
+      "start": 180,
+      "end": 185,
       "name": "test_a_session_started_inside_a_git_hook_still_gets_the_contracts: put the pinned version's text into the context",
       "fingerprint": "3057c578868b3847"
     }

@@ -117,6 +117,11 @@ def test_there_is_a_hook_for_each_part_after_each_tool_that_can_move_a_session()
     assert {h["timeout"] for h in move["hooks"]} == {60}
 
 
+def test_the_hooks_after_a_tool_call_run_the_same_script() -> None:
+    [move] = json.loads((PLUGIN / "hooks" / "hooks.json").read_text())["hooks"]["PostToolUse"]
+    assert {h["command"] for h in move["hooks"]} == {"${CLAUDE_PLUGIN_ROOT}/hooks/contracts.sh"}
+
+
 def test_the_hook_is_executable() -> None:
     assert HOOK.stat().st_mode & 0o111
 
@@ -250,10 +255,12 @@ def test_a_subagent_s_command_loads_nothing(repo: Path, tools: Path) -> None:
     assert run(repo, "PostToolUse", env=caliper(tools, PRINTS_ITS_PIN), agent="a1") is None
 
 
-def test_contracts_that_fail_to_load_at_a_move_are_told_once(repo: Path, tools: Path) -> None:
+@pytest.mark.parametrize("event", ["SessionStart", "PostToolUse"])
+def test_contracts_that_fail_to_load_are_told_once_until_the_next_start(repo: Path, tools: Path, event: str) -> None:
     env = caliper(tools, "#!/bin/sh\nexit 3\n")
-    assert "not loaded into this session" in context(run(repo, "PostToolUse", env=env))
+    assert "not loaded into this session" in context(run(repo, event, env=env))
     assert run(repo, "PostToolUse", env=env) is None
+    assert "not loaded into this session" in context(run(repo, env=env))
 
 
 def test_with_no_cache_to_write_a_move_loads_nothing_and_a_start_still_does(repo: Path, tools: Path) -> None:
