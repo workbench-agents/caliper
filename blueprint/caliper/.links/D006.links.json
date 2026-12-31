@@ -11,38 +11,38 @@
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 96,
-      "end": 99,
+      "start": 112,
+      "end": 115,
       "name": "issue, letter, project and phase go to issues: issues holds issues, branches, worktrees, claims, letters and the board",
       "fingerprint": "38235b99be14e0fa"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 100,
-      "end": 104,
+      "start": 116,
+      "end": 120,
       "name": "commit, pr and release go to releases: releases holds the commit form and releases",
       "fingerprint": "472a39047e4f8326"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 105,
-      "end": 105,
+      "start": 121,
+      "end": 121,
       "name": "gate goes to gate: gate holds the Python checks",
       "fingerprint": "dd40fd785556015f"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 106,
-      "end": 107,
+      "start": 122,
+      "end": 123,
       "name": "contract and repo go to core: core holds the settings, the files a repo holds and what the pieces share",
       "fingerprint": "ad43068273636426"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 168,
-      "end": 184,
+      "start": 184,
+      "end": 200,
       "name": "execute: the router stands beside the pieces",
-      "fingerprint": "10d2bab4ac67c831"
+      "fingerprint": "b1693d0d9420b5fb"
     },
     {
       "file": "src/caliper/core/reply.py",
@@ -83,15 +83,15 @@
     },
     {
       "file": "tests/test_cli.py",
-      "start": 76,
-      "end": 117,
+      "start": 99,
+      "end": 140,
       "name": "each command goes to its piece: core holds the settings, the files a repo holds and what the pieces share; each command goes to its piece: the router stands beside the pieces; each command goes to its piece: issues holds issues, branches, worktrees, claims, letters and the board; each command goes to its piece: releases holds the commit form and releases; each command goes to its piece: gate holds the Python checks",
       "fingerprint": "d4cd70d0a3a69313"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 235,
-      "end": 239,
+      "start": 258,
+      "end": 262,
       "name": "contract goes to core: core holds the settings, the files a repo holds and what the pieces share",
       "fingerprint": "000e41ea0504e55d"
     }

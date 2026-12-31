@@ -4,22 +4,22 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 40,
-      "end": 50,
+      "start": 41,
+      "end": 51,
       "name": "caliper issue: It covers issues and the board",
       "fingerprint": "52c3cddd072bbfdf"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 51,
-      "end": 57,
+      "start": 52,
+      "end": 58,
       "name": "caliper letter: It covers letters",
       "fingerprint": "c807328b68f5f0fe"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 58,
-      "end": 59,
+      "start": 59,
+      "end": 60,
       "name": "caliper project and phase: It covers issues and the board",
       "fingerprint": "44c8f0d74acaa753"
     },
@@ -104,22 +104,22 @@
     },
     {
       "file": "tests/test_cli.py",
-      "start": 57,
-      "end": 73,
+      "start": 58,
+      "end": 76,
       "name": "test_help_after_a_command_gives_its_usage_in_any_folder: It covers letters",
-      "fingerprint": "f7a21f3cb3c1481d"
+      "fingerprint": "56b9889a493688ee"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 76,
-      "end": 117,
+      "start": 99,
+      "end": 140,
       "name": "test_a_command_goes_to_its_piece: It covers issues and the board",
       "fingerprint": "d4cd70d0a3a69313"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 120,
-      "end": 140,
+      "start": 143,
+      "end": 163,
       "name": "the other verbs: It covers issues and the board; the letter verbs: It covers letters",
       "fingerprint": "a1a8cf60bd4e7b85"
     }

@@ -58,6 +58,7 @@ def test_help_lists_every_command() -> None:
 @pytest.mark.parametrize(
     ("words", "commands"),
     [
+        (["phase"], ["caliper phase new [--before <phase>]", "caliper phase move <phase> [--before <phase>]"]),
         (["issue", "start"], ["caliper issue start <n> <slug>"]),
         (["issue", "start", "7", "work"], ["caliper issue start <n> <slug>"]),
         (["repo", "setup"], ["caliper repo setup"]),
@@ -69,13 +70,16 @@ def test_help_after_a_command_gives_its_usage_in_any_folder(
 ) -> None:
     calls = recorder(monkeypatch, cli.issue)
 
-    assert execute([*words, "--help"], tmp_path) == {"ok": True, "version": cli.version(), "commands": commands}
+    result = execute([*words, "--help"], tmp_path)
+
+    assert (result["ok"], result["version"], result["commands"]) == (True, cli.version(), commands)
     assert calls == []
 
 
 @pytest.mark.parametrize(
     ("words", "forms"),
     [
+        (["repo", "setup"], None),
         (["phase", "new"], {"caliper phase new": cli.phase.INPUT}),
         (["phase"], {"caliper phase new": cli.phase.INPUT}),
         (
@@ -88,11 +92,8 @@ def test_help_after_a_command_gives_its_usage_in_any_folder(
         ),
     ],
 )
-def test_help_gives_the_json_a_command_reads(tmp_path: Path, words: list[str], forms: dict[str, str]) -> None:
-    result = execute([*words, "--help"], tmp_path)
-
-    assert result["commands"] == [c for c in execute([], tmp_path)["commands"] if c.split()[1:][: len(words)] == words]
-    assert result["stdin"] == forms
+def test_help_gives_the_json_a_command_reads(tmp_path: Path, words: list[str], forms: dict[str, str] | None) -> None:
+    assert execute([*words, "--help"], tmp_path).get("stdin") == forms
 
 
 @pytest.mark.parametrize(

@@ -11,15 +11,15 @@
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 40,
-      "end": 59,
+      "start": 41,
+      "end": 60,
       "name": "The flow is the commands caliper issue, letter, project and phase",
       "fingerprint": "c75cd5344aa3b335"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 96,
-      "end": 99,
+      "start": 112,
+      "end": 115,
       "name": "where each goes: The flow is the commands caliper issue, letter, project and phase",
       "fingerprint": "38235b99be14e0fa"
     },
@@ -174,22 +174,22 @@
     },
     {
       "file": "tests/test_cli.py",
-      "start": 57,
-      "end": 73,
+      "start": 58,
+      "end": 76,
       "name": "test_help_after_a_command_gives_its_usage_in_any_folder: The flow is the commands caliper issue, letter, project and phase",
-      "fingerprint": "f7a21f3cb3c1481d"
+      "fingerprint": "56b9889a493688ee"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 76,
-      "end": 117,
+      "start": 99,
+      "end": 140,
       "name": "test_a_command_goes_to_its_piece: The flow is the commands caliper issue, letter, project and phase",
       "fingerprint": "d4cd70d0a3a69313"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 120,
-      "end": 140,
+      "start": 143,
+      "end": 163,
       "name": "the other verbs: The flow is the commands caliper issue, letter, project and phase",
       "fingerprint": "a1a8cf60bd4e7b85"
     }
