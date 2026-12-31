@@ -270,7 +270,8 @@ def branch_action(repo: Repo, commit: str) -> Action:
         ErrorCode.NOT_FAST_FORWARD,
         f"The branch {BRANCH} is at {tip[:12]}, which {commit[:12]} does not build on; moving it would not be a "
         "fast-forward.",
-        f"Find how {BRANCH} got commits that are not on main, and point it back at a commit of main by hand. {RERUN}",
+        f"Find how {BRANCH} got commits that are not on main, and point it back at a commit of main by hand. A ruleset "
+        f"that protects {BRANCH}, such as protect-release, is off meanwhile and on again after. {RERUN}",
     )
 
 

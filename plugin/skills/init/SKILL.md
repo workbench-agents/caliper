@@ -81,6 +81,7 @@ With the user's yes, for `<owner>/<repo>`, in this order:
   ```
 
 - **The ruleset `protect-release-tags`**, in a repo that releases, so a release's tag never moves (the job `release` tags `<name>--v<version>`): `{"name": "protect-release-tags", "target": "tag", "enforcement": "active", "conditions": {"ref_name": {"include": ["refs/tags/<name>--v*"], "exclude": []}}, "rules": [{"type": "deletion"}, {"type": "update"}, {"type": "non_fast_forward"}]}`, with `<name>` from `[caliper.release] name`.
+- **The ruleset `protect-release`**, in a repo that releases, so the branch `release`, which users install from, is never deleted or rewritten (the job `release` only fast-forwards it): `{"name": "protect-release", "target": "branch", "enforcement": "active", "conditions": {"ref_name": {"include": ["refs/heads/release"], "exclude": []}}, "rules": [{"type": "deletion"}, {"type": "non_fast_forward"}]}`. It can be set before the first release creates the branch.
 
 ## 9. The first issue
 
