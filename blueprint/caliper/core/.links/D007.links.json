@@ -4,47 +4,117 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 117,
-      "end": 136,
-      "name": "the first folder upward with .workbench.toml; no_repo; nested_repo",
-      "fingerprint": "fc321bf893cc31e5"
+      "start": 106,
+      "end": 106,
+      "name": "the version that runs: all but contract show, which prints the running version's text",
+      "fingerprint": "c72d41d8d9ef33f1"
     },
     {
       "file": "src/caliper/cli.py",
-      "start": 162,
-      "end": 166,
-      "name": "a refusal runs no command; contract show needs no repo",
-      "fingerprint": "e5b7cf1b38b04920"
+      "start": 111,
+      "end": 119,
+      "name": "git_top: a folder that is not the root of the git repo: nested_repo",
+      "fingerprint": "6a58311dbffb440d"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 122,
+      "end": 125,
+      "name": "the first folder upward: acts on the first folder upward that holds .workbench.toml",
+      "fingerprint": "3e363bd60b75259b"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 126,
+      "end": 127,
+      "name": "none is no refusal: all but contract show, which prints the running version's text",
+      "fingerprint": "cb0af2a93f0e2132"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 129,
+      "end": 140,
+      "name": "no_repo: with none it refuses no_repo",
+      "fingerprint": "6dea31508415785e"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 141,
+      "end": 146,
+      "name": "nested_repo: a folder that is not the root of the git repo: nested_repo",
+      "fingerprint": "7aa524079aa0f4ef"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 175,
+      "end": 175,
+      "name": "needs no repo: all but contract show, which prints the running version's text",
+      "fingerprint": "48518918656cb1ba"
     }
   ],
   "proofs": [
     {
       "file": "tests/test_cli.py",
-      "start": 123,
-      "end": 129,
-      "name": "a command runs from any folder of the repo",
+      "start": 179,
+      "end": 185,
+      "name": "test_a_command_runs_from_any_folder_of_the_repo: acts on the first folder upward that holds .workbench.toml",
       "fingerprint": "fde58d3fbca21282"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 132,
-      "end": 140,
-      "name": "no .workbench.toml: no_repo",
+      "start": 218,
+      "end": 221,
+      "name": "test_with_no_git_on_the_path_it_refuses_the_same_way: with none it refuses no_repo",
+      "fingerprint": "f85ef38aad58223a"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 224,
+      "end": 232,
+      "name": "test_outside_a_repo_that_uses_caliper_it_refuses: with none it refuses no_repo",
       "fingerprint": "cb55b49dbe69422a"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 143,
-      "end": 152,
-      "name": "contract show runs with none; the others refuse",
-      "fingerprint": "3dfeb5b90f5b95c2"
+      "start": 235,
+      "end": 239,
+      "name": "test_contract_show_runs_where_no_repo_uses_caliper_and_says_its_version: all but contract show, which prints the running version's text",
+      "fingerprint": "000e41ea0504e55d"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 155,
-      "end": 165,
-      "name": "a git repo inside: nested_repo",
-      "fingerprint": "cd8c1e60ac47e420"
+      "start": 242,
+      "end": 244,
+      "name": "test_every_other_command_refuses_where_no_repo_uses_caliper: with none it refuses no_repo",
+      "fingerprint": "3837d65dbdf05036"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 247,
+      "end": 256,
+      "name": "test_a_git_repo_inside_a_marked_repo_is_refused: a folder that is not the root of the git repo: nested_repo",
+      "fingerprint": "3dbf398d3df379b7"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 259,
+      "end": 269,
+      "name": "test_a_repo_inside_another_that_uses_caliper_is_the_one_acted_on: acts on the first folder upward that holds .workbench.toml",
+      "fingerprint": "bd1ea496d796fc5d"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 272,
+      "end": 282,
+      "name": "test_a_settings_file_below_the_root_of_the_git_repo_is_refused: a folder that is not the root of the git repo: nested_repo",
+      "fingerprint": "fcd10616707c1f23"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 285,
+      "end": 292,
+      "name": "test_a_git_dir_in_the_environment_does_not_change_the_repo: a folder that is not the root of the git repo: nested_repo",
+      "fingerprint": "8cc49a7af3c81846"
     }
   ],
   "references": {}

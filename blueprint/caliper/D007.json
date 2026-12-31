@@ -1,7 +1,7 @@
 {
   "id": "D007",
   "title": "One CLI, caliper <noun> <verb>, replying in JSON",
-  "statement": "Every sequence of steps that must run in order is a command of one CLI, caliper <noun> <verb>. Every command prints one JSON object: a result with ok true, or a refusal with error, message and hint. git and gh are run as they are.",
+  "statement": "Every sequence of steps that must run in order is a command of one CLI, caliper <noun> <verb>. Every command prints one JSON object: a result with ok true, or a refusal with error, message and usually a hint. git and gh are run as they are.",
   "why": "The caller is an agent, which acts on a code and a hint. Skipped steps are what fails. One way in keeps the commands in one list, and a wrapper over a standard tool adds names without knowledge (E2, blueprint#327).",
   "topic": "conventions"
 }

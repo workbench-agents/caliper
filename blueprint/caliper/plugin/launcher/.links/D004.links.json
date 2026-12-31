@@ -4,39 +4,88 @@
   "anchors": [
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 102,
-      "end": 110,
-      "name": "behind the newest caliper--v* tag: the user's one line",
-      "fingerprint": "8a6f67b45aedc8fe"
+      "start": 90,
+      "end": 95,
+      "name": "the tags: in a repo pinned behind the newest caliper--v* tag",
+      "fingerprint": "b5608cf98fea0169"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 128,
-      "end": 133,
-      "name": "the agent's steps, only on the user's yes, keeping the task",
-      "fingerprint": "2036e89bebe9f9c3"
+      "start": 105,
+      "end": 109,
+      "name": "those newer than the pin: in a repo pinned behind the newest caliper--v* tag",
+      "fingerprint": "59e09d39840d7502"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 111,
+      "end": 111,
+      "name": "update: the user sees one line",
+      "fingerprint": "f8f02d73771417a0"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 125,
+      "end": 127,
+      "name": "the message: the user sees one line",
+      "fingerprint": "2a408c6587f5d343"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 130,
+      "end": 130,
+      "name": "when to move: only on the user's yes, without setting aside the session's task",
+      "fingerprint": "50d16e6b5b5f2970"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 131,
+      "end": 135,
+      "name": "the steps: the agent gets the steps: a chore issue, the new version's setup in its worktree, a PR",
+      "fingerprint": "d2b146ae26003cad"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 135,
+      "end": 135,
+      "name": "step 5: the PR quotes each changed rule",
+      "fingerprint": "1d9ce4d4957a7051"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 244,
-      "end": 254,
-      "name": "a repo behind is told; the agent is told how to move",
+      "start": 288,
+      "end": 298,
+      "name": "test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: in a repo pinned behind the newest caliper--v* tag; test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: the user sees one line; test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: the agent gets the steps: a chore issue, the new version's setup in its worktree, a PR; test_a_repo_behind_the_newest_release_is_told_and_the_agent_is_told_how_to_move: only on the user's yes, without setting aside the session's task",
       "fingerprint": "c684467e738ef419"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 270,
-      "end": 275,
-      "name": "releases compared as numbers",
-      "fingerprint": "e08e081c70910e52"
+      "start": 314,
+      "end": 321,
+      "name": "test_the_releases_past_the_pin_are_compared_as_numbers: in a repo pinned behind the newest caliper--v* tag",
+      "fingerprint": "3a254e206917be88"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 278,
-      "end": 280,
-      "name": "at or ahead of the newest is not told",
+      "start": 324,
+      "end": 330,
+      "name": "test_a_release_of_an_earlier_major_is_not_past_the_pin: in a repo pinned behind the newest caliper--v* tag",
+      "fingerprint": "4af03f39ba7f2250"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 333,
+      "end": 337,
+      "name": "test_a_caliper_repo_with_no_pin_is_held_to_no_version: in a repo pinned behind the newest caliper--v* tag",
+      "fingerprint": "d5cf1c738eb1a447"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 340,
+      "end": 342,
+      "name": "test_a_repo_at_or_ahead_of_the_newest_release_is_not_told: in a repo pinned behind the newest caliper--v* tag",
       "fingerprint": "67d06cd22336d71b"
     }
   ],

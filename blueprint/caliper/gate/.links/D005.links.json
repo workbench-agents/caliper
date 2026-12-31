@@ -6,21 +6,28 @@
       "file": "README.md",
       "start": 9,
       "end": 9,
-      "name": "the README's Tests badge on main",
+      "name": "a failure on main shows on the run and the README's badge",
       "fingerprint": "0358f5a872e0126d"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 69,
       "end": 69,
-      "name": "protect-main requires tests on PRs",
+      "name": "protect-main requires the check tests: protect-main requires it on a PR",
       "fingerprint": "574f669ef1baba0f"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 80,
+      "end": 80,
+      "name": "tests among the required checks: protect-main requires it on a PR",
+      "fingerprint": "331bcabe392de900"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
       "start": 12,
       "end": 15,
-      "name": "on each PR and each push to main",
+      "name": "on each PR and each commit to main",
       "fingerprint": "2c0e0549d6301cba"
     },
     {
@@ -31,6 +38,14 @@
       "fingerprint": "7a2c0925e60ecf34"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "start": 291,
+      "end": 300,
+      "name": "test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: runs pre-commit and pytest; test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: on each PR and each commit to main; test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: a failure on main shows on the run and the README's badge",
+      "fingerprint": "ac5a95fb74ba170c"
+    }
+  ],
   "references": {}
 }

@@ -10,7 +10,7 @@ import pytest
 from caliper.core import github as core_github
 from caliper.core.github import Author
 from caliper.core.reply import CommandFailedError
-from caliper.issues import claims
+from caliper.issues import claims, letter
 from caliper.issues.github import GitHub
 from caliper.issues.issue import execute
 from tests.support import (
@@ -77,6 +77,14 @@ def test_a_rate_limited_command_is_refused_with_when_to_rerun(
     assert result["hint"].startswith(f"rerun {when}")
 
 
+def test_a_rate_limited_letter_command_is_refused_the_same_way(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
+    rate_limited_gh(monkeypatch, PRIMARY, limits(0))
+
+    result = letter.execute(["list", "7"], world.main, letter.GitHub(world.main, SETTINGS))
+
+    assert result["error"] == "rate_limited"
+
+
 def test_another_failure_of_gh_is_not_read_as_a_rate_limit(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
     rate_limited_gh(monkeypatch, "HTTP 404: Not Found", limits(0))
     assert execute(["next"], world.main, GitHub(world.main, SETTINGS))["error"] == "command_failed"
@@ -118,15 +126,22 @@ def run_workflow(tmp: Path, name: str, author: str, association: str, permission
     answer = "exit 1" if permission is None else f"echo {permission}"
     gh.write_text(
         f'#!/bin/sh\ncase "$*" in\n"api repos/o/r/collaborators/{author}/permission --jq .permission") {answer} ;;\n'
-        f'*) printf "%s\\n" "$1 $2 $3" >>"{log}" ;;\nesac\n'
+        f'"issue edit "*) echo "$*" >>"{log}" ;;\n*) echo "$1 $2 $3" >>"{log}" ;;\nesac\n'
     )
     gh.chmod(0o755)
     env = {
-        "PATH": f"{tmp}{os.pathsep}{os.environ['PATH']}", "GH_REPO": "o/r", "NUMBER": "7", "LABELS": '["ask"]',
+        "PATH": f"{tmp}{os.pathsep}{os.environ['PATH']}", "GH_REPO": "o/r", "NUMBER": "7", "LABELS": '["ask", "ours"]',
         "AUTHOR": author, "ASSOCIATION": association,
     }  # fmt: skip
     proc = subprocess.run(["bash", "-e", "-c", textwrap.dedent(script)], env=env, capture_output=True, check=False)
     return proc.returncode, log.read_text().splitlines()
+
+
+CLOSED_AS_A_PROPOSAL = [
+    "issue edit 7 --add-label proposal --remove-label ask,ours",
+    "issue close 7",
+    "issue comment 7",
+]
 
 
 @pytest.mark.parametrize(
@@ -147,19 +162,24 @@ def test_the_workflows_take_a_read_only_member_for_an_outsider(
     assert lock == (0, ["api -X PUT"] if ours else [])
     if association != "OWNER":  # the job's own condition leaves the owner out
         forms = run_workflow(tmp_path, "outsider-forms.yml", author, association, permission)
-        assert forms == (0, [] if ours else ["issue edit 7", "issue close 7", "issue comment 7"])
+        assert forms == (0, [] if ours else CLOSED_AS_A_PROPOSAL)
 
 
-def test_the_outsider_forms_job_runs_for_everyone_but_the_owner() -> None:
-    # GitHub evaluates the job's condition, which no test here can: only that it leaves the rest to the script is held.
+def test_the_outsider_forms_job_leaves_out_the_owner_the_open_forms_and_an_issue_with_no_form() -> None:
+    # GitHub evaluates the job's condition, which no test here can, so its text is held.
     workflow = (FILES / "workflows" / "outsider-forms.yml").read_text()
     [condition] = re.findall(r"^    if: >-\n((?:      .*\n)+)", workflow, re.MULTILINE)
-    assert re.findall(r"author_association.*", condition) == ["author_association != 'OWNER'"]
+    assert " ".join(condition.replace("github.event.issue.", "").split()).split(" && ") == [
+        "author_association != 'OWNER'",
+        "toJSON(labels) != '[]'",
+        "!contains(labels.*.name, 'proposal')",
+        "!contains(labels.*.name, 'bug')",
+    ]
 
 
 def test_the_workflows_close_an_outsiders_form_and_lock_dependabots_pr(tmp_path: Path) -> None:
     forms = run_workflow(tmp_path, "outsider-forms.yml", "ann", "NONE", None)
-    assert forms == (0, ["issue edit 7", "issue close 7", "issue comment 7"])
+    assert forms == (0, CLOSED_AS_A_PROPOSAL)
     assert run_workflow(tmp_path, "lock-own-threads.yml", "dependabot[bot]", "NONE", None) == (0, ["api -X PUT"])
 
 

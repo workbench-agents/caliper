@@ -167,8 +167,10 @@ def parse_file(text: str, spec: VersionSpec) -> Any:
         raise UnreadableVersionError(str(e)) from e
 
 
-def read_version(text: str, spec: VersionSpec) -> str | None:
+def read_version(text: str | None, spec: VersionSpec) -> str | None:
     """The version in the file's text, None when it is empty; UnreadableVersionError when it cannot be read."""
+    if text is None:
+        raise UnreadableVersionError("GitHub gives no text for it: it is not text, or too large")
     value = parse_file(text, spec)
     for part in spec.key.split("."):
         if not isinstance(value, dict):
@@ -339,7 +341,7 @@ def version_at(gh: GitHub, sha: str, spec: VersionSpec) -> str | None:
     if not exists:
         return None
     try:
-        return read_version(text or "", spec)
+        return read_version(text, spec)
     except UnreadableVersionError as e:
         raise RefusalError(
             ErrorCode.VERSION_UNREADABLE,

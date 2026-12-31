@@ -3,89 +3,138 @@
   "wording": "f1a109890e9a083f",
   "anchors": [
     {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 65,
+      "end": 65,
+      "name": "E11: any session with write access may reply or close, with no claim on the issue",
+      "fingerprint": "f9ca0787e8cf3bfa"
+    },
+    {
       "file": "src/caliper/issues/letter.py",
       "start": 156,
       "end": 161,
-      "name": "write access to the letter's repo",
+      "name": "writable: any session with write access may reply or close, with no claim on the issue",
       "fingerprint": "d7c1101306d92fc2"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 213,
+      "end": 213,
+      "name": "send: only an open one is the same letter: a closed letter takes no reply: a new one is sent",
+      "fingerprint": "db71a58928e65279"
     },
     {
       "file": "src/caliper/issues/letter.py",
       "start": 223,
       "end": 229,
-      "name": "a closed letter: send a new one",
+      "name": "closed_refusal: a closed letter takes no reply: a new one is sent",
       "fingerprint": "412dcad8de723032"
     },
     {
       "file": "src/caliper/issues/letter.py",
+      "start": 239,
+      "end": 240,
+      "name": "write_answer: closed meanwhile: a closed letter takes no reply: a new one is sent",
+      "fingerprint": "729d07cdf9121a58"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
       "start": 256,
-      "end": 266,
-      "name": "reply: write access, no claim, a closed letter refused",
-      "fingerprint": "9cf4cddcf22d1aa4"
+      "end": 259,
+      "name": "reply: any session with write access may reply or close, with no claim on the issue",
+      "fingerprint": "13d2253d8dc734f4"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 261,
+      "end": 262,
+      "name": "reply: a closed letter takes no reply: a new one is sent",
+      "fingerprint": "6840ca1ee7230d3b"
     },
     {
       "file": "src/caliper/issues/letter.py",
       "start": 277,
-      "end": 299,
-      "name": "close: a line of text, write access, no claim",
-      "fingerprint": "95991075c9b17177"
+      "end": 278,
+      "name": "close: the text: close takes an outcome and a line of text",
+      "fingerprint": "26b56c0f1e7656a7"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "start": 277,
+      "end": 280,
+      "name": "close: any session with write access may reply or close, with no claim on the issue",
+      "fingerprint": "cfff0677fbe899b4"
     },
     {
       "file": "src/caliper/issues/letter.py",
       "start": 337,
       "end": 351,
-      "name": "close takes --as an outcome, --to only for moved",
+      "name": "closing_of: close takes an outcome and a line of text",
       "fingerprint": "2fe6a2b4a35152b0"
     },
     {
       "file": "src/caliper/issues/letters.py",
       "start": 46,
       "end": 49,
-      "name": "the three outcomes, and no mark for read",
+      "name": "Outcome: done, moved, or not acted on and why; Outcome: there is no mark for a letter that was only read",
       "fingerprint": "7bc43e7c7217f234"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 236,
-      "end": 240,
-      "name": "a new letter once it is closed",
+      "start": 254,
+      "end": 258,
+      "name": "a new one: a closed letter takes no reply: a new one is sent",
       "fingerprint": "079ce656b081e1eb"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 370,
-      "end": 377,
-      "name": "no write access, no reply or close",
+      "start": 311,
+      "end": 322,
+      "name": "another session replies: any session with write access may reply or close, with no claim on the issue",
+      "fingerprint": "5d56161ba6ab0c26"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 433,
+      "end": 444,
+      "name": "closed while the reply was written: a closed letter takes no reply: a new one is sent",
+      "fingerprint": "651705cbd5537b4f"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 458,
+      "end": 465,
+      "name": "no write access: any session with write access may reply or close, with no claim on the issue",
       "fingerprint": "229c2fac762c9117"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 409,
-      "end": 418,
-      "name": "done or not acted on, by another session",
+      "start": 497,
+      "end": 506,
+      "name": "outcome and text: close takes an outcome and a line of text; done, not acted on: done, moved, or not acted on and why; another session closes: any session with write access may reply or close, with no claim on the issue",
       "fingerprint": "e48fc1b92502105d"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 421,
-      "end": 429,
-      "name": "a closed letter takes no reply",
+      "start": 509,
+      "end": 517,
+      "name": "reply refused: a closed letter takes no reply: a new one is sent",
       "fingerprint": "f8884c0e43e37be7"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 461,
-      "end": 472,
-      "name": "moved",
+      "start": 549,
+      "end": 560,
+      "name": "moved: done, moved, or not acted on and why",
       "fingerprint": "05d2e54793bc5736"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 500,
-      "end": 515,
-      "name": "no --as read, --to only for moved",
+      "start": 607,
+      "end": 622,
+      "name": "no outcome, or a wrong one: close takes an outcome and a line of text; --as read is refused: there is no mark for a letter that was only read",
       "fingerprint": "393ba795a17f3bc5"
     }
   ],

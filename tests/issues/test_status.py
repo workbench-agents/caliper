@@ -7,6 +7,7 @@ from tests.support import (
     git,
     held_by_s1,
     started,
+    two_closed_branches,
 )
 
 
@@ -51,6 +52,18 @@ def test_status_of_an_issue_never_started(world: World) -> None:
     result = world.run("status", "8")
 
     assert (result["claim"], result["branches"]) == (None, [])
+
+
+def test_status_and_list_report_every_branch_also_one_only_on_origin(world: World) -> None:
+    two_closed_branches(world)
+
+    reports = [world.run("status", "7")["branches"], world.run("list")["issues"][0]["branches"]]
+
+    for branches in reports:
+        assert [(b["branch"], b["worktree"] is None, b["pr"]["number"]) for b in branches] == [
+            ("7-a", False, 100),
+            ("7-b", True, 200),
+        ]
 
 
 # list

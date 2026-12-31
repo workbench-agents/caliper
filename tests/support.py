@@ -1,9 +1,11 @@
 import json
 import os
+import re
 import shutil
 import stat
 import subprocess
 import sys
+import textwrap
 from dataclasses import dataclass, field
 from functools import cached_property
 from pathlib import Path
@@ -315,6 +317,13 @@ def started(world: World, slug: str = "work") -> str:
     return f"7-{slug}"
 
 
+def two_closed_branches(world: World) -> None:
+    """Issue 7 with a closed PR on 7-a, and one on 7-b, which is only on origin."""
+    world.open_pr(started(world, "a")).state = "CLOSED"
+    git(world.main, "push", "-q", "origin", "main:refs/heads/7-b")
+    world.gh.prs.append(FakePR(200, "7-b", "CLOSED", git(world.main, "rev-parse", "main"), 7))
+
+
 def as_session(monkeypatch: pytest.MonkeyPatch, session: str | None) -> None:
     if session is None:
         monkeypatch.delenv("CLAUDE_CODE_SESSION_ID", raising=False)
@@ -325,6 +334,15 @@ def as_session(monkeypatch: pytest.MonkeyPatch, session: str | None) -> None:
 def held_by_another(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
     started(world)
     as_session(monkeypatch, "s-2")
+
+
+def form_headings(form: str) -> list[str]:
+    """The headings of an issue filed with the form: GitHub writes each field's label as one."""
+    return re.findall(r"^      label: (.*)$", (FILES / "ISSUE_TEMPLATE" / form).read_text(), re.MULTILINE)
+
+
+def headings(body: str) -> list[str]:
+    return re.findall(r"^### (.*)$", body, re.MULTILINE)
 
 
 def plan(world: World, phase: int, title: str, subs: list[int]) -> None:
@@ -423,3 +441,11 @@ def user_home(folder: Path) -> dict[str, str]:
     config.mkdir(parents=True, exist_ok=True)
     (config / "kept").touch()
     return {"HOME": str(config.parent), "XDG_CONFIG_HOME": str(config)}
+
+
+def step_script(workflow: str, step: str) -> str:
+    """The shell of a step, by its name, of a workflow caliper ships."""
+    _, _, after = (FILES / "workflows" / workflow).read_text().partition(f"      - name: {step}\n")
+    found = re.search(r"^        run: \|\n((?:          .*\n|\n)+)", after, re.MULTILINE)
+    assert found, step
+    return textwrap.dedent(found[1])

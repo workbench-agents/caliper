@@ -6,35 +6,35 @@
       "file": "plugin/skills/caliper/SKILL.md",
       "start": 3,
       "end": 3,
-      "name": "daily work is the skill caliper's; setup is init's",
+      "name": "description of caliper: daily work is left to the skill caliper",
       "fingerprint": "3d54b7baeab9f9d4"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 8,
       "end": 8,
-      "name": "skips a step the repo already meets",
+      "name": "it skips a step the repo already meets",
       "fingerprint": "7455f4b3fc4aae6f"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 13,
       "end": 13,
-      "name": "from nothing: an empty repo",
+      "name": "an empty repo: from nothing",
       "fingerprint": "6776d98cd94a63df"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 21,
       "end": 21,
-      "name": "from nothing: uv init when no pyproject.toml",
+      "name": "uv init when there is no pyproject.toml: from nothing",
       "fingerprint": "34c25fafce80c8b2"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 87,
-      "end": 87,
-      "name": "ends at the first issue",
+      "start": 88,
+      "end": 88,
+      "name": "to the first issue",
       "fingerprint": "a147091571d46ff7"
     }
   ],

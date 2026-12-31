@@ -6,93 +6,170 @@
       "file": "plugin/hooks/hooks.json",
       "start": 12,
       "end": 12,
-      "name": "the hook's 15 s",
+      "name": "timeout: the hook ends inside its 15 s",
       "fingerprint": "a89ac8c2c48bfe1d"
     },
     {
       "file": "plugin/hooks/requirements.sh",
       "start": 10,
+      "end": 10,
+      "name": "ASK_SECONDS: the scope check gets 4 s; ASK_SECONDS: the newest-release lookup gets 4 s; ASK_SECONDS: a caliper on the PATH gets 4 s; ASK_SECONDS: the hook ends inside its 15 s",
+      "fingerprint": "1a2f8ff9126dcbf2"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 11,
       "end": 11,
-      "name": "4 s for each ask; hung once set",
-      "fingerprint": "59136c0fc1c164a1"
+      "name": "hung: after one is stopped the network is not asked again",
+      "fingerprint": "a9dd97ef89329af9"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 62,
+      "start": 20,
+      "end": 20,
+      "name": "a folder that is gone: the hook never fails the session",
+      "fingerprint": "db5d45780a8a29e8"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 64,
+      "end": 64,
+      "name": "bounded: a caliper on the PATH gets 4 s",
+      "fingerprint": "6714237d7066b206"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 65,
       "end": 66,
-      "name": "a caliper on the PATH: bounded, and named when stopped",
-      "fingerprint": "dc501eebcb51fc85"
+      "name": "the caliper stopped: after one is stopped the network is not asked again",
+      "fingerprint": "af245ef04a7382dd"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 74,
-      "end": 76,
-      "name": "scope check: bounded, skipped after a stop",
+      "start": 65,
+      "end": 68,
+      "name": "the caliper named: only the caliper is named",
+      "fingerprint": "1c462f6623c94e11"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 76,
+      "end": 78,
+      "name": "the scope check: after one is stopped the network is not asked again",
       "fingerprint": "c9858fe9cc320998"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 89,
-      "end": 91,
-      "name": "release lookup: bounded, skipped after a stop",
-      "fingerprint": "518fae8d4c44f64d"
+      "start": 77,
+      "end": 77,
+      "name": "bounded: the scope check gets 4 s",
+      "fingerprint": "1ccc9ce8f66925eb"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 113,
-      "end": 113,
-      "name": "exit 0 when all is well",
+      "start": 91,
+      "end": 91,
+      "name": "the release lookup: after one is stopped the network is not asked again",
+      "fingerprint": "7c4c78a8e743fc5d"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 92,
+      "end": 93,
+      "name": "bounded: the newest-release lookup gets 4 s",
+      "fingerprint": "da1229faf8fbd4d5"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "start": 115,
+      "end": 115,
+      "name": "exit 0, nothing to say: the hook never fails the session",
       "fingerprint": "023bc2d1ffe847a3"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 137,
-      "end": 137,
-      "name": "exit 0 after the note",
+      "start": 139,
+      "end": 139,
+      "name": "exit 0 after the note: the hook never fails the session",
       "fingerprint": "28d3b9e880a77975"
     },
     {
       "file": "plugin/lib/bounded.sh",
       "start": 8,
       "end": 42,
-      "name": "bounded/stop: stopped with all it started",
+      "name": "bounded and stop: they are stopped with the processes they started",
       "fingerprint": "a129206eb089d149"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 308,
-      "end": 313,
-      "name": "a hanging network holds the session seconds only",
+      "start": 97,
+      "end": 98,
+      "name": "test_all_well_in_a_caliper_repo_says_nothing: the hook never fails the session",
+      "fingerprint": "bf534f1cdefb8321"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 251,
+      "end": 253,
+      "name": "test_the_hook_has_15_seconds: the hook ends inside its 15 s",
+      "fingerprint": "2ef7cdaec40490f9"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 268,
+      "end": 277,
+      "name": "test_in_a_folder_that_is_gone_it_ends: the hook never fails the session",
+      "fingerprint": "75b7c914113dad72"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 387,
+      "end": 392,
+      "name": "test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only: the newest-release lookup gets 4 s; test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only: only the caliper is named",
       "fingerprint": "7e4b880fbd4d6784"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 316,
-      "end": 323,
-      "name": "every ask hanging: other notes still printed, no ask after a stop",
+      "start": 395,
+      "end": 402,
+      "name": "test_with_every_ask_hanging_the_hook_still_prints_its_other_notes: the scope check gets 4 s; test_with_every_ask_hanging_the_hook_still_prints_its_other_notes: only the caliper is named; test_with_every_ask_hanging_the_hook_still_prints_its_other_notes: after one is stopped the network is not asked again; test_with_every_ask_hanging_the_hook_still_prints_its_other_notes: the hook ends inside its 15 s",
       "fingerprint": "5b6ef61d74c0327f"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 326,
-      "end": 334,
-      "name": "a hanging caliper is stopped and named",
+      "start": 405,
+      "end": 413,
+      "name": "test_a_caliper_on_the_path_that_hangs_is_given_up_on_and_named: a caliper on the PATH gets 4 s; test_a_caliper_on_the_path_that_hangs_is_given_up_on_and_named: only the caliper is named; test_a_caliper_on_the_path_that_hangs_is_given_up_on_and_named: after one is stopped the network is not asked again",
       "fingerprint": "4252a5f23084625d"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "start": 421,
+      "end": 430,
+      "name": "test_a_problem_and_a_newer_release_make_one_note: the hook never fails the session",
+      "fingerprint": "4a5d18dc2840108b"
     },
     {
       "file": "tests/plugin/lib/test_bounded.py",
       "start": 22,
       "end": 27,
-      "name": "a command that ends keeps output and status",
+      "name": "test_a_command_that_ends_keeps_its_output_and_status_and_is_not_waited_past: they are stopped with the processes they started",
       "fingerprint": "c2b8d810e4e8e8a9"
     },
     {
       "file": "tests/plugin/lib/test_bounded.py",
       "start": 30,
-      "end": 40,
-      "name": "a hanging command is stopped with all it started",
+      "end": 34,
+      "name": "test_a_command_has_all_its_seconds: the newest-release lookup gets 4 s",
+      "fingerprint": "30ed7ff730847a82"
+    },
+    {
+      "file": "tests/plugin/lib/test_bounded.py",
+      "start": 37,
+      "end": 47,
+      "name": "test_a_hanging_command_is_stopped_with_all_it_started: they are stopped with the processes they started",
       "fingerprint": "cb245e4a5ff967f1"
     }
   ],

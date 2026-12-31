@@ -88,6 +88,7 @@ class ErrorCode(StrEnum):
     RELEASE_PR_OPEN = "release_pr_open"
     RELEASE_ISSUE_OPEN = "release_issue_open"
     COMMAND_FAILED = "command_failed"
+    INTERRUPTED = "interrupted"
     NO_UPGRADING = "no_upgrading"
     BAD_UPGRADING = "bad_upgrading"
     NO_RELEASES = "no_releases"
@@ -493,7 +494,8 @@ def make_plan(repo: Repo, release: ReleaseSettings, main: str, chosen: Level | N
     if not project_changed(repo, release.paths, previous, main):
         raise RefusalError(
             ErrorCode.NOTHING_TO_RELEASE,
-            f"Nothing under {', '.join(release.paths)} changed since {previous}, so there is nothing to release.",
+            f"Nothing under {', '.join(release.paths)} {f'changed since {previous}' if previous else 'is on main'}, so "
+            "there is nothing to release.",
             "Release after a change to the project has landed on main.",
         )
     titles = titles_since(repo, previous, main)
@@ -776,5 +778,7 @@ def execute(argv: list[str], cwd: Path, gh: GitHub | None = None) -> dict[str, A
         return {**e.envelope(), "hint": e.hint or f"Read the message. {then}"}
     except CommandFailedError as e:
         return refusal(ErrorCode.COMMAND_FAILED, str(e), f"Read the error. {then}")
+    except KeyboardInterrupt:
+        return refusal(ErrorCode.INTERRUPTED, "interrupted", then)
     except Exception as e:  # the caller gets an envelope, never a traceback
         return internal(e)

@@ -4,61 +4,110 @@
   "anchors": [
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 41,
-      "end": 45,
-      "name": "the pinned version's text goes into the context",
-      "fingerprint": "74f9609df5509034"
+      "start": 19,
+      "end": 21,
+      "name": "the repo of the session's folder: put the pinned version's text into the context",
+      "fingerprint": "85bd84e9bf4fdc9f"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 24,
+      "end": 27,
+      "name": "what a hook says goes into the context: put the pinned version's text into the context",
+      "fingerprint": "535029aa8f322f94"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 42,
+      "end": 46,
+      "name": "the text the pinned caliper prints: put the pinned version's text into the context",
+      "fingerprint": "b0ec931edbad2bb6"
     },
     {
       "file": "plugin/hooks/hooks.json",
       "start": 16,
       "end": 65,
-      "name": "a SessionStart hook for each part",
+      "name": "SessionStart, a hook for each part: a SessionStart hook (startup, resume, clear, compact, fork) and a SubagentStart hook",
       "fingerprint": "77ce0053299f3c79"
     },
     {
       "file": "plugin/hooks/hooks.json",
       "start": 67,
       "end": 117,
-      "name": "a SubagentStart hook for each part",
+      "name": "SubagentStart, a hook for each part: a SessionStart hook (startup, resume, clear, compact, fork) and a SubagentStart hook",
       "fingerprint": "ba3a2eb1947a5cb9"
     },
     {
       "file": "src/caliper/core/contract.py",
       "start": 14,
       "end": 16,
-      "name": "up to five parts, and how large",
+      "name": "how many parts, and how large: in up to five parts of under 9,500 characters, cut where a rule starts",
       "fingerprint": "45c205aeda18059c"
     },
     {
       "file": "src/caliper/core/contract.py",
-      "start": 30,
+      "start": 33,
+      "end": 34,
+      "name": "each import replaced by its contract: the index and the files it imports",
+      "fingerprint": "74c25d294d035577"
+    },
+    {
+      "file": "src/caliper/core/contract.py",
+      "start": 35,
       "end": 40,
-      "name": "the index and the files it imports, cut where a rule starts",
-      "fingerprint": "380ca8469395af0e"
+      "name": "cut where a rule starts: in up to five parts of under 9,500 characters, cut where a rule starts",
+      "fingerprint": "69b013337aa994c6"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_contract.py",
+      "start": 20,
+      "end": 28,
+      "name": "test_the_parts_hold_the_index_and_every_contract_it_imports_whole: the index and the files it imports",
+      "fingerprint": "22e41b3e8cdaf7af"
+    },
+    {
+      "file": "tests/core/test_contract.py",
       "start": 31,
       "end": 40,
-      "name": "under 9,500 characters, cut where a rule starts",
+      "name": "test_each_part_fits_a_hook_starts_at_a_rule_and_says_which_it_is: in up to five parts of under 9,500 characters, cut where a rule starts",
       "fingerprint": "0f42b5e8ae681935"
+    },
+    {
+      "file": "tests/core/test_contract.py",
+      "start": 62,
+      "end": 64,
+      "name": "test_other_arguments_are_refused: in up to five parts of under 9,500 characters, cut where a rule starts",
+      "fingerprint": "2af1012cc280249b"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
       "start": 78,
       "end": 89,
-      "name": "test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo",
+      "name": "test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo: put the pinned version's text into the context",
       "fingerprint": "7bedb362f002c54d"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
       "start": 92,
-      "end": 98,
-      "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents",
-      "fingerprint": "840153f38ab0712c"
+      "end": 99,
+      "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: a SessionStart hook (startup, resume, clear, compact, fork) and a SubagentStart hook; test_there_is_a_hook_for_each_part_for_sessions_and_subagents: in up to five parts of under 9,500 characters, cut where a rule starts",
+      "fingerprint": "92d39a21a5098953"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 152,
+      "end": 154,
+      "name": "test_the_hook_runs_the_plugin_s_own_launcher: put the pinned version's text into the context",
+      "fingerprint": "bedcec3f9a094fa4"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 157,
+      "end": 162,
+      "name": "test_a_session_started_inside_a_git_hook_still_gets_the_contracts: put the pinned version's text into the context",
+      "fingerprint": "3057c578868b3847"
     }
   ],
   "references": {}

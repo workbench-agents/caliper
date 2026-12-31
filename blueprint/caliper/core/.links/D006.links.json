@@ -1,71 +1,92 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "544c4b6e8c0335a0",
   "anchors": [
     {
       "file": "src/caliper/core/settings.py",
       "start": 32,
       "end": 32,
-      "name": "the tables core knows: core refuses a table it does not know",
+      "name": "TABLES: core refuses a table it does not know",
       "fingerprint": "65dee5bf6aa265f9"
-    },
-    {
-      "file": "src/caliper/core/settings.py",
-      "start": 68,
-      "end": 68,
-      "name": "tables handed over unchecked: a piece's table is its own, and the piece checks it",
-      "fingerprint": "a5c489773850832e"
     },
     {
       "file": "src/caliper/core/settings.py",
       "start": 87,
       "end": 103,
-      "name": "[caliper.repo]: core reads and checks [caliper] and [caliper.repo]",
+      "name": "parse_repo: core reads and checks [caliper] and [caliper.repo]",
       "fingerprint": "0f94950ffad4a8c8"
     },
     {
       "file": "src/caliper/core/settings.py",
       "start": 136,
       "end": 150,
-      "name": "unknown tables refused: core refuses a table it does not know",
+      "name": "unknown names, and no [caliper.repo]: core refuses a table it does not know",
       "fingerprint": "fcd574d687a1de48"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "start": 151,
+      "end": 151,
+      "name": "handed over unchecked: a piece has a table of its own, which it checks",
+      "fingerprint": "49a4093c98184a72"
     },
     {
       "file": "src/caliper/core/settings.py",
       "start": 173,
       "end": 180,
-      "name": "[caliper] version: core reads and checks [caliper] and [caliper.repo]",
+      "name": "parse_version: core reads and checks [caliper] and [caliper.repo]",
       "fingerprint": "974496004d8956b9"
     },
     {
       "file": "src/caliper/releases/commits.py",
       "start": 120,
       "end": 156,
-      "name": "releases checks [caliper.release]: a piece's table is its own, and the piece checks it",
+      "name": "[caliper.release]: a piece has a table of its own, which it checks",
       "fingerprint": "d6ef2d9aaa3ec1a1"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_settings.py",
+      "start": 23,
+      "end": 24,
+      "name": "test_the_repo_table_is_read: core reads and checks [caliper] and [caliper.repo]",
+      "fingerprint": "a24fb08c2e503b0f"
+    },
+    {
+      "file": "tests/core/test_settings.py",
       "start": 27,
       "end": 30,
-      "name": "handed over as it is: a piece's table is its own, and the piece checks it",
+      "name": "test_a_pieces_table_is_handed_over_as_it_is: a piece has a table of its own, which it checks",
       "fingerprint": "80a0cd1223e342c4"
     },
     {
       "file": "tests/core/test_settings.py",
       "start": 63,
       "end": 95,
-      "name": "a bad setting is refused naming its key: core reads and checks [caliper] and [caliper.repo]; a bad setting is refused naming its key: core refuses a table it does not know",
+      "name": "test_a_bad_setting_is_refused_naming_its_key: core reads and checks [caliper] and [caliper.repo]; test_a_bad_setting_is_refused_naming_its_key: core refuses a table it does not know",
       "fingerprint": "291de0e74e24ef6d"
     },
     {
+      "file": "tests/core/test_settings.py",
+      "start": 155,
+      "end": 162,
+      "name": "test_the_sections_of_other_tools_are_ignored: core reads and checks [caliper] and [caliper.repo]",
+      "fingerprint": "b7b10813d807b253"
+    },
+    {
       "file": "tests/releases/test_commits.py",
-      "start": 599,
-      "end": 647,
-      "name": "a bad [caliper.release] is refused naming its key: a piece's table is its own, and the piece checks it",
+      "start": 699,
+      "end": 747,
+      "name": "test_a_bad_release_table_is_refused_naming_its_key: a piece has a table of its own, which it checks",
       "fingerprint": "3500b53d62ef1a06"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "start": 770,
+      "end": 773,
+      "name": "test_an_empty_release_table_is_refused_and_not_read_as_no_releases: a piece has a table of its own, which it checks",
+      "fingerprint": "bf53aa5663dc5458"
     }
   ],
   "references": {}

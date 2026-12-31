@@ -12,64 +12,64 @@
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 10,
-      "end": 10,
-      "name": "step: what caliper needs",
-      "fingerprint": "d457ed880b6ff0bb"
+      "end": 15,
+      "name": "what caliper needs",
+      "fingerprint": "bbbde9580384ec35"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 17,
-      "end": 17,
-      "name": "step: uv project with the gate's tools",
-      "fingerprint": "2b66f8af539933f2"
+      "end": 21,
+      "name": "a uv project with the gate's tools",
+      "fingerprint": "fa624ae226dcf0d1"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 26,
-      "end": 26,
-      "name": "step: a GitHub Project",
-      "fingerprint": "39f91034cf1b70f1"
+      "start": 27,
+      "end": 29,
+      "name": "a GitHub Project",
+      "fingerprint": "7ab1bca2fe3e2d1b"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 30,
-      "end": 30,
-      "name": "step: .workbench.toml",
-      "fingerprint": "ad9a4b7d118d2c80"
+      "start": 31,
+      "end": 36,
+      "name": ".workbench.toml",
+      "fingerprint": "5f00e46742a30d9b"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 38,
-      "end": 38,
-      "name": "step: caliper repo setup",
-      "fingerprint": "6f0da6ba07929825"
+      "end": 40,
+      "name": "repo setup",
+      "fingerprint": "5713b892fb7aa5b9"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 42,
       "end": 44,
-      "name": "step: check the plugin loads the contracts",
+      "name": "a check that the plugin loads the contracts",
       "fingerprint": "6e814b23a697934c"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 48,
       "end": 50,
-      "name": "step: first commit and push of main",
+      "name": "the first commit and push of main",
       "fingerprint": "1130f2864c959506"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
       "start": 54,
-      "end": 54,
-      "name": "step: the GitHub settings",
-      "fingerprint": "3d21df758e3ebea7"
+      "end": 56,
+      "name": "the GitHub settings",
+      "fingerprint": "e4e8d07b9db235ac"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 85,
-      "end": 87,
-      "name": "step: the first issue",
+      "start": 86,
+      "end": 88,
+      "name": "the first issue",
       "fingerprint": "6ba5c7e3c3cf30f4"
     }
   ],

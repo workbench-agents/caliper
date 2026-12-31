@@ -1,29 +1,58 @@
 {
   "state": "implemented",
-  "wording": "9ac8cb39f203c413",
+  "wording": "ea4e08e94d82ed8f",
   "anchors": [
     {
       "file": ".github/dependabot.yml",
-      "start": 19,
-      "end": 19,
-      "name": "PR label pr:dependencies starts with pr:",
+      "start": 20,
+      "end": 20,
+      "name": "Dependabot's PRs get pr:dependencies: PR labels start with pr:",
       "fingerprint": "8d0f3f7cf4792401"
+    },
+    {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 46,
+      "end": 46,
+      "name": "the rule E5: a PR from a fork gets no label: It labels a PR from a branch of the repo, not one of a fork",
+      "fingerprint": "0149f8122d70b6fc"
+    },
+    {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 47,
+      "end": 47,
+      "name": "the rule E5: PR labels start with pr: PR labels start with pr:",
+      "fingerprint": "1651e4c4852371c8"
     },
     {
       "file": "src/caliper/files/workflows/pr-labels.yml",
       "start": 4,
       "end": 6,
-      "name": "runs on a PR's open, reopen and push",
+      "name": "on pull_request, whose token may not write for a fork: It labels a PR from a branch of the repo, not one of a fork; runs on a PR's open, reopen and push: It runs when a PR opens or reopens, and on each push to it",
       "fingerprint": "bfd1bc3a7d0376e0"
     },
     {
       "file": "src/caliper/files/workflows/pr-labels.yml",
-      "start": 23,
-      "end": 31,
-      "name": "pr:contract-change while the PR edits .claude/rules/",
-      "fingerprint": "8db846385949e4b8"
+      "start": 25,
+      "end": 33,
+      "name": "the label follows the PR's files, old names too: It adds pr:contract-change while the PR edits .claude/rules/, and removes it when it no longer does",
+      "fingerprint": "5e882c0714ed3635"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 1194,
+      "end": 1219,
+      "name": "test_pr_labels_follows_whether_a_rule_is_edited: It adds pr:contract-change while the PR edits .claude/rules/, and removes it when it no longer does",
+      "fingerprint": "3e28206567412b88"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 1222,
+      "end": 1226,
+      "name": "test_pr_labels_runs_when_a_pr_opens_or_reopens_and_on_each_push: It runs when a PR opens or reopens, and on each push to it",
+      "fingerprint": "44d0373070efdb12"
+    }
+  ],
   "references": {}
 }

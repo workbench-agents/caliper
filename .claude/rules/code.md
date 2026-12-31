@@ -11,7 +11,7 @@ caliper's own architecture, conventions and how it is tested. The rules it ships
 
 ## P2. Every command replies with one JSON object
 
-- A command returns `{"ok": true, ...}` or a refusal `{"ok": false, "error", "message", "hint"}`, the hint saying what to do instead; it never prints and never exits. A crash is caught and answered as `internal`, with no traceback. The exit status is 0 for `ok` and 1 otherwise.
+- A command returns `{"ok": true, ...}` or a refusal `{"ok": false, "error", "message", "hint"}`, the hint, which some refusals leave out, saying what to do instead; it never prints and never exits. A crash is caught and answered as `internal`, with no traceback. The exit status is 0 for `ok` and 1 otherwise.
 - **Why:** the caller is an agent, which acts on a code and a hint and is thrown off by free text or a traceback.
 - **Enforced by:** the tests of each piece, through its `execute`, and `tests/test_cli.py` for the process.
 

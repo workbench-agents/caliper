@@ -6,15 +6,15 @@
       "file": "src/caliper/files/workflows/issue-link.yml",
       "start": 9,
       "end": 11,
-      "name": "runs on pull_request_target, the copy on main",
+      "name": "runs on pull_request_target",
       "fingerprint": "2ca67c8ba704a915"
     },
     {
       "file": "src/caliper/files/workflows/issue-link.yml",
-      "start": 28,
-      "end": 31,
-      "name": "one step, no checkout",
-      "fingerprint": "8a4ec0fbb7ddfd8a"
+      "start": 26,
+      "end": 27,
+      "name": "who opened it, and from where: a Dependabot PR from a dependabot/ branch passes",
+      "fingerprint": "be113bca7bdaf73a"
     },
     {
       "file": "src/caliper/files/workflows/issue-link.yml",
@@ -34,10 +34,17 @@
   "proofs": [
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1120,
-      "end": 1138,
-      "name": "the step runs against gh alone",
-      "fingerprint": "8a12572ba9cceca4"
+      "start": 1167,
+      "end": 1177,
+      "name": "test_issue_link_passes_only_dependabots_own_pr_with_no_issue: a Dependabot PR from a dependabot/ branch passes",
+      "fingerprint": "aba7169c6b340e7b"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 1180,
+      "end": 1188,
+      "name": "test_a_required_check_of_a_pr_runs_as_it_is_on_main_at_every_change_of_the_pr: runs on pull_request_target; test_a_required_check_of_a_pr_runs_as_it_is_on_main_at_every_change_of_the_pr: never checks out the PR",
+      "fingerprint": "5efd2b19fa7cc5bd"
     }
   ],
   "references": {}

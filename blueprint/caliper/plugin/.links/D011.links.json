@@ -4,39 +4,60 @@
   "anchors": [
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 30,
-      "end": 34,
-      "name": "says what was not loaded and why, and to tell the user",
-      "fingerprint": "c3ac2cdc149b4b72"
+      "start": 31,
+      "end": 36,
+      "name": "every such note ends so: each has the agent tell the user",
+      "fingerprint": "463e071360b20fb2"
     },
     {
       "file": "plugin/hooks/contracts.sh",
       "start": 38,
-      "end": 40,
-      "name": "no pin: told once",
-      "fingerprint": "9c3d5f1502bc4a1d"
+      "end": 41,
+      "name": "no pin: told once: with no valid pin the first part's hook says the contracts were not loaded",
+      "fingerprint": "7a842a6fae0089ff"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 42,
+      "end": 43,
+      "name": "stopped when it hangs: as when it is too old to know the command or its first download hangs",
+      "fingerprint": "e3fde36a0370bd6f"
     },
     {
       "file": "plugin/hooks/contracts.sh",
       "start": 47,
-      "end": 50,
-      "name": "a part caliper did not print: told by its own hook, with the reply",
-      "fingerprint": "9ffdb9473bb0e4c1"
+      "end": 51,
+      "name": "a part caliper did not print: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply",
+      "fingerprint": "4adeb6d9ad4d6b71"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "start": 49,
+      "end": 49,
+      "name": "told that it was stopped: as when it is too old to know the command or its first download hangs",
+      "fingerprint": "2363218752f826d3"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 105,
-      "end": 124,
-      "name": "test_a_part_caliper_does_not_print_is_told_with_the_reason",
-      "fingerprint": "a66365cd8eae5ee9"
+      "start": 106,
+      "end": 130,
+      "name": "test_a_part_caliper_does_not_print_is_told_with_the_reason: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply; test_a_part_caliper_does_not_print_is_told_with_the_reason: as when it is too old to know the command or its first download hangs; test_a_part_caliper_does_not_print_is_told_with_the_reason: each has the agent tell the user",
+      "fingerprint": "5e1c13995ad6c323"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 150,
-      "end": 155,
-      "name": "test_with_no_pin_the_first_part_alone_says_so",
+      "start": 133,
+      "end": 149,
+      "name": "test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply; test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: as when it is too old to know the command or its first download hangs",
+      "fingerprint": "72c21594bfb71438"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "start": 165,
+      "end": 170,
+      "name": "test_with_no_pin_the_first_part_alone_says_so: with no valid pin the first part's hook says the contracts were not loaded",
       "fingerprint": "72627629bd35e7eb"
     }
   ],

@@ -1,85 +1,197 @@
 {
   "state": "implemented",
-  "wording": "a928cf7cc5563041",
+  "wording": "825d9fc1b13d8911",
   "anchors": [
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "start": 75,
+      "end": 77,
+      "name": "protect-main: Every change lands through a reviewed PR",
+      "fingerprint": "f376108d44fa60bb"
+    },
     {
       "file": "src/caliper/cli.py",
       "start": 40,
       "end": 59,
-      "name": "the commands caliper issue, letter, project and phase",
+      "name": "The flow is the commands caliper issue, letter, project and phase",
       "fingerprint": "c75cd5344aa3b335"
+    },
+    {
+      "file": "src/caliper/cli.py",
+      "start": 96,
+      "end": 99,
+      "name": "where each goes: The flow is the commands caliper issue, letter, project and phase",
+      "fingerprint": "38235b99be14e0fa"
     },
     {
       "file": "src/caliper/files/ISSUE_TEMPLATE/ask.yml",
       "start": 1,
       "end": 1,
-      "name": "the issue forms: Ask",
+      "name": "ask: The issue forms",
       "fingerprint": "a8a799a8031a62e3"
+    },
+    {
+      "file": "src/caliper/files/ISSUE_TEMPLATE/bug.yml",
+      "start": 1,
+      "end": 1,
+      "name": "bug: The issue forms",
+      "fingerprint": "c1bd202441b786aa"
     },
     {
       "file": "src/caliper/files/ISSUE_TEMPLATE/chore.yml",
       "start": 1,
       "end": 1,
-      "name": "the issue forms: Chore",
+      "name": "chore: The issue forms",
       "fingerprint": "550856f8958e1706"
     },
     {
       "file": "src/caliper/files/ISSUE_TEMPLATE/phase.yml",
       "start": 1,
       "end": 1,
-      "name": "the issue forms: Phase",
+      "name": "phase: The issue forms",
       "fingerprint": "7f82a07a61124a06"
+    },
+    {
+      "file": "src/caliper/files/ISSUE_TEMPLATE/proposal.yml",
+      "start": 1,
+      "end": 1,
+      "name": "proposal: The issue forms",
+      "fingerprint": "4c0dbe3b248f9394"
+    },
+    {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 7,
+      "end": 8,
+      "name": "Every change but Dependabot's starts from an issue",
+      "fingerprint": "ca16fc6822f9d65e"
+    },
+    {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 23,
+      "end": 23,
+      "name": "Each is worked on its own branch and worktree",
+      "fingerprint": "1caf5bc628cfcc44"
+    },
+    {
+      "file": "src/caliper/files/contracts/issues.md",
+      "start": 44,
+      "end": 44,
+      "name": "Every change lands through a reviewed PR",
+      "fingerprint": "924ee5c0b341c637"
     },
     {
       "file": "src/caliper/files/workflows/issue-link.yml",
       "start": 8,
       "end": 11,
-      "name": "the check issue-link",
+      "name": "issue-link: The checks issue-link and pr-labels",
       "fingerprint": "6515a42120d4aa89"
     },
     {
       "file": "src/caliper/files/workflows/issue-link.yml",
-      "start": 36,
-      "end": 45,
-      "name": "every change starts from an issue",
-      "fingerprint": "1078f7c3cd88a870"
+      "start": 32,
+      "end": 42,
+      "name": "Every change but Dependabot's starts from an issue",
+      "fingerprint": "68da124192f1a1a6"
     },
     {
       "file": "src/caliper/files/workflows/pr-labels.yml",
       "start": 2,
       "end": 6,
-      "name": "the check pr-labels",
+      "name": "pr-labels: The checks issue-link and pr-labels",
       "fingerprint": "48ae34fae75d46eb"
     },
     {
       "file": "src/caliper/issues/issue.py",
       "start": 223,
       "end": 227,
-      "name": "worked on its own branch and worktree",
+      "name": "create_worktree: Each is worked on its own branch and worktree",
       "fingerprint": "4e95e52452071edd"
-    },
-    {
-      "file": "src/caliper/issues/issue.py",
-      "start": 329,
-      "end": 336,
-      "name": "lands through a reviewed PR: ready says it was reviewed",
-      "fingerprint": "d6e41e31bc9443e0"
     }
   ],
   "proofs": [
     {
-      "file": "tests/issues/test_issue.py",
+      "file": "tests/core/test_setup.py",
       "start": 45,
       "end": 58,
-      "name": "start makes the issue's branch and worktree",
+      "name": "test_what_it_writes_covers_each_piece: The checks issue-link and pr-labels; test_what_it_writes_covers_each_piece: The issue forms",
+      "fingerprint": "0744ca6c2886a8e9"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "start": 61,
+      "end": 71,
+      "name": "each form: The issue forms",
+      "fingerprint": "b4e86320df1b8e3e"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 46,
+      "end": 59,
+      "name": "test_start_creates_linked_branch_and_worktree: Each is worked on its own branch and worktree",
       "fingerprint": "c998740648d9d5a1"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 1021,
-      "end": 1039,
-      "name": "issue-link passes only a PR linked to its issue",
+      "start": 1121,
+      "end": 1139,
+      "name": "test_issue_link_counts_only_the_issues_of_this_repo: Every change but Dependabot's starts from an issue",
       "fingerprint": "8a12572ba9cceca4"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 1167,
+      "end": 1177,
+      "name": "only Dependabot's needs none: Every change but Dependabot's starts from an issue",
+      "fingerprint": "aba7169c6b340e7b"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 1180,
+      "end": 1188,
+      "name": "when issue-link runs: The checks issue-link and pr-labels",
+      "fingerprint": "5efd2b19fa7cc5bd"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 1194,
+      "end": 1219,
+      "name": "what pr-labels does: The checks issue-link and pr-labels",
+      "fingerprint": "3e28206567412b88"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "start": 1222,
+      "end": 1226,
+      "name": "when pr-labels runs: The checks issue-link and pr-labels",
+      "fingerprint": "44d0373070efdb12"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "start": 790,
+      "end": 811,
+      "name": "test_send_and_list_call_only_the_rest_api: The flow is the commands caliper issue, letter, project and phase",
+      "fingerprint": "8221cfb74e6b5c14"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 57,
+      "end": 73,
+      "name": "test_help_after_a_command_gives_its_usage_in_any_folder: The flow is the commands caliper issue, letter, project and phase",
+      "fingerprint": "f7a21f3cb3c1481d"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 76,
+      "end": 117,
+      "name": "test_a_command_goes_to_its_piece: The flow is the commands caliper issue, letter, project and phase",
+      "fingerprint": "d4cd70d0a3a69313"
+    },
+    {
+      "file": "tests/test_cli.py",
+      "start": 120,
+      "end": 140,
+      "name": "the other verbs: The flow is the commands caliper issue, letter, project and phase",
+      "fingerprint": "a1a8cf60bd4e7b85"
     }
   ],
   "references": {}

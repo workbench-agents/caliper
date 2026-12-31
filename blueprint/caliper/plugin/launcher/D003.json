@@ -1,7 +1,7 @@
 {
   "id": "D003",
   "title": "The session start says what caliper needs and is missing",
-  "statement": "On startup, resume, clear and fork, the hook checks the OS, uv, git and its identity, gh and its login, and in a caliper repo the token's project scope, the hooks path and a caliper on the PATH at another version. One note lists what is wrong, with a fix each.",
+  "statement": "On startup, resume, clear and fork, the hook checks the OS, uv, git and its identity, gh and its login, and in a caliper repo the token's project scope, the hooks path and a caliper on the PATH at another version. One note lists what is wrong, each with its fix, where there is one.",
   "why": "A missing tool would fail later, with less to go on; one note only when something is wrong keeps a healthy session quiet (the user's ask, caliper#24).",
   "topic": "interface"
 }

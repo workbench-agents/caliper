@@ -6,7 +6,7 @@
       "file": "plugin/skills/init/SKILL.md",
       "start": 3,
       "end": 3,
-      "name": "trigger: starting with caliper, or setup incomplete",
+      "name": "description: it runs when the user wants to start using caliper, or the setup is incomplete",
       "fingerprint": "2cea12d654954ca7"
     }
   ],

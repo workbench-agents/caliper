@@ -17,6 +17,8 @@ add() { problems="$problems
 # Claude Code sends the session's folder as "cwd" on standard input; without it, the hook's own.
 cwd=$(sed -n 's/.*"cwd"[[:space:]]*:[[:space:]]*"\([^"\\]*\)".*/\1/p' | head -n 1)
 [ -n "$cwd" ] && [ -d "$cwd" ] || cwd=$(pwd)
+cwd=${cwd:-/}  # in a folder that is gone, pwd prints nothing
+unset GIT_DIR GIT_WORK_TREE GIT_COMMON_DIR  # set inside a git hook, they name a repo in place of the folder
 . "$(dirname -- "$0")/../lib/pin.sh"
 . "$(dirname -- "$0")/../lib/bounded.sh"
 cache=$(cache_dir caliper)

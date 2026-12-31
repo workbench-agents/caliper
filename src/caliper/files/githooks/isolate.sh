@@ -7,11 +7,14 @@ for name in $(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do unset "$name"
 # It is made and marked for deletion on one line, so that the deletion never outlives the making: a path from the
 # environment, such as the user's own XDG_CONFIG_HOME, is never deleted.
 caliper_scratch=$(mktemp -d); trap 'rm -rf "$caliper_scratch"' EXIT
+# Stopped, as by Ctrl-C, it ends the same way: Linux's sh skips what is set for EXIT when a signal ends it.
+trap 'exit 1' HUP INT TERM
 # An empty config home: no user-level ruff, ty or uv config (ty would merge ~/.config/ty/ty.toml).
 mkdir "$caliper_scratch/config"
 export XDG_CONFIG_HOME="$caliper_scratch/config"
+unset TY_CONFIG_FILE UV_CONFIG_FILE
 # No local pytest options.
-unset PYTEST_ADDOPTS PYTEST_DISABLE_PLUGIN_AUTOLOAD PYTEST_XDIST_AUTO_NUM_WORKERS
+unset PYTEST_ADDOPTS PYTEST_PLUGINS PYTEST_DISABLE_PLUGIN_AUTOLOAD PYTEST_XDIST_AUTO_NUM_WORKERS
 # The caliper the repo pins, run for this checkout alone, so two worktrees on different pins never meet
 # (caliper's contract setup, E10). It is pinned by commit, so uvx fetches it once and then runs it from uv's cache.
 caliper() { uvx --quiet --from "@caliper.source@" caliper "$@"; }

@@ -25,6 +25,7 @@ from tests.support import (
     plan,
     split,
     started,
+    two_closed_branches,
 )
 
 
@@ -81,6 +82,16 @@ def test_start_refuses_while_issue_has_open_pr(world: World) -> None:
     assert world.branches() == (["7-work", "main"], ["7-work", "main"])
 
 
+def test_start_refuses_while_a_branch_of_the_issue_has_an_open_pr_that_does_not_close_it(world: World) -> None:
+    world.open_pr(started(world)).closes = 8
+
+    result = world.run("start", "7", "other")
+
+    assert result["error"] == "open_pr"
+    assert "branch 7-work has open PR #100" in result["message"]
+    assert world.branches() == (["7-work", "main"], ["7-work", "main"])
+
+
 def test_start_refuses_branch_without_pr(world: World) -> None:
     started(world)
 
@@ -104,6 +115,15 @@ def test_start_removes_closed_pr_branch_and_reuses_its_slug(world: World) -> Non
         }
     ]
     assert git(world.worktree("7-work"), "rev-parse", "HEAD") == git(world.main, "rev-parse", "HEAD")
+
+
+def test_start_removes_every_branch_that_closed_prs_left(world: World) -> None:
+    two_closed_branches(world)
+
+    result = world.run("start", "7", "c")
+
+    assert [r["branch"] for r in result["removed"]] == ["7-a", "7-b"]
+    assert world.branches() == (["7-c", "main"], ["7-c", "main"])
 
 
 def test_start_refuses_existing_path(world: World) -> None:
@@ -244,6 +264,17 @@ def test_finish_marks_the_claim_finished(world: World) -> None:
     assert world.run("status", "7")["claim"] is None  # nobody holds it now
 
 
+def test_a_finished_claim_still_says_who_held_the_issue_and_since_when(world: World) -> None:
+    world.merge(world.open_pr(started(world)))
+    world.gh.edit_comment(1, claims.Claim("s-1", "2026-11-01T00:00:00Z").render())
+
+    assert world.run("finish", "7")["ok"]
+
+    found = claims.find_claim(world.gh, 7)
+    assert found is not None
+    assert (found[1].session, found[1].since) == ("s-1", "2026-11-01T00:00:00Z")
+
+
 def test_start_after_a_finished_claim_leaves_a_new_one(world: World, monkeypatch: pytest.MonkeyPatch) -> None:
     world.merge(world.open_pr(started(world)))
     world.run("finish", "7", "--not-planned")
@@ -314,6 +345,44 @@ def test_finish_after_merge_removes_everything_and_fast_forwards_main(world: Wor
     assert world.branches() == (["main"], ["main"])
     assert git(world.main, "rev-parse", "main") == git(world.origin, "rev-parse", "main")
     assert world.gh.calls == ["develop 7 7-work"]
+
+
+def test_finish_removes_every_branch_of_the_issue_also_one_only_on_origin(world: World) -> None:
+    two_closed_branches(world)
+
+    result = world.run("finish", "7", "--not-planned")
+
+    assert [r["branch"] for r in result["removed"]] == ["7-a", "7-b"]
+    assert world.branches() == (["main"], ["main"])
+
+
+def test_finish_fast_forwards_main_before_it_checks_the_rest(world: World) -> None:
+    world.merge(world.open_pr(started(world)))
+    (world.worktree("7-work") / "scratch").write_text("unsaved")
+
+    assert world.run("finish", "7")["error"] == "dirty_worktree"
+
+    assert git(world.main, "rev-parse", "main") == git(world.origin, "rev-parse", "main")
+
+
+def test_finish_goes_on_and_warns_when_main_cannot_be_fast_forwarded(world: World) -> None:
+    world.merge(world.open_pr(started(world)))
+    git(world.main, "commit", "-q", "--allow-empty", "-m", "only here")
+
+    result = world.run("finish", "7")
+
+    assert result["ok"], result
+    assert "could not fast-forward main" in result["warnings"][0]
+    assert world.branches() == (["main"], ["main"])
+
+
+def test_finish_closes_an_issue_left_open_by_its_merge_as_completed(world: World) -> None:
+    world.merge(world.open_pr(started(world)))
+    world.gh.issues[7] = ("OPEN", "REOPENED")
+
+    result = world.run("finish", "7")
+
+    assert (result["state"], result["state_reason"]) == ("CLOSED", "COMPLETED")
 
 
 def test_finish_removes_a_worktree_with_its_ignored_venv(world: World) -> None:
@@ -729,11 +798,12 @@ def test_finish_with_main_not_checked_out_leaves_it(world: World) -> None:
     pr = world.open_pr(started(world))
     world.merge(pr)
     git(world.main, "switch", "-q", "-c", "elsewhere")
+    before = git(world.main, "rev-parse", "main")
 
     result = world.run("finish", "7")
 
     assert result["ok"], result
-    assert git(world.main, "rev-parse", "main") != pr.head
+    assert git(world.main, "rev-parse", "main", "elsewhere").split() == [before, before]
 
 
 # ready and draft
@@ -841,6 +911,26 @@ def test_a_failure_marking_the_pr_ready_leaves_the_issue_in_progress(
 
     assert world.run("ready", "7")["ok"]  # a rerun finishes it
     assert (pr.draft, world.gh.status[7]) == (False, "In Review")
+
+
+@pytest.mark.parametrize(("command", "status"), [("ready", "In Review"), ("draft", "In Progress")])
+def test_a_rerun_finishes_a_ready_or_draft_that_marked_the_pr_and_did_not_move_the_issue(
+    world: World, monkeypatch: pytest.MonkeyPatch, command: str, status: str
+) -> None:
+    pr = world.open_pr(started(world))
+    if command == "draft":
+        assert world.run("ready", "7")["ok"]
+
+    def fail(n: int, status: str) -> None:
+        raise RefusalError(github.ErrorCode.NOT_ON_PROJECT, f"issue #{n} is not on the project")
+
+    with monkeypatch.context() as m:
+        m.setattr(world.gh, "set_status", fail)
+        assert world.run(command, "7")["error"] == "not_on_project"
+    assert pr.draft == (command == "draft")  # the PR is marked, the issue not moved
+
+    assert world.run(command, "7")["ok"]
+    assert (pr.draft, world.gh.status[7]) == (command == "draft", status)
 
 
 # interface
@@ -985,11 +1075,19 @@ HERE, THERE = "https://github.com/o/r/issues", "https://github.com/o/other/issue
 needs_jq = pytest.mark.skipif(shutil.which("jq") is None, reason="the fake gh runs --jq through jq")
 
 
-def run_issue_link(tmp: Path, closes: dict[int, list[str]], **event: str) -> subprocess.CompletedProcess[str]:
-    """Run the workflow's one step on a repo o/r whose open PRs close the issues named by URL."""
+def run_issue_link(
+    tmp: Path, closes: dict[int, list[str]], closed_pr: int = 0, issue_state: str = "OPEN", **event: str
+) -> subprocess.CompletedProcess[str]:
+    """Run the workflow's one step on a repo o/r whose PRs, all open but closed_pr, close the issues named by URL."""
     workflow = (FILES / "workflows" / "issue-link.yml").read_text()
     [script] = re.findall(r"^        run: \|\n((?:          .*\n|\n)+)", workflow, re.MULTILINE)
-    [issues] = re.findall(r"^      ISSUES: (.+)$", workflow, re.MULTILINE)
+    [variables] = re.findall(r"^    env:\n((?:      .*\n)+)", workflow, re.MULTILINE)
+    pr = "github.event.pull_request"
+    github_gives = {
+        "github.token": "t", "github.server_url": "https://github.com", "github.repository": "o/r",
+        "github.actor": "whoever-acted-last", f"{pr}.number": "5", f"{pr}.head.ref": event.get("BRANCH", "12-work"),
+        f"{pr}.user.login": event.get("AUTHOR", "ann"), f"{pr}.head.repo.full_name": event.get("HEAD_REPO", "o/r"),
+    }  # fmt: skip
     prs = [
         {
             "number": n,
@@ -997,22 +1095,24 @@ def run_issue_link(tmp: Path, closes: dict[int, list[str]], **event: str) -> sub
         }
         for n, urls in closes.items()
     ]
-    (tmp / "list.json").write_text(json.dumps(prs))
+    (tmp / "list-all.json").write_text(json.dumps(prs))
+    (tmp / "list-open.json").write_text(json.dumps([p for p in prs if p["number"] != closed_pr]))
     for pr in prs:
         (tmp / f"view-{pr['number']}.json").write_text(json.dumps(pr))
     gh = tmp / "gh"
     gh.write_text(
         f'#!/bin/bash\ncd "{tmp}"\nfilter="${{@: -1}}"\ncase "$1 $2" in\n"pr view") jq -r "$filter" "view-$3.json" ;;\n'
-        '"pr list") jq -r "$filter" list.json ;;\n"issue view") echo OPEN ;;\n*) exit 9 ;;\nesac\n'
+        '"pr list") [[ $* =~ --state\\ ([a-z]+) ]]; jq -r "$filter" "list-${BASH_REMATCH[1]:-open}.json" ;;\n'
+        f'"issue view") [[ $3 == 12 ]] && echo {issue_state} ;;\n*) exit 9 ;;\nesac\n'
     )
     gh.chmod(0o755)
     env = {
-        "PATH": f"{tmp}{os.pathsep}{os.environ['PATH']}", "GH_REPO": "o/r", "AUTHOR": "ann", "HEAD_REPO": "o/r",
-        "ISSUES": issues.replace("${{ github.server_url }}", "https://github.com").replace(
-            "${{ github.repository }}", "o/r"
-        ),
-        **event,
-    }  # fmt: skip
+        "PATH": f"{tmp}{os.pathsep}{os.environ['PATH']}",
+        **{
+            name: re.sub(r"\$\{\{ (.+?) \}\}", lambda m: github_gives[m[1]], value)
+            for name, value in re.findall(r"^ +([A-Z_]+): (.+)$", variables, re.MULTILINE)
+        },
+    }
     return subprocess.run(
         ["bash", "-e", "-c", textwrap.dedent(script)], env=env, capture_output=True, text=True, check=False
     )
@@ -1037,3 +1137,90 @@ def test_issue_link_counts_only_the_issues_of_this_repo(
 
     assert (proc.returncode == 0) == (says is None), proc.stdout + proc.stderr
     assert (says or "is its only open PR") in proc.stdout
+
+
+@needs_jq
+@pytest.mark.parametrize("branch", ["work", "work-12", "12", "12_work", "12-Work", "fix-12-work", "ann/12-work"])
+def test_issue_link_refuses_a_branch_not_named_after_its_issue(tmp_path: Path, branch: str) -> None:
+    proc = run_issue_link(tmp_path, {5: [f"{HERE}/12"]}, BRANCH=branch)
+
+    assert proc.returncode == 1
+    assert f"branch {branch} is not <issue#>-<slug>" in proc.stdout
+
+
+@needs_jq
+def test_issue_link_refuses_a_closed_issue(tmp_path: Path) -> None:
+    proc = run_issue_link(tmp_path, {5: [f"{HERE}/12"]}, issue_state="CLOSED")
+
+    assert proc.returncode == 1
+    assert "issue #12 is not open" in proc.stdout
+
+
+@needs_jq
+def test_issue_link_counts_another_open_pr_whatever_else_it_closes_and_no_closed_one(tmp_path: Path) -> None:
+    closes = {5: [f"{HERE}/12"], 6: [f"{HERE}/13", f"{HERE}/12"]}
+
+    assert "issue #12 already has open PR #6" in run_issue_link(tmp_path, closes).stdout
+    assert run_issue_link(tmp_path, closes, closed_pr=6).returncode == 0
+
+
+@needs_jq
+@pytest.mark.parametrize(
+    ("author", "head_repo", "passes"),
+    [("dependabot[bot]", "o/r", True), ("ann", "o/r", False), ("dependabot[bot]", "ann/r", False)],
+)
+def test_issue_link_passes_only_dependabots_own_pr_with_no_issue(
+    tmp_path: Path, author: str, head_repo: str, passes: bool
+) -> None:
+    proc = run_issue_link(tmp_path, {5: []}, AUTHOR=author, HEAD_REPO=head_repo, BRANCH="dependabot/uv/ruff-1.2")
+
+    assert (proc.returncode == 0) == passes, proc.stdout + proc.stderr
+
+
+@pytest.mark.parametrize("name", ["issue-link", "commit-format"])
+def test_a_required_check_of_a_pr_runs_as_it_is_on_main_at_every_change_of_the_pr(name: str) -> None:
+    workflow = (FILES / "workflows" / f"{name}.yml").read_text()
+
+    [(event, types)] = re.findall(r"^on:\n  (\w+):\n    types: \[(.+)\]\npermissions:", workflow, re.MULTILINE)
+    assert event == "pull_request_target"  # the workflow file and a plain checkout are main's
+    assert set(types.split(", ")) == {"opened", "reopened", "synchronize", "edited"}
+    # The two ways to the PR's own code: a checkout told which ref to take, and gh's or git's.
+    assert not re.search(r"^ +(ref|repository): |gh pr checkout|git (fetch|checkout|clone)", workflow, re.MULTILINE)
+
+
+# pr-labels, run the same way
+
+
+@needs_jq
+@pytest.mark.parametrize(
+    ("files", "flag"),
+    [
+        ([{"filename": "README.md"}, {"filename": ".claude/rules/code.md"}], "--add-label"),
+        ([{"filename": "docs/code.md", "previous_filename": ".claude/rules/code.md"}], "--add-label"),  # moved out
+        ([{"filename": "docs/.claude/rules/code.md"}, {"filename": ".claude/settings.json"}], "--remove-label"),
+    ],
+)
+def test_pr_labels_follows_whether_a_rule_is_edited(tmp_path: Path, files: list[dict[str, str]], flag: str) -> None:
+    workflow = (FILES / "workflows" / "pr-labels.yml").read_text()
+    [script] = re.findall(r"^        run: \|\n((?:          .*\n|\n)+)", workflow, re.MULTILINE)
+    (tmp_path / "files.json").write_text(json.dumps(files))
+    gh = tmp_path / "gh"
+    gh.write_text(
+        f'#!/bin/bash\ncd "{tmp_path}"\ncase "$1" in\n'
+        # Without --paginate gh gives the first page alone: here one file.
+        'api) [[ " $* " == *" --paginate "* ]] && page=. || page=".[:1]"; jq "$page" files.json | jq -r "${@: -1}" ;;\n'
+        '*) echo "$*" >>calls ;;\nesac\n'
+    )
+    gh.chmod(0o755)
+    env = {"PATH": f"{tmp_path}{os.pathsep}{os.environ['PATH']}", "GH_REPO": "o/r", "PR": "5"}
+
+    subprocess.run(["bash", "-e", "-c", textwrap.dedent(script)], env=env, check=True)
+
+    assert (tmp_path / "calls").read_text() == f"pr edit 5 {flag} pr:contract-change\n"
+
+
+def test_pr_labels_runs_when_a_pr_opens_or_reopens_and_on_each_push() -> None:
+    workflow = (FILES / "workflows" / "pr-labels.yml").read_text()
+    assert re.findall(r"^on:\n  pull_request:\n    types: \[(.*)\]\n\n", workflow, re.MULTILINE) == [
+        "opened, reopened, synchronize"
+    ]

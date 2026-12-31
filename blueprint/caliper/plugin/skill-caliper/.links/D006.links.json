@@ -6,7 +6,7 @@
       "file": "plugin/skills/caliper/SKILL.md",
       "start": 14,
       "end": 18,
-      "name": "next, start and its worktree, draft PR with Closes, ready, finish from the main checkout",
+      "name": "next, start <n> <slug> and its worktree, draft PR with Closes, ready after the review, finish after the merge from the main checkout",
       "fingerprint": "f6a3cc697a3b21f7"
     },
     {

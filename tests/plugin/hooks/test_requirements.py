@@ -22,7 +22,7 @@ GOOD = {
 case "$*" in
   *core.hooksPath*) echo "${FAKE_HOOKS-.githooks}" ;;
   "var GIT_AUTHOR_IDENT" | "var GIT_COMMITTER_IDENT")
-    [ -z "$FAKE_NO_IDENT" ] && echo "Ada <ada@example.com> 0 +0000" || exit 128 ;;
+    [ "$FAKE_NO_IDENT" != "$2" ] && echo "Ada <ada@example.com> 0 +0000" || exit 128 ;;
   "ls-remote --tags https://github.com/workbench-agents/caliper caliper--v*")
     echo call >> "$HOME/ls-remote.log"
     [ "$GIT_TERMINAL_PROMPT" = 0 ] || exit 128  # a git that may prompt would wait for an answer
@@ -105,13 +105,18 @@ def test_all_well_outside_a_caliper_repo_says_nothing_and_asks_no_scopes(bin_dir
 
 
 @pytest.mark.parametrize(
-    ("missing", "says"),
-    [("uvx", "uv is not installed"), ("git", "git is not installed"), ("gh", "gh, is not installed")],
+    ("missing", "says", "fix"),
+    [
+        ("uvx", "uv is not installed", "install it from https://docs.astral.sh/uv/"),
+        ("git", "git is not installed", "install it"),
+        ("gh", "gh, is not installed", "install it from https://cli.github.com"),
+    ],
 )
-def test_a_missing_tool_is_named_with_its_fix(bin_dir: Path, tmp_path: Path, missing: str, says: str) -> None:
+def test_a_missing_tool_is_named_with_its_fix(bin_dir: Path, tmp_path: Path, missing: str, says: str, fix: str) -> None:
     message = note(run(bin_dir, tmp_path, {k: v for k, v in GOOD.items() if k != missing}))
 
     assert says in message
+    assert fix in message
     assert message.count("\n- ") == 1
 
 
@@ -119,7 +124,8 @@ def test_a_missing_tool_is_named_with_its_fix(bin_dir: Path, tmp_path: Path, mis
     ("env", "says"),
     [
         ({"FAKE_LOGGED_OUT": "1"}, "gh auth login"),
-        ({"FAKE_NO_IDENT": "1"}, "user.name or user.email"),
+        ({"FAKE_NO_IDENT": "GIT_AUTHOR_IDENT"}, "git config --global user.name and user.email"),
+        ({"FAKE_NO_IDENT": "GIT_COMMITTER_IDENT"}, "git config --global user.name and user.email"),
     ],
 )
 def test_a_setup_gap_is_named_with_its_fix(bin_dir: Path, tmp_path: Path, env: dict[str, str], says: str) -> None:
@@ -130,11 +136,25 @@ def test_a_setup_gap_is_named_with_its_fix(bin_dir: Path, tmp_path: Path, env: d
     ("env", "says"),
     [
         ({"FAKE_HOOKS": ""}, "git config core.hooksPath .githooks"),
+        ({"FAKE_HOOKS": ".husky"}, "git config core.hooksPath .githooks"),
         ({"FAKE_SCOPES": "gist, repo"}, "gh auth refresh -s project"),
     ],
 )
 def test_in_a_caliper_repo_its_own_needs_are_checked(bin_dir: Path, repo: Path, env: dict[str, str], says: str) -> None:
     assert says in note(run(bin_dir, repo / "sub", None, **env))
+
+
+def test_the_settings_are_found_from_any_folder_below_them(bin_dir: Path, repo: Path) -> None:
+    (repo / "sub" / "a" / "b").mkdir(parents=True)
+
+    assert "core.hooksPath" in note(run(bin_dir, repo / "sub" / "a" / "b", FAKE_HOOKS=""))
+
+
+@pytest.mark.parametrize("name", ["GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"])
+def test_git_is_asked_about_the_session_s_repo_not_one_its_variables_name(bin_dir: Path, repo: Path, name: str) -> None:
+    elsewhere = GOOD["git"].replace("#!/bin/sh\n", f'#!/bin/sh\n[ -z "${name}" ] || exit 128\n')
+
+    assert run(bin_dir, repo, {**GOOD, "git": elsewhere}, **{name: "/other"}) is None
 
 
 @pytest.mark.parametrize("scopes", ["", "project", "repo, project, gist"])
@@ -181,6 +201,13 @@ def test_the_plugins_own_caliper_passes(bin_dir: Path, repo: Path, tmp_path: Pat
     assert run(bin_dir, repo, PATH=f"{bin_dir}:{plugin / 'bin'}", CLAUDE_PLUGIN_ROOT=str(plugin)) is None
 
 
+@pytest.mark.parametrize("system", ["Darwin", "Linux"])
+def test_macos_and_linux_pass(bin_dir: Path, tmp_path: Path, system: str) -> None:
+    tool(bin_dir, "uname", f"#!/bin/sh\necho {system}\n")
+
+    assert run(bin_dir, tmp_path) is None
+
+
 @pytest.mark.parametrize("system", ["MINGW64_NT-10.0", "FreeBSD"])
 def test_another_system_is_named(bin_dir: Path, tmp_path: Path, system: str) -> None:
     tool(bin_dir, "uname", f"#!/bin/sh\necho {system}\n")
@@ -202,13 +229,13 @@ def test_several_problems_make_one_note(bin_dir: Path, repo: Path) -> None:
     assert message.count("\n- ") == 3  # uv, gh and the hooks path
 
 
-def test_a_quote_or_a_tab_in_a_path_keeps_the_reply_json(bin_dir: Path, repo: Path) -> None:
-    odd = bin_dir.parent / 'odd"\tdir'
+def test_a_quote_a_tab_or_a_backslash_in_a_path_keeps_the_reply_json(bin_dir: Path, repo: Path) -> None:
+    odd = bin_dir.parent / 'odd"\t\\dir'
     caliper_at(odd, "0.1.0")
 
     reply = run(bin_dir, repo, PATH=f"{odd}:{bin_dir}")
 
-    assert 'odd"\tdir/caliper' in note(reply)
+    assert 'odd"\t\\dir/caliper' in note(reply)
 
 
 def test_the_hook_is_registered_in_exec_form_and_executable() -> None:
@@ -221,6 +248,11 @@ def test_the_hook_is_registered_in_exec_form_and_executable() -> None:
     assert os.access(HOOK, os.X_OK)
 
 
+def test_the_hook_has_15_seconds() -> None:
+    hooks = json.loads((HOOK.parent / "hooks.json").read_text())["hooks"]
+    assert [h["timeout"] for g in hooks["SessionStart"] for h in g["hooks"] if "requirements" in h["command"]] == [15]
+
+
 def test_without_a_cwd_it_checks_its_own_folder(bin_dir: Path, tmp_path: Path) -> None:
     for name, text in GOOD.items():
         tool(bin_dir, name, text)
@@ -231,6 +263,18 @@ def test_without_a_cwd_it_checks_its_own_folder(bin_dir: Path, tmp_path: Path) -
 
     assert result.returncode == 0
     assert not result.stdout
+
+
+def test_in_a_folder_that_is_gone_it_ends(bin_dir: Path) -> None:
+    for name, text in GOOD.items():
+        tool(bin_dir, name, text)
+    # There pwd prints nothing.
+    result = subprocess.run(
+        ["sh", "-c", 'pwd() { :; }; . "$0"', str(HOOK)], input="{}", env={"PATH": str(bin_dir)}, cwd=bin_dir,
+        capture_output=True, text=True, check=False, timeout=10,
+    )  # fmt: skip
+
+    assert result.returncode == 0
 
 
 MOVE = "ask Claude to move the repo to it, in a PR of its own."
@@ -267,12 +311,30 @@ def test_the_agent_is_told_to_read_the_notes_of_each_release_past_the_pin_before
     assert context.index("gh release view") < context.index("caliper repo setup")
 
 
-@pytest.mark.parametrize(("tags", "past"), [("1.0.0", "1.0.0"), ("0.1.9 0.2.0 0.2.10 1.0.0", "0.2.10, 1.0.0")])
+@pytest.mark.parametrize(
+    ("tags", "past"), [("1.0.0", "1.0.0"), ("0.1.9 0.2.0 0.2.10 0.2.9 1.0.0", "0.2.9, 0.2.10, 1.0.0")]
+)
 def test_the_releases_past_the_pin_are_compared_as_numbers(bin_dir: Path, repo: Path, tags: str, past: str) -> None:
     reply = run(bin_dir, repo, None, FAKE_TAGS=tags)
 
     assert reply is not None
     assert f"in this order: {past}. " in reply["hookSpecificOutput"]["additionalContext"]
+
+
+def test_a_release_of_an_earlier_major_is_not_past_the_pin(bin_dir: Path, repo: Path) -> None:
+    (repo / ".workbench.toml").write_text('[caliper]\nversion = "1.2.0"\n')
+
+    reply = run(bin_dir, repo, None, FAKE_TAGS="0.9.0 1.3.0")
+
+    assert reply is not None
+    assert "in this order: 1.3.0. " in reply["hookSpecificOutput"]["additionalContext"]
+
+
+def test_a_caliper_repo_with_no_pin_is_held_to_no_version(bin_dir: Path, repo: Path) -> None:
+    (repo / ".workbench.toml").write_text('[caliper.repo]\nowner = "o"\n')
+    caliper_at(bin_dir, "0.1.0")
+
+    assert run(bin_dir, repo, FAKE_TAGS="0.3.0") is None
 
 
 @pytest.mark.parametrize("tags", ["", "0.1.0 0.2.0", "0.1.9"])
@@ -284,6 +346,23 @@ def test_the_newest_release_is_asked_at_most_once_a_day(bin_dir: Path, repo: Pat
     for _ in range(2):
         assert "caliper: 0.3.0 is out" in note(run(bin_dir, repo, FAKE_TAGS="0.3.0"))
     assert asks(bin_dir) == 1
+
+
+def test_an_answer_is_kept_for_a_day_and_then_asked_again(bin_dir: Path, repo: Path) -> None:
+    for hours, times in ((0, 1), (23, 1), (25, 2)):
+        then = time.time() - hours * 3600
+        for file in (bin_dir.parent / ".cache" / "caliper").glob("*"):
+            os.utime(file, (then, then))
+        run(bin_dir, repo)
+
+        assert asks(bin_dir) == times
+        assert len((bin_dir.parent / "gh-api.log").read_text().splitlines()) == times
+
+
+def test_the_answers_are_kept_in_the_cache_folder_the_user_chose(bin_dir: Path, repo: Path, tmp_path: Path) -> None:
+    run(bin_dir, repo, XDG_CACHE_HOME=str(tmp_path / "xdg"))
+
+    assert sorted(f.name for f in (tmp_path / "xdg" / "caliper").iterdir()) == ["releases", "scope-ok"]
 
 
 def test_offline_it_says_nothing_and_asks_again_only_the_next_day(bin_dir: Path, repo: Path) -> None:
