@@ -1,6 +1,6 @@
 # Contract: the Python gate
 
-The checks a change must pass, locally and in CI. Each rule: claim, how it is enforced, and the records that hold its reasons.
+The checks a change must pass, locally and in CI, and what its tests must catch. Each rule: claim, how it is enforced, and the records that hold its reasons.
 
 ## C4. Done means ruff, ty, pytest and coverage pass in CI; ruff and ty also run on each commit
 
@@ -11,3 +11,14 @@ The checks a change must pass, locally and in CI. Each rule: claim, how it is en
 - A hook is never skipped with `--no-verify`.
 - **Record:** caliper/gate
 - **Enforced by:** the hooks locally, on a clone where `caliper repo setup` or `start` has run and a branch that has `.githooks/`; the check `tests`, required by `protect-main` on PRs. It also fails below the coverage minimum, and when no statement of a source file ran. Its run on a commit to `main` blocks no merge; a failure shows on the run and on the README's badge. What `.githooks/pytest` clears and `caliper gate uncovered` finds — caliper's tests. Not skipping a hook — nothing (judgement).
+
+## C8. Behaviour that a decision or an issue states has a test that fails when it breaks
+
+- This binds what the code must do as stated in a decision the change makes or carries out, or in its issue's "Done when". Any other code needs only what C4 asks.
+- Such behaviour counts as tested once the agent can name a change to the code that would break it, and the test that would then fail. When it can name no such test, it writes one. One test may cover several statements, and nothing is added for a break that a test already catches.
+- Where a limit is stated, the tests try the last value on each side of it (boundary value analysis): "at least 8 characters" is tried with 7 and with 8, not with 3 and 15.
+- Where there can be several of something, a test has more than one.
+- Where a decision states several things, each has an assertion that fails when that one alone breaks.
+- **Record:** caliper/gate D012
+- **Departs from:** taking behaviour as tested because its lines are covered.
+- **Enforced by:** nothing (judgement); coverage (C4) shows that a line ran, not that a test would notice it break. The PR's review is where a missing test is caught.

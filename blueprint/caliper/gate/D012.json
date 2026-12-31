@@ -1,0 +1,7 @@
+{
+  "id": "D012",
+  "title": "What a decision or an issue states has a test that fails when it breaks",
+  "statement": "Behaviour stated in a decision or an issue's Done when counts as tested once a break of it and the test that would fail can be named. Limits are tried on both sides, several things with more than one, and each thing stated has its assertion. Other code needs only [[D006]].",
+  "why": "Coverage shows a line ran, not that a test notices it break: a limit tried at 3 and 15 can move from 8 to 6 unseen. 41 gaps found in Blueprint were mostly an untried case or one item where several count (blueprint#583, #301). Binding every line would cost too much time.",
+  "topic": "interface"
+}

@@ -1,0 +1,17 @@
+{
+  "state": "implemented",
+  "wording": "86509593627de3d8",
+  "anchors": [
+    {
+      "file": "src/caliper/files/contracts/gate.md",
+      "start": 15,
+      "end": 21,
+      "name": "C8: what is bound, when it counts as tested, limits, several things, each thing stated",
+      "fingerprint": "f377cbfa0ef7fdbd"
+    }
+  ],
+  "proofs": [],
+  "references": {
+    "gate:D006": "cbb95fdaa32b2885"
+  }
+}
