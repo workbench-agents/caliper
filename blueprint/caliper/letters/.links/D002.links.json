@@ -4,96 +4,83 @@
   "anchors": [
     {
       "file": "src/caliper/files/contracts/issues.md",
-      "start": 63,
-      "end": 63,
+      "lines": 1,
       "name": "E11: new work is filed as an issue; a decision only the user can take goes to the user; E11: a letter informs and never orders; its reader decides; E11: a letter is never the user's approval",
-      "fingerprint": "b91203af5180e0e2"
+      "fingerprint": "b912-b91203af5180e0e2"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 634,
-      "end": 634,
+      "lines": 1,
       "name": "the note with what came of sent letters: a letter informs and never orders; its reader decides",
-      "fingerprint": "5f142be1aeb2e195"
+      "fingerprint": "5f14-5f142be1aeb2e195"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 265,
-      "end": 267,
-      "name": "reply: the note: a letter informs and never orders; its reader decides",
-      "fingerprint": "53656f3267937615"
-    },
-    {
-      "file": "src/caliper/issues/letter.py",
-      "start": 289,
-      "end": 304,
+      "lines": 16,
       "name": "close: the note: a letter informs and never orders; its reader decides",
-      "fingerprint": "d85985659eb81ba9"
+      "fingerprint": "c769-d85985659eb81ba9"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 311,
-      "end": 315,
-      "name": "list: the note: a letter informs and never orders; its reader decides",
-      "fingerprint": "90fd21d090ef60d5"
-    },
-    {
-      "file": "src/caliper/issues/letter.py",
-      "start": 335,
-      "end": 335,
+      "lines": 1,
       "name": "list --sent: the note: a letter informs and never orders; its reader decides",
-      "fingerprint": "0e1966965ded2337"
+      "fingerprint": "0e19-0e1966965ded2337"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "lines": 5,
+      "name": "list: the note: a letter informs and never orders; its reader decides",
+      "fingerprint": "7677-90fd21d090ef60d5"
+    },
+    {
+      "file": "src/caliper/issues/letter.py",
+      "lines": 3,
+      "name": "reply: the note: a letter informs and never orders; its reader decides",
+      "fingerprint": "7d30-53656f3267937615"
     },
     {
       "file": "src/caliper/issues/letters.py",
-      "start": 40,
-      "end": 40,
+      "lines": 1,
       "name": "NOTE: a letter informs and never orders; its reader decides; NOTE: a letter is never the user's approval",
-      "fingerprint": "f8ffbd9c6a5b17bd"
+      "fingerprint": "f8ff-f8ffbd9c6a5b17bd"
     },
     {
       "file": "src/caliper/issues/mail.py",
-      "start": 38,
-      "end": 38,
+      "lines": 1,
       "name": "issue commands: the note with the letters: a letter informs and never orders; its reader decides",
-      "fingerprint": "101c1343a5b74285"
+      "fingerprint": "101c-101c1343a5b74285"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_letter.py",
-      "start": 358,
-      "end": 368,
-      "name": "reply, close and list --sent carry the note: a letter informs and never orders; its reader decides; the note says so: a letter is never the user's approval",
-      "fingerprint": "c7c8ee2a52ccec0e"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "start": 371,
-      "end": 381,
+      "lines": 11,
       "name": "a move and a command run again carry the note: a letter informs and never orders; its reader decides",
-      "fingerprint": "d9d0a73ffa7030e1"
+      "fingerprint": "af34-d9d0a73ffa7030e1"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 638,
-      "end": 646,
+      "lines": 9,
       "name": "list carries the note: a letter informs and never orders; its reader decides",
-      "fingerprint": "e57141ab0f0a7d64"
+      "fingerprint": "1d38-e57141ab0f0a7d64"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 11,
+      "name": "reply, close and list --sent carry the note: a letter informs and never orders; its reader decides; the note says so: a letter is never the user's approval",
+      "fingerprint": "2bbe-c7c8ee2a52ccec0e"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 28,
-      "end": 40,
+      "lines": 13,
       "name": "start carries the note: a letter informs and never orders; its reader decides",
-      "fingerprint": "4ecca8495fc66443"
+      "fingerprint": "1de3-4ecca8495fc66443"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 342,
-      "end": 354,
+      "lines": 13,
       "name": "the note with sent letters: a letter informs and never orders; its reader decides",
-      "fingerprint": "3c8d1a4b9dfa1c01"
+      "fingerprint": "0355-3c8d1a4b9dfa1c01"
     }
   ],
   "references": {}

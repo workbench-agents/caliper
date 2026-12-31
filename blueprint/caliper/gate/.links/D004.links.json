@@ -4,96 +4,83 @@
   "anchors": [
     {
       "file": "src/caliper/files/githooks/commit-msg",
-      "start": 4,
-      "end": 4,
+      "lines": 1,
       "name": "the hooks and .githooks/pytest all do it",
-      "fingerprint": "1b0666f20afc2359"
+      "fingerprint": "1b06-1b0666f20afc2359"
     },
     {
       "file": "src/caliper/files/githooks/isolate.sh",
-      "start": 5,
-      "end": 5,
+      "lines": 1,
       "name": "clear git's GIT_* variables; each check runs on the repo's config alone",
-      "fingerprint": "515185305cd02e02"
+      "fingerprint": "5151-515185305cd02e02"
     },
     {
       "file": "src/caliper/files/githooks/isolate.sh",
-      "start": 13,
-      "end": 14,
-      "name": "point XDG_CONFIG_HOME at an empty folder",
-      "fingerprint": "42c02be9ddbad1d5"
-    },
-    {
-      "file": "src/caliper/files/githooks/isolate.sh",
-      "start": 13,
-      "end": 15,
-      "name": "each check runs on the repo's config alone",
-      "fingerprint": "3505b981d810c728"
-    },
-    {
-      "file": "src/caliper/files/githooks/isolate.sh",
-      "start": 15,
-      "end": 15,
+      "lines": 1,
       "name": "clear those that name a ty or uv config file",
-      "fingerprint": "29aba185320b0bff"
+      "fingerprint": "29ab-29aba185320b0bff"
     },
     {
       "file": "src/caliper/files/githooks/isolate.sh",
-      "start": 17,
-      "end": 17,
-      "name": "each check runs on the repo's config alone; clear those that set pytest's options, plugins and processes",
-      "fingerprint": "71d3210c40cd162a"
+      "lines": 3,
+      "name": "each check runs on the repo's config alone",
+      "fingerprint": "0e5d-3505b981d810c728"
     },
     {
       "file": "src/caliper/files/githooks/isolate.sh",
-      "start": 22,
-      "end": 22,
+      "lines": 1,
       "name": "each check runs on the repo's config alone; clear COVERAGE_*",
-      "fingerprint": "f4af27e5b8143b77"
+      "fingerprint": "f4af-f4af27e5b8143b77"
+    },
+    {
+      "file": "src/caliper/files/githooks/isolate.sh",
+      "lines": 1,
+      "name": "each check runs on the repo's config alone; clear those that set pytest's options, plugins and processes",
+      "fingerprint": "71d3-71d3210c40cd162a"
+    },
+    {
+      "file": "src/caliper/files/githooks/isolate.sh",
+      "lines": 2,
+      "name": "point XDG_CONFIG_HOME at an empty folder",
+      "fingerprint": "0e5d-42c02be9ddbad1d5"
     },
     {
       "file": "src/caliper/files/githooks/pre-commit",
-      "start": 3,
-      "end": 3,
+      "lines": 1,
       "name": "the hooks and .githooks/pytest all do it",
-      "fingerprint": "1b0666f20afc2359"
+      "fingerprint": "1b06-1b0666f20afc2359"
     },
     {
       "file": "src/caliper/files/githooks/pytest",
-      "start": 6,
-      "end": 6,
+      "lines": 1,
       "name": "the hooks and .githooks/pytest all do it",
-      "fingerprint": "1b0666f20afc2359"
+      "fingerprint": "1b06-1b0666f20afc2359"
     }
   ],
   "proofs": [
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 152,
-      "end": 157,
-      "name": "test_the_hook_clears_the_tools_variables_and_keeps_the_rest: the hooks and .githooks/pytest all do it; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: clear git's GIT_* variables; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: each check runs on the repo's config alone; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: clear those that name a ty or uv config file; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: clear those that set pytest's options, plugins and processes; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: clear COVERAGE_*; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: the repo's own variables are left for its tests to clear",
-      "fingerprint": "1bb20d73937b837b"
-    },
-    {
-      "file": "tests/gate/test_uncovered.py",
-      "start": 160,
-      "end": 165,
+      "lines": 6,
       "name": "test_commit_msg_clears_the_tools_variables_and_hides_the_users_config_too: the hooks and .githooks/pytest all do it",
-      "fingerprint": "8e80e43c2323317e"
+      "fingerprint": "5778-8e80e43c2323317e"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 255,
-      "end": 260,
-      "name": "test_the_hook_removes_its_config_home_and_keeps_the_users: the hooks and .githooks/pytest all do it; test_the_hook_removes_its_config_home_and_keeps_the_users: each check runs on the repo's config alone; test_the_hook_removes_its_config_home_and_keeps_the_users: point XDG_CONFIG_HOME at an empty folder",
-      "fingerprint": "8f1413fe18554a62"
-    },
-    {
-      "file": "tests/gate/test_uncovered.py",
-      "start": 263,
-      "end": 269,
+      "lines": 7,
       "name": "test_the_config_home_is_empty_and_goes_with_the_report_in_the_one_folder_removed: each check runs on the repo's config alone; test_the_config_home_is_empty_and_goes_with_the_report_in_the_one_folder_removed: point XDG_CONFIG_HOME at an empty folder",
-      "fingerprint": "b48770cdd151e487"
+      "fingerprint": "12aa-b48770cdd151e487"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "lines": 6,
+      "name": "test_the_hook_clears_the_tools_variables_and_keeps_the_rest: the hooks and .githooks/pytest all do it; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: clear git's GIT_* variables; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: each check runs on the repo's config alone; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: clear those that name a ty or uv config file; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: clear those that set pytest's options, plugins and processes; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: clear COVERAGE_*; test_the_hook_clears_the_tools_variables_and_keeps_the_rest: the repo's own variables are left for its tests to clear",
+      "fingerprint": "c8cd-1bb20d73937b837b"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "lines": 6,
+      "name": "test_the_hook_removes_its_config_home_and_keeps_the_users: the hooks and .githooks/pytest all do it; test_the_hook_removes_its_config_home_and_keeps_the_users: each check runs on the repo's config alone; test_the_hook_removes_its_config_home_and_keeps_the_users: point XDG_CONFIG_HOME at an empty folder",
+      "fingerprint": "1f9c-8f1413fe18554a62"
     }
   ],
   "references": {}

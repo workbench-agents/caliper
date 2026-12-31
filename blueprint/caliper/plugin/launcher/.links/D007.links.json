@@ -4,173 +4,149 @@
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 12,
-      "end": 12,
+      "lines": 1,
       "name": "timeout: the hook ends inside its 15 s",
-      "fingerprint": "a89ac8c2c48bfe1d"
+      "fingerprint": "a89a-a89ac8c2c48bfe1d"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 10,
-      "end": 10,
+      "lines": 1,
       "name": "ASK_SECONDS: the hook ends inside its 15 s; ASK_SECONDS: the scope check gets 4 s; ASK_SECONDS: the newest-release lookup gets 4 s; ASK_SECONDS: a caliper on the PATH gets 4 s",
-      "fingerprint": "1a2f8ff9126dcbf2"
+      "fingerprint": "1a2f-1a2f8ff9126dcbf2"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 11,
-      "end": 11,
-      "name": "hung: after one is stopped the network is not asked again",
-      "fingerprint": "a9dd97ef89329af9"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 20,
-      "end": 20,
+      "lines": 1,
       "name": "a folder that is gone: the hook never fails the session",
-      "fingerprint": "db5d45780a8a29e8"
+      "fingerprint": "db5d-db5d45780a8a29e8"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 64,
-      "end": 64,
+      "lines": 1,
       "name": "bounded: a caliper on the PATH gets 4 s",
-      "fingerprint": "6714237d7066b206"
+      "fingerprint": "6714-6714237d7066b206"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 65,
-      "end": 66,
-      "name": "the caliper stopped: after one is stopped the network is not asked again",
-      "fingerprint": "af245ef04a7382dd"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 65,
-      "end": 68,
-      "name": "the caliper named: only the caliper is named",
-      "fingerprint": "1c462f6623c94e11"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 76,
-      "end": 78,
-      "name": "the scope check: after one is stopped the network is not asked again",
-      "fingerprint": "c9858fe9cc320998"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 77,
-      "end": 77,
-      "name": "bounded: the scope check gets 4 s",
-      "fingerprint": "1ccc9ce8f66925eb"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 91,
-      "end": 91,
-      "name": "the release lookup: after one is stopped the network is not asked again",
-      "fingerprint": "7c4c78a8e743fc5d"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 92,
-      "end": 93,
+      "lines": 2,
       "name": "bounded: the newest-release lookup gets 4 s",
-      "fingerprint": "da1229faf8fbd4d5"
+      "fingerprint": "8af8-da1229faf8fbd4d5"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 115,
-      "end": 115,
-      "name": "exit 0, nothing to say: the hook never fails the session",
-      "fingerprint": "023bc2d1ffe847a3"
+      "lines": 1,
+      "name": "bounded: the scope check gets 4 s",
+      "fingerprint": "1ccc-1ccc9ce8f66925eb"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 139,
-      "end": 139,
+      "lines": 1,
       "name": "exit 0 after the note: the hook never fails the session",
-      "fingerprint": "28d3b9e880a77975"
+      "fingerprint": "28d3-28d3b9e880a77975"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 1,
+      "name": "exit 0, nothing to say: the hook never fails the session",
+      "fingerprint": "023b-023bc2d1ffe847a3"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 1,
+      "name": "hung: after one is stopped the network is not asked again",
+      "fingerprint": "a9dd-a9dd97ef89329af9"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 4,
+      "name": "the caliper named: only the caliper is named",
+      "fingerprint": "0fc7-1c462f6623c94e11"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 2,
+      "name": "the caliper stopped: after one is stopped the network is not asked again",
+      "fingerprint": "0fc7-af245ef04a7382dd"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 1,
+      "name": "the release lookup: after one is stopped the network is not asked again",
+      "fingerprint": "7c4c-7c4c78a8e743fc5d"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 3,
+      "name": "the scope check: after one is stopped the network is not asked again",
+      "fingerprint": "2207-c9858fe9cc320998"
     },
     {
       "file": "plugin/lib/bounded.sh",
-      "start": 8,
-      "end": 42,
+      "lines": 35,
       "name": "bounded and stop: they are stopped with the processes they started",
-      "fingerprint": "a129206eb089d149"
+      "fingerprint": "b567-a129206eb089d149"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 97,
-      "end": 98,
-      "name": "test_all_well_in_a_caliper_repo_says_nothing: the hook never fails the session",
-      "fingerprint": "bf534f1cdefb8321"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 264,
-      "end": 266,
-      "name": "test_the_hook_has_15_seconds: the hook ends inside its 15 s",
-      "fingerprint": "2ef7cdaec40490f9"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 281,
-      "end": 290,
-      "name": "test_in_a_folder_that_is_gone_it_ends: the hook never fails the session",
-      "fingerprint": "75b7c914113dad72"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 408,
-      "end": 413,
-      "name": "test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only: the newest-release lookup gets 4 s; test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only: only the caliper is named",
-      "fingerprint": "7e4b880fbd4d6784"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 416,
-      "end": 423,
-      "name": "test_with_every_ask_hanging_the_hook_still_prints_its_other_notes: the hook ends inside its 15 s; test_with_every_ask_hanging_the_hook_still_prints_its_other_notes: the scope check gets 4 s; test_with_every_ask_hanging_the_hook_still_prints_its_other_notes: after one is stopped the network is not asked again; test_with_every_ask_hanging_the_hook_still_prints_its_other_notes: only the caliper is named",
-      "fingerprint": "5b6ef61d74c0327f"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 426,
-      "end": 435,
+      "lines": 10,
       "name": "test_a_caliper_on_the_path_that_hangs_is_given_up_on_and_named: a caliper on the PATH gets 4 s; test_a_caliper_on_the_path_that_hangs_is_given_up_on_and_named: after one is stopped the network is not asked again; test_a_caliper_on_the_path_that_hangs_is_given_up_on_and_named: only the caliper is named",
-      "fingerprint": "eaadf8d344e88f23"
+      "fingerprint": "d4df-eaadf8d344e88f23"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 443,
-      "end": 452,
+      "lines": 6,
+      "name": "test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only: the newest-release lookup gets 4 s; test_a_hanging_network_is_given_up_on_and_holds_the_session_seconds_only: only the caliper is named",
+      "fingerprint": "d0e3-7e4b880fbd4d6784"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 10,
       "name": "test_a_problem_and_a_newer_release_make_one_note: the hook never fails the session",
-      "fingerprint": "4a5d18dc2840108b"
+      "fingerprint": "94a8-4a5d18dc2840108b"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 2,
+      "name": "test_all_well_in_a_caliper_repo_says_nothing: the hook never fails the session",
+      "fingerprint": "7f6b-bf534f1cdefb8321"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 10,
+      "name": "test_in_a_folder_that_is_gone_it_ends: the hook never fails the session",
+      "fingerprint": "bbe1-75b7c914113dad72"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 3,
+      "name": "test_the_hook_has_15_seconds: the hook ends inside its 15 s",
+      "fingerprint": "dd70-2ef7cdaec40490f9"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 8,
+      "name": "test_with_every_ask_hanging_the_hook_still_prints_its_other_notes: the hook ends inside its 15 s; test_with_every_ask_hanging_the_hook_still_prints_its_other_notes: the scope check gets 4 s; test_with_every_ask_hanging_the_hook_still_prints_its_other_notes: after one is stopped the network is not asked again; test_with_every_ask_hanging_the_hook_still_prints_its_other_notes: only the caliper is named",
+      "fingerprint": "ff58-5b6ef61d74c0327f"
     },
     {
       "file": "tests/plugin/lib/test_bounded.py",
-      "start": 22,
-      "end": 27,
-      "name": "test_a_command_that_ends_keeps_its_output_and_status_and_is_not_waited_past: they are stopped with the processes they started",
-      "fingerprint": "c2b8d810e4e8e8a9"
-    },
-    {
-      "file": "tests/plugin/lib/test_bounded.py",
-      "start": 30,
-      "end": 34,
+      "lines": 5,
       "name": "test_a_command_has_all_its_seconds: the newest-release lookup gets 4 s",
-      "fingerprint": "30ed7ff730847a82"
+      "fingerprint": "6815-30ed7ff730847a82"
     },
     {
       "file": "tests/plugin/lib/test_bounded.py",
-      "start": 37,
-      "end": 47,
+      "lines": 6,
+      "name": "test_a_command_that_ends_keeps_its_output_and_status_and_is_not_waited_past: they are stopped with the processes they started",
+      "fingerprint": "6815-c2b8d810e4e8e8a9"
+    },
+    {
+      "file": "tests/plugin/lib/test_bounded.py",
+      "lines": 11,
       "name": "test_a_hanging_command_is_stopped_with_all_it_started: they are stopped with the processes they started",
-      "fingerprint": "cb245e4a5ff967f1"
+      "fingerprint": "6815-cb245e4a5ff967f1"
     }
   ],
   "references": {}

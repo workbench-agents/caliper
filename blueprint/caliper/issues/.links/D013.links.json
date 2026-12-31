@@ -4,110 +4,95 @@
   "anchors": [
     {
       "file": "src/caliper/files/contracts/issues.md",
-      "start": 44,
-      "end": 44,
+      "lines": 1,
       "name": "the rule E5: ready after the review, draft before more changes: A PR that is ready was reviewed: the agent takes it back to draft before it changes it",
-      "fingerprint": "924ee5c0b341c637"
+      "fingerprint": "924e-924ee5c0b341c637"
     },
     {
       "file": "src/caliper/issues/github.py",
-      "start": 189,
-      "end": 190,
+      "lines": 2,
       "name": "set_draft: gh pr ready, or --undo: ready <n> marks the PR ready",
-      "fingerprint": "e5f3d5c267e9ba66"
+      "fingerprint": "26af-e5f3d5c267e9ba66"
     },
     {
       "file": "src/caliper/issues/github.py",
-      "start": 219,
-      "end": 238,
+      "lines": 20,
       "name": "set_status: the option on the issue's item: ready moves the issue to In Review",
-      "fingerprint": "b4ac6a3b022645bb"
+      "fingerprint": "13d2-b4ac6a3b022645bb"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 249,
-      "end": 251,
-      "name": "set_in_progress: draft <n> undoes both",
-      "fingerprint": "ee6d13eca3adffef"
-    },
-    {
-      "file": "src/caliper/issues/issue.py",
-      "start": 315,
-      "end": 316,
-      "name": "mark_ready: ready <n> marks the PR ready",
-      "fingerprint": "2aafb6cc2bf24aad"
-    },
-    {
-      "file": "src/caliper/issues/issue.py",
-      "start": 319,
-      "end": 320,
-      "name": "mark_draft: draft <n> undoes both",
-      "fingerprint": "83783fa94613a05b"
-    },
-    {
-      "file": "src/caliper/issues/issue.py",
-      "start": 323,
-      "end": 325,
-      "name": "set_in_review: ready moves the issue to In Review",
-      "fingerprint": "b5f9033d411d1b8f"
-    },
-    {
-      "file": "src/caliper/issues/issue.py",
-      "start": 329,
-      "end": 336,
-      "name": "READY: mark ready, In Review: ready <n> marks the PR ready",
-      "fingerprint": "d6e41e31bc9443e0"
-    },
-    {
-      "file": "src/caliper/issues/issue.py",
-      "start": 338,
-      "end": 344,
+      "lines": 7,
       "name": "DRAFT: draft, In Progress: draft <n> undoes both",
-      "fingerprint": "7e7fded14c5450b7"
+      "fingerprint": "bb9e-7e7fded14c5450b7"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 609,
-      "end": 611,
-      "name": "caliper issue ready <n>: ready <n> marks the PR ready",
-      "fingerprint": "ce79bc3272123e07"
+      "lines": 8,
+      "name": "READY: mark ready, In Review: ready <n> marks the PR ready",
+      "fingerprint": "f3af-d6e41e31bc9443e0"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 612,
-      "end": 614,
+      "lines": 3,
       "name": "caliper issue draft <n>: draft <n> undoes both",
-      "fingerprint": "52c36380ee1f8631"
+      "fingerprint": "daa1-52c36380ee1f8631"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 3,
+      "name": "caliper issue ready <n>: ready <n> marks the PR ready",
+      "fingerprint": "fdd2-ce79bc3272123e07"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 2,
+      "name": "mark_draft: draft <n> undoes both",
+      "fingerprint": "f6db-83783fa94613a05b"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 2,
+      "name": "mark_ready: ready <n> marks the PR ready",
+      "fingerprint": "36e7-2aafb6cc2bf24aad"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 3,
+      "name": "set_in_progress: draft <n> undoes both",
+      "fingerprint": "092b-ee6d13eca3adffef"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 3,
+      "name": "set_in_review: ready moves the issue to In Review",
+      "fingerprint": "8ae9-b5f9033d411d1b8f"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_github.py",
-      "start": 40,
-      "end": 51,
+      "lines": 12,
       "name": "test_github_marks_a_pr_ready_and_draft: ready <n> marks the PR ready",
-      "fingerprint": "5037bab083977f3a"
+      "fingerprint": "b685-5037bab083977f3a"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 158,
-      "end": 175,
+      "lines": 18,
       "name": "test_github_set_status_edits_the_issue_item_with_one_read: ready moves the issue to In Review",
-      "fingerprint": "112585d8d51db1a6"
+      "fingerprint": "ca37-112585d8d51db1a6"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 828,
-      "end": 835,
-      "name": "test_ready_marks_the_pr_ready_and_moves_the_issue_to_in_review: ready <n> marks the PR ready; test_ready_marks_the_pr_ready_and_moves_the_issue_to_in_review: ready moves the issue to In Review",
-      "fingerprint": "f60b2c2100aeff31"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 846,
-      "end": 855,
+      "lines": 10,
       "name": "test_draft_undoes_ready: draft <n> undoes both",
-      "fingerprint": "d3b84e6629307de0"
+      "fingerprint": "31bb-d3b84e6629307de0"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 8,
+      "name": "test_ready_marks_the_pr_ready_and_moves_the_issue_to_in_review: ready <n> marks the PR ready; test_ready_marks_the_pr_ready_and_moves_the_issue_to_in_review: ready moves the issue to In Review",
+      "fingerprint": "d964-f60b2c2100aeff31"
     }
   ],
   "references": {}

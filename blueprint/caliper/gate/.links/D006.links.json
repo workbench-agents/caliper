@@ -4,124 +4,107 @@
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 22,
-      "end": 22,
+      "lines": 1,
       "name": "counts the lines of source the tests run, processes included",
-      "fingerprint": "c605da0c39635ec7"
+      "fingerprint": "c605-c605da0c39635ec7"
     },
     {
       "file": "pyproject.toml",
-      "start": 35,
-      "end": 38,
-      "name": "counts the lines of source the tests run, processes included",
-      "fingerprint": "72ab4023ddfff34a"
-    },
-    {
-      "file": "pyproject.toml",
-      "start": 40,
-      "end": 41,
-      "name": "the total must reach fail_under",
-      "fingerprint": "86826859e474f7ca"
-    },
-    {
-      "file": "pyproject.toml",
-      "start": 43,
-      "end": 43,
+      "lines": 1,
       "name": "a source file of which no statement ran is refused",
-      "fingerprint": "368c33928d787b11"
+      "fingerprint": "368c-368c33928d787b11"
     },
     {
-      "file": "src/caliper/files/githooks/pytest",
-      "start": 8,
-      "end": 8,
+      "file": "pyproject.toml",
+      "lines": 4,
       "name": "counts the lines of source the tests run, processes included",
-      "fingerprint": "3aec0abdbd5c1ecd"
+      "fingerprint": "4ff8-72ab4023ddfff34a"
     },
     {
-      "file": "src/caliper/files/githooks/pytest",
-      "start": 16,
-      "end": 17,
-      "name": "counts the lines of source the tests run, processes included",
-      "fingerprint": "5ca8409cc35bcdcd"
-    },
-    {
-      "file": "src/caliper/files/githooks/pytest",
-      "start": 19,
-      "end": 20,
+      "file": "pyproject.toml",
+      "lines": 2,
       "name": "the total must reach fail_under",
-      "fingerprint": "7a1a1e84c4f2784f"
+      "fingerprint": "63cc-86826859e474f7ca"
     },
     {
       "file": "src/caliper/files/githooks/pytest",
-      "start": 22,
-      "end": 24,
+      "lines": 3,
       "name": "a source file of which no statement ran is refused",
-      "fingerprint": "3a496f688d0fdd61"
+      "fingerprint": "eb1e-3a496f688d0fdd61"
     },
     {
       "file": "src/caliper/files/githooks/pytest",
-      "start": 24,
-      "end": 24,
+      "lines": 1,
+      "name": "counts the lines of source the tests run, processes included",
+      "fingerprint": "3aec-3aec0abdbd5c1ecd"
+    },
+    {
+      "file": "src/caliper/files/githooks/pytest",
+      "lines": 2,
+      "name": "counts the lines of source the tests run, processes included",
+      "fingerprint": "4cd5-5ca8409cc35bcdcd"
+    },
+    {
+      "file": "src/caliper/files/githooks/pytest",
+      "lines": 1,
       "name": "the total must reach fail_under",
-      "fingerprint": "9e70ad2bae506ae0"
+      "fingerprint": "9e70-9e70ad2bae506ae0"
+    },
+    {
+      "file": "src/caliper/files/githooks/pytest",
+      "lines": 2,
+      "name": "the total must reach fail_under",
+      "fingerprint": "06f9-7a1a1e84c4f2784f"
     },
     {
       "file": "src/caliper/gate/uncovered.py",
-      "start": 44,
-      "end": 52,
+      "lines": 7,
       "name": "a source file of which no statement ran is refused",
-      "fingerprint": "924877ab01999d7b"
+      "fingerprint": "3f9f-e92c71b2f933ccc9"
     },
     {
       "file": "src/caliper/gate/uncovered.py",
-      "start": 59,
-      "end": 65,
+      "lines": 9,
       "name": "a source file of which no statement ran is refused",
-      "fingerprint": "e92c71b2f933ccc9"
+      "fingerprint": "cda9-924877ab01999d7b"
     }
   ],
   "proofs": [
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 27,
-      "end": 28,
-      "name": "test_a_report_where_every_file_ran_passes: a source file of which no statement ran is refused",
-      "fingerprint": "bd6dc73c4cb8a539"
-    },
-    {
-      "file": "tests/gate/test_uncovered.py",
-      "start": 31,
-      "end": 32,
-      "name": "test_a_file_without_statements_is_not_uncovered: a source file of which no statement ran is refused",
-      "fingerprint": "f0c017d917993218"
-    },
-    {
-      "file": "tests/gate/test_uncovered.py",
-      "start": 35,
-      "end": 40,
-      "name": "test_every_file_at_zero_is_named: a source file of which no statement ran is refused",
-      "fingerprint": "b1841bcb30b205cf"
-    },
-    {
-      "file": "tests/gate/test_uncovered.py",
-      "start": 198,
-      "end": 215,
+      "lines": 18,
       "name": "test_a_check_that_fails_is_shown_and_fails_the_script: the total must reach fail_under",
-      "fingerprint": "6759bd758532e2e1"
+      "fingerprint": "af34-6759bd758532e2e1"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 218,
-      "end": 225,
+      "lines": 2,
+      "name": "test_a_file_without_statements_is_not_uncovered: a source file of which no statement ran is refused",
+      "fingerprint": "470b-f0c017d917993218"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "lines": 2,
+      "name": "test_a_report_where_every_file_ran_passes: a source file of which no statement ran is refused",
+      "fingerprint": "099a-bd6dc73c4cb8a539"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "lines": 6,
+      "name": "test_every_file_at_zero_is_named: a source file of which no statement ran is refused",
+      "fingerprint": "3c0e-b1841bcb30b205cf"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "lines": 8,
       "name": "test_the_hook_fails_when_a_source_file_was_never_run: a source file of which no statement ran is refused",
-      "fingerprint": "f9be65b266554b87"
+      "fingerprint": "e55d-f9be65b266554b87"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 228,
-      "end": 247,
+      "lines": 20,
       "name": "test_this_repos_coverage_counts_started_processes_and_files_no_test_runs: counts the lines of source the tests run, processes included; test_this_repos_coverage_counts_started_processes_and_files_no_test_runs: the total must reach fail_under; test_this_repos_coverage_counts_started_processes_and_files_no_test_runs: a source file of which no statement ran is refused",
-      "fingerprint": "a4d35bf7701861da"
+      "fingerprint": "0729-a4d35bf7701861da"
     }
   ],
   "references": {},

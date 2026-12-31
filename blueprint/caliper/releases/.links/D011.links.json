@@ -4,103 +4,89 @@
   "anchors": [
     {
       "file": "src/caliper/files/workflows/tests.yml",
-      "start": 136,
-      "end": 137,
-      "name": "the notes: a release's notes are on its GitHub release",
-      "fingerprint": "1c750d7bd33c99a1"
+      "lines": 1,
+      "name": "gh release create: a release's notes are on its GitHub release",
+      "fingerprint": "1078-1078c66efdbc2d45"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
-      "start": 142,
-      "end": 142,
-      "name": "gh release create: a release's notes are on its GitHub release",
-      "fingerprint": "1078c66efdbc2d45"
+      "lines": 2,
+      "name": "the notes: a release's notes are on its GitHub release",
+      "fingerprint": "d1d0-1c750d7bd33c99a1"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 153,
-      "end": 156,
-      "name": "previous_tag: built from the titles since the last one",
-      "fingerprint": "6de077355a13afbc"
-    },
-    {
-      "file": "src/caliper/releases/release.py",
-      "start": 159,
-      "end": 167,
+      "lines": 9,
       "name": "item: built from the titles since the last one",
-      "fingerprint": "5e316440979ad26b"
+      "fingerprint": "515c-5e316440979ad26b"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 213,
-      "end": 228,
-      "name": "release_notes, titles_since: built from the titles since the last one",
-      "fingerprint": "ec1ecf47b9ef2477"
+      "lines": 4,
+      "name": "previous_tag: built from the titles since the last one",
+      "fingerprint": "0208-6de077355a13afbc"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 318,
-      "end": 320,
+      "lines": 3,
       "name": "publish: built from the titles since the last one",
-      "fingerprint": "55fac032e54ed92b"
+      "fingerprint": "5d5d-55fac032e54ed92b"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "lines": 16,
+      "name": "release_notes, titles_since: built from the titles since the last one",
+      "fingerprint": "a4ba-ec1ecf47b9ef2477"
     }
   ],
   "proofs": [
     {
       "file": "tests/releases/test_release.py",
-      "start": 122,
-      "end": 145,
+      "lines": 24,
       "name": "test_a_first_release_tags_the_commit_creates_release_and_lists_every_title: built from the titles since the last one",
-      "fingerprint": "0fbb116b2a08e7e6"
+      "fingerprint": "68b9-0fbb116b2a08e7e6"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 148,
-      "end": 169,
-      "name": "test_the_next_release_lists_the_titles_since_the_previous_tag_and_fast_forwards_release: built from the titles since the last one",
-      "fingerprint": "a01c76b823bdc114"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 264,
-      "end": 279,
-      "name": "test_the_notes_put_feat_and_fix_first_then_the_other_types_then_free_text: built from the titles since the last one",
-      "fingerprint": "55128486c839521d"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 297,
-      "end": 309,
+      "lines": 13,
       "name": "test_a_rerun_for_the_same_version_is_harmless: built from the titles since the last one",
-      "fingerprint": "42749a240524c66e"
+      "fingerprint": "6edc-42749a240524c66e"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 429,
-      "end": 439,
-      "name": "test_the_notes_name_a_merge_and_not_the_commits_it_brings: built from the titles since the last one",
-      "fingerprint": "e6f901ec7c8419fb"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 896,
-      "end": 905,
-      "name": "test_the_last_release_is_the_highest_of_several_and_a_minor_step_starts_its_patches_at_0: built from the titles since the last one",
-      "fingerprint": "d4cc93fbc9d171cb"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 1235,
-      "end": 1249,
+      "lines": 15,
       "name": "test_a_tag_off_main_for_the_next_version_is_refused: built from the titles since the last one",
-      "fingerprint": "fcc362182633138a"
+      "fingerprint": "ba6e-fcc362182633138a"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1539,
-      "end": 1551,
+      "lines": 13,
       "name": "test_the_job_creates_the_github_release_with_the_notes_and_the_flags_publish_gives: a release's notes are on its GitHub release",
-      "fingerprint": "0f435301588e1800"
+      "fingerprint": "b5d7-0f435301588e1800"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "lines": 10,
+      "name": "test_the_last_release_is_the_highest_of_several_and_a_minor_step_starts_its_patches_at_0: built from the titles since the last one",
+      "fingerprint": "0596-d4cc93fbc9d171cb"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "lines": 22,
+      "name": "test_the_next_release_lists_the_titles_since_the_previous_tag_and_fast_forwards_release: built from the titles since the last one",
+      "fingerprint": "2a9e-a01c76b823bdc114"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "lines": 11,
+      "name": "test_the_notes_name_a_merge_and_not_the_commits_it_brings: built from the titles since the last one",
+      "fingerprint": "f4cc-e6f901ec7c8419fb"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "lines": 16,
+      "name": "test_the_notes_put_feat_and_fix_first_then_the_other_types_then_free_text: built from the titles since the last one",
+      "fingerprint": "c19a-55128486c839521d"
     }
   ],
   "references": {}

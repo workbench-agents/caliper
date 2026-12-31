@@ -4,222 +4,191 @@
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 69,
-      "end": 69,
+      "lines": 1,
       "name": "protect-main: the check is required",
-      "fingerprint": "574f669ef1baba0f"
+      "fingerprint": "574f-574f669ef1baba0f"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 78,
-      "end": 80,
+      "lines": 3,
       "name": "the required checks: the check is required",
-      "fingerprint": "e1c119683477c93b"
+      "fingerprint": "2cab-e1c119683477c93b"
     },
     {
       "file": "src/caliper/files/githooks/commit-msg",
-      "start": 4,
-      "end": 9,
+      "lines": 6,
       "name": "commit-msg: the commit-msg hook refuses any other commit",
-      "fingerprint": "531d1f713041f6da"
+      "fingerprint": "1b06-531d1f713041f6da"
     },
     {
       "file": "src/caliper/files/workflows/commit-format.yml",
-      "start": 10,
-      "end": 16,
-      "name": "when it runs: the check commit-format refuses any other PR title",
-      "fingerprint": "979b690c2ce6171e"
-    },
-    {
-      "file": "src/caliper/files/workflows/commit-format.yml",
-      "start": 32,
-      "end": 42,
+      "lines": 11,
       "name": "the step: the check commit-format refuses any other PR title",
-      "fingerprint": "293327bfd87b8a8a"
+      "fingerprint": "ca7c-293327bfd87b8a8a"
+    },
+    {
+      "file": "src/caliper/files/workflows/commit-format.yml",
+      "lines": 7,
+      "name": "when it runs: the check commit-format refuses any other PR title",
+      "fingerprint": "db3b-979b690c2ce6171e"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 38,
-      "end": 45,
-      "name": "Type: the type is one of the seven",
-      "fingerprint": "3a794331edae19d6"
-    },
-    {
-      "file": "src/caliper/releases/commits.py",
-      "start": 65,
-      "end": 66,
-      "name": "SUBJECT, SCOPE: <type>(<scope>)!: <subject>; SUBJECT, SCOPE: the scope is optional and lowercase; SUBJECT, SCOPE: ! is a breaking change",
-      "fingerprint": "b2d7e2bf40bd7ab3"
-    },
-    {
-      "file": "src/caliper/releases/commits.py",
-      "start": 68,
-      "end": 68,
+      "lines": 1,
       "name": "MERGE: git's subject for merging a branch, tag or commit is exempt",
-      "fingerprint": "ef78a24aa1163883"
+      "fingerprint": "ef78-ef78a24aa1163883"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 206,
-      "end": 215,
-      "name": "first_line: the commit-msg hook refuses any other commit",
-      "fingerprint": "e2e7f85df9dea468"
+      "lines": 2,
+      "name": "SUBJECT, SCOPE: <type>(<scope>)!: <subject>; SUBJECT, SCOPE: the scope is optional and lowercase; SUBJECT, SCOPE: ! is a breaking change",
+      "fingerprint": "4728-b2d7e2bf40bd7ab3"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 218,
-      "end": 241,
-      "name": "parse: the type is one of the seven; parse: <type>(<scope>)!: <subject>; parse: the scope is optional and lowercase; parse: ! is a breaking change; parse: git's subject for merging a branch, tag or commit is exempt",
-      "fingerprint": "c62e9613f13264b4"
+      "lines": 8,
+      "name": "Type: the type is one of the seven",
+      "fingerprint": "1fa1-3a794331edae19d6"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 244,
-      "end": 247,
+      "lines": 4,
       "name": "check_message: the commit-msg hook refuses any other commit",
-      "fingerprint": "0c492f8fed5deb06"
+      "fingerprint": "069c-0c492f8fed5deb06"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 299,
-      "end": 310,
-      "name": "judge_title: the check commit-format refuses any other PR title",
-      "fingerprint": "bde4ae0bf234ef83"
-    },
-    {
-      "file": "src/caliper/releases/commits.py",
-      "start": 383,
-      "end": 386,
+      "lines": 4,
       "name": "check_pr: the check commit-format refuses any other PR title",
-      "fingerprint": "976fc30cb4f0b459"
+      "fingerprint": "ada5-976fc30cb4f0b459"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 399,
-      "end": 400,
+      "lines": 10,
+      "name": "first_line: the commit-msg hook refuses any other commit",
+      "fingerprint": "b843-e2e7f85df9dea468"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "lines": 12,
+      "name": "judge_title: the check commit-format refuses any other PR title",
+      "fingerprint": "85c8-bde4ae0bf234ef83"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "lines": 24,
+      "name": "parse: the type is one of the seven; parse: <type>(<scope>)!: <subject>; parse: the scope is optional and lowercase; parse: ! is a breaking change; parse: git's subject for merging a branch, tag or commit is exempt",
+      "fingerprint": "9a50-c62e9613f13264b4"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "lines": 2,
       "name": "the refusal: the check commit-format refuses any other PR title",
-      "fingerprint": "3de08c1140b956ff"
+      "fingerprint": "6253-3de08c1140b956ff"
     }
   ],
   "proofs": [
     {
       "file": "tests/releases/test_commits.py",
-      "start": 34,
-      "end": 44,
-      "name": "test_each_type_is_accepted: the type is one of the seven; test_each_type_is_accepted: the scope is optional and lowercase",
-      "fingerprint": "93aba143a87e1e5c"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 47,
-      "end": 48,
-      "name": "test_there_are_seven_types: the type is one of the seven",
-      "fingerprint": "538f7dd5078f3a19"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 51,
-      "end": 55,
-      "name": "test_a_scope_is_reported: the scope is optional and lowercase",
-      "fingerprint": "661eb5b1932c13d5"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 58,
-      "end": 66,
-      "name": "test_a_breaking_change_is_reported: ! is a breaking change",
-      "fingerprint": "a4d2d72972ef039a"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 69,
-      "end": 72,
-      "name": "test_only_the_subject_is_judged: <type>(<scope>)!: <subject>",
-      "fingerprint": "77a1ff02b9456ccf"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 81,
-      "end": 85,
-      "name": "test_a_first_line_with_a_hash_is_the_subject_and_a_later_line_does_not_stand_in_for_it: the commit-msg hook refuses any other commit",
-      "fingerprint": "74b01c4b9ee3ca95"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 88,
-      "end": 109,
-      "name": "test_a_merge_commit_is_exempt: git's subject for merging a branch, tag or commit is exempt",
-      "fingerprint": "f97870117d22ef1b"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 112,
-      "end": 135,
-      "name": "test_free_text_is_refused_with_the_form: <type>(<scope>)!: <subject>; test_free_text_is_refused_with_the_form: git's subject for merging a branch, tag or commit is exempt",
-      "fingerprint": "b4f753f3a8b2da8c"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 138,
-      "end": 142,
-      "name": "test_an_unknown_type_is_refused_with_the_list: the type is one of the seven",
-      "fingerprint": "7523a8bde289d7d0"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 145,
-      "end": 149,
+      "lines": 5,
       "name": "test_a_bad_scope_is_refused: the scope is optional and lowercase",
-      "fingerprint": "ae662e553493a6e0"
+      "fingerprint": "98cb-ae662e553493a6e0"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 152,
-      "end": 156,
-      "name": "test_an_empty_message_is_refused: the commit-msg hook refuses any other commit",
-      "fingerprint": "72574877c3b7b107"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 236,
-      "end": 242,
-      "name": "test_git_refuses_a_commit_with_free_text_and_shows_what_to_write: the commit-msg hook refuses any other commit",
-      "fingerprint": "83620c0c4659247f"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 259,
-      "end": 266,
-      "name": "test_git_takes_the_merge_commit_it_writes: git's subject for merging a branch, tag or commit is exempt",
-      "fingerprint": "c53830667542123d"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 382,
-      "end": 397,
+      "lines": 16,
       "name": "test_a_bad_title_is_refused_with_the_code_of_what_is_wrong: the check commit-format refuses any other PR title",
-      "fingerprint": "651d95024e5830c5"
+      "fingerprint": "af34-651d95024e5830c5"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 400,
-      "end": 407,
+      "lines": 9,
+      "name": "test_a_breaking_change_is_reported: ! is a breaking change",
+      "fingerprint": "af34-a4d2d72972ef039a"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "lines": 5,
+      "name": "test_a_first_line_with_a_hash_is_the_subject_and_a_later_line_does_not_stand_in_for_it: the commit-msg hook refuses any other commit",
+      "fingerprint": "b522-74b01c4b9ee3ca95"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "lines": 22,
+      "name": "test_a_merge_commit_is_exempt: git's subject for merging a branch, tag or commit is exempt",
+      "fingerprint": "af34-f97870117d22ef1b"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "lines": 5,
+      "name": "test_a_scope_is_reported: the scope is optional and lowercase",
+      "fingerprint": "3f43-661eb5b1932c13d5"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "lines": 8,
       "name": "test_a_title_that_reads_like_a_merge_is_not_exempt: the check commit-format refuses any other PR title",
-      "fingerprint": "c73a5fbe3b74a28e"
+      "fingerprint": "80dd-c73a5fbe3b74a28e"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 504,
-      "end": 516,
+      "lines": 5,
+      "name": "test_an_empty_message_is_refused: the commit-msg hook refuses any other commit",
+      "fingerprint": "f6a7-72574877c3b7b107"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "lines": 5,
+      "name": "test_an_unknown_type_is_refused_with_the_list: the type is one of the seven",
+      "fingerprint": "6ff1-7523a8bde289d7d0"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "lines": 11,
+      "name": "test_each_type_is_accepted: the type is one of the seven; test_each_type_is_accepted: the scope is optional and lowercase",
+      "fingerprint": "a47d-93aba143a87e1e5c"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "lines": 24,
+      "name": "test_free_text_is_refused_with_the_form: <type>(<scope>)!: <subject>; test_free_text_is_refused_with_the_form: git's subject for merging a branch, tag or commit is exempt",
+      "fingerprint": "af34-b4f753f3a8b2da8c"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "lines": 7,
+      "name": "test_git_refuses_a_commit_with_free_text_and_shows_what_to_write: the commit-msg hook refuses any other commit",
+      "fingerprint": "4172-83620c0c4659247f"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "lines": 8,
+      "name": "test_git_takes_the_merge_commit_it_writes: git's subject for merging a branch, tag or commit is exempt",
+      "fingerprint": "c17e-c53830667542123d"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "lines": 4,
+      "name": "test_only_the_subject_is_judged: <type>(<scope>)!: <subject>",
+      "fingerprint": "6de1-77a1ff02b9456ccf"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "lines": 13,
       "name": "test_the_check_commit_format_fails_on_a_refusal_and_says_why: the check commit-format refuses any other PR title",
-      "fingerprint": "5d35102af7807e22"
+      "fingerprint": "18dc-5d35102af7807e22"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 519,
-      "end": 523,
+      "lines": 5,
       "name": "test_the_check_commit_format_runs_again_on_an_edited_title_under_the_name_the_ruleset_requires: the check is required; test_the_check_commit_format_runs_again_on_an_edited_title_under_the_name_the_ruleset_requires: the check commit-format refuses any other PR title",
-      "fingerprint": "ea2d69abcaa03f07"
+      "fingerprint": "3ac8-ea2d69abcaa03f07"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "lines": 2,
+      "name": "test_there_are_seven_types: the type is one of the seven",
+      "fingerprint": "9867-538f7dd5078f3a19"
     }
   ],
   "references": {}

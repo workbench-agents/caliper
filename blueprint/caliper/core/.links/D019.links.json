@@ -4,96 +4,83 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 194,
-      "end": 195,
+      "lines": 2,
       "name": "execute: both obey the pin",
-      "fingerprint": "6b0cabcae6bde53f"
+      "fingerprint": "82e7-6b0cabcae6bde53f"
     },
     {
       "file": "src/caliper/core/contract.py",
-      "start": 15,
-      "end": 15,
+      "lines": 1,
       "name": "PARTS: part takes a number from 1 to 5",
-      "fingerprint": "f71966dedec17081"
+      "fingerprint": "f719-f71966dedec17081"
     },
     {
       "file": "src/caliper/core/contract.py",
-      "start": 30,
-      "end": 40,
-      "name": "parts: part replies with one part of the index and the contracts it imports; parts: cut where a rule starts",
-      "fingerprint": "380ca8469395af0e"
-    },
-    {
-      "file": "src/caliper/core/contract.py",
-      "start": 43,
-      "end": 47,
-      "name": "part: part replies with one part of the index and the contracts it imports; part: an empty text past the last part",
-      "fingerprint": "27b1b8f9703ef8f7"
-    },
-    {
-      "file": "src/caliper/core/contract.py",
-      "start": 50,
-      "end": 56,
-      "name": "show: show replies with one contract's text",
-      "fingerprint": "19d44d4ad6cce0a8"
-    },
-    {
-      "file": "src/caliper/core/contract.py",
-      "start": 61,
-      "end": 62,
+      "lines": 2,
       "name": "execute: part takes a number from 1 to 5",
-      "fingerprint": "cd42dac35e95ec7d"
+      "fingerprint": "25c2-cd42dac35e95ec7d"
+    },
+    {
+      "file": "src/caliper/core/contract.py",
+      "lines": 5,
+      "name": "part: part replies with one part of the index and the contracts it imports; part: an empty text past the last part",
+      "fingerprint": "6d35-27b1b8f9703ef8f7"
+    },
+    {
+      "file": "src/caliper/core/contract.py",
+      "lines": 11,
+      "name": "parts: part replies with one part of the index and the contracts it imports; parts: cut where a rule starts",
+      "fingerprint": "e706-380ca8469395af0e"
+    },
+    {
+      "file": "src/caliper/core/contract.py",
+      "lines": 7,
+      "name": "show: show replies with one contract's text",
+      "fingerprint": "11f5-19d44d4ad6cce0a8"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_contract.py",
-      "start": 20,
-      "end": 28,
-      "name": "test_the_parts_hold_the_index_and_every_contract_it_imports_whole: part replies with one part of the index and the contracts it imports",
-      "fingerprint": "22e41b3e8cdaf7af"
-    },
-    {
-      "file": "tests/core/test_contract.py",
-      "start": 31,
-      "end": 40,
-      "name": "test_each_part_fits_a_hook_starts_at_a_rule_and_says_which_it_is: part replies with one part of the index and the contracts it imports; test_each_part_fits_a_hook_starts_at_a_rule_and_says_which_it_is: cut where a rule starts",
-      "fingerprint": "0f42b5e8ae681935"
-    },
-    {
-      "file": "tests/core/test_contract.py",
-      "start": 43,
-      "end": 45,
+      "lines": 3,
       "name": "test_a_part_past_the_last_is_empty: an empty text past the last part",
-      "fingerprint": "d9ef806ff30db237"
+      "fingerprint": "8980-d9ef806ff30db237"
     },
     {
       "file": "tests/core/test_contract.py",
-      "start": 48,
-      "end": 52,
-      "name": "test_show_replies_with_a_contract_s_text: show replies with one contract's text",
-      "fingerprint": "b6772b71f6ccd44b"
+      "lines": 10,
+      "name": "test_each_part_fits_a_hook_starts_at_a_rule_and_says_which_it_is: part replies with one part of the index and the contracts it imports; test_each_part_fits_a_hook_starts_at_a_rule_and_says_which_it_is: cut where a rule starts",
+      "fingerprint": "e298-0f42b5e8ae681935"
     },
     {
       "file": "tests/core/test_contract.py",
-      "start": 62,
-      "end": 64,
+      "lines": 3,
       "name": "test_other_arguments_are_refused: part takes a number from 1 to 5",
-      "fingerprint": "2af1012cc280249b"
+      "fingerprint": "1074-2af1012cc280249b"
     },
     {
       "file": "tests/core/test_contract.py",
-      "start": 73,
-      "end": 82,
+      "lines": 5,
+      "name": "test_show_replies_with_a_contract_s_text: show replies with one contract's text",
+      "fingerprint": "0933-b6772b71f6ccd44b"
+    },
+    {
+      "file": "tests/core/test_contract.py",
+      "lines": 10,
       "name": "test_the_commands_obey_the_pin: both obey the pin",
-      "fingerprint": "b060f28ce3bc6a95"
+      "fingerprint": "b79c-b060f28ce3bc6a95"
+    },
+    {
+      "file": "tests/core/test_contract.py",
+      "lines": 9,
+      "name": "test_the_parts_hold_the_index_and_every_contract_it_imports_whole: part replies with one part of the index and the contracts it imports",
+      "fingerprint": "ae48-22e41b3e8cdaf7af"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 105,
-      "end": 112,
+      "lines": 8,
       "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: part takes a number from 1 to 5",
-      "fingerprint": "92d39a21a5098953"
+      "fingerprint": "ba5b-92d39a21a5098953"
     }
   ],
   "references": {}

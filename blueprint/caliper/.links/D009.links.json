@@ -4,117 +4,101 @@
   "anchors": [
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 71,
-      "end": 75,
+      "lines": 5,
       "name": "the hook takes what the pinned caliper prints: the contracts are not written: the plugin loads them",
-      "fingerprint": "23564931f7c55e8d"
+      "fingerprint": "dc90-23564931f7c55e8d"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 31,
-      "end": 36,
-      "name": "the places of the shipped files: hooks, workflows, issue forms and the PR template ship in caliper, and repo setup writes them; the places hold no contracts: the contracts are not written: the plugin loads them",
-      "fingerprint": "18b4a8df68c683ea"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 88,
-      "end": 89,
-      "name": "what is marked: a file without the mark is the repo's own",
-      "fingerprint": "770759d9b164de6b"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 92,
-      "end": 99,
+      "lines": 8,
       "name": "render: they carry a mark at the top, after a script's shebang",
-      "fingerprint": "a8d1ddc667864f90"
+      "fingerprint": "5c41-a8d1ddc667864f90"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 144,
-      "end": 145,
-      "name": "write keeps an unmarked file: a file without the mark is the repo's own",
-      "fingerprint": "14a3ce8a23431340"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 146,
-      "end": 152,
-      "name": "write rewrites a marked file: each version rewrites a marked file",
-      "fingerprint": "81287d198b6757ca"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 213,
-      "end": 213,
+      "lines": 1,
       "name": "setup writes each: hooks, workflows, issue forms and the PR template ship in caliper, and repo setup writes them",
-      "fingerprint": "a219fa6dc906889d"
+      "fingerprint": "a219-a219fa6dc906889d"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 6,
+      "name": "the places of the shipped files: hooks, workflows, issue forms and the PR template ship in caliper, and repo setup writes them; the places hold no contracts: the contracts are not written: the plugin loads them",
+      "fingerprint": "6ae7-18b4a8df68c683ea"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 2,
+      "name": "what is marked: a file without the mark is the repo's own",
+      "fingerprint": "6424-770759d9b164de6b"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 2,
+      "name": "write keeps an unmarked file: a file without the mark is the repo's own",
+      "fingerprint": "b6e9-14a3ce8a23431340"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 7,
+      "name": "write rewrites a marked file: each version rewrites a marked file",
+      "fingerprint": "593d-81287d198b6757ca"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 36,
-      "end": 42,
-      "name": "every file has the mark: they carry a mark at the top, after a script's shebang",
-      "fingerprint": "8a591d2b0c9a6aeb"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 45,
-      "end": 58,
-      "name": "setup writes a file of each piece: hooks, workflows, issue forms and the PR template ship in caliper, and repo setup writes them",
-      "fingerprint": "0744ca6c2886a8e9"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 74,
-      "end": 79,
+      "lines": 6,
       "name": "a hook keeps its shebang first: they carry a mark at the top, after a script's shebang",
-      "fingerprint": "a4ada990ec33f4e2"
+      "fingerprint": "9494-a4ada990ec33f4e2"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 82,
-      "end": 86,
-      "name": "any other file has it on its first line: they carry a mark at the top, after a script's shebang",
-      "fingerprint": "c3b3a03ea167d0b4"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 220,
-      "end": 227,
-      "name": "another version updates the marked files: each version rewrites a marked file",
-      "fingerprint": "dc2690fb213eaa51"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 230,
-      "end": 238,
+      "lines": 9,
       "name": "an unmarked file is kept: a file without the mark is the repo's own",
-      "fingerprint": "5fa05180d023ddee"
+      "fingerprint": "440c-5fa05180d023ddee"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 503,
-      "end": 506,
+      "lines": 8,
+      "name": "another version updates the marked files: each version rewrites a marked file",
+      "fingerprint": "3f34-dc2690fb213eaa51"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 5,
+      "name": "any other file has it on its first line: they carry a mark at the top, after a script's shebang",
+      "fingerprint": "d033-c3b3a03ea167d0b4"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 7,
+      "name": "every file has the mark: they carry a mark at the top, after a script's shebang",
+      "fingerprint": "0b99-8a591d2b0c9a6aeb"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 4,
       "name": "no other file is written: the contracts are not written: the plugin loads them",
-      "fingerprint": "964c27fecfbc4fc5"
+      "fingerprint": "6e3e-964c27fecfbc4fc5"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 14,
+      "name": "setup writes a file of each piece: hooks, workflows, issue forms and the PR template ship in caliper, and repo setup writes them",
+      "fingerprint": "2940-0744ca6c2886a8e9"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 91,
-      "end": 102,
-      "name": "the hook prints each part: the contracts are not written: the plugin loads them",
-      "fingerprint": "7bedb362f002c54d"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 105,
-      "end": 112,
+      "lines": 8,
       "name": "a hook for each part: the contracts are not written: the plugin loads them",
-      "fingerprint": "92d39a21a5098953"
+      "fingerprint": "ba5b-92d39a21a5098953"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "lines": 12,
+      "name": "the hook prints each part: the contracts are not written: the plugin loads them",
+      "fingerprint": "b6fe-7bedb362f002c54d"
     }
   ],
   "references": {}

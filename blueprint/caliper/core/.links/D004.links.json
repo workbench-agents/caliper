@@ -4,40 +4,35 @@
   "anchors": [
     {
       "file": "src/caliper/core/contract.py",
-      "start": 26,
-      "end": 27,
+      "lines": 2,
       "name": "index: the index ships like the contracts",
-      "fingerprint": "1cf8de40cb83a9b8"
+      "fingerprint": "6cd2-1cf8de40cb83a9b8"
     },
     {
       "file": "src/caliper/core/contract.py",
-      "start": 33,
-      "end": 34,
+      "lines": 2,
       "name": "what it imports is put in: it says which load in every session and which are read on demand",
-      "fingerprint": "74c25d294d035577"
+      "fingerprint": "fc52-74c25d294d035577"
     },
     {
       "file": "src/caliper/files/CONTRACTS.md",
-      "start": 5,
-      "end": 14,
+      "lines": 10,
       "name": "the index: it says which load in every session and which are read on demand",
-      "fingerprint": "8bd79b7668a4448e"
+      "fingerprint": "abc1-8bd79b7668a4448e"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_contract.py",
-      "start": 20,
-      "end": 28,
-      "name": "test_the_parts_hold_the_index_and_every_contract_it_imports_whole: the index ships like the contracts",
-      "fingerprint": "22e41b3e8cdaf7af"
+      "lines": 4,
+      "name": "test_the_index_imports_every_contract_but_the_ones_it_says_to_read_on_demand: it says which load in every session and which are read on demand",
+      "fingerprint": "f8e5-71e3e8cba91bda9e"
     },
     {
       "file": "tests/core/test_contract.py",
-      "start": 67,
-      "end": 70,
-      "name": "test_the_index_imports_every_contract_but_the_ones_it_says_to_read_on_demand: it says which load in every session and which are read on demand",
-      "fingerprint": "71e3e8cba91bda9e"
+      "lines": 9,
+      "name": "test_the_parts_hold_the_index_and_every_contract_it_imports_whole: the index ships like the contracts",
+      "fingerprint": "ae48-22e41b3e8cdaf7af"
     }
   ],
   "references": {}

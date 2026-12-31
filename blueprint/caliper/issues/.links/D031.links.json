@@ -4,292 +4,251 @@
   "anchors": [
     {
       "file": "src/caliper/issues/github.py",
-      "start": 42,
-      "end": 49,
-      "name": "its name in a reply: Named <owner>/<repo>#<n>",
-      "fingerprint": "fe2ae3ac3243a729"
-    },
-    {
-      "file": "src/caliper/issues/github.py",
-      "start": 128,
-      "end": 138,
-      "name": "an issue gh links: A linked issue in another repo is told by its repo, not its number",
-      "fingerprint": "6b72bca531e47629"
-    },
-    {
-      "file": "src/caliper/issues/github.py",
-      "start": 150,
-      "end": 154,
-      "name": "read in the other repo: Only why a piece there was closed is looked up",
-      "fingerprint": "0fa8a9af04e364b3"
-    },
-    {
-      "file": "src/caliper/issues/github.py",
-      "start": 272,
-      "end": 272,
-      "name": "the parent next reads: A linked issue in another repo is told by its repo, not its number",
-      "fingerprint": "50ee337da23dc3c4"
-    },
-    {
-      "file": "src/caliper/issues/github.py",
-      "start": 298,
-      "end": 298,
+      "lines": 1,
       "name": "a sub-issue or a blocker gh lists: A linked issue in another repo is told by its repo, not its number",
-      "fingerprint": "696a49ef5ba97a1b"
+      "fingerprint": "696a-696a49ef5ba97a1b"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "lines": 11,
+      "name": "an issue gh links: A linked issue in another repo is told by its repo, not its number",
+      "fingerprint": "b796-6b72bca531e47629"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "lines": 8,
+      "name": "its name in a reply: Named <owner>/<repo>#<n>",
+      "fingerprint": "f3d0-fe2ae3ac3243a729"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "lines": 5,
+      "name": "read in the other repo: Only why a piece there was closed is looked up",
+      "fingerprint": "2e0f-0fa8a9af04e364b3"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "lines": 1,
+      "name": "the parent next reads: A linked issue in another repo is told by its repo, not its number",
+      "fingerprint": "50ee-50ee337da23dc3c4"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 71,
-      "end": 78,
-      "name": "the piece start points to: A linked issue in another repo is told by its repo, not its number",
-      "fingerprint": "862eb8bdd5613548"
-    },
-    {
-      "file": "src/caliper/issues/issue.py",
-      "start": 428,
-      "end": 438,
+      "lines": 11,
       "name": "finish of the parent refused: Open, it keeps its parent open",
-      "fingerprint": "74efdaf1c7b2a8c5"
+      "fingerprint": "b774-74efdaf1c7b2a8c5"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 491,
-      "end": 494,
-      "name": "the way up ends at it: Finish stops at a parent there and, while it is open, names it",
-      "fingerprint": "7f793c8224b559de"
-    },
-    {
-      "file": "src/caliper/issues/issue.py",
-      "start": 495,
-      "end": 496,
-      "name": "the way up ends: Open, it keeps its parent open",
-      "fingerprint": "62de238295139b52"
-    },
-    {
-      "file": "src/caliper/issues/issue.py",
-      "start": 520,
-      "end": 525,
+      "lines": 6,
       "name": "named in the reply: Finish stops at a parent there and, while it is open, names it",
-      "fingerprint": "a04d062a031d56e4"
+      "fingerprint": "7e1b-a04d062a031d56e4"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 566,
-      "end": 568,
+      "lines": 8,
+      "name": "the piece start points to: A linked issue in another repo is told by its repo, not its number",
+      "fingerprint": "299d-862eb8bdd5613548"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 3,
       "name": "the reason of the parent: Only why a piece there was closed is looked up",
-      "fingerprint": "fa04fb815e0bc1f5"
+      "fingerprint": "dd96-fa04fb815e0bc1f5"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 4,
+      "name": "the way up ends at it: Finish stops at a parent there and, while it is open, names it",
+      "fingerprint": "88c1-7f793c8224b559de"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 2,
+      "name": "the way up ends: Open, it keeps its parent open",
+      "fingerprint": "ca11-62de238295139b52"
     },
     {
       "file": "src/caliper/issues/mail.py",
-      "start": 61,
-      "end": 61,
+      "lines": 1,
       "name": "no letters read of a parent there: A linked issue in another repo is told by its repo, not its number",
-      "fingerprint": "cb8452a1b0e27f47"
+      "fingerprint": "cb84-cb8452a1b0e27f47"
     },
     {
       "file": "src/caliper/issues/place.py",
-      "start": 122,
-      "end": 124,
+      "lines": 3,
       "name": "its name in the reply of place: Named <owner>/<repo>#<n>",
-      "fingerprint": "2e9fea44453689a8"
+      "fingerprint": "339b-2e9fea44453689a8"
     },
     {
       "file": "src/caliper/issues/place.py",
-      "start": 128,
-      "end": 129,
+      "lines": 2,
       "name": "the parent place names: Named <owner>/<repo>#<n>",
-      "fingerprint": "31fc41e498b837f1"
+      "fingerprint": "35ad-31fc41e498b837f1"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 21,
-      "end": 29,
-      "name": "skipped: Next passes over it",
-      "fingerprint": "8f6efc8c18fee961"
-    },
-    {
-      "file": "src/caliper/issues/planning.py",
-      "start": 30,
-      "end": 37,
-      "name": "an open blocker: Open, it still blocks",
-      "fingerprint": "f88a609d22d4f145"
-    },
-    {
-      "file": "src/caliper/issues/planning.py",
-      "start": 68,
-      "end": 68,
+      "lines": 1,
       "name": "a parent there is no issue here: A linked issue in another repo is told by its repo, not its number",
-      "fingerprint": "93805a790543ecbf"
+      "fingerprint": "9380-93805a790543ecbf"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 150,
-      "end": 150,
-      "name": "the phase's own issues: A linked issue in another repo is told by its repo, not its number",
-      "fingerprint": "e2bb75afc3eb90a3"
+      "lines": 8,
+      "name": "an open blocker: Open, it still blocks",
+      "fingerprint": "dd7c-f88a609d22d4f145"
     },
     {
       "file": "src/caliper/issues/planning.py",
-      "start": 157,
-      "end": 157,
+      "lines": 1,
       "name": "not looked for here: Open, it still blocks",
-      "fingerprint": "40c047e121175071"
+      "fingerprint": "40c0-40c047e121175071"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "lines": 9,
+      "name": "skipped: Next passes over it",
+      "fingerprint": "0a84-8f6efc8c18fee961"
+    },
+    {
+      "file": "src/caliper/issues/planning.py",
+      "lines": 1,
+      "name": "the phase's own issues: A linked issue in another repo is told by its repo, not its number",
+      "fingerprint": "e2bb-e2bb75afc3eb90a3"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 307,
-      "end": 312,
+      "lines": 6,
       "name": "a sub-issue the sync reads: A linked issue in another repo is told by its repo, not its number",
-      "fingerprint": "963059bf56a5c6a7"
+      "fingerprint": "d6f7-963059bf56a5c6a7"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_github.py",
-      "start": 269,
-      "end": 305,
+      "lines": 37,
       "name": "a parent there, in what next plans from: A linked issue in another repo is told by its repo, not its number",
-      "fingerprint": "0057286dd34a491a"
+      "fingerprint": "c4fd-0057286dd34a491a"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 415,
-      "end": 431,
-      "name": "a sub-issue there beside one of this repo: A linked issue in another repo is told by its repo, not its number",
-      "fingerprint": "88e75aded59c4b28"
-    },
-    {
-      "file": "tests/issues/test_github.py",
-      "start": 443,
-      "end": 447,
+      "lines": 5,
       "name": "a parent there: A linked issue in another repo is told by its repo, not its number",
-      "fingerprint": "a82211503b5d472a"
+      "fingerprint": "2063-a82211503b5d472a"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 450,
-      "end": 454,
+      "lines": 17,
+      "name": "a sub-issue there beside one of this repo: A linked issue in another repo is told by its repo, not its number",
+      "fingerprint": "edcb-88e75aded59c4b28"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "lines": 5,
       "name": "read there: Only why a piece there was closed is looked up",
-      "fingerprint": "8c7bb11b753cc48e"
+      "fingerprint": "dfc2-8c7bb11b753cc48e"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 584,
-      "end": 593,
-      "name": "a piece start names: Named <owner>/<repo>#<n>",
-      "fingerprint": "91cdcc1fe8778d2e"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 596,
-      "end": 601,
-      "name": "the piece start points to is one here: A linked issue in another repo is told by its repo, not its number",
-      "fingerprint": "7cfac29ed0a5a58e"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 604,
-      "end": 621,
-      "name": "a parent there: Finish stops at a parent there and, while it is open, names it",
-      "fingerprint": "de79ed26f7822f61"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 624,
-      "end": 630,
-      "name": "with no look at the pieces of its number here: Finish stops at a parent there and, while it is open, names it",
-      "fingerprint": "59d5227a1968720c"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "start": 633,
-      "end": 641,
+      "lines": 9,
       "name": "a closed one is not named: Finish stops at a parent there and, while it is open, names it",
-      "fingerprint": "9ab3c242aaee049e"
+      "fingerprint": "b324-9ab3c242aaee049e"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 644,
-      "end": 658,
+      "lines": 18,
+      "name": "a parent there: Finish stops at a parent there and, while it is open, names it",
+      "fingerprint": "d1c8-de79ed26f7822f61"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 10,
+      "name": "a piece start names: Named <owner>/<repo>#<n>",
+      "fingerprint": "a85a-91cdcc1fe8778d2e"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 15,
       "name": "an open piece there: Open, it keeps its parent open",
-      "fingerprint": "9df91158b7ce71c5"
+      "fingerprint": "2ac0-9df91158b7ce71c5"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 661,
-      "end": 668,
+      "lines": 8,
       "name": "the parent takes it: Only why a piece there was closed is looked up",
-      "fingerprint": "9e1175d84c0aa1ac"
+      "fingerprint": "298c-9e1175d84c0aa1ac"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 6,
+      "name": "the piece start points to is one here: A linked issue in another repo is told by its repo, not its number",
+      "fingerprint": "c6fa-7cfac29ed0a5a58e"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 7,
+      "name": "with no look at the pieces of its number here: Finish stops at a parent there and, while it is open, names it",
+      "fingerprint": "c766-59d5227a1968720c"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 43,
-      "end": 49,
+      "lines": 7,
       "name": "letters of a parent there: A linked issue in another repo is told by its repo, not its number",
-      "fingerprint": "d972d0948339f0e2"
+      "fingerprint": "86c5-d972d0948339f0e2"
     },
     {
       "file": "tests/issues/test_place.py",
-      "start": 294,
-      "end": 316,
+      "lines": 23,
       "name": "a sub-issue place names: Named <owner>/<repo>#<n>",
-      "fingerprint": "c865293959fd59e2"
+      "fingerprint": "fc76-c865293959fd59e2"
     },
     {
       "file": "tests/issues/test_place.py",
-      "start": 373,
-      "end": 379,
+      "lines": 7,
       "name": "test_a_parent_in_another_repo_is_named_with_it: Named <owner>/<repo>#<n>",
-      "fingerprint": "6b83b657c02c1ed4"
+      "fingerprint": "34e4-6b83b657c02c1ed4"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 632,
-      "end": 640,
-      "name": "a piece: Next passes over it",
-      "fingerprint": "8b1e0235ea430718"
-    },
-    {
-      "file": "tests/issues/test_planning.py",
-      "start": 643,
-      "end": 650,
-      "name": "an issue of a phase: Next passes over it",
-      "fingerprint": "1f746fa4bfbc11d3"
-    },
-    {
-      "file": "tests/issues/test_planning.py",
-      "start": 653,
-      "end": 661,
-      "name": "with no look at the blockers of its number here: Next passes over it",
-      "fingerprint": "f8eea4e038e59a8f"
-    },
-    {
-      "file": "tests/issues/test_planning.py",
-      "start": 664,
-      "end": 675,
-      "name": "a blocker there: Open, it still blocks",
-      "fingerprint": "25ca4dc3523f4b62"
-    },
-    {
-      "file": "tests/issues/test_planning.py",
-      "start": 678,
-      "end": 684,
+      "lines": 7,
       "name": "a blocker here of the same number: A linked issue in another repo is told by its repo, not its number",
-      "fingerprint": "0ad122fa7a9d47eb"
+      "fingerprint": "bfe1-0ad122fa7a9d47eb"
     },
     {
       "file": "tests/issues/test_planning.py",
-      "start": 687,
-      "end": 695,
+      "lines": 12,
+      "name": "a blocker there: Open, it still blocks",
+      "fingerprint": "211a-25ca4dc3523f4b62"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "lines": 9,
       "name": "a blocker with a parent there: A linked issue in another repo is told by its repo, not its number",
-      "fingerprint": "55952d632758e6d5"
+      "fingerprint": "bb71-55952d632758e6d5"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "lines": 9,
+      "name": "a piece: Next passes over it",
+      "fingerprint": "b9da-8b1e0235ea430718"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "lines": 8,
+      "name": "an issue of a phase: Next passes over it",
+      "fingerprint": "151b-1f746fa4bfbc11d3"
+    },
+    {
+      "file": "tests/issues/test_planning.py",
+      "lines": 9,
+      "name": "with no look at the blockers of its number here: Next passes over it",
+      "fingerprint": "6306-f8eea4e038e59a8f"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 804,
-      "end": 813,
+      "lines": 10,
       "name": "a sub-issue there, on the board: A linked issue in another repo is told by its repo, not its number",
-      "fingerprint": "ee747b5d0b6491c4"
+      "fingerprint": "913f-ee747b5d0b6491c4"
     }
   ],
   "references": {}

@@ -4,68 +4,59 @@
   "anchors": [
     {
       "file": "docs/setup.md",
-      "start": 71,
-      "end": 71,
+      "lines": 1,
       "name": "how tests are spread goes in pyproject.toml",
-      "fingerprint": "a89b256c2155ecfc"
+      "fingerprint": "a89b-a89b256c2155ecfc"
     },
     {
       "file": "src/caliper/files/contracts/gate.md",
-      "start": 9,
-      "end": 9,
+      "lines": 1,
       "name": "how tests are spread goes in pyproject.toml",
-      "fingerprint": "b4f1e92dc776779d"
+      "fingerprint": "b4f1-b4f1e92dc776779d"
     },
     {
       "file": "src/caliper/files/githooks/isolate.sh",
-      "start": 17,
-      "end": 17,
+      "lines": 1,
       "name": "a process for each core, whatever the environment sets",
-      "fingerprint": "71d3210c40cd162a"
+      "fingerprint": "71d3-71d3210c40cd162a"
     },
     {
       "file": "src/caliper/files/githooks/pytest",
-      "start": 11,
-      "end": 12,
-      "name": "-n auto when pytest-xdist is among the repo's own packages; one test at a time when it is not",
-      "fingerprint": "62c9e69481a8d58c"
-    },
-    {
-      "file": "src/caliper/files/githooks/pytest",
-      "start": 16,
-      "end": 16,
+      "lines": 1,
       "name": "-n auto when pytest-xdist is among the repo's own packages",
-      "fingerprint": "4cd58af682f8516e"
+      "fingerprint": "4cd5-4cd58af682f8516e"
+    },
+    {
+      "file": "src/caliper/files/githooks/pytest",
+      "lines": 2,
+      "name": "-n auto when pytest-xdist is among the repo's own packages; one test at a time when it is not",
+      "fingerprint": "eb67-62c9e69481a8d58c"
     }
   ],
   "proofs": [
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 152,
-      "end": 157,
-      "name": "test_the_hook_clears_the_tools_variables_and_keeps_the_rest: a process for each core, whatever the environment sets",
-      "fingerprint": "1bb20d73937b837b"
-    },
-    {
-      "file": "tests/gate/test_uncovered.py",
-      "start": 168,
-      "end": 170,
-      "name": "test_the_hook_runs_the_tests_in_parallel_where_the_repo_has_pytest_xdist: -n auto when pytest-xdist is among the repo's own packages",
-      "fingerprint": "bb809af49d340625"
-    },
-    {
-      "file": "tests/gate/test_uncovered.py",
-      "start": 173,
-      "end": 177,
-      "name": "test_the_hook_runs_the_tests_one_at_a_time_in_a_repo_without_pytest_xdist: one test at a time when it is not",
-      "fingerprint": "fe300da5931910d2"
-    },
-    {
-      "file": "tests/gate/test_uncovered.py",
-      "start": 180,
-      "end": 185,
+      "lines": 6,
       "name": "test_a_module_of_the_repos_own_named_xdist_is_not_taken_for_pytest_xdist: -n auto when pytest-xdist is among the repo's own packages; test_a_module_of_the_repos_own_named_xdist_is_not_taken_for_pytest_xdist: one test at a time when it is not",
-      "fingerprint": "3d5ea02596188442"
+      "fingerprint": "74c4-3d5ea02596188442"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "lines": 6,
+      "name": "test_the_hook_clears_the_tools_variables_and_keeps_the_rest: a process for each core, whatever the environment sets",
+      "fingerprint": "c8cd-1bb20d73937b837b"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "lines": 3,
+      "name": "test_the_hook_runs_the_tests_in_parallel_where_the_repo_has_pytest_xdist: -n auto when pytest-xdist is among the repo's own packages",
+      "fingerprint": "687e-bb809af49d340625"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "lines": 5,
+      "name": "test_the_hook_runs_the_tests_one_at_a_time_in_a_repo_without_pytest_xdist: one test at a time when it is not",
+      "fingerprint": "39ed-fe300da5931910d2"
     }
   ],
   "references": {}

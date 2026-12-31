@@ -4,17 +4,15 @@
   "anchors": [
     {
       "file": "plugin/skills/caliper/SKILL.md",
-      "start": 14,
-      "end": 18,
-      "name": "next, start <n> <slug> and its worktree, draft PR with Closes, ready after the review, finish after the merge from the main checkout",
-      "fingerprint": "8e5202ac0e87188b"
+      "lines": 1,
+      "name": "claim only on the user's word",
+      "fingerprint": "a1ea-a1ea83723160d141"
     },
     {
       "file": "plugin/skills/caliper/SKILL.md",
-      "start": 25,
-      "end": 25,
-      "name": "claim only on the user's word",
-      "fingerprint": "a1ea83723160d141"
+      "lines": 5,
+      "name": "next, start <n> <slug> and its worktree, draft PR with Closes, ready after the review, finish after the merge from the main checkout",
+      "fingerprint": "ddd4-8e5202ac0e87188b"
     }
   ],
   "proofs": [],

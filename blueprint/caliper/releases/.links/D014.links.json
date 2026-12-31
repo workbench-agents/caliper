@@ -4,75 +4,65 @@
   "anchors": [
     {
       "file": "src/caliper/releases/release.py",
-      "start": 450,
-      "end": 459,
-      "name": "write_version: in the one place where a reader then finds the new version and nothing else changed",
-      "fingerprint": "d89d6440a82f988c"
-    },
-    {
-      "file": "src/caliper/releases/release.py",
-      "start": 456,
-      "end": 457,
-      "name": "write_version: prepare replaces the old version in the text of its file",
-      "fingerprint": "7e3e6f70afc9cc4d"
-    },
-    {
-      "file": "src/caliper/releases/release.py",
-      "start": 456,
-      "end": 464,
-      "name": "write_version: a version not written as a plain quoted string is refused with version_rewrite",
-      "fingerprint": "a87f81f82ed8d3b7"
-    },
-    {
-      "file": "src/caliper/releases/release.py",
-      "start": 515,
-      "end": 516,
-      "name": "make_plan: a version not written as a plain quoted string is refused with version_rewrite",
-      "fingerprint": "bcac6d3e5cacd3d7"
-    },
-    {
-      "file": "src/caliper/releases/release.py",
-      "start": 689,
-      "end": 691,
+      "lines": 3,
       "name": "commit_version: prepare replaces the old version in the text of its file",
-      "fingerprint": "bba9bfde3628781f"
+      "fingerprint": "61a5-bba9bfde3628781f"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "lines": 2,
+      "name": "make_plan: a version not written as a plain quoted string is refused with version_rewrite",
+      "fingerprint": "a048-bcac6d3e5cacd3d7"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "lines": 9,
+      "name": "write_version: a version not written as a plain quoted string is refused with version_rewrite",
+      "fingerprint": "71ad-a87f81f82ed8d3b7"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "lines": 10,
+      "name": "write_version: in the one place where a reader then finds the new version and nothing else changed",
+      "fingerprint": "abed-d89d6440a82f988c"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "lines": 2,
+      "name": "write_version: prepare replaces the old version in the text of its file",
+      "fingerprint": "71ad-7e3e6f70afc9cc4d"
     }
   ],
   "proofs": [
     {
       "file": "tests/releases/test_release.py",
-      "start": 1360,
-      "end": 1370,
-      "name": "test_a_release_of_a_toml_version_keeps_the_files_comments_and_layout: prepare replaces the old version in the text of its file",
-      "fingerprint": "8b26c074fa78add8"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 1425,
-      "end": 1442,
+      "lines": 18,
       "name": "test_a_release_changes_the_version_alone_however_the_file_is_laid_out: in the one place where a reader then finds the new version and nothing else changed",
-      "fingerprint": "8d4a3d72ed4ce14d"
+      "fingerprint": "af34-8d4a3d72ed4ce14d"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1445,
-      "end": 1453,
-      "name": "test_a_version_that_is_not_written_plainly_is_refused_before_anything_is_written: a version not written as a plain quoted string is refused with version_rewrite",
-      "fingerprint": "689c9066e77c83f7"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 1601,
-      "end": 1610,
-      "name": "test_a_toml_version_whose_old_value_comes_earlier_on_its_line_is_told_from_it: in the one place where a reader then finds the new version and nothing else changed",
-      "fingerprint": "84d30a65863a4910"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 1613,
-      "end": 1623,
+      "lines": 11,
       "name": "test_a_release_keeps_the_line_endings_and_takes_a_file_that_holds_a_nan: prepare replaces the old version in the text of its file; test_a_release_keeps_the_line_endings_and_takes_a_file_that_holds_a_nan: in the one place where a reader then finds the new version and nothing else changed",
-      "fingerprint": "dec181a4028ab702"
+      "fingerprint": "2352-dec181a4028ab702"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "lines": 11,
+      "name": "test_a_release_of_a_toml_version_keeps_the_files_comments_and_layout: prepare replaces the old version in the text of its file",
+      "fingerprint": "53b9-8b26c074fa78add8"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "lines": 10,
+      "name": "test_a_toml_version_whose_old_value_comes_earlier_on_its_line_is_told_from_it: in the one place where a reader then finds the new version and nothing else changed",
+      "fingerprint": "3741-84d30a65863a4910"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "lines": 9,
+      "name": "test_a_version_that_is_not_written_plainly_is_refused_before_anything_is_written: a version not written as a plain quoted string is refused with version_rewrite",
+      "fingerprint": "c45c-689c9066e77c83f7"
     }
   ],
   "references": {}

@@ -4,47 +4,41 @@
   "anchors": [
     {
       "file": "src/caliper/core/setup.py",
-      "start": 102,
-      "end": 106,
+      "lines": 5,
       "name": "changes: changes is the GitHub comparison of the two tags",
-      "fingerprint": "72e923cb82f0c866"
+      "fingerprint": "57e7-72e923cb82f0c866"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 217,
-      "end": 221,
+      "lines": 5,
       "name": "run: setup's reply has changes when it moves the pin from another version",
-      "fingerprint": "2d6b6b9c788aec93"
+      "fingerprint": "b7cf-2d6b6b9c788aec93"
     },
     {
       "file": "src/caliper/files/contracts/setup.md",
-      "start": 13,
-      "end": 13,
+      "lines": 1,
       "name": "E10: the agent reads the changed rules there and quotes them, with the link, in the PR's body",
-      "fingerprint": "6c82b1b939e3869b"
+      "fingerprint": "6c82-6c82b1b939e3869b"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 123,
-      "end": 130,
-      "name": "test_it_pins_its_version_and_points_git_at_the_hooks: setup's reply has changes when it moves the pin from another version",
-      "fingerprint": "2e98a74e20b9fe34"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 531,
-      "end": 534,
+      "lines": 4,
       "name": "test_a_move_down_links_the_older_version_first: changes is the GitHub comparison of the two tags",
-      "fingerprint": "f8f6f097e7e7b6c1"
+      "fingerprint": "2d01-f8f6f097e7e7b6c1"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 537,
-      "end": 545,
+      "lines": 9,
       "name": "test_a_move_to_another_version_says_where_to_read_what_changed: changes is the GitHub comparison of the two tags; test_a_move_to_another_version_says_where_to_read_what_changed: setup's reply has changes when it moves the pin from another version",
-      "fingerprint": "3e42f0ec435ca6cd"
+      "fingerprint": "0e1e-3e42f0ec435ca6cd"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 8,
+      "name": "test_it_pins_its_version_and_points_git_at_the_hooks: setup's reply has changes when it moves the pin from another version",
+      "fingerprint": "cc5d-2e98a74e20b9fe34"
     }
   ],
   "references": {}

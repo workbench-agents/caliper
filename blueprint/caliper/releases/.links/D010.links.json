@@ -4,75 +4,65 @@
   "anchors": [
     {
       "file": "src/caliper/files/contracts/releases.md",
-      "start": 18,
-      "end": 18,
+      "lines": 1,
       "name": "E8: two ways out: rerun the tests, or fix main and skip the version with a chore(release) PR",
-      "fingerprint": "211a33e29a04a859"
+      "fingerprint": "211a-211a33e29a04a859"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
-      "start": 85,
-      "end": 87,
+      "lines": 3,
       "name": "the job release: when the tests of a release commit fail, nothing is tagged",
-      "fingerprint": "8412e3066eb26ae7"
+      "fingerprint": "632e-8412e3066eb26ae7"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 363,
-      "end": 365,
+      "lines": 3,
       "name": "the PR that skips passes: two ways out: rerun the tests, or fix main and skip the version with a chore(release) PR",
-      "fingerprint": "eb6656e8f8dac5a8"
+      "fingerprint": "cb52-eb6656e8f8dac5a8"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 468,
-      "end": 474,
-      "name": "version_setter: the hint of the next release prepare names both",
-      "fingerprint": "e5269e7db196f8a3"
-    },
-    {
-      "file": "src/caliper/releases/release.py",
-      "start": 484,
-      "end": 495,
+      "lines": 12,
       "name": "the refusal: the hint of the next release prepare names both",
-      "fingerprint": "426da913dd3a3345"
+      "fingerprint": "6947-426da913dd3a3345"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "lines": 7,
+      "name": "version_setter: the hint of the next release prepare names both",
+      "fingerprint": "47c3-e5269e7db196f8a3"
     }
   ],
   "proofs": [
     {
       "file": "tests/releases/test_commits.py",
-      "start": 545,
-      "end": 551,
+      "lines": 7,
       "name": "test_a_release_pr_that_changes_the_version_to_the_one_its_title_names_passes: two ways out: rerun the tests, or fix main and skip the version with a chore(release) PR",
-      "fingerprint": "63c04670d2a6a3d8"
+      "fingerprint": "1b36-63c04670d2a6a3d8"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1183,
-      "end": 1197,
-      "name": "test_a_version_merged_but_not_published_is_refused: the hint of the next release prepare names both",
-      "fingerprint": "97d805a0442b85e8"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 1200,
-      "end": 1208,
-      "name": "test_a_version_not_published_is_found_after_a_later_change_of_its_file: the hint of the next release prepare names both",
-      "fingerprint": "fa5f422bbc732e96"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 1211,
-      "end": 1222,
+      "lines": 12,
       "name": "test_a_first_release_merged_but_not_published_is_refused: the hint of the next release prepare names both",
-      "fingerprint": "94c91ce77b059aa6"
+      "fingerprint": "18c6-94c91ce77b059aa6"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1515,
-      "end": 1521,
+      "lines": 7,
       "name": "test_a_release_is_made_only_after_the_tests_of_a_push_to_main: when the tests of a release commit fail, nothing is tagged",
-      "fingerprint": "4948423318c44e79"
+      "fingerprint": "613e-4948423318c44e79"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "lines": 15,
+      "name": "test_a_version_merged_but_not_published_is_refused: the hint of the next release prepare names both",
+      "fingerprint": "f314-97d805a0442b85e8"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "lines": 9,
+      "name": "test_a_version_not_published_is_found_after_a_later_change_of_its_file: the hint of the next release prepare names both",
+      "fingerprint": "d67c-fa5f422bbc732e96"
     }
   ],
   "references": {}

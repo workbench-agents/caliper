@@ -42,7 +42,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    # A badge that fails to update never makes a check fail; its file is then left as it is.
+    # A badge that fails to update never fails the run; its file is then left as it is.
     continue-on-error: true
     # One writer of the branch badges at a time, whatever workflow it is in: the group is the repo's, not the
     # workflow's. queue: max keeps every waiting job, where the default would cancel all but the newest.

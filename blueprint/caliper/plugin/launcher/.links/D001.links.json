@@ -4,124 +4,107 @@
   "anchors": [
     {
       "file": "plugin/bin/caliper",
-      "start": 20,
-      "end": 31,
-      "name": "the walk up: from the first .workbench.toml up",
-      "fingerprint": "42fd71543e4698a7"
-    },
-    {
-      "file": "plugin/bin/caliper",
-      "start": 38,
-      "end": 45,
-      "name": "the cached commit: looked up once per version and cached",
-      "fingerprint": "623a92a124bafc7e"
-    },
-    {
-      "file": "plugin/bin/caliper",
-      "start": 43,
-      "end": 43,
+      "lines": 1,
       "name": "git ls-remote: by the commit of its tag, looked up with git ls-remote",
-      "fingerprint": "580bcd7ea7c52bb4"
+      "fingerprint": "580b-580bcd7ea7c52bb4"
     },
     {
       "file": "plugin/bin/caliper",
-      "start": 46,
-      "end": 48,
+      "lines": 8,
+      "name": "the cached commit: looked up once per version and cached",
+      "fingerprint": "45a1-623a92a124bafc7e"
+    },
+    {
+      "file": "plugin/bin/caliper",
+      "lines": 3,
       "name": "the tag name: by the tag name when the lookup finds no commit",
-      "fingerprint": "0ad469b7e072f464"
+      "fingerprint": "3444-0ad469b7e072f464"
     },
     {
       "file": "plugin/bin/caliper",
-      "start": 53,
-      "end": 53,
+      "lines": 12,
+      "name": "the walk up: from the first .workbench.toml up",
+      "fingerprint": "a38c-42fd71543e4698a7"
+    },
+    {
+      "file": "plugin/bin/caliper",
+      "lines": 1,
       "name": "uvx: it runs that release through uvx",
-      "fingerprint": "ec1903f80a9d3af9"
+      "fingerprint": "ec19-ec1903f80a9d3af9"
     },
     {
       "file": "plugin/lib/pin.sh",
-      "start": 11,
-      "end": 15,
+      "lines": 5,
       "name": "pin_of: it reads [caliper] version",
-      "fingerprint": "bfe242a5eeb46dac"
+      "fingerprint": "8c41-bfe242a5eeb46dac"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 60,
-      "end": 71,
-      "name": "test_it_runs_the_release_the_repo_pins_by_its_commit_with_the_arguments: by the commit of its tag, looked up with git ls-remote; test_it_runs_the_release_the_repo_pins_by_its_commit_with_the_arguments: it runs that release through uvx",
-      "fingerprint": "0c9c9c2076897a65"
-    },
-    {
-      "file": "tests/plugin/bin/test_caliper.py",
-      "start": 74,
-      "end": 82,
-      "name": "test_the_commit_is_looked_up_once_per_version: looked up once per version and cached",
-      "fingerprint": "01e13e8cb3556a21"
-    },
-    {
-      "file": "tests/plugin/bin/test_caliper.py",
-      "start": 85,
-      "end": 90,
+      "lines": 6,
       "name": "test_a_new_pin_is_looked_up_though_the_one_before_it_is_cached: looked up once per version and cached",
-      "fingerprint": "ce330f7ac81160e1"
+      "fingerprint": "4ddc-ce330f7ac81160e1"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 93,
-      "end": 101,
-      "name": "test_when_the_commit_cannot_be_found_it_runs_the_tag: by the tag name when the lookup finds no commit",
-      "fingerprint": "d254585eed53cdc7"
-    },
-    {
-      "file": "tests/plugin/bin/test_caliper.py",
-      "start": 104,
-      "end": 123,
-      "name": "test_it_reads_the_pin_wherever_the_section_stands: it reads [caliper] version",
-      "fingerprint": "6b9928e40b995d1c"
-    },
-    {
-      "file": "tests/plugin/bin/test_caliper.py",
-      "start": 126,
-      "end": 133,
-      "name": "test_it_reads_the_pin_from_a_folder_below_the_root: from the first .workbench.toml up",
-      "fingerprint": "54dffe41c727188b"
-    },
-    {
-      "file": "tests/plugin/bin/test_caliper.py",
-      "start": 136,
-      "end": 147,
-      "name": "test_the_nearest_settings_file_gives_the_pin_whose_tag_is_looked_up_in_calipers_repo: from the first .workbench.toml up; test_the_nearest_settings_file_gives_the_pin_whose_tag_is_looked_up_in_calipers_repo: by the commit of its tag, looked up with git ls-remote",
-      "fingerprint": "8e0a0d8cc449f291"
-    },
-    {
-      "file": "tests/plugin/bin/test_caliper.py",
-      "start": 179,
-      "end": 187,
+      "lines": 9,
       "name": "test_in_a_folder_that_is_gone_it_still_ends: from the first .workbench.toml up",
-      "fingerprint": "6a5f218780059ade"
+      "fingerprint": "002d-6a5f218780059ade"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 199,
-      "end": 215,
-      "name": "test_the_shell_and_the_python_read_the_same_pin: it reads [caliper] version",
-      "fingerprint": "7bfade73e8602e93"
+      "lines": 8,
+      "name": "test_it_reads_the_pin_from_a_folder_below_the_root: from the first .workbench.toml up",
+      "fingerprint": "ae2f-54dffe41c727188b"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 243,
-      "end": 249,
-      "name": "test_the_shell_reads_a_number_of_two_digits: it reads [caliper] version",
-      "fingerprint": "78cdd8205e286bb2"
+      "lines": 20,
+      "name": "test_it_reads_the_pin_wherever_the_section_stands: it reads [caliper] version",
+      "fingerprint": "af34-6b9928e40b995d1c"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 305,
-      "end": 306,
+      "lines": 12,
+      "name": "test_it_runs_the_release_the_repo_pins_by_its_commit_with_the_arguments: by the commit of its tag, looked up with git ls-remote; test_it_runs_the_release_the_repo_pins_by_its_commit_with_the_arguments: it runs that release through uvx",
+      "fingerprint": "3428-0c9c9c2076897a65"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "lines": 9,
+      "name": "test_the_commit_is_looked_up_once_per_version: looked up once per version and cached",
+      "fingerprint": "0632-01e13e8cb3556a21"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "lines": 2,
       "name": "test_the_launcher_is_executable: bin/caliper is on the agent's PATH",
-      "fingerprint": "e7d0410790d6af8d"
+      "fingerprint": "c9fa-e7d0410790d6af8d"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "lines": 12,
+      "name": "test_the_nearest_settings_file_gives_the_pin_whose_tag_is_looked_up_in_calipers_repo: from the first .workbench.toml up; test_the_nearest_settings_file_gives_the_pin_whose_tag_is_looked_up_in_calipers_repo: by the commit of its tag, looked up with git ls-remote",
+      "fingerprint": "9d21-8e0a0d8cc449f291"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "lines": 17,
+      "name": "test_the_shell_and_the_python_read_the_same_pin: it reads [caliper] version",
+      "fingerprint": "af34-7bfade73e8602e93"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "lines": 7,
+      "name": "test_the_shell_reads_a_number_of_two_digits: it reads [caliper] version",
+      "fingerprint": "b4bf-78cdd8205e286bb2"
+    },
+    {
+      "file": "tests/plugin/bin/test_caliper.py",
+      "lines": 9,
+      "name": "test_when_the_commit_cannot_be_found_it_runs_the_tag: by the tag name when the lookup finds no commit",
+      "fingerprint": "350b-d254585eed53cdc7"
     }
   ],
   "references": {}

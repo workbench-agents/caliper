@@ -1,13 +1,12 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "f8b6275ebbc6b705",
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 46,
-      "end": 46,
+      "lines": 1,
       "name": "init sets up only caliper's tooling; it tells the user the way of working is not caliper's, and that level holds rules for it",
-      "fingerprint": "39544aa0cc1263c2"
+      "fingerprint": "3954-39544aa0cc1263c2"
     }
   ],
   "proofs": [],

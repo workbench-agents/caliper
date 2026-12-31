@@ -4,201 +4,173 @@
   "anchors": [
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 26,
-      "end": 26,
-      "name": "the session: if the repo pins a version not loaded since the last start or compaction",
-      "fingerprint": "0b6898ab72d25fac"
-    },
-    {
-      "file": "plugin/hooks/contracts.sh",
-      "start": 27,
-      "end": 27,
-      "name": "the folder: noted in the user's cache",
-      "fingerprint": "0e67a44f63d23ae8"
-    },
-    {
-      "file": "plugin/hooks/contracts.sh",
-      "start": 30,
-      "end": 32,
+      "lines": 3,
       "name": "a start forgets: if the repo pins a version not loaded since the last start or compaction",
-      "fingerprint": "722fdb8e12867699"
+      "fingerprint": "3359-722fdb8e12867699"
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 33,
-      "end": 33,
-      "name": "no load after its tools: a subagent loads only at its start",
-      "fingerprint": "ac7c69868539dc46"
-    },
-    {
-      "file": "plugin/hooks/contracts.sh",
-      "start": 36,
-      "end": 36,
+      "lines": 1,
       "name": "git's variables unset: the hooks take the repo the agent is in, else the session's first",
-      "fingerprint": "5e3d6385600209db"
+      "fingerprint": "5e3d-5e3d6385600209db"
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 38,
-      "end": 43,
-      "name": "the repo: the hooks take the repo the agent is in, else the session's first",
-      "fingerprint": "7b20445a672baada"
+      "lines": 1,
+      "name": "no load after its tools: a subagent loads only at its start",
+      "fingerprint": "ac7c-ac7c69868539dc46"
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 63,
-      "end": 65,
+      "lines": 1,
+      "name": "the folder: noted in the user's cache",
+      "fingerprint": "0e67-0e67a44f63d23ae8"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "lines": 3,
       "name": "the note is made before the load: if the repo pins a version not loaded since the last start or compaction; the note is made before the load: a subagent loads only at its start; the note is made before the load: if it can't be noted, a move loads none",
-      "fingerprint": "2cb76f4453431267"
+      "fingerprint": "5568-2cb76f4453431267"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "lines": 6,
+      "name": "the repo: the hooks take the repo the agent is in, else the session's first",
+      "fingerprint": "5f90-7b20445a672baada"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "lines": 1,
+      "name": "the session: if the repo pins a version not loaded since the last start or compaction",
+      "fingerprint": "0b68-0b6898ab72d25fac"
     },
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 17,
-      "end": 17,
-      "name": "a compaction is a start: if the repo pins a version not loaded since the last start or compaction",
-      "fingerprint": "06b4d251d8c053c9"
-    },
-    {
-      "file": "plugin/hooks/hooks.json",
-      "start": 118,
-      "end": 169,
+      "lines": 52,
       "name": "PostToolUse: they load after Bash or EnterWorktree",
-      "fingerprint": "14779bb934e3f2de"
+      "fingerprint": "cf16-14779bb934e3f2de"
+    },
+    {
+      "file": "plugin/hooks/hooks.json",
+      "lines": 1,
+      "name": "a compaction is a start: if the repo pins a version not loaded since the last start or compaction",
+      "fingerprint": "06b4-06b4d251d8c053c9"
     },
     {
       "file": "plugin/lib/pin.sh",
-      "start": 30,
-      "end": 35,
+      "lines": 6,
       "name": "cache_dir: noted in the user's cache",
-      "fingerprint": "f696540b2f95c06d"
+      "fingerprint": "60cc-f696540b2f95c06d"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 83,
-      "end": 88,
-      "name": "test_outside_a_repo_that_uses_caliper_it_says_nothing: the hooks take the repo the agent is in, else the session's first",
-      "fingerprint": "5fc81403adeb6bd5"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 105,
-      "end": 112,
-      "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: if the repo pins a version not loaded since the last start or compaction",
-      "fingerprint": "92d39a21a5098953"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 115,
-      "end": 118,
-      "name": "test_claude_code_runs_every_hook_as_a_command_and_for_every_subagent: they load after Bash or EnterWorktree",
-      "fingerprint": "f5205d538c2546d9"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 121,
-      "end": 125,
-      "name": "test_there_is_a_hook_for_each_part_after_each_tool_that_can_move_a_session: they load after Bash or EnterWorktree",
-      "fingerprint": "1833de4694d75361"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 128,
-      "end": 130,
-      "name": "test_the_hooks_after_a_tool_call_run_the_same_script: they load after Bash or EnterWorktree",
-      "fingerprint": "55b042dbd7557f38"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 188,
-      "end": 193,
-      "name": "test_a_session_started_inside_a_git_hook_still_gets_the_contracts: the hooks take the repo the agent is in, else the session's first",
-      "fingerprint": "3057c578868b3847"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 223,
-      "end": 234,
-      "name": "test_a_session_that_moves_into_a_repo_gets_its_contracts_once: if the repo pins a version not loaded since the last start or compaction",
-      "fingerprint": "801613cdc8592156"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 237,
-      "end": 244,
-      "name": "test_a_move_loads_contracts_only_for_a_version_the_session_does_not_have: if the repo pins a version not loaded since the last start or compaction",
-      "fingerprint": "b8ea202b463145e5"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 247,
-      "end": 251,
-      "name": "test_a_move_after_a_start_of_several_parts_loads_none_of_them_again: if the repo pins a version not loaded since the last start or compaction",
-      "fingerprint": "3f926bbe7c2a9823"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 254,
-      "end": 265,
+      "lines": 12,
       "name": "test_a_compaction_and_a_subagent_load_the_contracts_of_the_repo_the_session_moved_to: if the repo pins a version not loaded since the last start or compaction; test_a_compaction_and_a_subagent_load_the_contracts_of_the_repo_the_session_moved_to: a subagent loads only at its start; test_a_compaction_and_a_subagent_load_the_contracts_of_the_repo_the_session_moved_to: the hooks take the repo the agent is in, else the session's first",
-      "fingerprint": "154f1815ff122aaa"
+      "fingerprint": "8d12-154f1815ff122aaa"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 268,
-      "end": 274,
-      "name": "test_sessions_are_told_apart_in_an_input_with_no_spaces: if the repo pins a version not loaded since the last start or compaction",
-      "fingerprint": "bd56ab2d40dd71fd"
+      "lines": 5,
+      "name": "test_a_move_after_a_start_of_several_parts_loads_none_of_them_again: if the repo pins a version not loaded since the last start or compaction",
+      "fingerprint": "9d88-3f926bbe7c2a9823"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 277,
-      "end": 282,
-      "name": "test_what_one_session_has_loaded_another_does_not_have: if the repo pins a version not loaded since the last start or compaction",
-      "fingerprint": "ff9696def460f004"
+      "lines": 8,
+      "name": "test_a_move_loads_contracts_only_for_a_version_the_session_does_not_have: if the repo pins a version not loaded since the last start or compaction",
+      "fingerprint": "3b30-b8ea202b463145e5"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 285,
-      "end": 293,
-      "name": "test_outside_a_repo_that_uses_caliper_the_session_keeps_the_contracts_it_started_with: the hooks take the repo the agent is in, else the session's first",
-      "fingerprint": "7659bfa672f03698"
+      "lines": 6,
+      "name": "test_a_session_started_inside_a_git_hook_still_gets_the_contracts: the hooks take the repo the agent is in, else the session's first",
+      "fingerprint": "257b-3057c578868b3847"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 296,
-      "end": 297,
-      "name": "test_a_subagent_which_has_an_id_gets_the_contracts_at_its_start: a subagent loads only at its start",
-      "fingerprint": "08f6138e0e12b0fa"
+      "lines": 12,
+      "name": "test_a_session_that_moves_into_a_repo_gets_its_contracts_once: if the repo pins a version not loaded since the last start or compaction",
+      "fingerprint": "eb8b-801613cdc8592156"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 300,
-      "end": 301,
+      "lines": 2,
       "name": "test_a_subagent_s_command_loads_nothing: a subagent loads only at its start",
-      "fingerprint": "06fda9ad745924fa"
+      "fingerprint": "309c-06fda9ad745924fa"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 312,
-      "end": 316,
-      "name": "test_with_no_cache_to_write_a_move_loads_nothing_and_a_start_still_does: noted in the user's cache; test_with_no_cache_to_write_a_move_loads_nothing_and_a_start_still_does: if it can't be noted, a move loads none",
-      "fingerprint": "4a4360ec9726b111"
+      "lines": 2,
+      "name": "test_a_subagent_which_has_an_id_gets_the_contracts_at_its_start: a subagent loads only at its start",
+      "fingerprint": "e30c-08f6138e0e12b0fa"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 324,
-      "end": 329,
+      "lines": 4,
+      "name": "test_claude_code_runs_every_hook_as_a_command_and_for_every_subagent: they load after Bash or EnterWorktree",
+      "fingerprint": "c73b-f5205d538c2546d9"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "lines": 6,
       "name": "test_of_calls_side_by_side_one_loads_the_contracts: if the repo pins a version not loaded since the last start or compaction",
-      "fingerprint": "a5a36f5bc99143a8"
+      "fingerprint": "ffc7-a5a36f5bc99143a8"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "lines": 6,
+      "name": "test_outside_a_repo_that_uses_caliper_it_says_nothing: the hooks take the repo the agent is in, else the session's first",
+      "fingerprint": "6c7d-5fc81403adeb6bd5"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "lines": 9,
+      "name": "test_outside_a_repo_that_uses_caliper_the_session_keeps_the_contracts_it_started_with: the hooks take the repo the agent is in, else the session's first",
+      "fingerprint": "77db-7659bfa672f03698"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "lines": 7,
+      "name": "test_sessions_are_told_apart_in_an_input_with_no_spaces: if the repo pins a version not loaded since the last start or compaction",
+      "fingerprint": "d753-bd56ab2d40dd71fd"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "lines": 3,
+      "name": "test_the_hooks_after_a_tool_call_run_the_same_script: they load after Bash or EnterWorktree",
+      "fingerprint": "23ea-55b042dbd7557f38"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "lines": 5,
+      "name": "test_there_is_a_hook_for_each_part_after_each_tool_that_can_move_a_session: they load after Bash or EnterWorktree",
+      "fingerprint": "18a9-1833de4694d75361"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "lines": 8,
+      "name": "test_there_is_a_hook_for_each_part_for_sessions_and_subagents: if the repo pins a version not loaded since the last start or compaction",
+      "fingerprint": "ba5b-92d39a21a5098953"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "lines": 6,
+      "name": "test_what_one_session_has_loaded_another_does_not_have: if the repo pins a version not loaded since the last start or compaction",
+      "fingerprint": "97fe-ff9696def460f004"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "lines": 5,
+      "name": "test_with_no_cache_to_write_a_move_loads_nothing_and_a_start_still_does: noted in the user's cache; test_with_no_cache_to_write_a_move_loads_nothing_and_a_start_still_does: if it can't be noted, a move loads none",
+      "fingerprint": "eb12-4a4360ec9726b111"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 178,
-      "end": 187,
+      "lines": 10,
       "name": "test_a_good_scope_is_asked_at_most_once_a_day_and_a_bad_one_each_time: noted in the user's cache",
-      "fingerprint": "d046d4dc88a40539"
+      "fingerprint": "f1d7-d046d4dc88a40539"
     }
   ],
   "references": {}

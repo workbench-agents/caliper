@@ -4,89 +4,77 @@
   "anchors": [
     {
       "file": "src/caliper/core/settings.py",
-      "start": 32,
-      "end": 32,
+      "lines": 1,
       "name": "TABLES: core refuses a table it does not know",
-      "fingerprint": "65dee5bf6aa265f9"
+      "fingerprint": "65de-65dee5bf6aa265f9"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 87,
-      "end": 103,
-      "name": "parse_repo: core reads and checks [caliper] and [caliper.repo]",
-      "fingerprint": "0f94950ffad4a8c8"
-    },
-    {
-      "file": "src/caliper/core/settings.py",
-      "start": 137,
-      "end": 151,
-      "name": "unknown names, and no [caliper.repo]: core refuses a table it does not know",
-      "fingerprint": "fcd574d687a1de48"
-    },
-    {
-      "file": "src/caliper/core/settings.py",
-      "start": 152,
-      "end": 152,
+      "lines": 1,
       "name": "handed over unchecked: a piece has a table of its own, which it checks",
-      "fingerprint": "49a4093c98184a72"
+      "fingerprint": "49a4-49a4093c98184a72"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 174,
-      "end": 181,
+      "lines": 17,
+      "name": "parse_repo: core reads and checks [caliper] and [caliper.repo]",
+      "fingerprint": "ed3d-0f94950ffad4a8c8"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "lines": 8,
       "name": "parse_version: core reads and checks [caliper] and [caliper.repo]",
-      "fingerprint": "974496004d8956b9"
+      "fingerprint": "a730-974496004d8956b9"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "lines": 15,
+      "name": "unknown names, and no [caliper.repo]: core refuses a table it does not know",
+      "fingerprint": "abc7-fcd574d687a1de48"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 120,
-      "end": 156,
+      "lines": 37,
       "name": "[caliper.release]: a piece has a table of its own, which it checks",
-      "fingerprint": "d6ef2d9aaa3ec1a1"
+      "fingerprint": "892c-d6ef2d9aaa3ec1a1"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_settings.py",
-      "start": 23,
-      "end": 24,
-      "name": "test_the_repo_table_is_read: core reads and checks [caliper] and [caliper.repo]",
-      "fingerprint": "a24fb08c2e503b0f"
-    },
-    {
-      "file": "tests/core/test_settings.py",
-      "start": 27,
-      "end": 30,
-      "name": "test_a_pieces_table_is_handed_over_as_it_is: a piece has a table of its own, which it checks",
-      "fingerprint": "80a0cd1223e342c4"
-    },
-    {
-      "file": "tests/core/test_settings.py",
-      "start": 70,
-      "end": 102,
+      "lines": 33,
       "name": "test_a_bad_setting_is_refused_naming_its_key: core reads and checks [caliper] and [caliper.repo]; test_a_bad_setting_is_refused_naming_its_key: core refuses a table it does not know",
-      "fingerprint": "291de0e74e24ef6d"
+      "fingerprint": "af34-291de0e74e24ef6d"
     },
     {
       "file": "tests/core/test_settings.py",
-      "start": 162,
-      "end": 169,
+      "lines": 4,
+      "name": "test_a_pieces_table_is_handed_over_as_it_is: a piece has a table of its own, which it checks",
+      "fingerprint": "04c5-80a0cd1223e342c4"
+    },
+    {
+      "file": "tests/core/test_settings.py",
+      "lines": 2,
+      "name": "test_the_repo_table_is_read: core reads and checks [caliper] and [caliper.repo]",
+      "fingerprint": "c82e-a24fb08c2e503b0f"
+    },
+    {
+      "file": "tests/core/test_settings.py",
+      "lines": 8,
       "name": "test_the_sections_of_other_tools_are_ignored: core reads and checks [caliper] and [caliper.repo]",
-      "fingerprint": "b7b10813d807b253"
+      "fingerprint": "580b-b7b10813d807b253"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 707,
-      "end": 755,
+      "lines": 49,
       "name": "test_a_bad_release_table_is_refused_naming_its_key: a piece has a table of its own, which it checks",
-      "fingerprint": "3500b53d62ef1a06"
+      "fingerprint": "af34-3500b53d62ef1a06"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 778,
-      "end": 781,
+      "lines": 4,
       "name": "test_an_empty_release_table_is_refused_and_not_read_as_no_releases: a piece has a table of its own, which it checks",
-      "fingerprint": "bf53aa5663dc5458"
+      "fingerprint": "8c30-bf53aa5663dc5458"
     }
   ],
   "references": {}

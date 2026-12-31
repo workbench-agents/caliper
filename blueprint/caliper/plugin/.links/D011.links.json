@@ -4,138 +4,119 @@
   "anchors": [
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 38,
-      "end": 43,
-      "name": "silent only without a section: with no valid pin the first part's hook says the contracts were not loaded",
-      "fingerprint": "7b20445a672baada"
-    },
-    {
-      "file": "plugin/hooks/contracts.sh",
-      "start": 53,
-      "end": 58,
-      "name": "every such note ends so: each has the agent tell the user",
-      "fingerprint": "463e071360b20fb2"
-    },
-    {
-      "file": "plugin/hooks/contracts.sh",
-      "start": 63,
-      "end": 65,
-      "name": "only a start goes on where no note can be made: a move with no writable cache is silent",
-      "fingerprint": "2cb76f4453431267"
-    },
-    {
-      "file": "plugin/hooks/contracts.sh",
-      "start": 68,
-      "end": 70,
-      "name": "no pin, told once: with no valid pin the first part's hook says the contracts were not loaded",
-      "fingerprint": "9c3d5f1502bc4a1d"
-    },
-    {
-      "file": "plugin/hooks/contracts.sh",
-      "start": 71,
-      "end": 72,
-      "name": "stopped when it hangs: as when it is too old or its download hangs",
-      "fingerprint": "e3fde36a0370bd6f"
-    },
-    {
-      "file": "plugin/hooks/contracts.sh",
-      "start": 76,
-      "end": 80,
+      "lines": 5,
       "name": "a part caliper did not print: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply",
-      "fingerprint": "4adeb6d9ad4d6b71"
+      "fingerprint": "53f9-4adeb6d9ad4d6b71"
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 78,
-      "end": 78,
+      "lines": 6,
+      "name": "every such note ends so: each has the agent tell the user",
+      "fingerprint": "36a1-463e071360b20fb2"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "lines": 3,
+      "name": "no pin, told once: with no valid pin the first part's hook says the contracts were not loaded",
+      "fingerprint": "0f9b-9c3d5f1502bc4a1d"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "lines": 3,
+      "name": "only a start goes on where no note can be made: a move with no writable cache is silent",
+      "fingerprint": "5568-2cb76f4453431267"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "lines": 6,
+      "name": "silent only without a section: with no valid pin the first part's hook says the contracts were not loaded",
+      "fingerprint": "5f90-7b20445a672baada"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "lines": 2,
+      "name": "stopped when it hangs: as when it is too old or its download hangs",
+      "fingerprint": "dc90-e3fde36a0370bd6f"
+    },
+    {
+      "file": "plugin/hooks/contracts.sh",
+      "lines": 1,
       "name": "told that it was stopped: as when it is too old or its download hangs",
-      "fingerprint": "2363218752f826d3"
+      "fingerprint": "2363-2363218752f826d3"
     },
     {
       "file": "plugin/lib/pin.sh",
-      "start": 11,
-      "end": 15,
-      "name": "pin_of: with no valid pin the first part's hook says the contracts were not loaded",
-      "fingerprint": "bfe242a5eeb46dac"
-    },
-    {
-      "file": "plugin/lib/pin.sh",
-      "start": 20,
-      "end": 24,
+      "lines": 5,
       "name": "has_section, also for a header the shell reads no pin below: with no valid pin the first part's hook says the contracts were not loaded",
-      "fingerprint": "f57425eaf13932ef"
+      "fingerprint": "6e50-f57425eaf13932ef"
+    },
+    {
+      "file": "plugin/lib/pin.sh",
+      "lines": 5,
+      "name": "pin_of: with no valid pin the first part's hook says the contracts were not loaded",
+      "fingerprint": "8c41-bfe242a5eeb46dac"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 219,
-      "end": 240,
+      "lines": 22,
       "name": "test_a_pin_in_a_form_the_shell_does_not_follow_is_refused: with no valid pin the first part's hook says the contracts were not loaded",
-      "fingerprint": "750f3f405df78f9a"
+      "fingerprint": "af34-750f3f405df78f9a"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 252,
-      "end": 256,
+      "lines": 5,
       "name": "test_the_shell_finds_the_section_and_the_pin_in_a_file_with_crlf: with no valid pin the first part's hook says the contracts were not loaded",
-      "fingerprint": "4a6288c1de29e650"
+      "fingerprint": "7a45-4a6288c1de29e650"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 259,
-      "end": 264,
+      "lines": 6,
       "name": "test_the_shell_reads_no_pin_that_is_not_three_numbers: with no valid pin the first part's hook says the contracts were not loaded",
-      "fingerprint": "d5e6ce740042747c"
+      "fingerprint": "dc4e-d5e6ce740042747c"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 137,
-      "end": 161,
-      "name": "test_a_part_caliper_does_not_print_is_told_with_the_reason: each has the agent tell the user; test_a_part_caliper_does_not_print_is_told_with_the_reason: as when it is too old or its download hangs; test_a_part_caliper_does_not_print_is_told_with_the_reason: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply",
-      "fingerprint": "5e1c13995ad6c323"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 164,
-      "end": 180,
+      "lines": 17,
       "name": "test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: as when it is too old or its download hangs; test_a_caliper_that_never_answers_is_given_up_on_before_the_hook_s_time_is_up: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply",
-      "fingerprint": "72c21594bfb71438"
+      "fingerprint": "78f7-72c21594bfb71438"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 196,
-      "end": 201,
-      "name": "test_with_no_pin_the_first_part_alone_says_so: with no valid pin the first part's hook says the contracts were not loaded",
-      "fingerprint": "72627629bd35e7eb"
+      "lines": 25,
+      "name": "test_a_part_caliper_does_not_print_is_told_with_the_reason: each has the agent tell the user; test_a_part_caliper_does_not_print_is_told_with_the_reason: as when it is too old or its download hangs; test_a_part_caliper_does_not_print_is_told_with_the_reason: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply",
+      "fingerprint": "af34-5e1c13995ad6c323"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 204,
-      "end": 208,
+      "lines": 5,
       "name": "test_a_section_whose_pin_the_shell_cannot_read_is_told_too: with no valid pin the first part's hook says the contracts were not loaded",
-      "fingerprint": "760a90bfb262c98f"
+      "fingerprint": "5f96-760a90bfb262c98f"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 304,
-      "end": 309,
+      "lines": 6,
       "name": "test_contracts_that_fail_to_load_are_told_once_until_the_next_start: when the pinned caliper does not print a part, that part's hook says so, with caliper's reply",
-      "fingerprint": "4a9d87859ea251f0"
+      "fingerprint": "f9e3-4a9d87859ea251f0"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 312,
-      "end": 316,
-      "name": "test_with_no_cache_to_write_a_move_loads_nothing_and_a_start_still_does: a move with no writable cache is silent",
-      "fingerprint": "4a4360ec9726b111"
-    },
-    {
-      "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 319,
-      "end": 321,
+      "lines": 3,
       "name": "test_with_no_cache_to_write_a_move_into_a_repo_with_no_valid_pin_says_nothing: a move with no writable cache is silent",
-      "fingerprint": "3732152916a596a1"
+      "fingerprint": "069c-3732152916a596a1"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "lines": 5,
+      "name": "test_with_no_cache_to_write_a_move_loads_nothing_and_a_start_still_does: a move with no writable cache is silent",
+      "fingerprint": "eb12-4a4360ec9726b111"
+    },
+    {
+      "file": "tests/plugin/hooks/test_contracts.py",
+      "lines": 6,
+      "name": "test_with_no_pin_the_first_part_alone_says_so: with no valid pin the first part's hook says the contracts were not loaded",
+      "fingerprint": "b716-72627629bd35e7eb"
     }
   ],
   "references": {}

@@ -4,33 +4,29 @@
   "anchors": [
     {
       "file": "src/caliper/issues/github.py",
-      "start": 82,
-      "end": 97,
-      "name": "the query: It reads that issue's projectItems and the Status field in one query",
-      "fingerprint": "a567184da3b3162d"
+      "lines": 38,
+      "name": "set_status: one read, one edit: It reads that issue's projectItems and the Status field in one query",
+      "fingerprint": "61c1-c8db039960eaf164"
     },
     {
       "file": "src/caliper/issues/github.py",
-      "start": 201,
-      "end": 238,
-      "name": "set_status: one read, one edit: It reads that issue's projectItems and the Status field in one query",
-      "fingerprint": "c8db039960eaf164"
+      "lines": 16,
+      "name": "the query: It reads that issue's projectItems and the Status field in one query",
+      "fingerprint": "3197-a567184da3b3162d"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_github.py",
-      "start": 158,
-      "end": 175,
+      "lines": 18,
       "name": "one read of its own items, then the edit: It reads that issue's projectItems and the Status field in one query; no other read: Never the whole board",
-      "fingerprint": "112585d8d51db1a6"
+      "fingerprint": "ca37-112585d8d51db1a6"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 178,
-      "end": 188,
+      "lines": 11,
       "name": "what the query asks for: It reads that issue's projectItems and the Status field in one query",
-      "fingerprint": "2755476d89c0f586"
+      "fingerprint": "eb73-2755476d89c0f586"
     }
   ],
   "references": {}

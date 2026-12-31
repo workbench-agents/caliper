@@ -1,13 +1,12 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "39eeaf336a1e0032",
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 3,
-      "end": 3,
+      "lines": 1,
       "name": "description: it runs when the user wants to start using caliper, or the setup is incomplete",
-      "fingerprint": "2cea12d654954ca7"
+      "fingerprint": "2cea-2cea12d654954ca7"
     }
   ],
   "proofs": [],

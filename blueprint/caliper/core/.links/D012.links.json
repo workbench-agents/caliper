@@ -4,110 +4,95 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 194,
-      "end": 195,
+      "lines": 2,
       "name": "only the pinned version checks: refuses with drift while a marked file differs from what the pinned version writes, and passes otherwise",
-      "fingerprint": "6b0cabcae6bde53f"
+      "fingerprint": "82e7-6b0cabcae6bde53f"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 224,
-      "end": 231,
-      "name": "stale: refuses with drift while a marked file is no longer shipped",
-      "fingerprint": "32bf2e1a5aa4b282"
-    },
-    {
-      "file": "src/caliper/core/setup.py",
-      "start": 249,
-      "end": 273,
+      "lines": 25,
       "name": "compare: refuses with drift while a shipped file is missing; compare: refuses with drift while a marked file differs from what the pinned version writes, and passes otherwise; compare: refuses with drift while a marked file is no longer shipped",
-      "fingerprint": "52fbd4b3b9a003df"
+      "fingerprint": "e6a7-52fbd4b3b9a003df"
+    },
+    {
+      "file": "src/caliper/core/setup.py",
+      "lines": 8,
+      "name": "stale: refuses with drift while a marked file is no longer shipped",
+      "fingerprint": "f8df-32bf2e1a5aa4b282"
     },
     {
       "file": "src/caliper/files/githooks/pre-commit",
-      "start": 12,
-      "end": 15,
+      "lines": 4,
       "name": "the hook stops on a refusal: the pre-commit hook runs it",
-      "fingerprint": "8812dc92efeabdd5"
+      "fingerprint": "36c3-8812dc92efeabdd5"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 299,
-      "end": 302,
-      "name": "test_check_passes_right_after_setup: refuses with drift while a marked file differs from what the pinned version writes, and passes otherwise",
-      "fingerprint": "b3858522aa7111a3"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 305,
-      "end": 316,
-      "name": "test_check_names_a_missing_and_an_edited_marked_file: refuses with drift while a shipped file is missing",
-      "fingerprint": "5d16b04b21456b4a"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 319,
-      "end": 326,
-      "name": "test_check_refuses_a_missing_file_alone: refuses with drift while a shipped file is missing",
-      "fingerprint": "10be88e7658113c4"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 329,
-      "end": 338,
+      "lines": 10,
       "name": "test_a_hook_whose_bytes_differ_is_drift_and_setup_restores_it: refuses with drift while a marked file differs from what the pinned version writes, and passes otherwise",
-      "fingerprint": "65c46a1919e948f4"
+      "fingerprint": "afa5-65c46a1919e948f4"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 341,
-      "end": 346,
-      "name": "test_check_leaves_the_repos_own_files_alone: refuses with drift while a marked file differs from what the pinned version writes, and passes otherwise",
-      "fingerprint": "c47632ef196f0a20"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 359,
-      "end": 366,
-      "name": "test_check_finds_a_hook_that_lost_its_executable_bit: refuses with drift while a marked file differs from what the pinned version writes, and passes otherwise",
-      "fingerprint": "7ba7fc02c6ade72b"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 463,
-      "end": 480,
-      "name": "test_setup_removes_a_marked_file_this_version_no_longer_ships: refuses with drift while a marked file is no longer shipped",
-      "fingerprint": "7497a433765883fe"
-    },
-    {
-      "file": "tests/core/test_setup.py",
-      "start": 483,
-      "end": 489,
+      "lines": 7,
       "name": "test_a_retired_hook_is_found_by_the_mark_below_its_shebang: refuses with drift while a marked file is no longer shipped",
-      "fingerprint": "0bfbcdfaef44b049"
+      "fingerprint": "1278-0bfbcdfaef44b049"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 8,
+      "name": "test_check_finds_a_hook_that_lost_its_executable_bit: refuses with drift while a marked file differs from what the pinned version writes, and passes otherwise",
+      "fingerprint": "2137-7ba7fc02c6ade72b"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 6,
+      "name": "test_check_leaves_the_repos_own_files_alone: refuses with drift while a marked file differs from what the pinned version writes, and passes otherwise",
+      "fingerprint": "cade-c47632ef196f0a20"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 12,
+      "name": "test_check_names_a_missing_and_an_edited_marked_file: refuses with drift while a shipped file is missing",
+      "fingerprint": "1256-5d16b04b21456b4a"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 4,
+      "name": "test_check_passes_right_after_setup: refuses with drift while a marked file differs from what the pinned version writes, and passes otherwise",
+      "fingerprint": "1b22-b3858522aa7111a3"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 8,
+      "name": "test_check_refuses_a_missing_file_alone: refuses with drift while a shipped file is missing",
+      "fingerprint": "9a00-10be88e7658113c4"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 18,
+      "name": "test_setup_removes_a_marked_file_this_version_no_longer_ships: refuses with drift while a marked file is no longer shipped",
+      "fingerprint": "30b8-7497a433765883fe"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 198,
-      "end": 215,
+      "lines": 18,
       "name": "test_a_check_that_fails_is_shown_and_fails_the_script: the pre-commit hook runs it",
-      "fingerprint": "6759bd758532e2e1"
+      "fingerprint": "af34-6759bd758532e2e1"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 99,
-      "end": 140,
+      "lines": 42,
       "name": "test_a_command_goes_to_its_piece (repo check only reads): refuses with drift while a shipped file is missing",
-      "fingerprint": "d4cd70d0a3a69313"
+      "fingerprint": "af34-d4cd70d0a3a69313"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 392,
-      "end": 397,
+      "lines": 6,
       "name": "test_repo_check_runs_only_as_the_pinned_version: refuses with drift while a marked file differs from what the pinned version writes, and passes otherwise",
-      "fingerprint": "fbb9e84d421cc6ac"
+      "fingerprint": "7ca2-fbb9e84d421cc6ac"
     }
   ],
   "references": {}

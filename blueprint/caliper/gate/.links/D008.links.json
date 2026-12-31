@@ -4,75 +4,65 @@
   "anchors": [
     {
       "file": ".python-version",
-      "start": 1,
-      "end": 1,
+      "lines": 1,
       "name": ".python-version sets the oldest Python the repo supports",
-      "fingerprint": "7b55f8e67b5623c4"
+      "fingerprint": "7b55-7b55f8e67b5623c4"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 22,
-      "end": 22,
+      "lines": 1,
       "name": "ruff, ty, pytest and coverage are configured in pyproject.toml, nowhere else",
-      "fingerprint": "c605da0c39635ec7"
+      "fingerprint": "c605-c605da0c39635ec7"
     },
     {
       "file": "pyproject.toml",
-      "start": 28,
-      "end": 28,
+      "lines": 1,
       "name": "required-version sets the uv",
-      "fingerprint": "cceaa4323908c8f0"
+      "fingerprint": "ccea-cceaa4323908c8f0"
     },
     {
       "file": "pyproject.toml",
-      "start": 30,
-      "end": 31,
+      "lines": 2,
       "name": "ruff, ty, pytest and coverage are configured in pyproject.toml, nowhere else",
-      "fingerprint": "0f792d73d83e29f0"
+      "fingerprint": "8676-0f792d73d83e29f0"
     },
     {
       "file": "pyproject.toml",
-      "start": 35,
-      "end": 43,
+      "lines": 9,
       "name": "ruff, ty, pytest and coverage are configured in pyproject.toml, nowhere else",
-      "fingerprint": "2d97f0d930cf1042"
+      "fingerprint": "4ff8-2d97f0d930cf1042"
     },
     {
       "file": "pyproject.toml",
-      "start": 47,
-      "end": 87,
+      "lines": 41,
       "name": "ruff, ty, pytest and coverage are configured in pyproject.toml, nowhere else",
-      "fingerprint": "d80e666bbe9e30eb"
+      "fingerprint": "7745-d80e666bbe9e30eb"
     },
     {
       "file": "src/caliper/files/contracts/gate.md",
-      "start": 7,
-      "end": 7,
+      "lines": 1,
       "name": "ruff, ty, pytest and coverage are configured in pyproject.toml, nowhere else; .python-version sets the oldest Python the repo supports; required-version sets the uv",
-      "fingerprint": "a511b1a7782503d1"
+      "fingerprint": "a511-a511b1a7782503d1"
     },
     {
       "file": "src/caliper/files/githooks/pytest",
-      "start": 11,
-      "end": 12,
+      "lines": 2,
       "name": "except how many tests run at once",
-      "fingerprint": "62c9e69481a8d58c"
+      "fingerprint": "eb67-62c9e69481a8d58c"
     }
   ],
   "proofs": [
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 168,
-      "end": 170,
+      "lines": 3,
       "name": "test_the_hook_runs_the_tests_in_parallel_where_the_repo_has_pytest_xdist: except how many tests run at once",
-      "fingerprint": "bb809af49d340625"
+      "fingerprint": "687e-bb809af49d340625"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 324,
-      "end": 326,
+      "lines": 3,
       "name": "test_the_tests_run_on_the_oldest_python_supported: .python-version sets the oldest Python the repo supports",
-      "fingerprint": "486f33a6a0a9abd9"
+      "fingerprint": "f8a7-486f33a6a0a9abd9"
     }
   ],
   "references": {

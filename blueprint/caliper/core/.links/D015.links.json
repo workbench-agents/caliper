@@ -4,138 +4,119 @@
   "anchors": [
     {
       "file": "src/caliper/core/reply.py",
-      "start": 19,
-      "end": 25,
+      "lines": 7,
       "name": "envelope: the refusal is bad_settings, its field the key's path, its hint what to write",
-      "fingerprint": "f007c4b197cd8c3e"
+      "fingerprint": "e28b-f007c4b197cd8c3e"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 53,
-      "end": 55,
+      "lines": 3,
       "name": "SettingsError: the refusal is bad_settings, its field the key's path, its hint what to write",
-      "fingerprint": "632f3f0326aacc69"
+      "fingerprint": "8c2c-632f3f0326aacc69"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 71,
-      "end": 84,
-      "name": "check_keys: an unknown table or key is refused; check_keys: a missing key is refused",
-      "fingerprint": "70f459312cc493a8"
-    },
-    {
-      "file": "src/caliper/core/settings.py",
-      "start": 87,
-      "end": 103,
-      "name": "parse_repo: a value of the wrong type is refused",
-      "fingerprint": "0f94950ffad4a8c8"
-    },
-    {
-      "file": "src/caliper/core/settings.py",
-      "start": 131,
-      "end": 136,
-      "name": "no [caliper]: a missing key is refused",
-      "fingerprint": "9dc7e88c9e4e6655"
-    },
-    {
-      "file": "src/caliper/core/settings.py",
-      "start": 138,
-      "end": 147,
+      "lines": 10,
       "name": "a name [caliper] does not know: an unknown table or key is refused",
-      "fingerprint": "fef94a1d453354ec"
+      "fingerprint": "a21b-fef94a1d453354ec"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 148,
-      "end": 151,
+      "lines": 14,
+      "name": "check_keys: an unknown table or key is refused; check_keys: a missing key is refused",
+      "fingerprint": "1270-70f459312cc493a8"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "lines": 4,
       "name": "no [caliper.repo]: a missing key is refused",
-      "fingerprint": "0c050c8168d5e776"
+      "fingerprint": "7c19-0c050c8168d5e776"
     },
     {
       "file": "src/caliper/core/settings.py",
-      "start": 164,
-      "end": 181,
+      "lines": 6,
+      "name": "no [caliper]: a missing key is refused",
+      "fingerprint": "f552-9dc7e88c9e4e6655"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "lines": 17,
+      "name": "parse_repo: a value of the wrong type is refused",
+      "fingerprint": "ed3d-0f94950ffad4a8c8"
+    },
+    {
+      "file": "src/caliper/core/settings.py",
+      "lines": 18,
       "name": "table_of, parse_version: a value of the wrong type is refused",
-      "fingerprint": "39fc73d36e944ce4"
+      "fingerprint": "2125-39fc73d36e944ce4"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 101,
-      "end": 106,
+      "lines": 6,
       "name": "bad: caliper.release.<key>: the refusal is bad_settings, its field the key's path, its hint what to write",
-      "fingerprint": "6c91a066ac3f75a1"
+      "fingerprint": "fd67-6c91a066ac3f75a1"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 121,
-      "end": 121,
-      "name": "the keys of [caliper.release]: an unknown table or key is refused",
-      "fingerprint": "2cb8bc9392df5d89"
-    },
-    {
-      "file": "src/caliper/releases/commits.py",
-      "start": 122,
-      "end": 150,
+      "lines": 29,
       "name": "parse_release: a value of the wrong type is refused",
-      "fingerprint": "0a40615a148c898e"
+      "fingerprint": "96a7-0a40615a148c898e"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 139,
-      "end": 139,
+      "lines": 1,
+      "name": "the keys of [caliper.release]: an unknown table or key is refused",
+      "fingerprint": "2cb8-2cb8bc9392df5d89"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "lines": 1,
       "name": "the keys of its version: a missing key is refused",
-      "fingerprint": "94cbd2a145d4b4e6"
+      "fingerprint": "94cb-94cbd2a145d4b4e6"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_settings.py",
-      "start": 70,
-      "end": 102,
+      "lines": 33,
       "name": "test_a_bad_setting_is_refused_naming_its_key: the refusal is bad_settings, its field the key's path, its hint what to write; test_a_bad_setting_is_refused_naming_its_key: an unknown table or key is refused; test_a_bad_setting_is_refused_naming_its_key: a missing key is refused; test_a_bad_setting_is_refused_naming_its_key: a value of the wrong type is refused",
-      "fingerprint": "291de0e74e24ef6d"
+      "fingerprint": "af34-291de0e74e24ef6d"
     },
     {
       "file": "tests/core/test_settings.py",
-      "start": 105,
-      "end": 120,
+      "lines": 16,
       "name": "test_the_hint_says_what_to_write: the refusal is bad_settings, its field the key's path, its hint what to write",
-      "fingerprint": "66676d35d7ab4a37"
+      "fingerprint": "af34-66676d35d7ab4a37"
     },
     {
       "file": "tests/core/test_settings.py",
-      "start": 149,
-      "end": 159,
+      "lines": 11,
       "name": "test_the_refusal_is_an_envelope_with_the_key: the refusal is bad_settings, its field the key's path, its hint what to write",
-      "fingerprint": "e6185e85bbae98c8"
+      "fingerprint": "898d-e6185e85bbae98c8"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 707,
-      "end": 755,
+      "lines": 49,
       "name": "test_a_bad_release_table_is_refused_naming_its_key: the refusal is bad_settings, its field the key's path, its hint what to write; test_a_bad_release_table_is_refused_naming_its_key: an unknown table or key is refused; test_a_bad_release_table_is_refused_naming_its_key: a missing key is refused; test_a_bad_release_table_is_refused_naming_its_key: a value of the wrong type is refused",
-      "fingerprint": "3500b53d62ef1a06"
+      "fingerprint": "af34-3500b53d62ef1a06"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 758,
-      "end": 775,
+      "lines": 18,
       "name": "test_a_refused_release_table_says_what_to_write_and_where_an_example_is: the refusal is bad_settings, its field the key's path, its hint what to write",
-      "fingerprint": "cdf4cd7c9ab8dc4d"
+      "fingerprint": "af34-cdf4cd7c9ab8dc4d"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 778,
-      "end": 781,
+      "lines": 4,
       "name": "test_an_empty_release_table_is_refused_and_not_read_as_no_releases: a missing key is refused",
-      "fingerprint": "bf53aa5663dc5458"
+      "fingerprint": "8c30-bf53aa5663dc5458"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 400,
-      "end": 408,
+      "lines": 9,
       "name": "test_a_bad_settings_file_is_refused_before_the_command: the refusal is bad_settings, its field the key's path, its hint what to write",
-      "fingerprint": "93c3f3672872c73e"
+      "fingerprint": "a647-93c3f3672872c73e"
     }
   ],
   "references": {}

@@ -1,27 +1,24 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "cac0a8744b991b15",
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 50,
-      "end": 50,
+      "lines": 1,
       "name": "a hook is never skipped with --no-verify",
-      "fingerprint": "518a4f51629a823d"
+      "fingerprint": "518a-518a4f51629a823d"
     },
     {
       "file": "src/caliper/files/contracts/gate.md",
-      "start": 10,
-      "end": 10,
+      "lines": 1,
+      "name": "a hook is never skipped with --no-verify",
+      "fingerprint": "f8d9-f8d94846124bd527"
+    },
+    {
+      "file": "src/caliper/files/contracts/gate.md",
+      "lines": 1,
       "name": "a line no test can reach is marked with its reason",
-      "fingerprint": "d9135cbdf530b4e1"
-    },
-    {
-      "file": "src/caliper/files/contracts/gate.md",
-      "start": 11,
-      "end": 11,
-      "name": "a hook is never skipped with --no-verify",
-      "fingerprint": "f8d94846124bd527"
+      "fingerprint": "d913-d9135cbdf530b4e1"
     }
   ],
   "proofs": [],

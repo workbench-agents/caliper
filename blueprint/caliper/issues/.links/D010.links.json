@@ -4,257 +4,221 @@
   "anchors": [
     {
       "file": "src/caliper/issues/claims.py",
-      "start": 70,
-      "end": 96,
+      "lines": 27,
       "name": "find_claim, claim_in: the latest claim: status <n> reports the claim",
-      "fingerprint": "4ab80326339313a2"
+      "fingerprint": "a356-4ab80326339313a2"
     },
     {
       "file": "src/caliper/issues/github.py",
-      "start": 68,
-      "end": 80,
+      "lines": 13,
       "name": "OPEN_ISSUES: reads all claims in one GraphQL query",
-      "fingerprint": "b3cc99a6f088e89f"
+      "fingerprint": "4ff2-b3cc99a6f088e89f"
     },
     {
       "file": "src/caliper/issues/github.py",
-      "start": 171,
-      "end": 184,
-      "name": "prs_of_branch: looked up live, the issue's branches, worktrees and PRs",
-      "fingerprint": "2224fa790d17be94"
-    },
-    {
-      "file": "src/caliper/issues/github.py",
-      "start": 240,
-      "end": 245,
-      "name": "comments: status <n> reports the claim",
-      "fingerprint": "52bf9be995f5d82a"
-    },
-    {
-      "file": "src/caliper/issues/github.py",
-      "start": 253,
-      "end": 264,
-      "name": "reads all claims in one GraphQL query",
-      "fingerprint": "56e4ead5bcdedc44"
-    },
-    {
-      "file": "src/caliper/issues/github.py",
-      "start": 258,
-      "end": 262,
+      "lines": 5,
       "name": "but for an issue with over 100 comments",
-      "fingerprint": "44099afe46b496ac"
+      "fingerprint": "22d6-44099afe46b496ac"
     },
     {
-      "file": "src/caliper/issues/status.py",
-      "start": 12,
-      "end": 16,
-      "name": "status <n> reports the claim",
-      "fingerprint": "8436a29f0a1704d8"
+      "file": "src/caliper/issues/github.py",
+      "lines": 6,
+      "name": "comments: status <n> reports the claim",
+      "fingerprint": "5634-52bf9be995f5d82a"
     },
     {
-      "file": "src/caliper/issues/status.py",
-      "start": 19,
-      "end": 29,
-      "name": "looked up live, the issue's branches, worktrees and PRs",
-      "fingerprint": "f658c8c2cc7b1043"
+      "file": "src/caliper/issues/github.py",
+      "lines": 14,
+      "name": "prs_of_branch: looked up live, the issue's branches, worktrees and PRs",
+      "fingerprint": "ffb9-2224fa790d17be94"
     },
     {
-      "file": "src/caliper/issues/status.py",
-      "start": 38,
-      "end": 38,
-      "name": "status <n> reports the claim",
-      "fingerprint": "18087d36b0aa98c4"
-    },
-    {
-      "file": "src/caliper/issues/status.py",
-      "start": 39,
-      "end": 39,
-      "name": "looked up live, the issue's branches, worktrees and PRs",
-      "fingerprint": "4680701990dfe244"
-    },
-    {
-      "file": "src/caliper/issues/status.py",
-      "start": 46,
-      "end": 59,
-      "name": "list does the same for every open issue with a claim or a branch",
-      "fingerprint": "9c901aac7a3b227e"
-    },
-    {
-      "file": "src/caliper/issues/status.py",
-      "start": 48,
-      "end": 49,
+      "file": "src/caliper/issues/github.py",
+      "lines": 12,
       "name": "reads all claims in one GraphQL query",
-      "fingerprint": "13799eec31af497d"
+      "fingerprint": "b10b-56e4ead5bcdedc44"
+    },
+    {
+      "file": "src/caliper/issues/status.py",
+      "lines": 14,
+      "name": "list does the same for every open issue with a claim or a branch",
+      "fingerprint": "56b8-9c901aac7a3b227e"
+    },
+    {
+      "file": "src/caliper/issues/status.py",
+      "lines": 1,
+      "name": "looked up live, the issue's branches, worktrees and PRs",
+      "fingerprint": "4680-4680701990dfe244"
+    },
+    {
+      "file": "src/caliper/issues/status.py",
+      "lines": 11,
+      "name": "looked up live, the issue's branches, worktrees and PRs",
+      "fingerprint": "683f-f658c8c2cc7b1043"
+    },
+    {
+      "file": "src/caliper/issues/status.py",
+      "lines": 2,
+      "name": "reads all claims in one GraphQL query",
+      "fingerprint": "11f4-13799eec31af497d"
+    },
+    {
+      "file": "src/caliper/issues/status.py",
+      "lines": 1,
+      "name": "status <n> reports the claim",
+      "fingerprint": "1808-18087d36b0aa98c4"
+    },
+    {
+      "file": "src/caliper/issues/status.py",
+      "lines": 5,
+      "name": "status <n> reports the claim",
+      "fingerprint": "50bc-8436a29f0a1704d8"
     },
     {
       "file": "src/caliper/issues/worktrees.py",
-      "start": 22,
-      "end": 23,
+      "lines": 2,
       "name": "branch_pr: looked up live, the issue's branches, worktrees and PRs",
-      "fingerprint": "c187ed59a290d447"
+      "fingerprint": "f3d1-c187ed59a290d447"
     },
     {
       "file": "src/caliper/issues/worktrees.py",
-      "start": 77,
-      "end": 85,
-      "name": "pr_of: looked up live, the issue's branches, worktrees and PRs",
-      "fingerprint": "165761b1e3756123"
-    },
-    {
-      "file": "src/caliper/issues/worktrees.py",
-      "start": 90,
-      "end": 108,
+      "lines": 19,
       "name": "branches and worktrees: looked up live, the issue's branches, worktrees and PRs",
-      "fingerprint": "b41825c93bad4188"
+      "fingerprint": "a442-b41825c93bad4188"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
+      "lines": 9,
+      "name": "pr_of: looked up live, the issue's branches, worktrees and PRs",
+      "fingerprint": "127e-165761b1e3756123"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_github.py",
-      "start": 80,
-      "end": 90,
-      "name": "test_github_reads_prs_of_a_branch: looked up live, the issue's branches, worktrees and PRs",
-      "fingerprint": "a983f4f36adb1037"
-    },
-    {
-      "file": "tests/issues/test_github.py",
-      "start": 93,
-      "end": 100,
+      "lines": 8,
       "name": "test_a_forks_pr_from_a_branch_of_the_same_name_is_not_the_branchs: looked up live, the issue's branches, worktrees and PRs",
-      "fingerprint": "bc6fa0295d17ae7f"
+      "fingerprint": "adbd-bc6fa0295d17ae7f"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 136,
-      "end": 155,
-      "name": "test_github_reads_and_writes_comments: status <n> reports the claim",
-      "fingerprint": "ccae63eab02f5c26"
-    },
-    {
-      "file": "tests/issues/test_github.py",
-      "start": 349,
-      "end": 360,
-      "name": "test_github_reads_open_issues_with_their_comments_in_one_query: reads all claims in one GraphQL query",
-      "fingerprint": "2cc97a8e085aed57"
-    },
-    {
-      "file": "tests/issues/test_github.py",
-      "start": 363,
-      "end": 371,
+      "lines": 9,
       "name": "test_github_asks_for_every_open_issue_page_by_page_with_100_comments_each: but for an issue with over 100 comments; test_github_asks_for_every_open_issue_page_by_page_with_100_comments_each: list does the same for every open issue with a claim or a branch",
-      "fingerprint": "58dd6656688075aa"
+      "fingerprint": "ec8a-58dd6656688075aa"
     },
     {
       "file": "tests/issues/test_github.py",
-      "start": 374,
-      "end": 387,
+      "lines": 14,
       "name": "test_github_reads_all_comments_of_an_issue_with_more_than_one_page: but for an issue with over 100 comments",
-      "fingerprint": "e0778a063453a278"
+      "fingerprint": "cdd6-e0778a063453a278"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "lines": 20,
+      "name": "test_github_reads_and_writes_comments: status <n> reports the claim",
+      "fingerprint": "84ae-ccae63eab02f5c26"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "lines": 12,
+      "name": "test_github_reads_open_issues_with_their_comments_in_one_query: reads all claims in one GraphQL query",
+      "fingerprint": "38b9-2cc97a8e085aed57"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "lines": 11,
+      "name": "test_github_reads_prs_of_a_branch: looked up live, the issue's branches, worktrees and PRs",
+      "fingerprint": "576b-a983f4f36adb1037"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 217,
-      "end": 231,
+      "lines": 15,
       "name": "test_a_claim_whose_branch_is_gone_can_be_taken_over_and_started: looked up live, the issue's branches, worktrees and PRs",
-      "fingerprint": "bf2ca1aee9863c77"
+      "fingerprint": "2196-bf2ca1aee9863c77"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 261,
-      "end": 271,
+      "lines": 11,
       "name": "test_finish_marks_the_claim_finished: status <n> reports the claim",
-      "fingerprint": "939b38df3f354a0e"
+      "fingerprint": "3b44-939b38df3f354a0e"
     },
     {
       "file": "tests/issues/test_issue.py",
-      "start": 285,
-      "end": 294,
+      "lines": 10,
       "name": "test_start_after_a_finished_claim_leaves_a_new_one: status <n> reports the claim",
-      "fingerprint": "6486dbc63b8be717"
+      "fingerprint": "88d0-6486dbc63b8be717"
     },
     {
       "file": "tests/issues/test_status.py",
-      "start": 18,
-      "end": 41,
-      "name": "test_status_reports_the_claim_and_each_branch_as_it_is_now: looked up live, the issue's branches, worktrees and PRs; test_status_reports_the_claim_and_each_branch_as_it_is_now: status <n> reports the claim",
-      "fingerprint": "6d7d967697b0f6fb"
-    },
-    {
-      "file": "tests/issues/test_status.py",
-      "start": 44,
-      "end": 49,
+      "lines": 6,
       "name": "test_an_open_pr_is_reported_while_the_branch_here_is_behind_it: looked up live, the issue's branches, worktrees and PRs",
-      "fingerprint": "27ae910e93d288a2"
+      "fingerprint": "d99d-27ae910e93d288a2"
     },
     {
       "file": "tests/issues/test_status.py",
-      "start": 52,
-      "end": 56,
-      "name": "test_status_says_whose_claim_it_is: status <n> reports the claim",
-      "fingerprint": "15fa2d5a37c373ff"
-    },
-    {
-      "file": "tests/issues/test_status.py",
-      "start": 65,
-      "end": 74,
-      "name": "test_status_and_list_report_every_branch_also_one_only_on_origin: looked up live, the issue's branches, worktrees and PRs; test_status_and_list_report_every_branch_also_one_only_on_origin: list does the same for every open issue with a claim or a branch",
-      "fingerprint": "e4e2007b0675248a"
-    },
-    {
-      "file": "tests/issues/test_status.py",
-      "start": 80,
-      "end": 129,
-      "name": "test_list_reports_each_open_issue_with_a_claim_or_a_branch: list does the same for every open issue with a claim or a branch",
-      "fingerprint": "ccb40ff680ae5a5d"
-    },
-    {
-      "file": "tests/issues/test_status.py",
-      "start": 132,
-      "end": 140,
-      "name": "test_list_reads_every_claim_in_one_call: reads all claims in one GraphQL query",
-      "fingerprint": "ae66763f776e7e9e"
-    },
-    {
-      "file": "tests/issues/test_status.py",
-      "start": 143,
-      "end": 148,
+      "lines": 6,
       "name": "test_list_counts_a_claim_whose_branch_is_gone: list does the same for every open issue with a claim or a branch",
-      "fingerprint": "8c9c47df708903bc"
+      "fingerprint": "8dea-8c9c47df708903bc"
     },
     {
       "file": "tests/issues/test_status.py",
-      "start": 151,
-      "end": 154,
+      "lines": 4,
       "name": "test_list_leaves_out_an_issue_whose_claim_is_finished: list does the same for every open issue with a claim or a branch",
-      "fingerprint": "d4eb2ad717735cda"
+      "fingerprint": "9e70-d4eb2ad717735cda"
+    },
+    {
+      "file": "tests/issues/test_status.py",
+      "lines": 9,
+      "name": "test_list_reads_every_claim_in_one_call: reads all claims in one GraphQL query",
+      "fingerprint": "ebd0-ae66763f776e7e9e"
+    },
+    {
+      "file": "tests/issues/test_status.py",
+      "lines": 50,
+      "name": "test_list_reports_each_open_issue_with_a_claim_or_a_branch: list does the same for every open issue with a claim or a branch",
+      "fingerprint": "e42c-ccb40ff680ae5a5d"
+    },
+    {
+      "file": "tests/issues/test_status.py",
+      "lines": 10,
+      "name": "test_status_and_list_report_every_branch_also_one_only_on_origin: looked up live, the issue's branches, worktrees and PRs; test_status_and_list_report_every_branch_also_one_only_on_origin: list does the same for every open issue with a claim or a branch",
+      "fingerprint": "c46c-e4e2007b0675248a"
+    },
+    {
+      "file": "tests/issues/test_status.py",
+      "lines": 24,
+      "name": "test_status_reports_the_claim_and_each_branch_as_it_is_now: looked up live, the issue's branches, worktrees and PRs; test_status_reports_the_claim_and_each_branch_as_it_is_now: status <n> reports the claim",
+      "fingerprint": "a9fa-6d7d967697b0f6fb"
+    },
+    {
+      "file": "tests/issues/test_status.py",
+      "lines": 5,
+      "name": "test_status_says_whose_claim_it_is: status <n> reports the claim",
+      "fingerprint": "b4ef-15fa2d5a37c373ff"
     },
     {
       "file": "tests/issues/test_worktrees.py",
-      "start": 47,
-      "end": 54,
-      "name": "test_a_reused_branch_name_is_not_taken_for_its_old_pr_when_it_is_in_one_place: looked up live, the issue's branches, worktrees and PRs",
-      "fingerprint": "98ea424482160ff3"
-    },
-    {
-      "file": "tests/issues/test_worktrees.py",
-      "start": 57,
-      "end": 65,
+      "lines": 9,
       "name": "test_a_branch_cut_after_a_merge_is_not_taken_for_the_merged_pr: looked up live, the issue's branches, worktrees and PRs",
-      "fingerprint": "e0d8fe933899d27d"
+      "fingerprint": "8c2b-e0d8fe933899d27d"
     },
     {
       "file": "tests/issues/test_worktrees.py",
-      "start": 149,
-      "end": 158,
+      "lines": 8,
+      "name": "test_a_reused_branch_name_is_not_taken_for_its_old_pr_when_it_is_in_one_place: looked up live, the issue's branches, worktrees and PRs",
+      "fingerprint": "4c33-98ea424482160ff3"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "lines": 10,
       "name": "test_an_issue_s_branches_are_named_its_number_a_dash_and_a_slug: looked up live, the issue's branches, worktrees and PRs",
-      "fingerprint": "a02cf89b99fdb87d"
+      "fingerprint": "dd26-a02cf89b99fdb87d"
     },
     {
       "file": "tests/issues/test_worktrees.py",
-      "start": 254,
-      "end": 262,
+      "lines": 9,
       "name": "test_branch_pr_prefers_open_then_latest: looked up live, the issue's branches, worktrees and PRs",
-      "fingerprint": "135c030dc88e1336"
+      "fingerprint": "03a4-135c030dc88e1336"
     }
   ],
   "references": {}

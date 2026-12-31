@@ -4,103 +4,89 @@
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 59,
-      "end": 59,
-      "name": "the merge settings: a PR is squash-merged under its title",
-      "fingerprint": "5ce654b6bf1c74be"
-    },
-    {
-      "file": "plugin/skills/init/SKILL.md",
-      "start": 69,
-      "end": 69,
+      "lines": 1,
       "name": "protect-main: a PR is squash-merged under its title",
-      "fingerprint": "574f669ef1baba0f"
+      "fingerprint": "574f-574f669ef1baba0f"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 77,
-      "end": 77,
+      "lines": 1,
       "name": "squash alone: a PR is squash-merged under its title",
-      "fingerprint": "7b99bd6a1b9441e2"
+      "fingerprint": "7b99-7b99bd6a1b9441e2"
+    },
+    {
+      "file": "plugin/skills/init/SKILL.md",
+      "lines": 1,
+      "name": "the merge settings: a PR is squash-merged under its title",
+      "fingerprint": "5ce6-5ce654b6bf1c74be"
     },
     {
       "file": "src/caliper/files/contracts/releases.md",
-      "start": 10,
-      "end": 10,
+      "lines": 1,
       "name": "E7: a PR is squash-merged under its title",
-      "fingerprint": "9813de6285e29141"
+      "fingerprint": "9813-9813de6285e29141"
     },
     {
       "file": "src/caliper/files/githooks/commit-msg",
-      "start": 4,
-      "end": 9,
+      "lines": 6,
       "name": "commit-msg: only the local hook judges the commits",
-      "fingerprint": "531d1f713041f6da"
+      "fingerprint": "1b06-531d1f713041f6da"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 259,
-      "end": 260,
-      "name": "title: commit-format judges the title, not the commits of the branch",
-      "fingerprint": "85c15752863a14dc"
-    },
-    {
-      "file": "src/caliper/releases/commits.py",
-      "start": 380,
-      "end": 386,
+      "lines": 7,
       "name": "check_pr: commit-format judges the title, not the commits of the branch",
-      "fingerprint": "176ebed19125e64f"
+      "fingerprint": "1c0a-176ebed19125e64f"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "lines": 2,
+      "name": "title: commit-format judges the title, not the commits of the branch",
+      "fingerprint": "f1e6-85c15752863a14dc"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 225,
-      "end": 228,
+      "lines": 4,
       "name": "titles_since: the title is the one commit on main the release reads",
-      "fingerprint": "563ab5d3e68e9971"
+      "fingerprint": "cb10-563ab5d3e68e9971"
     }
   ],
   "proofs": [
     {
       "file": "tests/releases/test_commits.py",
-      "start": 236,
-      "end": 242,
-      "name": "test_git_refuses_a_commit_with_free_text_and_shows_what_to_write: only the local hook judges the commits",
-      "fingerprint": "83620c0c4659247f"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 356,
-      "end": 365,
-      "name": "test_a_pr_whose_title_is_conventional_passes_whatever_its_commits_say: commit-format judges the title, not the commits of the branch",
-      "fingerprint": "dcdc816f7c74510f"
-    },
-    {
-      "file": "tests/releases/test_commits.py",
-      "start": 382,
-      "end": 397,
+      "lines": 16,
       "name": "test_a_bad_title_is_refused_with_the_code_of_what_is_wrong: commit-format judges the title, not the commits of the branch",
-      "fingerprint": "651d95024e5830c5"
+      "fingerprint": "af34-651d95024e5830c5"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 459,
-      "end": 470,
+      "lines": 12,
       "name": "test_a_file_moved_out_of_the_project_changes_it: commit-format judges the title, not the commits of the branch",
-      "fingerprint": "76e5e05ffcf2fa4b"
+      "fingerprint": "b83d-76e5e05ffcf2fa4b"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "lines": 10,
+      "name": "test_a_pr_whose_title_is_conventional_passes_whatever_its_commits_say: commit-format judges the title, not the commits of the branch",
+      "fingerprint": "9bf1-dcdc816f7c74510f"
+    },
+    {
+      "file": "tests/releases/test_commits.py",
+      "lines": 7,
+      "name": "test_git_refuses_a_commit_with_free_text_and_shows_what_to_write: only the local hook judges the commits",
+      "fingerprint": "4172-83620c0c4659247f"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 122,
-      "end": 145,
+      "lines": 24,
       "name": "test_a_first_release_tags_the_commit_creates_release_and_lists_every_title: the title is the one commit on main the release reads",
-      "fingerprint": "0fbb116b2a08e7e6"
+      "fingerprint": "68b9-0fbb116b2a08e7e6"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 429,
-      "end": 439,
+      "lines": 11,
       "name": "test_the_notes_name_a_merge_and_not_the_commits_it_brings: the title is the one commit on main the release reads",
-      "fingerprint": "e6f901ec7c8419fb"
+      "fingerprint": "f4cc-e6f901ec7c8419fb"
     }
   ],
   "references": {}

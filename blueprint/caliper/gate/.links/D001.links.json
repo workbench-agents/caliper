@@ -4,103 +4,89 @@
   "anchors": [
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 69,
-      "end": 69,
+      "lines": 1,
       "name": "protect-main requires the check tests: in CI through the required check tests",
-      "fingerprint": "574f669ef1baba0f"
+      "fingerprint": "574f-574f669ef1baba0f"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 80,
-      "end": 80,
+      "lines": 1,
       "name": "tests among the required checks: in CI through the required check tests",
-      "fingerprint": "331bcabe392de900"
+      "fingerprint": "331b-331bcabe392de900"
     },
     {
       "file": "src/caliper/files/githooks/isolate.sh",
-      "start": 2,
-      "end": 2,
+      "lines": 1,
       "name": "a change must pass them: the first that fails ends the hook",
-      "fingerprint": "aa90afd8f163fe0b"
+      "fingerprint": "aa90-aa90afd8f163fe0b"
     },
     {
       "file": "src/caliper/files/githooks/pre-commit",
-      "start": 4,
-      "end": 9,
+      "lines": 6,
       "name": "ruff format, ruff check and ty run locally through .githooks/",
-      "fingerprint": "8b22f86e1041a97f"
+      "fingerprint": "a75d-8b22f86e1041a97f"
     },
     {
       "file": "src/caliper/files/githooks/pytest",
-      "start": 16,
-      "end": 20,
-      "name": "pytest runs under coverage, whose total is checked",
-      "fingerprint": "32c8169b6df7865b"
-    },
-    {
-      "file": "src/caliper/files/githooks/pytest",
-      "start": 22,
-      "end": 24,
+      "lines": 3,
       "name": "caliper gate uncovered runs on the report",
-      "fingerprint": "3a496f688d0fdd61"
+      "fingerprint": "eb1e-3a496f688d0fdd61"
+    },
+    {
+      "file": "src/caliper/files/githooks/pytest",
+      "lines": 5,
+      "name": "pytest runs under coverage, whose total is checked",
+      "fingerprint": "4cd5-32c8169b6df7865b"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
-      "start": 30,
-      "end": 31,
+      "lines": 2,
       "name": "in CI through the required check tests",
-      "fingerprint": "7a2c0925e60ecf34"
+      "fingerprint": "6671-7a2c0925e60ecf34"
     },
     {
       "file": "src/caliper/gate/uncovered.py",
-      "start": 55,
-      "end": 66,
+      "lines": 12,
       "name": "caliper gate uncovered runs on the report",
-      "fingerprint": "12fbfe4fabb2d9fe"
+      "fingerprint": "3ff1-12fbfe4fabb2d9fe"
     }
   ],
   "proofs": [
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 168,
-      "end": 170,
-      "name": "test_the_hook_runs_the_tests_in_parallel_where_the_repo_has_pytest_xdist: pytest runs under coverage, whose total is checked",
-      "fingerprint": "bb809af49d340625"
-    },
-    {
-      "file": "tests/gate/test_uncovered.py",
-      "start": 188,
-      "end": 195,
-      "name": "test_pre_commit_runs_the_short_checks: ruff format, ruff check and ty run locally through .githooks/",
-      "fingerprint": "223ddc68c51d3be5"
-    },
-    {
-      "file": "tests/gate/test_uncovered.py",
-      "start": 198,
-      "end": 215,
+      "lines": 18,
       "name": "test_a_check_that_fails_is_shown_and_fails_the_script: a change must pass them: the first that fails ends the hook; test_a_check_that_fails_is_shown_and_fails_the_script: pytest runs under coverage, whose total is checked",
-      "fingerprint": "6759bd758532e2e1"
+      "fingerprint": "af34-6759bd758532e2e1"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 218,
-      "end": 225,
-      "name": "test_the_hook_fails_when_a_source_file_was_never_run: caliper gate uncovered runs on the report",
-      "fingerprint": "f9be65b266554b87"
+      "lines": 8,
+      "name": "test_pre_commit_runs_the_short_checks: ruff format, ruff check and ty run locally through .githooks/",
+      "fingerprint": "de3a-223ddc68c51d3be5"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 228,
-      "end": 247,
-      "name": "test_this_repos_coverage_counts_started_processes_and_files_no_test_runs: pytest runs under coverage, whose total is checked",
-      "fingerprint": "a4d35bf7701861da"
-    },
-    {
-      "file": "tests/gate/test_uncovered.py",
-      "start": 300,
-      "end": 309,
+      "lines": 10,
       "name": "test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: in CI through the required check tests",
-      "fingerprint": "ac5a95fb74ba170c"
+      "fingerprint": "e5de-ac5a95fb74ba170c"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "lines": 8,
+      "name": "test_the_hook_fails_when_a_source_file_was_never_run: caliper gate uncovered runs on the report",
+      "fingerprint": "e55d-f9be65b266554b87"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "lines": 3,
+      "name": "test_the_hook_runs_the_tests_in_parallel_where_the_repo_has_pytest_xdist: pytest runs under coverage, whose total is checked",
+      "fingerprint": "687e-bb809af49d340625"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "lines": 20,
+      "name": "test_this_repos_coverage_counts_started_processes_and_files_no_test_runs: pytest runs under coverage, whose total is checked",
+      "fingerprint": "0729-a4d35bf7701861da"
     }
   ],
   "references": {}

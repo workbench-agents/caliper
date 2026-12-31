@@ -4,10 +4,5 @@
   "types": [
     "code"
   ],
-  "schema_version": 1,
-  "next_number": {
-    "D": 24,
-    "C": 1,
-    "R": 6
-  }
+  "schema_version": 1
 }

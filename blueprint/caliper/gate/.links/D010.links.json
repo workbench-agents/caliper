@@ -4,68 +4,59 @@
   "anchors": [
     {
       "file": "src/caliper/files/githooks/isolate.sh",
-      "start": 9,
-      "end": 9,
+      "lines": 1,
       "name": "one folder is made and its removal set on the same line",
-      "fingerprint": "d8fe765cf876b9b9"
+      "fingerprint": "1c88-1c880647f124e11f"
     },
     {
       "file": "src/caliper/files/githooks/isolate.sh",
-      "start": 11,
-      "end": 11,
+      "lines": 1,
       "name": "one folder is made and its removal set on the same line",
-      "fingerprint": "1c880647f124e11f"
+      "fingerprint": "d8fe-d8fe765cf876b9b9"
     },
     {
       "file": "src/caliper/files/githooks/isolate.sh",
-      "start": 13,
-      "end": 14,
+      "lines": 2,
       "name": "the empty config home goes in it",
-      "fingerprint": "42c02be9ddbad1d5"
+      "fingerprint": "0e5d-42c02be9ddbad1d5"
     },
     {
       "file": "src/caliper/files/githooks/pytest",
-      "start": 7,
-      "end": 7,
+      "lines": 1,
       "name": "the coverage report goes in it",
-      "fingerprint": "02fc1138b78dad3d"
+      "fingerprint": "02fc-02fc1138b78dad3d"
     },
     {
       "file": "src/caliper/files/githooks/pytest",
-      "start": 22,
-      "end": 22,
+      "lines": 1,
       "name": "the coverage report goes in it",
-      "fingerprint": "eb1e21abd2a7958b"
+      "fingerprint": "eb1e-eb1e21abd2a7958b"
     }
   ],
   "proofs": [
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 255,
-      "end": 260,
-      "name": "test_the_hook_removes_its_config_home_and_keeps_the_users: one folder is made and its removal set on the same line; test_the_hook_removes_its_config_home_and_keeps_the_users: the empty config home goes in it",
-      "fingerprint": "8f1413fe18554a62"
-    },
-    {
-      "file": "tests/gate/test_uncovered.py",
-      "start": 263,
-      "end": 269,
-      "name": "test_the_config_home_is_empty_and_goes_with_the_report_in_the_one_folder_removed: one folder is made and its removal set on the same line; test_the_config_home_is_empty_and_goes_with_the_report_in_the_one_folder_removed: the empty config home goes in it; test_the_config_home_is_empty_and_goes_with_the_report_in_the_one_folder_removed: the coverage report goes in it",
-      "fingerprint": "b48770cdd151e487"
-    },
-    {
-      "file": "tests/gate/test_uncovered.py",
-      "start": 272,
-      "end": 278,
+      "lines": 7,
       "name": "test_a_hook_that_is_stopped_removes_its_folder: one folder is made and its removal set on the same line",
-      "fingerprint": "b0b1663d6776697d"
+      "fingerprint": "269e-b0b1663d6776697d"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 281,
-      "end": 294,
+      "lines": 7,
+      "name": "test_the_config_home_is_empty_and_goes_with_the_report_in_the_one_folder_removed: one folder is made and its removal set on the same line; test_the_config_home_is_empty_and_goes_with_the_report_in_the_one_folder_removed: the empty config home goes in it; test_the_config_home_is_empty_and_goes_with_the_report_in_the_one_folder_removed: the coverage report goes in it",
+      "fingerprint": "12aa-b48770cdd151e487"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "lines": 14,
       "name": "test_the_hook_keeps_the_users_config_whatever_line_of_isolate_is_gone: one folder is made and its removal set on the same line",
-      "fingerprint": "fef065a3d8498760"
+      "fingerprint": "af34-fef065a3d8498760"
+    },
+    {
+      "file": "tests/gate/test_uncovered.py",
+      "lines": 6,
+      "name": "test_the_hook_removes_its_config_home_and_keeps_the_users: one folder is made and its removal set on the same line; test_the_hook_removes_its_config_home_and_keeps_the_users: the empty config home goes in it",
+      "fingerprint": "1f9c-8f1413fe18554a62"
     }
   ],
   "references": {}

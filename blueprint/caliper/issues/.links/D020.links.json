@@ -4,117 +4,101 @@
   "anchors": [
     {
       "file": "src/caliper/core/github.py",
-      "start": 22,
-      "end": 22,
-      "name": "gh's text read as a rate limit: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
-      "fingerprint": "4938f7a5f8fb806b"
-    },
-    {
-      "file": "src/caliper/core/github.py",
-      "start": 23,
-      "end": 23,
-      "name": "gh's text read as a secondary limit: or in a minute for a secondary limit",
-      "fingerprint": "29b1b0a32177990d"
-    },
-    {
-      "file": "src/caliper/core/github.py",
-      "start": 36,
-      "end": 37,
-      "name": "in a minute: or in a minute for a secondary limit",
-      "fingerprint": "a7e9ea5041712b58"
-    },
-    {
-      "file": "src/caliper/core/github.py",
-      "start": 37,
-      "end": 50,
-      "name": "the reset of the budget with the fewest points left: its hint says when to rerun: when the spent budget resets",
-      "fingerprint": "cee9d53704a6a083"
-    },
-    {
-      "file": "src/caliper/core/github.py",
-      "start": 136,
-      "end": 138,
+      "lines": 3,
       "name": "a failed gh command is checked for a rate limit: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
-      "fingerprint": "534ce74088e9448d"
+      "fingerprint": "6cf8-534ce74088e9448d"
+    },
+    {
+      "file": "src/caliper/core/github.py",
+      "lines": 1,
+      "name": "gh's text read as a rate limit: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
+      "fingerprint": "4938-4938f7a5f8fb806b"
+    },
+    {
+      "file": "src/caliper/core/github.py",
+      "lines": 1,
+      "name": "gh's text read as a secondary limit: or in a minute for a secondary limit",
+      "fingerprint": "29b1-29b1b0a32177990d"
+    },
+    {
+      "file": "src/caliper/core/github.py",
+      "lines": 2,
+      "name": "in a minute: or in a minute for a secondary limit",
+      "fingerprint": "c6ec-a7e9ea5041712b58"
+    },
+    {
+      "file": "src/caliper/core/github.py",
+      "lines": 14,
+      "name": "the reset of the budget with the fewest points left: its hint says when to rerun: when the spent budget resets",
+      "fingerprint": "57e4-cee9d53704a6a083"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 650,
-      "end": 651,
+      "lines": 2,
       "name": "caliper issue replies through failure: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
-      "fingerprint": "308e5dc75c5de722"
+      "fingerprint": "cd42-308e5dc75c5de722"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 385,
-      "end": 386,
+      "lines": 2,
       "name": "caliper letter replies through failure: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
-      "fingerprint": "c26c1a5888f4f337"
+      "fingerprint": "cd42-c26c1a5888f4f337"
     },
     {
       "file": "src/caliper/issues/phase.py",
-      "start": 379,
-      "end": 387,
+      "lines": 9,
       "name": "caliper phase and issue place reply through failure: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
-      "fingerprint": "d4a2966236d7a4c9"
+      "fingerprint": "7bbe-d4a2966236d7a4c9"
     },
     {
       "file": "src/caliper/issues/place.py",
-      "start": 229,
-      "end": 229,
+      "lines": 1,
       "name": "caliper issue place replies as phase does: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
-      "fingerprint": "d87b83710c02f805"
+      "fingerprint": "d87b-d87b83710c02f805"
     },
     {
       "file": "src/caliper/issues/project.py",
-      "start": 508,
-      "end": 509,
+      "lines": 2,
       "name": "caliper project replies through failure: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
-      "fingerprint": "c26c1a5888f4f337"
+      "fingerprint": "cd42-c26c1a5888f4f337"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_github.py",
-      "start": 58,
-      "end": 77,
+      "lines": 20,
       "name": "test_a_rate_limited_command_is_refused_with_when_to_rerun: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited; test_a_rate_limited_command_is_refused_with_when_to_rerun: its hint says when to rerun: when the spent budget resets; test_a_rate_limited_command_is_refused_with_when_to_rerun: or in a minute for a secondary limit",
-      "fingerprint": "175418c8fbc168c8"
+      "fingerprint": "af34-175418c8fbc168c8"
     },
     {
       "file": "tests/core/test_github.py",
-      "start": 80,
-      "end": 85,
+      "lines": 6,
       "name": "test_a_rate_limited_letter_command_is_refused_the_same_way: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
-      "fingerprint": "c681226fc332448d"
+      "fingerprint": "cd36-c681226fc332448d"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 448,
-      "end": 457,
+      "lines": 10,
       "name": "test_a_rate_limit_on_the_way_says_when_to_rerun_and_what_finishes_it: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
-      "fingerprint": "41e228124e63899a"
+      "fingerprint": "488f-41e228124e63899a"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 777,
-      "end": 786,
+      "lines": 10,
       "name": "test_a_rate_limited_gh_is_refused_with_when_to_rerun: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
-      "fingerprint": "88841b059639f9a2"
+      "fingerprint": "f942-88841b059639f9a2"
     },
     {
       "file": "tests/issues/test_place.py",
-      "start": 359,
-      "end": 370,
+      "lines": 12,
       "name": "test_a_number_that_is_no_issue_is_refused: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
-      "fingerprint": "3102f8f7fd9f6d1d"
+      "fingerprint": "2994-3102f8f7fd9f6d1d"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 738,
-      "end": 756,
+      "lines": 19,
       "name": "test_a_rate_limited_gh_is_refused_with_when_to_rerun: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
-      "fingerprint": "d4fbf7d6e8f42dae"
+      "fingerprint": "f942-d4fbf7d6e8f42dae"
     }
   ],
   "references": {}

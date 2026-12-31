@@ -4,96 +4,83 @@
   "anchors": [
     {
       "file": "plugin/bin/caliper",
-      "start": 20,
-      "end": 53,
+      "lines": 34,
       "name": "the launcher runs the pin: the plugin's hooks load the pinned version's",
-      "fingerprint": "06c7214b7a0bdbd6"
+      "fingerprint": "a38c-06c7214b7a0bdbd6"
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 71,
-      "end": 75,
+      "lines": 5,
       "name": "the hook takes what caliper prints: the plugin's hooks load the pinned version's",
-      "fingerprint": "23564931f7c55e8d"
+      "fingerprint": "dc90-23564931f7c55e8d"
     },
     {
       "file": "src/caliper/core/contract.py",
-      "start": 19,
-      "end": 27,
+      "lines": 9,
       "name": "contracts and index: the contracts and their index are files of the package",
-      "fingerprint": "71460c3785fa8ba6"
+      "fingerprint": "eba9-71460c3785fa8ba6"
     },
     {
       "file": "src/caliper/core/contract.py",
-      "start": 50,
-      "end": 56,
+      "lines": 7,
       "name": "show: contract show prints one",
-      "fingerprint": "19d44d4ad6cce0a8"
+      "fingerprint": "11f5-19d44d4ad6cce0a8"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 31,
-      "end": 36,
+      "lines": 6,
       "name": "PLACES: a repo holds no copy",
-      "fingerprint": "18b4a8df68c683ea"
+      "fingerprint": "6ae7-18b4a8df68c683ea"
     },
     {
       "file": "src/caliper/core/setup.py",
-      "start": 109,
-      "end": 137,
+      "lines": 29,
       "name": "with_pin: a repo names its version in .workbench.toml",
-      "fingerprint": "7f3bc87ee20f8afb"
+      "fingerprint": "0b3a-7f3bc87ee20f8afb"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_contract.py",
-      "start": 20,
-      "end": 28,
-      "name": "test_the_parts_hold_the_index_and_every_contract_it_imports_whole: the contracts and their index are files of the package",
-      "fingerprint": "22e41b3e8cdaf7af"
+      "lines": 5,
+      "name": "test_show_replies_with_a_contract_s_text: contract show prints one",
+      "fingerprint": "0933-b6772b71f6ccd44b"
     },
     {
       "file": "tests/core/test_contract.py",
-      "start": 48,
-      "end": 52,
-      "name": "test_show_replies_with_a_contract_s_text: contract show prints one",
-      "fingerprint": "b6772b71f6ccd44b"
+      "lines": 9,
+      "name": "test_the_parts_hold_the_index_and_every_contract_it_imports_whole: the contracts and their index are files of the package",
+      "fingerprint": "ae48-22e41b3e8cdaf7af"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 123,
-      "end": 130,
+      "lines": 8,
       "name": "test_it_pins_its_version_and_points_git_at_the_hooks: a repo names its version in .workbench.toml",
-      "fingerprint": "2e98a74e20b9fe34"
+      "fingerprint": "cc5d-2e98a74e20b9fe34"
     },
     {
       "file": "tests/core/test_setup.py",
-      "start": 503,
-      "end": 506,
+      "lines": 4,
       "name": "test_no_file_is_written_at_the_root: a repo holds no copy",
-      "fingerprint": "964c27fecfbc4fc5"
+      "fingerprint": "6e3e-964c27fecfbc4fc5"
     },
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 60,
-      "end": 71,
+      "lines": 12,
       "name": "test_it_runs_the_release_the_repo_pins_by_its_commit_with_the_arguments: the plugin's hooks load the pinned version's",
-      "fingerprint": "0c9c9c2076897a65"
+      "fingerprint": "3428-0c9c9c2076897a65"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 91,
-      "end": 102,
+      "lines": 12,
       "name": "test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo: the plugin's hooks load the pinned version's",
-      "fingerprint": "7bedb362f002c54d"
+      "fingerprint": "b6fe-7bedb362f002c54d"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 183,
-      "end": 185,
+      "lines": 3,
       "name": "test_the_hook_runs_the_plugin_s_own_launcher: the plugin's hooks load the pinned version's",
-      "fingerprint": "bedcec3f9a094fa4"
+      "fingerprint": "cb65-bedcec3f9a094fa4"
     }
   ],
   "references": {}

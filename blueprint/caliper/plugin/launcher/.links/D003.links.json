@@ -4,271 +4,233 @@
   "anchors": [
     {
       "file": "plugin/hooks/hooks.json",
-      "start": 6,
-      "end": 13,
+      "lines": 8,
       "name": "the matcher: on startup, resume, clear and fork",
-      "fingerprint": "cf0be1c36ef2584d"
+      "fingerprint": "6fc1-cf0be1c36ef2584d"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 14,
-      "end": 15,
+      "lines": 2,
       "name": "add: one note lists what is wrong",
-      "fingerprint": "46537a325d7422c3"
+      "fingerprint": "3e94-46537a325d7422c3"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 21,
-      "end": 21,
-      "name": "git's variables unset: checks the hooks path",
-      "fingerprint": "5e3d6385600209db"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 26,
-      "end": 29,
-      "name": "uname: checks the OS",
-      "fingerprint": "e7f9f6365ee8b357"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 26,
-      "end": 45,
-      "name": "the lines of the tools: each with its fix, where there is one",
-      "fingerprint": "5777a372121d8720"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 30,
-      "end": 45,
-      "name": "the tools: checks uv, git and gh",
-      "fingerprint": "0eb8939c48cc0fe6"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 35,
-      "end": 36,
-      "name": "git var: checks git's identity and gh's login",
-      "fingerprint": "f2620b41593ceaa8"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 42,
-      "end": 42,
-      "name": "gh auth token: checks git's identity and gh's login",
-      "fingerprint": "70b9dfe042325444"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 48,
-      "end": 52,
-      "name": "the section [caliper]: in a caliper repo only: the token's project scope, the hooks path, the caliper on the PATH",
-      "fingerprint": "674c2528beb2cee1"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 53,
-      "end": 55,
+      "lines": 3,
       "name": "core.hooksPath: checks the hooks path",
-      "fingerprint": "306ee2799426d10c"
+      "fingerprint": "928f-306ee2799426d10c"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 54,
-      "end": 54,
-      "name": "the hooks path: each with its fix, where there is one",
-      "fingerprint": "d27a549e91772d6a"
+      "lines": 1,
+      "name": "gh auth token: checks git's identity and gh's login",
+      "fingerprint": "70b9-70b9dfe042325444"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 60,
-      "end": 73,
-      "name": "the caliper found: checks for a caliper on the PATH at another version",
-      "fingerprint": "ebf79b1c34cfd711"
+      "lines": 2,
+      "name": "git var: checks git's identity and gh's login",
+      "fingerprint": "ab4c-f2620b41593ceaa8"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 67,
-      "end": 67,
-      "name": "the caliper that hangs: each with its fix, where there is one",
-      "fingerprint": "3cb49d4b32608cd7"
+      "lines": 1,
+      "name": "git's variables unset: checks the hooks path",
+      "fingerprint": "5e3d-5e3d6385600209db"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 71,
-      "end": 71,
-      "name": "the other caliper: each with its fix, where there is one",
-      "fingerprint": "e0f4964ed11e8aaf"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 76,
-      "end": 84,
-      "name": "the scopes: checks the token's project scope",
-      "fingerprint": "cecb0b1362d6fe3d"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 82,
-      "end": 82,
-      "name": "the scope: each with its fix, where there is one",
-      "fingerprint": "d33b046a9915ec21"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 115,
-      "end": 115,
+      "lines": 1,
       "name": "nothing when all is well: one note lists what is wrong",
-      "fingerprint": "023bc2d1ffe847a3"
+      "fingerprint": "023b-023bc2d1ffe847a3"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 120,
-      "end": 124,
+      "lines": 14,
+      "name": "the caliper found: checks for a caliper on the PATH at another version",
+      "fingerprint": "2984-ebf79b1c34cfd711"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 1,
+      "name": "the caliper that hangs: each with its fix, where there is one",
+      "fingerprint": "3cb4-3cb49d4b32608cd7"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 1,
+      "name": "the hooks path: each with its fix, where there is one",
+      "fingerprint": "d27a-d27a549e91772d6a"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 20,
+      "name": "the lines of the tools: each with its fix, where there is one",
+      "fingerprint": "aed8-5777a372121d8720"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 5,
       "name": "the note: one note lists what is wrong",
-      "fingerprint": "d436edb650441a13"
+      "fingerprint": "b0dc-d436edb650441a13"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 1,
+      "name": "the other caliper: each with its fix, where there is one",
+      "fingerprint": "e0f4-e0f4964ed11e8aaf"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 1,
+      "name": "the scope: each with its fix, where there is one",
+      "fingerprint": "d33b-d33b046a9915ec21"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 9,
+      "name": "the scopes: checks the token's project scope",
+      "fingerprint": "2207-cecb0b1362d6fe3d"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 5,
+      "name": "the section [caliper]: in a caliper repo only: the token's project scope, the hooks path, the caliper on the PATH",
+      "fingerprint": "ec5c-674c2528beb2cee1"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 16,
+      "name": "the tools: checks uv, git and gh",
+      "fingerprint": "67d7-0eb8939c48cc0fe6"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 4,
+      "name": "uname: checks the OS",
+      "fingerprint": "aed8-e7f9f6365ee8b357"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 97,
-      "end": 98,
-      "name": "test_all_well_in_a_caliper_repo_says_nothing: one note lists what is wrong",
-      "fingerprint": "bf534f1cdefb8321"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 101,
-      "end": 104,
-      "name": "test_all_well_outside_a_caliper_repo_says_nothing_and_asks_no_scopes: in a caliper repo only: the token's project scope, the hooks path, the caliper on the PATH",
-      "fingerprint": "4bcd899279739679"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 107,
-      "end": 120,
-      "name": "test_a_missing_tool_is_named_with_its_fix: each with its fix, where there is one; test_a_missing_tool_is_named_with_its_fix: checks uv, git and gh",
-      "fingerprint": "2da64c2b338fbed9"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 123,
-      "end": 132,
-      "name": "test_a_setup_gap_is_named_with_its_fix: each with its fix, where there is one; test_a_setup_gap_is_named_with_its_fix: checks git's identity and gh's login",
-      "fingerprint": "a4a70c1147053883"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 135,
-      "end": 144,
-      "name": "test_in_a_caliper_repo_its_own_needs_are_checked: checks the hooks path; test_in_a_caliper_repo_its_own_needs_are_checked: each with its fix, where there is one; test_in_a_caliper_repo_its_own_needs_are_checked: checks the token's project scope",
-      "fingerprint": "22d27789479e01e5"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 147,
-      "end": 150,
-      "name": "test_the_settings_are_found_from_any_folder_below_them: checks the hooks path; test_the_settings_are_found_from_any_folder_below_them: in a caliper repo only: the token's project scope, the hooks path, the caliper on the PATH",
-      "fingerprint": "88c74c60674fcb1c"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 153,
-      "end": 157,
-      "name": "test_git_is_asked_about_the_session_s_repo_not_one_its_variables_name: checks the hooks path; test_git_is_asked_about_the_session_s_repo_not_one_its_variables_name: checks git's identity and gh's login",
-      "fingerprint": "91c54250e1cd5d6a"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 160,
-      "end": 166,
-      "name": "test_git_is_asked_in_the_session_s_folder_not_the_hook_s_own: checks the hooks path; test_git_is_asked_in_the_session_s_folder_not_the_hook_s_own: checks git's identity and gh's login",
-      "fingerprint": "a3315d3f30e79c05"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 169,
-      "end": 171,
-      "name": "test_a_token_with_the_project_scope_or_no_list_of_scopes_passes: checks the token's project scope",
-      "fingerprint": "e2c4486deef9ccf4"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 174,
-      "end": 175,
-      "name": "test_a_token_that_may_only_read_projects_is_named: checks the token's project scope",
-      "fingerprint": "318e86a43026f442"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 195,
-      "end": 201,
+      "lines": 7,
       "name": "test_a_caliper_ahead_of_the_plugins_at_another_version_is_named: each with its fix, where there is one; test_a_caliper_ahead_of_the_plugins_at_another_version_is_named: checks for a caliper on the PATH at another version",
-      "fingerprint": "d8f2192188ca78cb"
+      "fingerprint": "acff-d8f2192188ca78cb"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 204,
-      "end": 207,
+      "lines": 4,
       "name": "test_a_caliper_ahead_of_the_plugins_at_the_pin_passes: checks for a caliper on the PATH at another version",
-      "fingerprint": "6b518104d2d7487b"
+      "fingerprint": "8686-6b518104d2d7487b"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 210,
-      "end": 214,
-      "name": "test_the_plugins_own_caliper_passes: checks for a caliper on the PATH at another version",
-      "fingerprint": "ba77ff7b0210ba6b"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 217,
-      "end": 221,
-      "name": "test_macos_and_linux_pass: checks the OS",
-      "fingerprint": "3d4e59af0960f452"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 224,
-      "end": 228,
-      "name": "test_another_system_is_named: checks the OS",
-      "fingerprint": "5470cfb9641ca3e3"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 231,
-      "end": 235,
-      "name": "test_without_git_the_repo_checks_that_need_it_are_skipped: checks the hooks path",
-      "fingerprint": "c75b7d36e0167fd6"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 238,
-      "end": 242,
-      "name": "test_several_problems_make_one_note: one note lists what is wrong",
-      "fingerprint": "37fed3aea2832060"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 254,
-      "end": 261,
-      "name": "test_the_hook_is_registered_in_exec_form_and_executable: on startup, resume, clear and fork",
-      "fingerprint": "0b2fbd2db1ba7d9c"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 354,
-      "end": 358,
-      "name": "test_a_caliper_repo_with_no_pin_is_held_to_no_version: checks for a caliper on the PATH at another version",
-      "fingerprint": "d5cf1c738eb1a447"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 426,
-      "end": 435,
+      "lines": 10,
       "name": "test_a_caliper_on_the_path_that_hangs_is_given_up_on_and_named: each with its fix, where there is one",
-      "fingerprint": "eaadf8d344e88f23"
+      "fingerprint": "d4df-eaadf8d344e88f23"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 5,
+      "name": "test_a_caliper_repo_with_no_pin_is_held_to_no_version: checks for a caliper on the PATH at another version",
+      "fingerprint": "9c17-d5cf1c738eb1a447"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 14,
+      "name": "test_a_missing_tool_is_named_with_its_fix: each with its fix, where there is one; test_a_missing_tool_is_named_with_its_fix: checks uv, git and gh",
+      "fingerprint": "af34-2da64c2b338fbed9"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 10,
+      "name": "test_a_setup_gap_is_named_with_its_fix: each with its fix, where there is one; test_a_setup_gap_is_named_with_its_fix: checks git's identity and gh's login",
+      "fingerprint": "af34-a4a70c1147053883"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 2,
+      "name": "test_a_token_that_may_only_read_projects_is_named: checks the token's project scope",
+      "fingerprint": "0360-318e86a43026f442"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 3,
+      "name": "test_a_token_with_the_project_scope_or_no_list_of_scopes_passes: checks the token's project scope",
+      "fingerprint": "d8b2-e2c4486deef9ccf4"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 2,
+      "name": "test_all_well_in_a_caliper_repo_says_nothing: one note lists what is wrong",
+      "fingerprint": "7f6b-bf534f1cdefb8321"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 4,
+      "name": "test_all_well_outside_a_caliper_repo_says_nothing_and_asks_no_scopes: in a caliper repo only: the token's project scope, the hooks path, the caliper on the PATH",
+      "fingerprint": "678d-4bcd899279739679"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 5,
+      "name": "test_another_system_is_named: checks the OS",
+      "fingerprint": "ae51-5470cfb9641ca3e3"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 5,
+      "name": "test_git_is_asked_about_the_session_s_repo_not_one_its_variables_name: checks the hooks path; test_git_is_asked_about_the_session_s_repo_not_one_its_variables_name: checks git's identity and gh's login",
+      "fingerprint": "23b5-91c54250e1cd5d6a"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 7,
+      "name": "test_git_is_asked_in_the_session_s_folder_not_the_hook_s_own: checks the hooks path; test_git_is_asked_in_the_session_s_folder_not_the_hook_s_own: checks git's identity and gh's login",
+      "fingerprint": "786f-a3315d3f30e79c05"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 10,
+      "name": "test_in_a_caliper_repo_its_own_needs_are_checked: checks the hooks path; test_in_a_caliper_repo_its_own_needs_are_checked: each with its fix, where there is one; test_in_a_caliper_repo_its_own_needs_are_checked: checks the token's project scope",
+      "fingerprint": "af34-22d27789479e01e5"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 5,
+      "name": "test_macos_and_linux_pass: checks the OS",
+      "fingerprint": "39b2-3d4e59af0960f452"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 5,
+      "name": "test_several_problems_make_one_note: one note lists what is wrong",
+      "fingerprint": "45a8-37fed3aea2832060"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 8,
+      "name": "test_the_hook_is_registered_in_exec_form_and_executable: on startup, resume, clear and fork",
+      "fingerprint": "8461-0b2fbd2db1ba7d9c"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 5,
+      "name": "test_the_plugins_own_caliper_passes: checks for a caliper on the PATH at another version",
+      "fingerprint": "3df8-ba77ff7b0210ba6b"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 4,
+      "name": "test_the_settings_are_found_from_any_folder_below_them: checks the hooks path; test_the_settings_are_found_from_any_folder_below_them: in a caliper repo only: the token's project scope, the hooks path, the caliper on the PATH",
+      "fingerprint": "8585-88c74c60674fcb1c"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 5,
+      "name": "test_without_git_the_repo_checks_that_need_it_are_skipped: checks the hooks path",
+      "fingerprint": "b103-c75b7d36e0167fd6"
     }
   ],
   "references": {}

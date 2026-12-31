@@ -4,61 +4,53 @@
   "anchors": [
     {
       "file": "plugin/bin/caliper",
-      "start": 18,
-      "end": 18,
+      "lines": 1,
       "name": "the launcher sources lib/: the plugin is the launcher bin/caliper with its hooks and the shell they share in lib/",
-      "fingerprint": "bde677c68d81eb36"
+      "fingerprint": "bde6-bde677c68d81eb36"
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 21,
-      "end": 22,
+      "lines": 2,
       "name": "the contracts hook sources lib/: the plugin is the launcher bin/caliper with its hooks and the shell they share in lib/",
-      "fingerprint": "489999f295866298"
+      "fingerprint": "8568-489999f295866298"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 22,
-      "end": 23,
+      "lines": 2,
       "name": "the requirements hook sources lib/: the plugin is the launcher bin/caliper with its hooks and the shell they share in lib/",
-      "fingerprint": "c75888afbd8d87ea"
+      "fingerprint": "bde6-c75888afbd8d87ea"
     },
     {
       "file": "plugin/skills/caliper/SKILL.md",
-      "start": 1,
-      "end": 4,
+      "lines": 4,
       "name": "the skill caliper: the skill caliper and the skill init",
-      "fingerprint": "1ef12cb77d860912"
+      "fingerprint": "f52d-1ef12cb77d860912"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 1,
-      "end": 4,
+      "lines": 4,
       "name": "the skill init: the skill caliper and the skill init",
-      "fingerprint": "f14b6312e7a0f7c6"
+      "fingerprint": "f52d-f14b6312e7a0f7c6"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/bin/test_caliper.py",
-      "start": 60,
-      "end": 71,
+      "lines": 12,
       "name": "test_it_runs_the_release_the_repo_pins_by_its_commit_with_the_arguments: the plugin is the launcher bin/caliper with its hooks and the shell they share in lib/",
-      "fingerprint": "0c9c9c2076897a65"
+      "fingerprint": "3428-0c9c9c2076897a65"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 91,
-      "end": 102,
+      "lines": 12,
       "name": "test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo: the plugin is the launcher bin/caliper with its hooks and the shell they share in lib/",
-      "fingerprint": "7bedb362f002c54d"
+      "fingerprint": "b6fe-7bedb362f002c54d"
     },
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 135,
-      "end": 144,
+      "lines": 10,
       "name": "test_in_a_caliper_repo_its_own_needs_are_checked: the plugin is the launcher bin/caliper with its hooks and the shell they share in lib/",
-      "fingerprint": "22d27789479e01e5"
+      "fingerprint": "af34-22d27789479e01e5"
     }
   ],
   "references": {}

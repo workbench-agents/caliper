@@ -4,54 +4,47 @@
   "anchors": [
     {
       "file": "README.md",
-      "start": 9,
-      "end": 9,
+      "lines": 1,
       "name": "a failure on main shows on the run and the README's badge",
-      "fingerprint": "0358f5a872e0126d"
+      "fingerprint": "0358-0358f5a872e0126d"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 69,
-      "end": 69,
+      "lines": 1,
       "name": "protect-main requires the check tests: protect-main requires it on a PR",
-      "fingerprint": "574f669ef1baba0f"
+      "fingerprint": "574f-574f669ef1baba0f"
     },
     {
       "file": "plugin/skills/init/SKILL.md",
-      "start": 80,
-      "end": 80,
+      "lines": 1,
       "name": "tests among the required checks: protect-main requires it on a PR",
-      "fingerprint": "331bcabe392de900"
+      "fingerprint": "331b-331bcabe392de900"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
-      "start": 12,
-      "end": 15,
+      "lines": 4,
       "name": "on each PR and each commit to main",
-      "fingerprint": "2c0e0549d6301cba"
+      "fingerprint": "e96d-2c0e0549d6301cba"
     },
     {
       "file": "src/caliper/files/workflows/tests.yml",
-      "start": 30,
-      "end": 31,
+      "lines": 2,
       "name": "runs pre-commit and pytest",
-      "fingerprint": "7a2c0925e60ecf34"
+      "fingerprint": "6671-7a2c0925e60ecf34"
     }
   ],
   "proofs": [
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 300,
-      "end": 309,
-      "name": "test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: a failure on main shows on the run and the README's badge; test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: on each PR and each commit to main; test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: runs pre-commit and pytest",
-      "fingerprint": "ac5a95fb74ba170c"
+      "lines": 5,
+      "name": "test_the_check_is_never_skipped_nor_passed_over_a_failure: runs pre-commit and pytest",
+      "fingerprint": "9aa6-229c78701b314d3c"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 312,
-      "end": 316,
-      "name": "test_the_check_is_never_skipped_nor_passed_over_a_failure: runs pre-commit and pytest",
-      "fingerprint": "229c78701b314d3c"
+      "lines": 10,
+      "name": "test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: a failure on main shows on the run and the README's badge; test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: on each PR and each commit to main; test_the_check_runs_the_same_two_scripts_on_each_pr_and_on_main_where_the_badge_looks: runs pre-commit and pytest",
+      "fingerprint": "e5de-ac5a95fb74ba170c"
     }
   ],
   "references": {}

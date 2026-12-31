@@ -4,138 +4,119 @@
   "anchors": [
     {
       "file": "src/caliper/cli.py",
-      "start": 203,
-      "end": 211,
+      "lines": 9,
       "name": "main: a crash in any piece is caught",
-      "fingerprint": "319265a02c29b41c"
+      "fingerprint": "ab39-319265a02c29b41c"
     },
     {
       "file": "src/caliper/core/github.py",
-      "start": 141,
-      "end": 142,
+      "lines": 2,
       "name": "failure, for the pieces that ask GitHub: it is answered as internal, in the reply's shape, with no traceback",
-      "fingerprint": "7e248459765f70f6"
+      "fingerprint": "16ae-7e248459765f70f6"
     },
     {
       "file": "src/caliper/core/reply.py",
-      "start": 39,
-      "end": 41,
+      "lines": 3,
       "name": "internal: it is answered as internal, in the reply's shape, with no traceback",
-      "fingerprint": "d97e8f187796f33f"
+      "fingerprint": "e562-d97e8f187796f33f"
     },
     {
       "file": "src/caliper/gate/uncovered.py",
-      "start": 74,
-      "end": 75,
+      "lines": 2,
       "name": "gate: a crash in any piece is caught",
-      "fingerprint": "a5f2ac7692d5b267"
+      "fingerprint": "4693-a5f2ac7692d5b267"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "start": 629,
-      "end": 635,
+      "lines": 7,
       "name": "answers: one while an issue command looks up the letters the session sent is told in the reply, and fails no command",
-      "fingerprint": "dcad35a207334844"
+      "fingerprint": "ada5-dcad35a207334844"
     },
     {
       "file": "src/caliper/issues/letter.py",
-      "start": 385,
-      "end": 386,
+      "lines": 2,
       "name": "letter: a crash in any piece is caught",
-      "fingerprint": "c26c1a5888f4f337"
+      "fingerprint": "cd42-c26c1a5888f4f337"
     },
     {
       "file": "src/caliper/issues/mail.py",
-      "start": 101,
-      "end": 107,
+      "lines": 7,
       "name": "news, for each letter: one while an issue command looks up the letters the session sent is told in the reply, and fails no command",
-      "fingerprint": "5f1cba46500123de"
+      "fingerprint": "b569-5f1cba46500123de"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 422,
-      "end": 423,
+      "lines": 2,
       "name": "commit and pr: a crash in any piece is caught",
-      "fingerprint": "a5f2ac7692d5b267"
+      "fingerprint": "4693-a5f2ac7692d5b267"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 785,
-      "end": 786,
+      "lines": 2,
       "name": "release: a crash in any piece is caught",
-      "fingerprint": "a5f2ac7692d5b267"
+      "fingerprint": "4693-a5f2ac7692d5b267"
     }
   ],
   "proofs": [
     {
       "file": "tests/core/test_setup.py",
-      "start": 257,
-      "end": 266,
+      "lines": 10,
       "name": "test_a_crash_is_reported_as_internal: it is answered as internal, in the reply's shape, with no traceback",
-      "fingerprint": "0bc479d3bdadae6b"
+      "fingerprint": "5a02-0bc479d3bdadae6b"
     },
     {
       "file": "tests/gate/test_uncovered.py",
-      "start": 59,
-      "end": 64,
+      "lines": 6,
       "name": "test_a_crash_is_an_internal_error: a crash in any piece is caught",
-      "fingerprint": "bb96831f68548457"
+      "fingerprint": "c904-bb96831f68548457"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "start": 573,
-      "end": 583,
+      "lines": 11,
       "name": "test_a_move_cut_short_is_finished_without_a_second_copy: a crash in any piece is caught",
-      "fingerprint": "cdeea5cd4ac12cc6"
+      "fingerprint": "59ec-cdeea5cd4ac12cc6"
     },
     {
       "file": "tests/issues/test_mail.py",
-      "start": 390,
-      "end": 400,
+      "lines": 11,
       "name": "test_nothing_in_the_sent_letters_makes_a_finished_command_fail: one while an issue command looks up the letters the session sent is told in the reply, and fails no command",
-      "fingerprint": "d68813b79e4a8df3"
+      "fingerprint": "f9de-d68813b79e4a8df3"
     },
     {
       "file": "tests/issues/test_phase.py",
-      "start": 640,
-      "end": 651,
+      "lines": 12,
       "name": "test_a_crash_is_reported_as_internal: it is answered as internal, in the reply's shape, with no traceback",
-      "fingerprint": "6d72aaba5213b1ed"
+      "fingerprint": "d7e3-6d72aaba5213b1ed"
     },
     {
       "file": "tests/issues/test_project.py",
-      "start": 607,
-      "end": 618,
+      "lines": 12,
       "name": "test_a_crash_is_reported_as_internal: it is answered as internal, in the reply's shape, with no traceback",
-      "fingerprint": "f7c602551f339325"
+      "fingerprint": "d7e3-f7c602551f339325"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 195,
-      "end": 203,
+      "lines": 9,
       "name": "test_a_crash_is_reported_as_internal: a crash in any piece is caught",
-      "fingerprint": "c5ed361995e5c756"
+      "fingerprint": "ab16-c5ed361995e5c756"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 529,
-      "end": 537,
+      "lines": 9,
       "name": "test_a_crash_is_reported_as_internal: a crash in any piece is caught",
-      "fingerprint": "438c02d0ff01498c"
+      "fingerprint": "b260-438c02d0ff01498c"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 459,
-      "end": 468,
+      "lines": 10,
       "name": "test_a_crash_outside_the_pieces_is_answered_as_internal: a crash in any piece is caught",
-      "fingerprint": "1930078aefaa010d"
+      "fingerprint": "8552-1930078aefaa010d"
     },
     {
       "file": "tests/test_cli.py",
-      "start": 471,
-      "end": 485,
+      "lines": 15,
       "name": "test_a_crash_while_the_sent_letters_are_looked_up_fails_no_command: one while an issue command looks up the letters the session sent is told in the reply, and fails no command",
-      "fingerprint": "5efa102d1da84fc2"
+      "fingerprint": "37a0-5efa102d1da84fc2"
     }
   ],
   "references": {}

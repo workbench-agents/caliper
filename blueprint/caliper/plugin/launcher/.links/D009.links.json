@@ -4,54 +4,47 @@
   "anchors": [
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 94,
-      "end": 95,
-      "name": "sorted as numbers: the note lists every release after the pinned one, up to the newest, oldest first",
-      "fingerprint": "0ad33402fe664a1f"
-    },
-    {
-      "file": "plugin/hooks/requirements.sh",
-      "start": 94,
-      "end": 99,
+      "lines": 6,
       "name": "every release written: the cache keeps all releases, not only the newest",
-      "fingerprint": "217377240d038e7b"
+      "fingerprint": "1441-217377240d038e7b"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 105,
-      "end": 110,
-      "name": "those past the pin: the note lists every release after the pinned one, up to the newest, oldest first",
-      "fingerprint": "4fcc2751be16f859"
+      "lines": 2,
+      "name": "sorted as numbers: the note lists every release after the pinned one, up to the newest, oldest first",
+      "fingerprint": "1441-0ad33402fe664a1f"
     },
     {
       "file": "plugin/hooks/requirements.sh",
-      "start": 132,
-      "end": 133,
+      "lines": 2,
       "name": "steps 2 and 3: it has the agent read the notes of each and follow their sections Upgrading before it runs the new setup",
-      "fingerprint": "232801dbc3b7cb21"
+      "fingerprint": "224d-232801dbc3b7cb21"
+    },
+    {
+      "file": "plugin/hooks/requirements.sh",
+      "lines": 6,
+      "name": "those past the pin: the note lists every release after the pinned one, up to the newest, oldest first",
+      "fingerprint": "232b-4fcc2751be16f859"
     }
   ],
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 322,
-      "end": 332,
-      "name": "test_the_agent_is_told_to_read_the_notes_of_each_release_past_the_pin_before_the_move: the note lists every release after the pinned one, up to the newest, oldest first; test_the_agent_is_told_to_read_the_notes_of_each_release_past_the_pin_before_the_move: it has the agent read the notes of each and follow their sections Upgrading before it runs the new setup; test_the_agent_is_told_to_read_the_notes_of_each_release_past_the_pin_before_the_move: the cache keeps all releases, not only the newest",
-      "fingerprint": "7ed7537d3af39d3a"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 335,
-      "end": 342,
-      "name": "test_the_releases_past_the_pin_are_compared_as_numbers: the note lists every release after the pinned one, up to the newest, oldest first",
-      "fingerprint": "3a254e206917be88"
-    },
-    {
-      "file": "tests/plugin/hooks/test_requirements.py",
-      "start": 345,
-      "end": 351,
+      "lines": 7,
       "name": "test_a_release_of_an_earlier_major_is_not_past_the_pin: the note lists every release after the pinned one, up to the newest, oldest first",
-      "fingerprint": "4af03f39ba7f2250"
+      "fingerprint": "8a8e-4af03f39ba7f2250"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 11,
+      "name": "test_the_agent_is_told_to_read_the_notes_of_each_release_past_the_pin_before_the_move: the note lists every release after the pinned one, up to the newest, oldest first; test_the_agent_is_told_to_read_the_notes_of_each_release_past_the_pin_before_the_move: it has the agent read the notes of each and follow their sections Upgrading before it runs the new setup; test_the_agent_is_told_to_read_the_notes_of_each_release_past_the_pin_before_the_move: the cache keeps all releases, not only the newest",
+      "fingerprint": "de3c-7ed7537d3af39d3a"
+    },
+    {
+      "file": "tests/plugin/hooks/test_requirements.py",
+      "lines": 8,
+      "name": "test_the_releases_past_the_pin_are_compared_as_numbers: the note lists every release after the pinned one, up to the newest, oldest first",
+      "fingerprint": "af34-3a254e206917be88"
     }
   ],
   "references": {}

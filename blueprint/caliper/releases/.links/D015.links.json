@@ -4,82 +4,71 @@
   "anchors": [
     {
       "file": "src/caliper/files/workflows/tests.yml",
-      "start": 127,
-      "end": 130,
+      "lines": 4,
       "name": "the job: publish finds nothing changed, so the job release passes",
-      "fingerprint": "eb728e5240aecc16"
+      "fingerprint": "95df-eb728e5240aecc16"
     },
     {
       "file": "src/caliper/releases/commits.py",
-      "start": 120,
-      "end": 121,
-      "name": "parse_release: an empty table is refused",
-      "fingerprint": "becd8977b6ffdd81"
-    },
-    {
-      "file": "src/caliper/releases/commits.py",
-      "start": 154,
-      "end": 156,
-      "name": "release_in: with no [caliper.release] a repo releases nothing; release_in: an empty table is refused",
-      "fingerprint": "1437a7cbf43fbb48"
-    },
-    {
-      "file": "src/caliper/releases/commits.py",
-      "start": 388,
-      "end": 398,
+      "lines": 11,
       "name": "check_pr: caliper pr check judges the title's form alone",
-      "fingerprint": "297736d441559a22"
+      "fingerprint": "9c8a-297736d441559a22"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "lines": 2,
+      "name": "parse_release: an empty table is refused",
+      "fingerprint": "892c-becd8977b6ffdd81"
+    },
+    {
+      "file": "src/caliper/releases/commits.py",
+      "lines": 3,
+      "name": "release_in: with no [caliper.release] a repo releases nothing; release_in: an empty table is refused",
+      "fingerprint": "0043-1437a7cbf43fbb48"
     },
     {
       "file": "src/caliper/releases/release.py",
-      "start": 717,
-      "end": 724,
-      "name": "prepare: prepare refuses with no_releases",
-      "fingerprint": "0eecbceffa28acae"
-    },
-    {
-      "file": "src/caliper/releases/release.py",
-      "start": 767,
-      "end": 769,
+      "lines": 3,
       "name": "dispatch: publish finds nothing changed, so the job release passes",
-      "fingerprint": "6e4b8a29b220aac2"
+      "fingerprint": "88d0-6e4b8a29b220aac2"
+    },
+    {
+      "file": "src/caliper/releases/release.py",
+      "lines": 8,
+      "name": "prepare: prepare refuses with no_releases",
+      "fingerprint": "006a-0eecbceffa28acae"
     }
   ],
   "proofs": [
     {
       "file": "tests/releases/test_commits.py",
-      "start": 778,
-      "end": 781,
+      "lines": 4,
       "name": "test_an_empty_release_table_is_refused_and_not_read_as_no_releases: an empty table is refused",
-      "fingerprint": "bf53aa5663dc5458"
+      "fingerprint": "8c30-bf53aa5663dc5458"
     },
     {
       "file": "tests/releases/test_commits.py",
-      "start": 784,
-      "end": 793,
+      "lines": 10,
       "name": "test_in_a_repo_that_releases_nothing_the_title_alone_is_judged: caliper pr check judges the title's form alone",
-      "fingerprint": "a7e400ee562bf009"
+      "fingerprint": "05f4-a7e400ee562bf009"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 573,
-      "end": 581,
-      "name": "test_in_a_repo_that_releases_nothing_the_workflows_publish_passes_and_does_nothing: with no [caliper.release] a repo releases nothing; test_in_a_repo_that_releases_nothing_the_workflows_publish_passes_and_does_nothing: publish finds nothing changed, so the job release passes",
-      "fingerprint": "55efc373cd6a350d"
-    },
-    {
-      "file": "tests/releases/test_release.py",
-      "start": 650,
-      "end": 658,
+      "lines": 9,
       "name": "test_in_a_repo_that_releases_nothing_prepare_refuses_and_files_nothing: prepare refuses with no_releases",
-      "fingerprint": "0ae63fa9080a3016"
+      "fingerprint": "97a9-0ae63fa9080a3016"
     },
     {
       "file": "tests/releases/test_release.py",
-      "start": 1554,
-      "end": 1561,
+      "lines": 9,
+      "name": "test_in_a_repo_that_releases_nothing_the_workflows_publish_passes_and_does_nothing: with no [caliper.release] a repo releases nothing; test_in_a_repo_that_releases_nothing_the_workflows_publish_passes_and_does_nothing: publish finds nothing changed, so the job release passes",
+      "fingerprint": "d61e-55efc373cd6a350d"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "lines": 8,
       "name": "test_the_job_passes_and_creates_no_github_release_when_publish_finds_nothing_changed: publish finds nothing changed, so the job release passes",
-      "fingerprint": "e34a5665d3c63d49"
+      "fingerprint": "b5d7-e34a5665d3c63d49"
     }
   ],
   "references": {}

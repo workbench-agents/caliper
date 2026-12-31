@@ -1,13 +1,12 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "7e3a74d28ba44b8c",
   "anchors": [
     {
       "file": "src/caliper/files/CONTRACTS.md",
-      "start": 3,
-      "end": 3,
+      "lines": 1,
       "name": "the index says what the rules cover: the contracts describe what caliper's commands, hooks, checks, workflows and forms do; the index sends the way of working to level: rules of taste are not caliper's: they go to level",
-      "fingerprint": "90ec171ac0fc4e97"
+      "fingerprint": "90ec-90ec171ac0fc4e97"
     }
   ],
   "proofs": [],

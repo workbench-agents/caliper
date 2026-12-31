@@ -1,13 +1,12 @@
 {
-  "state": "implemented",
+  "state": "verified",
   "wording": "7466caaedeb6f705",
   "anchors": [
     {
       "file": "plugin/skills/caliper/SKILL.md",
-      "start": 43,
-      "end": 43,
+      "lines": 1,
       "name": "no uv tool install of caliper beside the plugin",
-      "fingerprint": "b01083098ee1aad9"
+      "fingerprint": "b010-b01083098ee1aad9"
     }
   ],
   "proofs": [],
