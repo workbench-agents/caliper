@@ -100,16 +100,21 @@ def test_each_part_is_what_the_pinned_caliper_prints_run_in_the_repo(repo: Path,
     assert calls == [f"{repo.resolve()} contract part {k}" for k in range(1, contract.PARTS + 1)]
 
 
-def test_there_is_a_hook_for_each_part_for_sessions_subagents_and_moves() -> None:
+def test_there_is_a_hook_for_each_part_for_sessions_and_subagents() -> None:
     hooks = json.loads((PLUGIN / "hooks" / "hooks.json").read_text())["hooks"]
     loaders = [e for e in hooks["SessionStart"] if e["hooks"][0]["command"].endswith("/contracts.sh")]
     assert [e["matcher"] for e in loaders] == ["startup|resume|clear|compact|fork"]
-    [subagent], [move] = hooks["SubagentStart"], hooks["PostToolUse"]
-    assert move["matcher"] == "Bash|EnterWorktree"  # the tools that can move a session to another folder
-    for event, entry in (("SessionStart", loaders[0]), ("SubagentStart", subagent), ("PostToolUse", move)):
+    for event, entry in (("SessionStart", loaders[0]), ("SubagentStart", hooks["SubagentStart"][0])):
         assert [h["args"] for h in entry["hooks"]] == [[event, str(k)] for k in range(1, contract.PARTS + 1)]
         assert {h["command"] for h in entry["hooks"]} == {"${CLAUDE_PLUGIN_ROOT}/hooks/contracts.sh"}
         assert {h["timeout"] for h in entry["hooks"]} == {60}
+
+
+def test_there_is_a_hook_for_each_part_after_each_tool_that_can_move_a_session() -> None:
+    [move] = json.loads((PLUGIN / "hooks" / "hooks.json").read_text())["hooks"]["PostToolUse"]
+    assert move["matcher"] == "Bash|EnterWorktree"
+    assert [h["args"] for h in move["hooks"]] == [["PostToolUse", str(k)] for k in range(1, contract.PARTS + 1)]
+    assert {h["timeout"] for h in move["hooks"]} == {60}
 
 
 def test_the_hook_is_executable() -> None:
