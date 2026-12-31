@@ -125,6 +125,47 @@ def test_start_refuses_a_piece_of_a_blocked_issue_at_any_depth(world: World) -> 
     assert result["error"] == "blocked"
     assert "issue #7 is a piece of #60, which is blocked by #8" in result["message"]
     assert world.gh.calls == []
+    assert world.run("start", "7", "work", "--blocked")["ok"]
+
+
+@pytest.mark.parametrize("why", ["closed", "filed by an outsider"])
+def test_start_does_not_wait_with_a_parent_next_does_not_wait_with(world: World, why: str) -> None:
+    world.gh.issues |= {8: ("OPEN", ""), 50: ("OPEN", "")}
+    world.gh.subs[50] = [7]
+    world.gh.blocked_by[50] = [8]
+    if why == "closed":
+        world.gh.issues[50] = ("CLOSED", "COMPLETED")
+    else:
+        world.gh.authors[50] = "NONE"
+
+    assert world.run("start", "7", "work")["ok"]
+
+
+def test_start_refuses_an_issue_an_open_one_of_another_repo_blocks(world: World) -> None:
+    another_repos_8(world)
+    world.gh.blocked_by[7] = [THEIRS]
+
+    result = world.run("start", "7", "work")
+
+    assert result["error"] == "blocked"
+    assert "blocked by other/repo#8, still open" in result["message"]
+
+
+def test_start_does_not_take_a_parent_in_another_repo_for_the_issue_of_that_number_here(world: World) -> None:
+    another_repos_8(world)
+    world.gh.issues[9] = ("OPEN", "")
+    world.gh.subs[THEIRS] = [7]
+    world.gh.blocked_by[8] = [9]
+
+    assert world.run("start", "7", "work")["ok"]
+
+
+def test_start_of_a_blocked_issue_that_has_a_branch_says_to_go_on_in_it(world: World) -> None:
+    started(world)
+    world.gh.issues[8] = ("OPEN", "")
+    world.gh.blocked_by[7] = [8]
+
+    assert world.run("start", "7", "other")["error"] == "branch_without_pr"
 
 
 def test_start_takes_an_issue_of_a_blocked_phase(world: World) -> None:

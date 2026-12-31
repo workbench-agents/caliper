@@ -28,7 +28,7 @@
       "start": 14,
       "end": 25,
       "name": "issue flow: it names the commands and when to run them",
-      "fingerprint": "27b4b5915db7089b"
+      "fingerprint": "7e60f73c032ce408"
     },
     {
       "file": "plugin/skills/caliper/SKILL.md",

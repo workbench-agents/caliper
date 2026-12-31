@@ -42,8 +42,8 @@ from caliper.issues.claims import (
     now,
     this_session,
 )
-from caliper.issues.github import PHASE_TITLE, PR, GitHub, Issue
-from caliper.issues.planning import next_issue
+from caliper.issues.github import PR, GitHub, Issue
+from caliper.issues.planning import holding, next_issue
 from caliper.issues.status import list_held, status
 from caliper.issues.worktrees import Repo
 
@@ -172,23 +172,20 @@ class StartContext(HeldContext):
 
 
 def nothing_blocks_it(c: StartContext) -> None:
-    # The work it waits for is not in main, where its branch would start. A piece waits as the issue it is a piece
-    # of does, and a phase holds nothing up, both as in `next`.
+    # What it waits for is not in main yet, where its branch would start. A piece waits as the issue it is a piece of
+    # does, in `next` too.
     if c.blocked:
         return
-    n, waits = c.n, f"issue #{c.n}"
-    while True:
+    for i in [None, *holding(c.gh, c.n)]:
+        n = c.n if i is None else i.number
         if still := [b for b in c.gh.blockers(n) if b.state == "OPEN"]:
+            piece = "" if i is None else f" is a piece of #{n}, which"
             raise RefusalError(
                 ErrorCode.BLOCKED,
-                f"{waits} is blocked by {numbers(still)}, still open: what it needs is not in main yet",
+                f"issue #{c.n}{piece} is blocked by {numbers(still)}, still open",
                 hint="work on another issue until then (caliper issue next names one); if the user wants this one "
                 f"started now, caliper issue start {c.n} <slug> --blocked",
             )
-        parent = c.gh.parent(n)
-        if parent is None or parent.repo is not None or PHASE_TITLE.fullmatch(parent.title):
-            return
-        n, waits = parent.number, f"issue #{c.n} is a piece of #{parent.number}, which"
 
 
 def no_open_pr(c: StartContext) -> None:
@@ -281,8 +278,9 @@ START: list[Step[StartContext]] = [
     Step("the issue is not split", check=issue_is_not_split),
     Step("no other session holds it", check=no_other_session_holds_it),
     Step("no open PR", check=no_open_pr),
-    Step("nothing blocks it", check=nothing_blocks_it),
     Step("stale branches", check=stale_branches_are_removable, apply=remove_stale_branches),
+    # After the checks that say to go on in a branch the issue has: that work is under way.
+    Step("nothing blocks it", check=nothing_blocks_it),
     Step("letters", check=no_letter_may_name_a_stale_branch),
     Step("worktree", check=path_is_free, apply=create_worktree),
     # Written as soon as the worktree exists, so a later failure leaves the work claimed.
