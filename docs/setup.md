@@ -17,7 +17,7 @@ The short way is the plugin and `/caliper:init`, as the [README](../README.md) s
 ## What the plugin does
 
 - It puts `caliper` on the agent's PATH. That `caliper` runs the release the repo pins in `.workbench.toml`, or the latest one before the first setup.
-- In a caliper repo, it loads the contracts of the pinned version into every session and subagent.
+- In a caliper repo, it loads the contracts of the pinned version into every session and subagent, also into a session that moves into the repo after it started.
 - It adds two skills. `/caliper:init` sets a repo up. `/caliper:caliper` tells the agent how to work in one.
 - At the start of each session it checks what caliper needs, and shows a note only when something is missing:
   - uv, git and its identity, gh and its login;

@@ -1,5 +1,5 @@
 {
-  "description": "Loads caliper's contracts, those of the version the repo pins, into every session (on startup, resume, clear, compact and fork) and every subagent, in five parts under Claude Code's cap on a hook's text. The pinned version prints them. At the start of a session, it also warns when something caliper needs is missing: uv, git and its identity, gh and its login, and, in a repo that uses caliper, git's hooks path, a caliper on the PATH at another version than the pin, and the gh token's project scope; and, in a repo pinned behind the newest caliper release, says so and tells Claude how the repo moves to it. Says nothing when all is well.",
+  "description": "Loads caliper's contracts, those of the version the repo pins, into every session (on startup, resume, clear, compact and fork) and every subagent, and into a session that moves to a repo on another version, in five parts under Claude Code's cap on a hook's text. The pinned version prints them. At the start of a session, it also warns when something caliper needs is missing: uv, git and its identity, gh and its login, and, in a repo that uses caliper, git's hooks path, a caliper on the PATH at another version than the pin, and the gh token's project scope; and, in a repo pinned behind the newest caliper release, says so and tells Claude how the repo moves to it. Says nothing when all is well.",
   "hooks": {
     "SessionStart": [
       {
@@ -108,6 +108,58 @@
             "command": "${CLAUDE_PLUGIN_ROOT}/hooks/contracts.sh",
             "args": [
               "SubagentStart",
+              "5"
+            ],
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|EnterWorktree",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/contracts.sh",
+            "args": [
+              "PostToolUse",
+              "1"
+            ],
+            "timeout": 60
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/contracts.sh",
+            "args": [
+              "PostToolUse",
+              "2"
+            ],
+            "timeout": 60
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/contracts.sh",
+            "args": [
+              "PostToolUse",
+              "3"
+            ],
+            "timeout": 60
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/contracts.sh",
+            "args": [
+              "PostToolUse",
+              "4"
+            ],
+            "timeout": 60
+          },
+          {
+            "type": "command",
+            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/contracts.sh",
+            "args": [
+              "PostToolUse",
               "5"
             ],
             "timeout": 60
