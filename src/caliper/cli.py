@@ -110,9 +110,12 @@ ROUTES: dict[str, Callable[[str, list[str], Path], dict[str, Any]]] = {
 
 def git_top(cwd: Path) -> Path | None:
     env = {k: v for k, v in os.environ.items() if k not in {"GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR"}}
-    result = subprocess.run(
-        ["git", "rev-parse", "--show-toplevel"], cwd=cwd, env=env, capture_output=True, text=True, check=False
-    )
+    try:
+        result = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"], cwd=cwd, env=env, capture_output=True, text=True, check=False
+        )
+    except FileNotFoundError:  # no git on the PATH
+        return None
     return Path(result.stdout.strip()).resolve() if result.returncode == 0 else None
 
 
@@ -120,15 +123,21 @@ def find_root(cwd: Path, *, needed: bool = True) -> Path | dict[str, Any] | None
     """The root of the repo caliper acts on, or a refusal; None when there is none and it is not needed."""
     here = cwd.resolve()
     root = next((d for d in [here, *here.parents] if (d / settings.FILE).is_file()), None)
+    if root is None and not needed:
+        return None
+    top = git_top(here)
     if root is None:
-        if not needed:
-            return None
+        hint = f"Run caliper from inside a repo that has {settings.FILE} at its root."
+        if top is not None:
+            hint = (
+                f"If the PR that added {settings.FILE} to this repo has merged, main may not be pulled yet: in "
+                f"the main checkout, on main, run git pull --ff-only, then rerun there. Otherwise: {hint}"
+            )
         return refusal(
             "no_repo",
             f"{here} is not in a repo caliper acts on: no {settings.FILE} in it or any folder above.",
-            f"Run caliper from inside a repo that has {settings.FILE} at its root.",
+            hint,
         )
-    top = git_top(here)
     if top is not None and top != root:
         return refusal(
             "nested_repo",
