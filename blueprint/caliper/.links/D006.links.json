@@ -5,9 +5,9 @@
     {
       "file": "plugin/hooks/hooks.json",
       "start": 3,
-      "end": 118,
+      "end": 170,
       "name": "the plugin's hooks on Claude Code's events: the plugin is how caliper reaches Claude Code",
-      "fingerprint": "fd2c4680cfe8fbd5"
+      "fingerprint": "44f347a7a9f84069"
     },
     {
       "file": "src/caliper/cli.py",
@@ -76,8 +76,8 @@
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 92,
-      "end": 99,
+      "start": 103,
+      "end": 110,
       "name": "the hooks load the contracts: the plugin is how caliper reaches Claude Code",
       "fingerprint": "92d39a21a5098953"
     },
@@ -85,7 +85,7 @@
       "file": "tests/test_cli.py",
       "start": 76,
       "end": 117,
-      "name": "each command goes to its piece: core holds the settings, the files a repo holds and what the pieces share; each command goes to its piece: the router stands beside the pieces; each command goes to its piece: issues holds issues, branches, worktrees, claims, letters and the board; each command goes to its piece: releases holds the commit form and releases; each command goes to its piece: gate holds the Python checks",
+      "name": "each command goes to its piece: issues holds issues, branches, worktrees, claims, letters and the board; each command goes to its piece: releases holds the commit form and releases; each command goes to its piece: gate holds the Python checks; each command goes to its piece: core holds the settings, the files a repo holds and what the pieces share; each command goes to its piece: the router stands beside the pieces",
       "fingerprint": "d4cd70d0a3a69313"
     },
     {

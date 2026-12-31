@@ -11,16 +11,16 @@
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 36,
-      "end": 42,
+      "start": 37,
+      "end": 43,
       "name": "the repo the agent is in, else the one the session started in",
       "fingerprint": "658eaafb5617d042"
     },
     {
       "file": "plugin/hooks/contracts.sh",
-      "start": 62,
-      "end": 64,
-      "name": "the contracts load if that repo pins a version not loaded since the session started or was compacted; noted in the user's cache; a subagent loads at its start alone",
+      "start": 63,
+      "end": 65,
+      "name": "the contracts load if that repo pins a version not loaded since the session started or was compacted; a subagent loads at its start alone; noted in the user's cache",
       "fingerprint": "2cb76f4453431267"
     },
     {
@@ -34,57 +34,57 @@
   "proofs": [
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 103,
-      "end": 111,
+      "start": 113,
+      "end": 117,
       "name": "after a Bash or EnterWorktree call",
-      "fingerprint": "6fc46d2f32705b17"
+      "fingerprint": "1833de4694d75361"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 183,
-      "end": 194,
+      "start": 203,
+      "end": 214,
       "name": "the contracts load if that repo pins a version not loaded since the session started or was compacted",
       "fingerprint": "801613cdc8592156"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 197,
-      "end": 204,
+      "start": 217,
+      "end": 224,
       "name": "the contracts load if that repo pins a version not loaded since the session started or was compacted",
       "fingerprint": "b8ea202b463145e5"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 207,
-      "end": 218,
-      "name": "the repo the agent is in, else the one the session started in; the contracts load if that repo pins a version not loaded since the session started or was compacted; a subagent loads at its start alone",
+      "start": 227,
+      "end": 238,
+      "name": "the contracts load if that repo pins a version not loaded since the session started or was compacted; a subagent loads at its start alone; the repo the agent is in, else the one the session started in",
       "fingerprint": "154f1815ff122aaa"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 221,
-      "end": 226,
+      "start": 241,
+      "end": 246,
       "name": "the repo the agent is in, else the one the session started in",
       "fingerprint": "fcbc142b2a2f3d86"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 229,
-      "end": 230,
+      "start": 249,
+      "end": 250,
       "name": "a subagent loads at its start alone",
       "fingerprint": "06fda9ad745924fa"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 239,
-      "end": 242,
+      "start": 259,
+      "end": 262,
       "name": "noted in the user's cache",
       "fingerprint": "f479c151061b237a"
     },
     {
       "file": "tests/plugin/hooks/test_contracts.py",
-      "start": 245,
-      "end": 250,
+      "start": 265,
+      "end": 270,
       "name": "the contracts load if that repo pins a version not loaded since the session started or was compacted",
       "fingerprint": "a5a36f5bc99143a8"
     }
