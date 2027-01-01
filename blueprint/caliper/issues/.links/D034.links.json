@@ -28,9 +28,9 @@
     },
     {
       "file": "src/caliper/issues/cloud.py",
-      "lines": 109,
+      "lines": 111,
       "name": "GitHub: use GitHub's REST API",
-      "fingerprint": "a739-5cda4d9997df3af1"
+      "fingerprint": "a739-61c61c8682b0ceec"
     },
     {
       "file": "src/caliper/issues/cloud.py",
@@ -120,9 +120,9 @@
     },
     {
       "file": "tests/issues/test_cloud.py",
-      "lines": 15,
+      "lines": 19,
       "name": "test_a_pr_is_marked_through_the_proxy_and_an_issue_closed_and_reopened: use GitHub's REST API",
-      "fingerprint": "b5d7-c5e280ad68651589"
+      "fingerprint": "b5d7-c7a564e6d102dc12"
     },
     {
       "file": "tests/issues/test_cloud.py",

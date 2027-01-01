@@ -100,7 +100,9 @@ class GitHub(github.GitHub):
         return self._gh("api", f"{REPO}/pulls/{pr}", "--jq", ".head.ref").strip()
 
     def set_draft(self, pr: int, *, draft: bool) -> None:
-        # GitHub's own REST API cannot: these two are the proxy's.
+        # GitHub's own REST API cannot: these two are the proxy's, which fails to do again what is done.
+        if json.loads(self._gh("api", f"{REPO}/pulls/{pr}", "--jq", ".draft")) == draft:
+            return
         self._gh("api", "-X", "POST", f"{REPO}/pulls/{pr}/ccr/{'convert_to_draft' if draft else 'ready_for_review'}")
 
     def develop(self, n: int, branch: str) -> None:  # a branch is linked to its issue through GraphQL alone

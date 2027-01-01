@@ -136,14 +136,18 @@ def test_the_number_of_a_pr_is_refused_as_an_issue(monkeypatch: pytest.MonkeyPat
 
 @needs_jq
 def test_a_pr_is_marked_through_the_proxy_and_an_issue_closed_and_reopened(monkeypatch: pytest.MonkeyPatch) -> None:
-    calls = rest(monkeypatch, {f"{REPO}/pulls/4": pull(4, branch="7-x")})
+    answers = {f"{REPO}/pulls/4": pull(4, branch="7-x", draft=True)}
+    calls = rest(monkeypatch, answers)
 
     assert GH.pr_branch(4) == "7-x"
+    GH.set_draft(4, draft=True)
+    GH.set_draft(4, draft=False)
+    answers[f"{REPO}/pulls/4"]["draft"] = False
     GH.set_draft(4, draft=False)
     GH.set_draft(4, draft=True)
     GH.close(7, "not planned")
     GH.reopen(7)
-    assert calls[1:] == [
+    assert [call for call in calls if call.startswith("-X")] == [
         f"-X POST {REPO}/pulls/4/ccr/ready_for_review",
         f"-X POST {REPO}/pulls/4/ccr/convert_to_draft",
         f"-X PATCH {REPO}/issues/7 -f state=closed -f state_reason=not_planned",
