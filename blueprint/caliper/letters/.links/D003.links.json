@@ -3,12 +3,6 @@
   "wording": "c477fdf2b6510944",
   "anchors": [
     {
-      "file": "src/caliper/issues/cloud.py",
-      "lines": 2,
-      "name": "GitHub: a cloud session has the gh access the issue commands need",
-      "fingerprint": "a739-ad27e5e78ac48292"
-    },
-    {
       "file": "src/caliper/issues/letter.py",
       "lines": 2,
       "name": "addressee: send and move: letters need the gh access the issue commands need",
@@ -28,9 +22,39 @@
     },
     {
       "file": "src/caliper/issues/letters.py",
+      "lines": 7,
+      "name": "_read: a cloud session has the gh access letters need",
+      "fingerprint": "efe7-11616e4246c2694a"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
       "lines": 9,
       "name": "about: whether the login may write: letters need the gh access the issue commands need",
       "fingerprint": "e05e-145fbab142270ee1"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 3,
+      "name": "add: a cloud session has the gh access letters need",
+      "fingerprint": "534c-bc8a09515a74d546"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 3,
+      "name": "edit: a cloud session has the gh access letters need",
+      "fingerprint": "f8f3-933ddded17805c71"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 8,
+      "name": "post: a cloud session has the gh access letters need",
+      "fingerprint": "9bf4-dd25de4b5f343edf"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 3,
+      "name": "posts: a cloud session has the gh access letters need",
+      "fingerprint": "f205-bf61699f8d7960f9"
     },
     {
       "file": "src/caliper/issues/letters.py",
@@ -84,6 +108,6 @@
     }
   ],
   "references": {
-    "issues:D034": "d959ddecee3d202c"
+    "issues:D034": "70fca4841049fca9"
   }
 }

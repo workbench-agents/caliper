@@ -61,6 +61,7 @@ class ErrorCode(StrEnum):
     NO_SESSION = "no_session"
     NOT_STARTED = "not_started"
     BLOCKED = "blocked"
+    BRANCH_KEPT = "branch_kept"
 
 
 def numbers(issues: list[Issue]) -> str:
@@ -213,6 +214,12 @@ def stale_branches_are_removable(c: StartContext) -> None:
                 hint="continue in its worktree",
             )
         c.repo.check_removable(b, pr)
+        if b == c.branch and in_cloud() and c.repo.oid(f"refs/remotes/origin/{b}") is not None:
+            raise RefusalError(
+                ErrorCode.BRANCH_KEPT,
+                f"branch {b} of PR #{pr.number} is still on GitHub, and a cloud session may not delete it",
+                hint=f"start it under another name: caliper issue start {c.n} <another slug>",
+            )
         c.stale.append((b, pr))
 
 

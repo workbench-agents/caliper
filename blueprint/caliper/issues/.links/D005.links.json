@@ -5,6 +5,12 @@
     {
       "file": "src/caliper/issues/github.py",
       "lines": 2,
+      "name": "add_comment: it leaves a claim",
+      "fingerprint": "3b31-6263dff560d1fdf4"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "lines": 2,
       "name": "develop: start <n> <slug> creates the linked branch <n>-<slug>",
       "fingerprint": "d29f-1b884c3c4daacdcb"
     },
@@ -28,9 +34,9 @@
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "lines": 17,
+      "lines": 23,
       "name": "It first removes what closed or merged PRs of the issue left",
-      "fingerprint": "e0ce-2f7bf5f402189846"
+      "fingerprint": "e0ce-2028657526340830"
     },
     {
       "file": "src/caliper/issues/issue.py",
@@ -105,6 +111,12 @@
       "fingerprint": "09f0-342391439edb752f"
     },
     {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 8,
+      "name": "write_claim: it leaves a claim",
+      "fingerprint": "c7c8-56ba9f7fd2358c01"
+    },
+    {
       "file": "src/caliper/issues/worktrees.py",
       "lines": 6,
       "name": "Its worktree is at ../<repo>-worktrees/<repo>-<n>-<slug>",
@@ -115,6 +127,12 @@
       "lines": 4,
       "name": "Repo.at: the main checkout, from any worktree: Its worktree is at ../<repo>-worktrees/<repo>-<n>-<slug>",
       "fingerprint": "820b-ba9317804448f432"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
+      "lines": 12,
+      "name": "delete_remote: it first removes what closed or merged PRs of the issue left",
+      "fingerprint": "6a0f-728b505335bc9113"
     },
     {
       "file": "src/caliper/issues/worktrees.py",

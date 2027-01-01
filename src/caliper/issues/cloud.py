@@ -6,13 +6,19 @@ issue's Status is not set, and its Priority, which `caliper issue next` goes by,
 
 import json
 import re
+from enum import StrEnum
 from typing import Any
 from urllib.parse import quote
 
 from caliper.core.github import RATE_LIMIT, Author
-from caliper.core.reply import CommandFailedError, json_lines, run
+from caliper.core.reply import CommandFailedError, RefusalError, json_lines, run
 from caliper.issues import github
 from caliper.issues.github import PHASE_LABEL, PR, Comment, Issue, OpenIssue, linked_issue
+
+
+class ErrorCode(StrEnum):
+    IS_A_PULL_REQUEST = "is_a_pull_request"
+
 
 NO_STATUS = (
     "a cloud session cannot reach the project, so the issue's Status is not set; it can be set on the board by hand"
@@ -23,7 +29,9 @@ CLOSES = re.compile(
     r"\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?):?\s+(?:https://[^/\s]+/)?(?P<repo>[\w.-]+/[\w.-]+)?(?:#|/issues/)(?P<n>[0-9]+)\b",
     re.IGNORECASE,
 )
-COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)  # the PR template's own text among them
+NO_TEXT = re.compile(
+    r"<!--.*?-->|(`+).+?\1", re.DOTALL
+)  # a comment, as in the PR template, or code: GitHub reads neither
 NOT_THERE = re.compile(r"HTTP 40[34]")
 REPO = "repos/{owner}/{repo}"  # gh fills these in
 LINKED = "{number, title, state: (.state | ascii_upcase), url: .html_url}"  # what linked_issue reads
@@ -31,7 +39,7 @@ LINKED = "{number, title, state: (.state | ascii_upcase), url: .html_url}"  # wh
 
 def closes(body: str, repo: str, n: int) -> bool:
     """Whether the text of a PR of the repo links its issue n."""
-    found = CLOSES.finditer(COMMENT.sub("", body))
+    found = CLOSES.finditer(NO_TEXT.sub("", body))
     return any(int(m["n"]) == n and (m["repo"] or repo).lower() == repo.lower() for m in found)
 
 
@@ -59,13 +67,25 @@ class GitHub(github.GitHub):
         self._gh("api", "-X", "PATCH", f"{REPO}/issues/{n}", *given)
 
     def issue_state(self, n: int, repo: str | None = None) -> tuple[str, str]:
-        data = self._issue(n, "{state, state_reason}", repo)
+        data = self._issue(n, "{state, state_reason, pr: (.pull_request != null)}", repo)
+        if data["pr"]:  # which REST gives as an issue: start would claim it, and finish close it
+            raise RefusalError(
+                ErrorCode.IS_A_PULL_REQUEST,
+                f"#{n} is a pull request, not an issue",
+                hint="name the issue it closes, which its branch is named for",
+            )
         return data["state"].upper(), (data["state_reason"] or "").upper()
 
     def open_prs_linked(self, n: int) -> list[int]:
-        # REST does not say which issues a PR closes, and a branch made here is linked to none: the text says it.
-        prs = self._pages_of("pulls?state=open&base=main", "{number, body, repo: .base.repo.full_name}")
-        return [pr["number"] for pr in prs if closes(pr["body"] or "", pr["repo"], n)]
+        # REST does not say which issues a PR closes: its text does, or else the name of its branch, as one made on the
+        # user's machine is linked to its issue.
+        jq = "{number, body, repo: .base.repo.full_name, from: .head.repo.full_name, branch: .head.ref}"
+        return [
+            pr["number"]
+            for pr in self._pages_of("pulls?state=open&base=main", jq)
+            if closes(pr["body"] or "", pr["repo"], n)
+            or (pr["from"] == pr["repo"] and pr["branch"].startswith(f"{n}-"))
+        ]
 
     def prs_of_branch(self, branch: str) -> list[PR]:
         prs = self._pages_of(

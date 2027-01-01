@@ -186,12 +186,6 @@
     },
     {
       "file": "tests/issues/test_mail.py",
-      "lines": 12,
-      "name": "one that stands after another comment: list shows an issue's letters, open ones first",
-      "fingerprint": "05b0-ee9cf96fbd49faf4"
-    },
-    {
-      "file": "tests/issues/test_mail.py",
       "lines": 13,
       "name": "sender of the answer that closes: they set the sender and the times",
       "fingerprint": "0355-3c8d1a4b9dfa1c01"

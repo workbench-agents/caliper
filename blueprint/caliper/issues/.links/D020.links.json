@@ -33,6 +33,12 @@
       "fingerprint": "57e4-cee9d53704a6a083"
     },
     {
+      "file": "src/caliper/issues/cloud.py",
+      "lines": 4,
+      "name": "parent: a command turned down for its rate limit refuses with rate_limited",
+      "fingerprint": "c4a8-8db72173b9757683"
+    },
+    {
       "file": "src/caliper/issues/issue.py",
       "lines": 2,
       "name": "caliper issue replies through failure: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
@@ -75,6 +81,12 @@
       "lines": 6,
       "name": "test_a_rate_limited_letter_command_is_refused_the_same_way: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
       "fingerprint": "cd36-c681226fc332448d"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 17,
+      "name": "test_only_a_parent_that_is_hidden_is_called_unreadable: a command turned down for its rate limit refuses with rate_limited",
+      "fingerprint": "b5d7-f79e21745cc56c89"
     },
     {
       "file": "tests/issues/test_phase.py",

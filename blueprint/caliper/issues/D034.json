@@ -1,7 +1,7 @@
 {
   "id": "D034",
   "title": "In a cloud session the issue commands use the REST API",
-  "statement": "In a Claude Code cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API. They leave the Status as it is and say so, tell a PR's issue by the PR's text, and keep a remote branch they may not delete. What needs the Project is refused as not_in_cloud.",
+  "statement": "In a Claude Code cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API. They leave the Status as it is and say so, tell a PR's issue by its text or branch, and keep a remote branch they may not delete. What needs the Project is refused as not_in_cloud.",
   "why": "The user's decision (#323), as work runs in the cloud: a cloud session's proxy refuses the GraphQL API, which alone reaches a Project or links a branch, and the deletion of a branch. next would pass over a P0 whose Priority it cannot read. On the user's machine nothing changes.",
   "topic": "interface"
 }

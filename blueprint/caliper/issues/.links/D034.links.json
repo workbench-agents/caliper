@@ -1,6 +1,6 @@
 {
   "state": "implemented",
-  "wording": "d959ddecee3d202c",
+  "wording": "70fca4841049fca9",
   "anchors": [
     {
       "file": "src/caliper/core/github.py",
@@ -23,14 +23,14 @@
     {
       "file": "src/caliper/issues/cloud.py",
       "lines": 4,
-      "name": "CLOSES: tell a PR's issue by the PR's text",
+      "name": "CLOSES: tell a PR's issue by its text or branch",
       "fingerprint": "a10a-622e827674dba1f5"
     },
     {
       "file": "src/caliper/issues/cloud.py",
-      "lines": 97,
+      "lines": 109,
       "name": "GitHub: use GitHub's REST API",
-      "fingerprint": "a739-15fb518139406377"
+      "fingerprint": "a739-5cda4d9997df3af1"
     },
     {
       "file": "src/caliper/issues/cloud.py",
@@ -41,8 +41,8 @@
     {
       "file": "src/caliper/issues/cloud.py",
       "lines": 4,
-      "name": "closes: tell a PR's issue by the PR's text",
-      "fingerprint": "d290-3bddb5c865525060"
+      "name": "closes: tell a PR's issue by its text or branch",
+      "fingerprint": "d290-bd2e2c87d9d60fd5"
     },
     {
       "file": "src/caliper/issues/cloud.py",
@@ -70,6 +70,12 @@
     },
     {
       "file": "src/caliper/issues/issue.py",
+      "lines": 6,
+      "name": "stale_branches_are_removable: keep a remote branch they may not delete",
+      "fingerprint": "2899-59aa702d16f25e95"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
       "lines": 1,
       "name": "start: they leave the Status as it is and say so",
       "fingerprint": "8882-8882d9ee68f3e941"
@@ -84,9 +90,9 @@
   "proofs": [
     {
       "file": "tests/issues/test_cloud.py",
-      "lines": 12,
+      "lines": 14,
       "name": "test_a_cloud_session_reaches_github_its_own_way: in a Claude Code cloud session",
-      "fingerprint": "25ee-ade2e108d239dfa4"
+      "fingerprint": "25ee-74b96b37c1a65799"
     },
     {
       "file": "tests/issues/test_cloud.py",
@@ -102,15 +108,21 @@
     },
     {
       "file": "tests/issues/test_cloud.py",
-      "lines": 22,
-      "name": "test_a_pr_is_linked_to_the_issue_its_text_closes: tell a PR's issue by the PR's text",
-      "fingerprint": "b5d7-33c8bdd1a17e6638"
+      "lines": 6,
+      "name": "test_a_pr_from_the_issues_branch_is_linked_whatever_its_text: tell a PR's issue by its text or branch",
+      "fingerprint": "b5d7-14692defc2ed3421"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 24,
+      "name": "test_a_pr_is_linked_to_the_issue_its_text_closes: tell a PR's issue by its text or branch",
+      "fingerprint": "b5d7-128894f734e12d3c"
     },
     {
       "file": "tests/issues/test_cloud.py",
       "lines": 15,
       "name": "test_a_pr_is_marked_through_the_proxy_and_an_issue_closed_and_reopened: use GitHub's REST API",
-      "fingerprint": "b5d7-4e326ae49e9b5efa"
+      "fingerprint": "b5d7-c5e280ad68651589"
     },
     {
       "file": "tests/issues/test_cloud.py",
@@ -144,9 +156,21 @@
     },
     {
       "file": "tests/issues/test_cloud.py",
+      "lines": 9,
+      "name": "test_start_refuses_the_name_of_a_branch_it_cannot_delete: keep a remote branch they may not delete",
+      "fingerprint": "5947-396c09fe98ae30c6"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
       "lines": 17,
       "name": "test_sub_issues_and_blockers_are_read_in_order_and_told_by_their_repo: use GitHub's REST API",
       "fingerprint": "b5d7-f106f15adddcbdbb"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 8,
+      "name": "test_the_number_of_a_pr_is_refused_as_an_issue: use GitHub's REST API",
+      "fingerprint": "b5d7-13cd1bcf90fed80b"
     },
     {
       "file": "tests/issues/test_cloud.py",
