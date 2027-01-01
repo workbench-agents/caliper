@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "ef346ac4a8d0fffa",
   "anchors": [
     {
@@ -106,9 +106,9 @@
     },
     {
       "file": "src/caliper/issues/worktrees.py",
-      "lines": 10,
+      "lines": 12,
       "name": "a remote branch GitHub already deleted counts as removed",
-      "fingerprint": "6a0f-e9f549a8528f0e17"
+      "fingerprint": "6a0f-728b505335bc9113"
     },
     {
       "file": "src/caliper/issues/worktrees.py",

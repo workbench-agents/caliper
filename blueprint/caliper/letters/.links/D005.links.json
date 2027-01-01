@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "aef4b9a67484d7af",
   "anchors": [
     {
@@ -66,7 +66,7 @@
       "file": "src/caliper/issues/letters.py",
       "lines": 5,
       "name": "with_answer: below it each answer, with who wrote it and when",
-      "fingerprint": "d5a9-bec2a86c24ae720a"
+      "fingerprint": "d5a9-367f765c5f21c765"
     }
   ],
   "proofs": [

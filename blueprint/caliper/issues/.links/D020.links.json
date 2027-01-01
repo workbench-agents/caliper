@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "0ced996cf1f7e5c4",
   "anchors": [
     {
       "file": "src/caliper/core/github.py",
-      "lines": 3,
+      "lines": 5,
       "name": "a failed gh command is checked for a rate limit: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
-      "fingerprint": "6cf8-534ce74088e9448d"
+      "fingerprint": "6cf8-5073db9bdaf3ac0e"
     },
     {
       "file": "src/caliper/core/github.py",

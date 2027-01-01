@@ -1,0 +1,177 @@
+{
+  "state": "implemented",
+  "wording": "d959ddecee3d202c",
+  "anchors": [
+    {
+      "file": "src/caliper/core/github.py",
+      "lines": 2,
+      "name": "failure: what needs the Project is refused as not_in_cloud",
+      "fingerprint": "47b4-2c54ba154fbfcbb6"
+    },
+    {
+      "file": "src/caliper/core/github.py",
+      "lines": 3,
+      "name": "in_cloud: in a Claude Code cloud session",
+      "fingerprint": "f44d-6b6642175e20a382"
+    },
+    {
+      "file": "src/caliper/core/github.py",
+      "lines": 6,
+      "name": "not_in_cloud: what needs the Project is refused as not_in_cloud",
+      "fingerprint": "66a7-40681045957fd33b"
+    },
+    {
+      "file": "src/caliper/issues/cloud.py",
+      "lines": 4,
+      "name": "CLOSES: tell a PR's issue by the PR's text",
+      "fingerprint": "a10a-622e827674dba1f5"
+    },
+    {
+      "file": "src/caliper/issues/cloud.py",
+      "lines": 97,
+      "name": "GitHub: use GitHub's REST API",
+      "fingerprint": "a739-15fb518139406377"
+    },
+    {
+      "file": "src/caliper/issues/cloud.py",
+      "lines": 3,
+      "name": "NO_STATUS: they leave the Status as it is and say so",
+      "fingerprint": "d254-bf7b2b8de65da00f"
+    },
+    {
+      "file": "src/caliper/issues/cloud.py",
+      "lines": 4,
+      "name": "closes: tell a PR's issue by the PR's text",
+      "fingerprint": "d290-3bddb5c865525060"
+    },
+    {
+      "file": "src/caliper/issues/cloud.py",
+      "lines": 5,
+      "name": "number_beside: use GitHub's REST API",
+      "fingerprint": "71f7-8f3ea47f28079063"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 4,
+      "name": "dispatch: what needs the Project is refused as not_in_cloud",
+      "fingerprint": "8ba4-9052634c16b6dbb2"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 2,
+      "name": "execute: use GitHub's REST API",
+      "fingerprint": "11d0-c040579666dcc155"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 6,
+      "name": "move: they leave the Status as it is and say so",
+      "fingerprint": "86f9-66d75971745c08d3"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 1,
+      "name": "start: they leave the Status as it is and say so",
+      "fingerprint": "8882-8882d9ee68f3e941"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
+      "lines": 3,
+      "name": "delete_remote: keep a remote branch they may not delete",
+      "fingerprint": "2ce7-013e1cfbf18fbe1a"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 12,
+      "name": "test_a_cloud_session_reaches_github_its_own_way: in a Claude Code cloud session",
+      "fingerprint": "25ee-ade2e108d239dfa4"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 11,
+      "name": "test_a_command_the_proxy_turns_down_says_where_it_works: what needs the Project is refused as not_in_cloud",
+      "fingerprint": "5e6c-96445975b6a690a1"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 16,
+      "name": "test_a_linked_issue_that_is_counted_and_not_listed_is_refused: use GitHub's REST API",
+      "fingerprint": "b5d7-4263255b6dad1fac"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 22,
+      "name": "test_a_pr_is_linked_to_the_issue_its_text_closes: tell a PR's issue by the PR's text",
+      "fingerprint": "b5d7-33c8bdd1a17e6638"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 15,
+      "name": "test_a_pr_is_marked_through_the_proxy_and_an_issue_closed_and_reopened: use GitHub's REST API",
+      "fingerprint": "b5d7-4e326ae49e9b5efa"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 14,
+      "name": "test_finish_closes_the_issue_when_the_remote_branch_cannot_be_deleted: keep a remote branch they may not delete",
+      "fingerprint": "c55b-47fdb37691a2c8d1"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 5,
+      "name": "test_next_is_refused_as_no_priority_can_be_read: what needs the Project is refused as not_in_cloud",
+      "fingerprint": "27be-68f1535e2316d585"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 17,
+      "name": "test_only_a_parent_that_is_hidden_is_called_unreadable: use GitHub's REST API",
+      "fingerprint": "b5d7-f79e21745cc56c89"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 6,
+      "name": "test_start_pushes_the_new_branch_from_main: use GitHub's REST API",
+      "fingerprint": "5249-8f95b86011cfd422"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 8,
+      "name": "test_start_ready_and_draft_say_that_the_status_was_not_set: they leave the Status as it is and say so",
+      "fingerprint": "a150-8762a2ec52b939d8"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 17,
+      "name": "test_sub_issues_and_blockers_are_read_in_order_and_told_by_their_repo: use GitHub's REST API",
+      "fingerprint": "b5d7-f106f15adddcbdbb"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 27,
+      "name": "test_the_open_issues_are_read_without_the_prs_among_them: use GitHub's REST API",
+      "fingerprint": "b5d7-7be7981793689b79"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 17,
+      "name": "test_the_parent_is_read_where_it_is: use GitHub's REST API",
+      "fingerprint": "b5d7-b5a8b94bed14af26"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 8,
+      "name": "test_the_prs_of_a_branch_are_this_repos_and_say_whether_they_merged: use GitHub's REST API",
+      "fingerprint": "b5d7-4eec90a9e4970b9d"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 12,
+      "name": "test_the_state_of_an_issue_reads_as_on_the_users_machine: use GitHub's REST API",
+      "fingerprint": "b5d7-5b6827614de209ab"
+    }
+  ],
+  "references": {}
+}

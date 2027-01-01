@@ -48,13 +48,13 @@
       "file": "src/caliper/issues/issue.py",
       "lines": 2,
       "name": "It moves the issue to In Progress",
-      "fingerprint": "60b0-6a959089e4faab4e"
+      "fingerprint": "092b-98b9a490832fe43d"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "lines": 3,
+      "lines": 2,
       "name": "It moves the issue to In Progress",
-      "fingerprint": "092b-ee6d13eca3adffef"
+      "fingerprint": "60b0-6a959089e4faab4e"
     },
     {
       "file": "src/caliper/issues/issue.py",
@@ -73,6 +73,12 @@
       "lines": 3,
       "name": "Its worktree is at ../<repo>-worktrees/<repo>-<n>-<slug>",
       "fingerprint": "63b2-960316d21a3ffa0c"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 6,
+      "name": "move: It moves the issue to In Progress",
+      "fingerprint": "86f9-66d75971745c08d3"
     },
     {
       "file": "src/caliper/issues/issue.py",

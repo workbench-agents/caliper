@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "b135857a3d66c89c",
   "anchors": [
     {
@@ -96,7 +96,7 @@
       "file": "src/caliper/issues/letters.py",
       "lines": 32,
       "name": "head to with_answer: they set the structure",
-      "fingerprint": "f736-064bc2f1c4b5a07a"
+      "fingerprint": "f736-7997f7bdcf67e977"
     },
     {
       "file": "src/caliper/issues/letters.py",
