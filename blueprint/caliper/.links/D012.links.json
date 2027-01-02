@@ -4,72 +4,29 @@
   "anchors": [
     {
       "file": ".claude/rules/code.md",
-      "lines": 1,
-      "name": "P3: a test calls the command: each command is tested through the command",
-      "fingerprint": "f833-f8332bf16e36be34"
-    },
-    {
-      "file": ".claude/rules/code.md",
-      "lines": 1,
-      "name": "P3: every error code has a test: its refusals are tested",
-      "fingerprint": "cd3b-cd3b8c5de2a6a066"
-    },
-    {
-      "file": "src/caliper/issues/worktrees.py",
-      "lines": 25,
-      "name": "a branch and its worktree are removed: its cleanup paths are tested",
-      "fingerprint": "5650-95d81c2e150fe80e"
+      "lines": 2,
+      "name": "the rule P3: each command, its refusals and cleanup paths included, is tested through the command",
+      "fingerprint": "f833-18a00e37c7cb3ea2"
     },
     {
       "file": "tests/conftest.py",
-      "lines": 7,
-      "name": "the temporary git repos: against a temporary git repo and a fake GitHub as far as it uses them",
-      "fingerprint": "1d76-7dbcbf0fb0c03721"
+      "lines": 8,
+      "name": "the fixture world: the tests run against a temporary git repo and a fake GitHub as far as the command uses them",
+      "fingerprint": "23f3-bb5f08bdcb9e703e"
     },
     {
       "file": "tests/support.py",
-      "lines": 2,
-      "name": "World.run: the issue command as the tests run it: each command is tested through the command",
-      "fingerprint": "b22f-13deaafd08a1f220"
+      "lines": 5,
+      "name": "World.run and World.letter: each command, its refusals and cleanup paths included, is tested through the command",
+      "fingerprint": "b22f-90de5d55e5d5508b"
     },
     {
       "file": "tests/support.py",
       "lines": 1,
-      "name": "the fake GitHub: against a temporary git repo and a fake GitHub as far as it uses them",
+      "name": "the fake GitHub: the tests run against a temporary git repo and a fake GitHub as far as the command uses them",
       "fingerprint": "64bc-64bcfe4aea3a434f"
     }
   ],
-  "proofs": [
-    {
-      "file": "tests/issues/test_github.py",
-      "lines": 18,
-      "name": "test_next_refuses_blockers_it_cannot_read_in_full: its refusals are tested",
-      "fingerprint": "af34-8e816c475f8cccfb"
-    },
-    {
-      "file": "tests/issues/test_github.py",
-      "lines": 25,
-      "name": "test_ready_refuses_a_project_that_cannot_take_the_status: its refusals are tested",
-      "fingerprint": "af34-a5616223ef005541"
-    },
-    {
-      "file": "tests/issues/test_issue.py",
-      "lines": 8,
-      "name": "a refusal of start: its refusals are tested",
-      "fingerprint": "8146-ce3387c85c55f031"
-    },
-    {
-      "file": "tests/issues/test_worktrees.py",
-      "lines": 10,
-      "name": "a locked worktree is kept: its cleanup paths are tested",
-      "fingerprint": "cfc9-cc2a3821343cf495"
-    },
-    {
-      "file": "tests/issues/test_worktrees.py",
-      "lines": 32,
-      "name": "a removal that fails halfway: its cleanup paths are tested",
-      "fingerprint": "af34-96cdd753aed5ac3a"
-    }
-  ],
+  "proofs": [],
   "references": {}
 }

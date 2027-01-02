@@ -1,7 +1,7 @@
 {
   "id": "D013",
   "title": "ready says a PR is reviewed and can merge, and draft takes it back",
-  "statement": "caliper issue ready <n> marks the PR ready and moves the issue to In Review; draft <n> undoes both. A PR that is ready was reviewed: the agent takes it back to draft before it changes it, as nothing marks new commits.",
+  "statement": "caliper issue ready <n> marks the PR ready and moves the issue to In Review; draft <n> undoes both. A PR that is ready was reviewed: the agent takes it back to draft before it changes it, as nothing marks new commits. In a cloud session the issue is not moved ([[D034]]).",
   "why": "The user sees which PRs wait on them, or on the agent where the way of working lets it merge, and a draft cannot merge, so a PR does not merge before its review fixes land (blueprint PR 8 did) (E5, blueprint PR 157).",
   "topic": "interface"
 }
