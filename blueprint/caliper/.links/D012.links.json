@@ -27,6 +27,55 @@
       "fingerprint": "64bc-64bcfe4aea3a434f"
     }
   ],
-  "proofs": [],
+  "proofs": [
+    {
+      "file": "tests/core/test_contract.py",
+      "lines": 5,
+      "name": "test_show_refuses_a_name_it_does_not_ship_and_lists_the_ones_it_does: each command, its refusals and cleanup paths included, is tested through the command",
+      "fingerprint": "2658-a1b3dee96dd858bd"
+    },
+    {
+      "file": "tests/core/test_setup.py",
+      "lines": 8,
+      "name": "test_a_refusal_for_a_missing_tag_leaves_the_settings_and_gits_config: each command, its refusals and cleanup paths included, is tested through the command",
+      "fingerprint": "6a84-18e97bf69031300e"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 14,
+      "name": "test_finish_closes_the_issue_when_the_remote_branch_cannot_be_deleted: each command, its refusals and cleanup paths included, is tested through the command",
+      "fingerprint": "c55b-47fdb37691a2c8d1"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 8,
+      "name": "test_a_letter_s_text_on_a_pull_request_is_refused_before_it_is_changed: each command, its refusals and cleanup paths included, is tested through the command",
+      "fingerprint": "bf6b-2260f248f33d087f"
+    },
+    {
+      "file": "tests/issues/test_phase.py",
+      "lines": 29,
+      "name": "test_a_run_cut_short_anywhere_leaves_a_valid_plan_and_names_the_move_that_finishes_it: each command, its refusals and cleanup paths included, is tested through the command",
+      "fingerprint": "f6e8-816bad48dafe7a22"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "lines": 32,
+      "name": "test_a_failed_removal_reports_only_what_was_deleted: each command, its refusals and cleanup paths included, is tested through the command",
+      "fingerprint": "af34-96cdd753aed5ac3a"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "lines": 29,
+      "name": "test_finish_counts_a_remote_branch_github_deleted_after_the_fetch_as_gone: each command, its refusals and cleanup paths included, is tested through the command",
+      "fingerprint": "f800-ec92a24590321c6b"
+    },
+    {
+      "file": "tests/releases/test_release.py",
+      "lines": 13,
+      "name": "test_a_refused_push_writes_neither_the_tag_nor_the_branch: each command, its refusals and cleanup paths included, is tested through the command",
+      "fingerprint": "a876-ab243cb0bd31f650"
+    }
+  ],
   "references": {}
 }
