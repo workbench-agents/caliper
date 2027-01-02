@@ -1,7 +1,7 @@
 {
   "id": "D003",
-  "title": "Letters work where caliper issue works, not in a cloud session",
-  "statement": "Letters need the gh access the issue commands need. A Claude Code cloud session is not supported: its docs say its proxy refuses GitHub's GraphQL API, which was not tried.",
-  "why": "The user decided on 2026-12-28 that work runs on the Mac by default, asked in place of making letters work in the cloud. An agent that cannot run issue start holds no claim and is shown no letters.",
+  "title": "Letters work wherever caliper issue works, cloud sessions included",
+  "statement": "Letters need the gh access the issue commands need, which a Claude Code cloud session has too ([[issues:D034]]). The footer its proxy puts below every comment is no part of a letter's text.",
+  "why": "The user decided on 2027-01-01 that letters work in the cloud, where the work now runs; it reverses their decision of 2026-12-28. With the footer read as text, a rerun did not find the answer it had sent and sent it again.",
   "topic": "scope"
 }

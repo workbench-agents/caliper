@@ -1,9 +1,14 @@
+import os
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
 
 from tests.support import FakeGitHub, World, copy_repos, git, isolate_git
+
+
+# In a cloud session caliper reaches GitHub another way (caliper.issues.cloud): the tests run the same in one.
+os.environ.pop("CLAUDE_CODE_REMOTE", None)
 
 
 @pytest.fixture

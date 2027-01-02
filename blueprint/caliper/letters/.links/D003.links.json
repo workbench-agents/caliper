@@ -1,6 +1,6 @@
 {
-  "state": "verified",
-  "wording": "d6a8cdd24539224d",
+  "state": "implemented",
+  "wording": "c477fdf2b6510944",
   "anchors": [
     {
       "file": "src/caliper/issues/letter.py",
@@ -16,12 +16,66 @@
     },
     {
       "file": "src/caliper/issues/letters.py",
+      "lines": 1,
+      "name": "FOOTER: the footer is no part of a letter's text",
+      "fingerprint": "093b-093b9f5a744b93f0"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 7,
+      "name": "_read: a cloud session has the gh access letters need",
+      "fingerprint": "efe7-11616e4246c2694a"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
       "lines": 9,
       "name": "about: whether the login may write: letters need the gh access the issue commands need",
       "fingerprint": "e05e-145fbab142270ee1"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 3,
+      "name": "add: a cloud session has the gh access letters need",
+      "fingerprint": "534c-bc8a09515a74d546"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 3,
+      "name": "edit: a cloud session has the gh access letters need",
+      "fingerprint": "f8f3-933ddded17805c71"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 8,
+      "name": "post: a cloud session has the gh access letters need",
+      "fingerprint": "9bf4-dd25de4b5f343edf"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 3,
+      "name": "posts: a cloud session has the gh access letters need",
+      "fingerprint": "f205-bf61699f8d7960f9"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 3,
+      "name": "tidy: the footer is no part of a letter's text",
+      "fingerprint": "b011-f22a71b58ac79e84"
+    },
+    {
+      "file": "src/caliper/issues/letters.py",
+      "lines": 5,
+      "name": "with_answer: the footer is no part of a letter's text",
+      "fingerprint": "d5a9-367f765c5f21c765"
     }
   ],
   "proofs": [
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 15,
+      "name": "test_the_footer_the_proxy_adds_is_no_part_of_a_letter: the footer is no part of a letter's text",
+      "fingerprint": "9b5a-f6772ec719d99c89"
+    },
     {
       "file": "tests/issues/test_letter.py",
       "lines": 4,
@@ -53,5 +107,7 @@
       "fingerprint": "b5d7-3fcdd6090ddaf4b6"
     }
   ],
-  "references": {}
+  "references": {
+    "issues:D034": "70fca4841049fca9"
+  }
 }

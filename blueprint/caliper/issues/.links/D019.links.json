@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "7ac4198b548b16ec",
   "anchors": [
     {
@@ -40,9 +40,9 @@
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "lines": 17,
+      "lines": 23,
       "name": "start checks each stale branch before removing: Every branch matches the head its merged or closed PR recorded",
-      "fingerprint": "e0ce-2f7bf5f402189846"
+      "fingerprint": "e0ce-2028657526340830"
     },
     {
       "file": "src/caliper/issues/issue.py",

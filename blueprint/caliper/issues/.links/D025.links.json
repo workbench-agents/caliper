@@ -10,9 +10,15 @@
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "lines": 11,
+      "lines": 6,
+      "name": "move: each write is safe to repeat",
+      "fingerprint": "86f9-66d75971745c08d3"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 10,
       "name": "the PR and the status are set, not toggled: each write is safe to repeat; what is done already is set again: a rerun finishes one that failed halfway",
-      "fingerprint": "36e7-c5729c371bdb283c"
+      "fingerprint": "36e7-2cc5837bf59657be"
     },
     {
       "file": "src/caliper/issues/issue.py",

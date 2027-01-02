@@ -6,6 +6,7 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 from pathlib import Path
 
+from caliper.core.github import in_cloud
 from caliper.core.reply import CommandFailedError, RefusalError, run
 from caliper.issues.github import PR, GitHub
 
@@ -181,7 +182,9 @@ class Repo:
         except CommandFailedError:
             # GitHub deletes a merged PR's branch on its own, and may do so after the fetch saw it.
             if self.git("ls-remote", "--heads", "origin", f"refs/heads/{branch}").strip():
-                raise
+                if not in_cloud():
+                    raise
+                return "kept: a cloud session may not delete it"
             self.git("update-ref", "-d", f"refs/remotes/origin/{branch}")
             return "already gone"
         return "deleted"

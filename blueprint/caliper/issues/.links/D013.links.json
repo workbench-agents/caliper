@@ -58,15 +58,21 @@
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "lines": 3,
-      "name": "set_in_progress: draft <n> undoes both",
-      "fingerprint": "092b-ee6d13eca3adffef"
+      "lines": 6,
+      "name": "move: ready moves the issue to In Review; draft <n> undoes both",
+      "fingerprint": "86f9-66d75971745c08d3"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "lines": 3,
+      "lines": 2,
+      "name": "set_in_progress: draft <n> undoes both",
+      "fingerprint": "092b-98b9a490832fe43d"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 2,
       "name": "set_in_review: ready moves the issue to In Review",
-      "fingerprint": "8ae9-b5f9033d411d1b8f"
+      "fingerprint": "8ae9-0d2379cbbd3b5079"
     }
   ],
   "proofs": [

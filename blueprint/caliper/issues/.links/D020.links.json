@@ -1,12 +1,12 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "0ced996cf1f7e5c4",
   "anchors": [
     {
       "file": "src/caliper/core/github.py",
-      "lines": 3,
+      "lines": 5,
       "name": "a failed gh command is checked for a rate limit: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
-      "fingerprint": "6cf8-534ce74088e9448d"
+      "fingerprint": "6cf8-5073db9bdaf3ac0e"
     },
     {
       "file": "src/caliper/core/github.py",
@@ -31,6 +31,12 @@
       "lines": 14,
       "name": "the reset of the budget with the fewest points left: its hint says when to rerun: when the spent budget resets",
       "fingerprint": "57e4-cee9d53704a6a083"
+    },
+    {
+      "file": "src/caliper/issues/cloud.py",
+      "lines": 4,
+      "name": "parent: a command turned down for its rate limit refuses with rate_limited",
+      "fingerprint": "c4a8-8db72173b9757683"
     },
     {
       "file": "src/caliper/issues/issue.py",
@@ -75,6 +81,12 @@
       "lines": 6,
       "name": "test_a_rate_limited_letter_command_is_refused_the_same_way: a caliper issue, letter, project or phase command turned down for the rate limit refuses with rate_limited",
       "fingerprint": "cd36-c681226fc332448d"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 17,
+      "name": "test_only_a_parent_that_is_hidden_is_called_unreadable: a command turned down for its rate limit refuses with rate_limited",
+      "fingerprint": "b5d7-f79e21745cc56c89"
     },
     {
       "file": "tests/issues/test_phase.py",

@@ -1,6 +1,7 @@
 """What each piece's GitHub shares: gh, who may write to the repo, and the reply when a command of gh or git fails."""
 
 import json
+import os
 import re
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -17,8 +18,15 @@ class ErrorCode(StrEnum):
     RATE_LIMITED = "rate_limited"
     COMMAND_FAILED = "command_failed"
     INTERRUPTED = "interrupted"
+    NOT_IN_CLOUD = "not_in_cloud"
 
 
+def in_cloud() -> bool:
+    """Whether this is a Claude Code cloud session, whose proxy refuses GitHub's GraphQL API and so its projects."""
+    return os.environ.get("CLAUDE_CODE_REMOTE") == "true"
+
+
+NO_GRAPHQL = re.compile(r"GraphQL is not available")  # the proxy's words
 RATE_LIMIT = re.compile(r"rate limit", re.IGNORECASE)  # gh says "API rate limit exceeded" or "secondary rate limit"
 SECONDARY = re.compile(r"secondary rate limit", re.IGNORECASE)
 
@@ -128,6 +136,14 @@ def unknown_owner(owner: str) -> settings.SettingsError:
 ISO = "%Y-%m-%dT%H:%M:%SZ"
 
 
+def not_in_cloud() -> RefusalError:
+    return RefusalError(
+        ErrorCode.NOT_IN_CLOUD,
+        "this command needs GitHub's projects or its GraphQL API, which a Claude Code cloud session cannot reach",
+        hint="run it on the user's machine, or ask the user to",
+    )
+
+
 def failure(e: BaseException, cwd: Path) -> dict[str, Any]:
     """The reply for what stopped a command that asks GitHub: a refusal, gh or git failing, an interrupt or a crash."""
     match e:
@@ -135,6 +151,8 @@ def failure(e: BaseException, cwd: Path) -> dict[str, Any]:
             return e.envelope()
         case CommandFailedError():
             failed = {"ok": False, "error": ErrorCode.COMMAND_FAILED, "message": str(e)}
+            if NO_GRAPHQL.search(e.stderr):
+                return not_in_cloud().envelope()
             return rate_limited(e, cwd) or failed
         case KeyboardInterrupt():
             return {"ok": False, "error": ErrorCode.INTERRUPTED, "message": "interrupted"}

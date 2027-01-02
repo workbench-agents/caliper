@@ -31,8 +31,8 @@ from typing import Any
 
 from caliper.core import settings
 from caliper.core.reply import CommandFailedError, RefusalError
-from caliper.core.github import failure
-from caliper.issues import letters, mail
+from caliper.core.github import failure, in_cloud, not_in_cloud
+from caliper.issues import cloud, letters, mail
 from caliper.issues.claims import (
     SESSION_ID,
     Claim,
@@ -61,6 +61,7 @@ class ErrorCode(StrEnum):
     NO_SESSION = "no_session"
     NOT_STARTED = "not_started"
     BLOCKED = "blocked"
+    BRANCH_KEPT = "branch_kept"
 
 
 def numbers(issues: list[Issue]) -> str:
@@ -213,6 +214,12 @@ def stale_branches_are_removable(c: StartContext) -> None:
                 hint="continue in its worktree",
             )
         c.repo.check_removable(b, pr)
+        if b == c.branch and in_cloud() and c.repo.oid(f"refs/remotes/origin/{b}") is not None:
+            raise RefusalError(
+                ErrorCode.BRANCH_KEPT,
+                f"branch {b} of PR #{pr.number} is still on GitHub, and a cloud session may not delete it",
+                hint=f"start it under another name: caliper issue start {c.n} <another slug>",
+            )
         c.stale.append((b, pr))
 
 
@@ -267,9 +274,16 @@ def point_git_at_hooks(c: StartContext) -> None:
     c.repo.git("config", "core.hooksPath", ".githooks")
 
 
+def move(c: Context, status: str) -> None:
+    if c.gh.no_status is not None:
+        c.result.update(status=None, status_note=c.gh.no_status)
+        return
+    c.gh.set_status(c.n, status)
+    c.result["status"] = status
+
+
 def set_in_progress(c: Context) -> None:
-    c.gh.set_status(c.n, "In Progress")
-    c.result["status"] = "In Progress"
+    move(c, "In Progress")
 
 
 START: list[Step[StartContext]] = [
@@ -298,8 +312,7 @@ def start(repo: Repo, gh: GitHub, n: int, slug: str, *, blocked: bool = False) -
         "issue": n,
         "branch": branch,
         "worktree": str(c.path),
-        "status": c.result["status"],
-        "claim": c.result["claim"],
+        **{k: c.result[k] for k in ("status", "status_note", "claim") if k in c.result},
         **read_letters(c).report(),
     }
 
@@ -344,8 +357,7 @@ def mark_draft(c: ReviewContext) -> None:
 
 
 def set_in_review(c: ReviewContext) -> None:
-    c.gh.set_status(c.n, "In Review")
-    c.result["status"] = "In Review"
+    move(c, "In Review")
 
 
 # In Review means the PR's review is settled and it waits for its merge (E5): it is ready.
@@ -626,6 +638,8 @@ def dispatch(argv: list[str], repo: Repo, connect: Callable[[], GitHub]) -> dict
             number = parse_issue_number(n)
             return claim(repo, connect(), number, force=bool(rest))
         case ["next"]:
+            if in_cloud():  # which cannot read a Priority, so a P0 would be passed over without a word
+                raise not_in_cloud()
             return next_issue(repo, connect())
         case ["list"]:
             return list_held(repo, connect())
@@ -664,7 +678,8 @@ def execute(argv: list[str], cwd: Path, gh: GitHub | None = None) -> dict[str, A
 
     @cache
     def connect() -> GitHub:  # the settings are read once, when the arguments are checked: finish may remove cwd
-        return gh or GitHub(Repo.at(cwd).main_dir, settings.load(cwd).repo)
+        kind = cloud.GitHub if in_cloud() else GitHub
+        return gh or kind(Repo.at(cwd).main_dir, settings.load(cwd).repo)
 
     try:
         repo = Repo.at(cwd)

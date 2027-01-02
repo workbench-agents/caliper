@@ -139,6 +139,8 @@ def linked_issue(node: dict[str, Any], beside: str) -> Issue:
 
 
 class GitHub(BaseGitHub):
+    no_status: str | None = None  # why an issue's Status cannot be set from here
+
     @cached_property
     def mail(self) -> letters.GitHub:
         """The letters on the repo's issues."""

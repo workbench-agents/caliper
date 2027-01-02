@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "b135857a3d66c89c",
   "anchors": [
     {
@@ -96,7 +96,7 @@
       "file": "src/caliper/issues/letters.py",
       "lines": 32,
       "name": "head to with_answer: they set the structure",
-      "fingerprint": "f736-064bc2f1c4b5a07a"
+      "fingerprint": "f736-7997f7bdcf67e977"
     },
     {
       "file": "src/caliper/issues/letters.py",
@@ -183,12 +183,6 @@
       "lines": 9,
       "name": "what stands there is kept: they do the editing",
       "fingerprint": "769b-9638f1d9438706fb"
-    },
-    {
-      "file": "tests/issues/test_mail.py",
-      "lines": 12,
-      "name": "one that stands after another comment: list shows an issue's letters, open ones first",
-      "fingerprint": "05b0-ee9cf96fbd49faf4"
     },
     {
       "file": "tests/issues/test_mail.py",
