@@ -62,7 +62,8 @@ class FakeLetters(GitHub):
         return self.hub.issues[self.name][n]
 
     def _made(self, n: int, comment: int, body: str, who: str) -> Post:
-        return Post(comment, f"https://github.com/{self.name}/issues/{n}#issuecomment-{comment}", body, author(who))
+        kind = "pull" if self.hub.issues[self.name][n].is_pull_request else "issues"
+        return Post(comment, f"https://github.com/{self.name}/{kind}/{n}#issuecomment-{comment}", body, author(who))
 
     def posts(self, n: int) -> list[Post]:
         return [self._made(i, c, b, w) for r, i, c, b, w in self.hub.comments if (r, i) == (self.name, n)]
@@ -499,6 +500,16 @@ def test_an_ordinary_comment_is_not_a_letter(desk: Desk) -> None:
 
     assert desk.run("reply", "1", stdin={"text": "x"})["error"] == "not_a_letter"
     assert desk.run("list", "7")["letters"] == []
+
+
+@pytest.mark.parametrize("argv", [["reply", "2"], ["close", "2", "--as", "done"]])
+def test_a_letter_s_text_on_a_pull_request_is_refused_before_it_is_changed(desk: Desk, argv: list[str]) -> None:
+    desk.send()
+    desk.gh.add(50, desk.gh.body())
+    desk.gh.hub.writes.clear()
+
+    assert desk.run(*argv, stdin={"text": "On it."})["error"] == "not_a_letter"
+    assert desk.gh.hub.writes == []
 
 
 # close

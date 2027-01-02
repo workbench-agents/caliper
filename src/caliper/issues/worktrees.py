@@ -143,7 +143,8 @@ class Repo:
                 f"{wt} is locked; not deleting anything",
                 hint=f"git worktree unlock {wt}, then rerun",
             )
-        if run(["git", "status", "--porcelain"], Path(wt)).strip():
+        # Named, as the user's git config may leave untracked files out, and the removal deletes them.
+        if run(["git", "status", "--porcelain", "--untracked-files=normal"], Path(wt)).strip():
             raise RefusalError(
                 ErrorCode.DIRTY_WORKTREE,
                 f"{wt} has changes or untracked files; not deleting anything",
