@@ -11,7 +11,7 @@
     {
       "file": "src/caliper/core/github.py",
       "lines": 3,
-      "name": "in_cloud: in a Claude Code cloud session",
+      "name": "in_cloud: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
       "fingerprint": "f44d-6b6642175e20a382"
     },
     {
@@ -21,16 +21,10 @@
       "fingerprint": "66a7-40681045957fd33b"
     },
     {
-      "file": "src/caliper/issues/cloud.py",
-      "lines": 4,
-      "name": "CLOSES: tell a PR's issue by its text or branch",
-      "fingerprint": "a10a-622e827674dba1f5"
-    },
-    {
-      "file": "src/caliper/issues/cloud.py",
-      "lines": 111,
-      "name": "GitHub: use GitHub's REST API",
-      "fingerprint": "a739-61c61c8682b0ceec"
+      "file": "src/caliper/core/github.py",
+      "lines": 1,
+      "name": "the proxy's words: what needs the Project is refused as not_in_cloud",
+      "fingerprint": "0595-0595366fd76fa0a8"
     },
     {
       "file": "src/caliper/issues/cloud.py",
@@ -40,58 +34,100 @@
     },
     {
       "file": "src/caliper/issues/cloud.py",
+      "lines": 33,
+      "name": "PRs, drafts, branches, closing, open issues: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
+      "fingerprint": "ffb9-30ef2f171b4ebf3f"
+    },
+    {
+      "file": "src/caliper/issues/cloud.py",
       "lines": 4,
-      "name": "closes: tell a PR's issue by its text or branch",
+      "name": "closes: they tell a PR's issue by its text or branch",
       "fingerprint": "d290-bd2e2c87d9d60fd5"
     },
     {
       "file": "src/caliper/issues/cloud.py",
+      "lines": 22,
+      "name": "issue_state, and how the rest reads and edits: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
+      "fingerprint": "eb9b-2491ef99a17c791a"
+    },
+    {
+      "file": "src/caliper/issues/cloud.py",
+      "lines": 1,
+      "name": "no_status: they leave the Status as it is and say so",
+      "fingerprint": "b3d0-b3d0cf3bfcd82fe0"
+    },
+    {
+      "file": "src/caliper/issues/cloud.py",
       "lines": 5,
-      "name": "number_beside: use GitHub's REST API",
+      "name": "number_beside: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
       "fingerprint": "71f7-8f3ea47f28079063"
     },
     {
-      "file": "src/caliper/issues/issue.py",
-      "lines": 4,
-      "name": "dispatch: what needs the Project is refused as not_in_cloud",
-      "fingerprint": "8ba4-9052634c16b6dbb2"
+      "file": "src/caliper/issues/cloud.py",
+      "lines": 10,
+      "name": "open_prs_linked: they tell a PR's issue by its text or branch",
+      "fingerprint": "3a8b-6e3fb3212769955d"
+    },
+    {
+      "file": "src/caliper/issues/cloud.py",
+      "lines": 40,
+      "name": "the links between issues: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
+      "fingerprint": "b3b1-f9c1e477292a1924"
+    },
+    {
+      "file": "src/caliper/issues/cloud.py",
+      "lines": 7,
+      "name": "what closes an issue: they tell a PR's issue by its text or branch",
+      "fingerprint": "a10a-df02e42f5212cf7e"
+    },
+    {
+      "file": "src/caliper/issues/github.py",
+      "lines": 12,
+      "name": "comments: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
+      "fingerprint": "5634-3c7e5a0120609a19"
     },
     {
       "file": "src/caliper/issues/issue.py",
       "lines": 2,
-      "name": "execute: use GitHub's REST API",
+      "name": "connect: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
       "fingerprint": "11d0-c040579666dcc155"
     },
     {
       "file": "src/caliper/issues/issue.py",
-      "lines": 6,
+      "lines": 3,
       "name": "move: they leave the Status as it is and say so",
-      "fingerprint": "86f9-66d75971745c08d3"
+      "fingerprint": "9feb-1b0dd2eed3ea4b1a"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
+      "lines": 2,
+      "name": "next: what needs the Project is refused as not_in_cloud",
+      "fingerprint": "2f35-c49dabcba5d5a8cf"
     },
     {
       "file": "src/caliper/issues/issue.py",
       "lines": 6,
-      "name": "stale_branches_are_removable: keep a remote branch they may not delete",
+      "name": "start refuses its name: they keep a remote branch they may not delete",
       "fingerprint": "2899-59aa702d16f25e95"
     },
     {
       "file": "src/caliper/issues/issue.py",
       "lines": 1,
-      "name": "start: they leave the Status as it is and say so",
+      "name": "the reply of start: they leave the Status as it is and say so",
       "fingerprint": "8882-8882d9ee68f3e941"
     },
     {
       "file": "src/caliper/issues/worktrees.py",
-      "lines": 3,
-      "name": "delete_remote: keep a remote branch they may not delete",
-      "fingerprint": "2ce7-013e1cfbf18fbe1a"
+      "lines": 6,
+      "name": "delete_remote: they keep a remote branch they may not delete",
+      "fingerprint": "e78b-0449cfd6aaafb33d"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_cloud.py",
       "lines": 14,
-      "name": "test_a_cloud_session_reaches_github_its_own_way: in a Claude Code cloud session",
+      "name": "test_a_cloud_session_reaches_github_its_own_way: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API; test_a_cloud_session_reaches_github_its_own_way: they leave the Status as it is and say so",
       "fingerprint": "25ee-74b96b37c1a65799"
     },
     {
@@ -103,31 +139,31 @@
     {
       "file": "tests/issues/test_cloud.py",
       "lines": 16,
-      "name": "test_a_linked_issue_that_is_counted_and_not_listed_is_refused: use GitHub's REST API",
+      "name": "test_a_linked_issue_that_is_counted_and_not_listed_is_refused: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
       "fingerprint": "b5d7-4263255b6dad1fac"
     },
     {
       "file": "tests/issues/test_cloud.py",
       "lines": 6,
-      "name": "test_a_pr_from_the_issues_branch_is_linked_whatever_its_text: tell a PR's issue by its text or branch",
+      "name": "test_a_pr_from_the_issues_branch_is_linked_whatever_its_text: they tell a PR's issue by its text or branch",
       "fingerprint": "b5d7-14692defc2ed3421"
     },
     {
       "file": "tests/issues/test_cloud.py",
       "lines": 24,
-      "name": "test_a_pr_is_linked_to_the_issue_its_text_closes: tell a PR's issue by its text or branch",
+      "name": "test_a_pr_is_linked_to_the_issue_its_text_closes: they tell a PR's issue by its text or branch",
       "fingerprint": "b5d7-128894f734e12d3c"
     },
     {
       "file": "tests/issues/test_cloud.py",
       "lines": 19,
-      "name": "test_a_pr_is_marked_through_the_proxy_and_an_issue_closed_and_reopened: use GitHub's REST API",
+      "name": "test_a_pr_is_marked_through_the_proxy_and_an_issue_closed_and_reopened: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
       "fingerprint": "b5d7-c7a564e6d102dc12"
     },
     {
       "file": "tests/issues/test_cloud.py",
       "lines": 14,
-      "name": "test_finish_closes_the_issue_when_the_remote_branch_cannot_be_deleted: keep a remote branch they may not delete",
+      "name": "test_finish_closes_the_issue_when_the_remote_branch_cannot_be_deleted: they keep a remote branch they may not delete",
       "fingerprint": "c55b-47fdb37691a2c8d1"
     },
     {
@@ -139,13 +175,13 @@
     {
       "file": "tests/issues/test_cloud.py",
       "lines": 17,
-      "name": "test_only_a_parent_that_is_hidden_is_called_unreadable: use GitHub's REST API",
+      "name": "test_only_a_parent_that_is_hidden_is_called_unreadable: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
       "fingerprint": "b5d7-f79e21745cc56c89"
     },
     {
       "file": "tests/issues/test_cloud.py",
       "lines": 6,
-      "name": "test_start_pushes_the_new_branch_from_main: use GitHub's REST API",
+      "name": "test_start_pushes_the_new_branch_from_main: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
       "fingerprint": "5249-8f95b86011cfd422"
     },
     {
@@ -157,44 +193,50 @@
     {
       "file": "tests/issues/test_cloud.py",
       "lines": 9,
-      "name": "test_start_refuses_the_name_of_a_branch_it_cannot_delete: keep a remote branch they may not delete",
+      "name": "test_start_refuses_the_name_of_a_branch_it_cannot_delete: they keep a remote branch they may not delete",
       "fingerprint": "5947-396c09fe98ae30c6"
     },
     {
       "file": "tests/issues/test_cloud.py",
       "lines": 17,
-      "name": "test_sub_issues_and_blockers_are_read_in_order_and_told_by_their_repo: use GitHub's REST API",
+      "name": "test_sub_issues_and_blockers_are_read_in_order_and_told_by_their_repo: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
       "fingerprint": "b5d7-f106f15adddcbdbb"
     },
     {
       "file": "tests/issues/test_cloud.py",
       "lines": 8,
-      "name": "test_the_number_of_a_pr_is_refused_as_an_issue: use GitHub's REST API",
+      "name": "test_the_number_of_a_pr_is_refused_as_an_issue: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
       "fingerprint": "b5d7-13cd1bcf90fed80b"
     },
     {
       "file": "tests/issues/test_cloud.py",
       "lines": 27,
-      "name": "test_the_open_issues_are_read_without_the_prs_among_them: use GitHub's REST API",
+      "name": "test_the_open_issues_are_read_without_the_prs_among_them: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
       "fingerprint": "b5d7-7be7981793689b79"
     },
     {
       "file": "tests/issues/test_cloud.py",
       "lines": 17,
-      "name": "test_the_parent_is_read_where_it_is: use GitHub's REST API",
+      "name": "test_the_parent_is_read_where_it_is: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
       "fingerprint": "b5d7-b5a8b94bed14af26"
     },
     {
       "file": "tests/issues/test_cloud.py",
       "lines": 8,
-      "name": "test_the_prs_of_a_branch_are_this_repos_and_say_whether_they_merged: use GitHub's REST API",
+      "name": "test_the_prs_of_a_branch_are_this_repos_and_say_whether_they_merged: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
       "fingerprint": "b5d7-4eec90a9e4970b9d"
     },
     {
       "file": "tests/issues/test_cloud.py",
       "lines": 12,
-      "name": "test_the_state_of_an_issue_reads_as_on_the_users_machine: use GitHub's REST API",
+      "name": "test_the_state_of_an_issue_reads_as_on_the_users_machine: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
       "fingerprint": "b5d7-5b6827614de209ab"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "lines": 20,
+      "name": "test_github_reads_and_writes_comments: in a cloud session start, claim, status, list, ready, draft and finish use GitHub's REST API",
+      "fingerprint": "84ae-ccae63eab02f5c26"
     }
   ],
   "references": {}

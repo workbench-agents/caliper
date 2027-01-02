@@ -3,108 +3,132 @@
   "wording": "c477fdf2b6510944",
   "anchors": [
     {
-      "file": "src/caliper/issues/letter.py",
+      "file": "src/caliper/core/github.py",
       "lines": 2,
-      "name": "addressee: send and move: letters need the gh access the issue commands need",
-      "fingerprint": "1c29-9013ca7df596c310"
+      "name": "_gh: letters work wherever caliper issue works, cloud sessions included",
+      "fingerprint": "61ac-b3c7f15635b018be"
     },
     {
       "file": "src/caliper/issues/letter.py",
       "lines": 6,
-      "name": "writable: reply, close and list: letters need the gh access the issue commands need",
+      "name": "reply, close and list: letters need the gh access the issue commands need",
       "fingerprint": "d149-d7c1101306d92fc2"
     },
     {
+      "file": "src/caliper/issues/letter.py",
+      "lines": 2,
+      "name": "send, and a move: letters need the gh access the issue commands need",
+      "fingerprint": "1c29-9013ca7df596c310"
+    },
+    {
       "file": "src/caliper/issues/letters.py",
-      "lines": 1,
-      "name": "FOOTER: the footer is no part of a letter's text",
-      "fingerprint": "093b-093b9f5a744b93f0"
+      "lines": 6,
+      "name": "FOOTER and tidy: the footer the proxy puts below every comment is no part of a letter's text",
+      "fingerprint": "093b-5df2d0c74f09833b"
     },
     {
       "file": "src/caliper/issues/letters.py",
       "lines": 7,
-      "name": "_read: a cloud session has the gh access letters need",
+      "name": "_read: letters work wherever caliper issue works, cloud sessions included",
       "fingerprint": "efe7-11616e4246c2694a"
     },
     {
       "file": "src/caliper/issues/letters.py",
       "lines": 9,
-      "name": "about: whether the login may write: letters need the gh access the issue commands need",
+      "name": "about: letters need the gh access the issue commands need",
       "fingerprint": "e05e-145fbab142270ee1"
     },
     {
       "file": "src/caliper/issues/letters.py",
-      "lines": 3,
-      "name": "add: a cloud session has the gh access letters need",
-      "fingerprint": "534c-bc8a09515a74d546"
+      "lines": 7,
+      "name": "add and edit: letters work wherever caliper issue works, cloud sessions included",
+      "fingerprint": "534c-a61d5a2e6b954b33"
     },
     {
       "file": "src/caliper/issues/letters.py",
-      "lines": 3,
-      "name": "edit: a cloud session has the gh access letters need",
-      "fingerprint": "f8f3-933ddded17805c71"
+      "lines": 2,
+      "name": "permission: letters work wherever caliper issue works, cloud sessions included",
+      "fingerprint": "28fc-f31fce4a586adcd3"
     },
     {
       "file": "src/caliper/issues/letters.py",
       "lines": 8,
-      "name": "post: a cloud session has the gh access letters need",
+      "name": "post: letters work wherever caliper issue works, cloud sessions included",
       "fingerprint": "9bf4-dd25de4b5f343edf"
     },
     {
       "file": "src/caliper/issues/letters.py",
       "lines": 3,
-      "name": "posts: a cloud session has the gh access letters need",
+      "name": "posts: letters work wherever caliper issue works, cloud sessions included",
       "fingerprint": "f205-bf61699f8d7960f9"
     },
     {
       "file": "src/caliper/issues/letters.py",
-      "lines": 3,
-      "name": "tidy: the footer is no part of a letter's text",
-      "fingerprint": "b011-f22a71b58ac79e84"
+      "lines": 2,
+      "name": "text_of: the footer the proxy puts below every comment is no part of a letter's text",
+      "fingerprint": "82f2-6e055d6eb147b9cd"
     },
     {
       "file": "src/caliper/issues/letters.py",
-      "lines": 5,
-      "name": "with_answer: the footer is no part of a letter's text",
-      "fingerprint": "d5a9-367f765c5f21c765"
+      "lines": 1,
+      "name": "with_answer: the footer the proxy puts below every comment is no part of a letter's text",
+      "fingerprint": "2f7d-2f7d48f635557150"
     }
   ],
   "proofs": [
     {
       "file": "tests/issues/test_cloud.py",
       "lines": 15,
-      "name": "test_the_footer_the_proxy_adds_is_no_part_of_a_letter: the footer is no part of a letter's text",
+      "name": "test_the_footer_the_proxy_adds_is_no_part_of_a_letter: the footer the proxy puts below every comment is no part of a letter's text",
       "fingerprint": "9b5a-f6772ec719d99c89"
     },
     {
       "file": "tests/issues/test_letter.py",
-      "lines": 4,
-      "name": "list: letters need the gh access the issue commands need",
-      "fingerprint": "912e-3ab424262c0bad99"
+      "lines": 14,
+      "name": "test_a_letter_is_sent_answered_and_listed_on_github: letters need the gh access the issue commands need",
+      "fingerprint": "b5d7-3fcdd6090ddaf4b6"
     },
     {
       "file": "tests/issues/test_letter.py",
       "lines": 8,
-      "name": "reply and close: letters need the gh access the issue commands need",
-      "fingerprint": "bba3-229c2fac762c9117"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "lines": 5,
-      "name": "send: letters need the gh access the issue commands need",
-      "fingerprint": "4303-bbf2b1ab59b17e10"
-    },
-    {
-      "file": "tests/issues/test_letter.py",
-      "lines": 8,
-      "name": "what GitHub says of the login: letters need the gh access the issue commands need",
+      "name": "test_a_login_github_lets_only_read_is_refused: letters need the gh access the issue commands need",
       "fingerprint": "b5d7-f58ad40a46283c27"
     },
     {
       "file": "tests/issues/test_letter.py",
+      "lines": 8,
+      "name": "test_a_login_that_may_not_write_answers_nothing: letters need the gh access the issue commands need",
+      "fingerprint": "bba3-229c2fac762c9117"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 4,
+      "name": "test_a_login_that_may_not_write_cannot_tell_which_comments_are_letters: letters need the gh access the issue commands need",
+      "fingerprint": "912e-3ab424262c0bad99"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
       "lines": 14,
-      "name": "write access is enough: letters need the gh access the issue commands need",
-      "fingerprint": "b5d7-3fcdd6090ddaf4b6"
+      "name": "test_a_permission_is_looked_up_in_the_letter_s_own_repo: letters work wherever caliper issue works, cloud sessions included",
+      "fingerprint": "e3ad-74090a3e0ef6a4ff"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 16,
+      "name": "test_reply_edits_the_comment_of_the_repo_the_url_names: letters work wherever caliper issue works, cloud sessions included",
+      "fingerprint": "11b6-358ed308ffe3cf80"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 22,
+      "name": "test_send_and_list_call_only_the_rest_api: letters work wherever caliper issue works, cloud sessions included",
+      "fingerprint": "c5a4-8221cfb74e6b5c14"
+    },
+    {
+      "file": "tests/issues/test_letter.py",
+      "lines": 5,
+      "name": "test_send_refuses_a_repo_the_login_may_not_write_to: letters need the gh access the issue commands need",
+      "fingerprint": "4303-bbf2b1ab59b17e10"
     }
   ],
   "references": {
