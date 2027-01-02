@@ -3,6 +3,12 @@
   "wording": "7ac4198b548b16ec",
   "anchors": [
     {
+      "file": "src/caliper/issues/cloud.py",
+      "lines": 8,
+      "name": "prs_of_branch in a cloud session: nothing is deleted unless every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "ffb9-1ffc0ebf7ac7aa13"
+    },
+    {
       "file": "src/caliper/issues/github.py",
       "lines": 14,
       "name": "prs_of_branch: a fork's PR is not the branch's: nothing is deleted unless every branch matches the head its merged or closed PR recorded",
@@ -82,6 +88,12 @@
     },
     {
       "file": "src/caliper/issues/worktrees.py",
+      "lines": 1,
+      "name": "the fetch before the heads are compared: nothing is deleted unless every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "a33e-a33e688bb3083aac"
+    },
+    {
+      "file": "src/caliper/issues/worktrees.py",
       "lines": 7,
       "name": "the head: it names the head it removed",
       "fingerprint": "27be-ffadd1b123e11f3f"
@@ -101,10 +113,28 @@
   ],
   "proofs": [
     {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 8,
+      "name": "test_the_prs_of_a_branch_are_this_repos_and_say_whether_they_merged: nothing is deleted unless every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "b5d7-4eec90a9e4970b9d"
+    },
+    {
       "file": "tests/issues/test_github.py",
       "lines": 8,
       "name": "test_a_forks_pr_from_a_branch_of_the_same_name_is_not_the_branchs: nothing is deleted unless every branch matches the head its merged or closed PR recorded",
       "fingerprint": "adbd-bc6fa0295d17ae7f"
+    },
+    {
+      "file": "tests/issues/test_github.py",
+      "lines": 11,
+      "name": "test_github_reads_prs_of_a_branch: nothing is deleted unless every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "576b-a983f4f36adb1037"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 15,
+      "name": "test_a_claim_whose_branch_is_gone_can_be_taken_over_and_started: nothing is deleted unless every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "2196-bf2ca1aee9863c77"
     },
     {
       "file": "tests/issues/test_issue.py",
@@ -168,6 +198,12 @@
     },
     {
       "file": "tests/issues/test_issue.py",
+      "lines": 7,
+      "name": "test_finish_removes_every_branch_of_the_issue_also_one_only_on_origin: nothing is deleted unless every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "8994-87dce025f6c888d5"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
       "lines": 5,
       "name": "test_start_refuses_branch_without_pr: nothing is deleted unless every branch matches the head its merged or closed PR recorded",
       "fingerprint": "8318-f8ddc51e7b6d1e05"
@@ -177,6 +213,12 @@
       "lines": 8,
       "name": "test_start_refuses_while_a_branch_of_the_issue_has_an_open_pr_that_does_not_close_it: nothing is deleted unless every branch matches the head its merged or closed PR recorded",
       "fingerprint": "8146-ce3387c85c55f031"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
+      "lines": 7,
+      "name": "test_start_removes_every_branch_that_closed_prs_left: nothing is deleted unless every branch matches the head its merged or closed PR recorded",
+      "fingerprint": "97e2-f635bfc90e5e2a2c"
     },
     {
       "file": "tests/issues/test_mail.py",
