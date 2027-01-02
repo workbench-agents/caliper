@@ -179,6 +179,12 @@
       "fingerprint": "8146-ce3387c85c55f031"
     },
     {
+      "file": "tests/issues/test_mail.py",
+      "lines": 21,
+      "name": "test_start_keeps_the_branch_of_an_unmerged_pr_while_a_letter_is_open: start and finish check before they delete",
+      "fingerprint": "88e4-54907624ee4843c4"
+    },
+    {
       "file": "tests/issues/test_worktrees.py",
       "lines": 8,
       "name": "test_an_untracked_file_keeps_a_worktree_where_git_is_set_to_hide_it: nothing is deleted unless every worktree to remove is clean",
