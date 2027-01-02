@@ -1,35 +1,47 @@
 {
   "state": "verified",
-  "wording": "c61b2102a0fad02e",
+  "wording": "ef4231e0fde6eb30",
   "anchors": [
     {
       "file": "src/caliper/files/contracts/issues.md",
       "lines": 1,
-      "name": "the rule E5: ready after the review, draft before more changes: A PR that is ready was reviewed: the agent takes it back to draft before it changes it",
+      "name": "the rule E5: a PR that is ready was reviewed: the agent takes it back to draft before it changes it, as nothing marks new commits",
       "fingerprint": "924e-924ee5c0b341c637"
+    },
+    {
+      "file": "src/caliper/issues/cloud.py",
+      "lines": 1,
+      "name": "no_status: in a cloud session the issue is not moved",
+      "fingerprint": "b3d0-b3d0cf3bfcd82fe0"
+    },
+    {
+      "file": "src/caliper/issues/cloud.py",
+      "lines": 5,
+      "name": "set_draft in a cloud session: ready <n> marks the PR ready",
+      "fingerprint": "26af-53c8e470f14ff1f8"
     },
     {
       "file": "src/caliper/issues/github.py",
       "lines": 2,
-      "name": "set_draft: gh pr ready, or --undo: ready <n> marks the PR ready",
+      "name": "set_draft: ready <n> marks the PR ready",
       "fingerprint": "26af-e5f3d5c267e9ba66"
     },
     {
       "file": "src/caliper/issues/github.py",
-      "lines": 20,
-      "name": "set_status: the option on the issue's item: ready moves the issue to In Review",
-      "fingerprint": "13d2-b4ac6a3b022645bb"
+      "lines": 38,
+      "name": "set_status: ready moves the issue to In Review",
+      "fingerprint": "61c1-c8db039960eaf164"
     },
     {
       "file": "src/caliper/issues/issue.py",
       "lines": 7,
-      "name": "DRAFT: draft, In Progress: draft <n> undoes both",
+      "name": "DRAFT: draft <n> undoes both",
       "fingerprint": "bb9e-7e7fded14c5450b7"
     },
     {
       "file": "src/caliper/issues/issue.py",
       "lines": 8,
-      "name": "READY: mark ready, In Review: ready <n> marks the PR ready",
+      "name": "READY: ready <n> marks the PR ready",
       "fingerprint": "f3af-d6e41e31bc9443e0"
     },
     {
@@ -58,8 +70,14 @@
     },
     {
       "file": "src/caliper/issues/issue.py",
+      "lines": 3,
+      "name": "move: in a cloud session the issue is not moved",
+      "fingerprint": "9feb-1b0dd2eed3ea4b1a"
+    },
+    {
+      "file": "src/caliper/issues/issue.py",
       "lines": 6,
-      "name": "move: ready moves the issue to In Review; draft <n> undoes both",
+      "name": "move: ready moves the issue to In Review",
       "fingerprint": "86f9-66d75971745c08d3"
     },
     {
@@ -77,9 +95,27 @@
   ],
   "proofs": [
     {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 14,
+      "name": "test_a_cloud_session_reaches_github_its_own_way: in a cloud session the issue is not moved",
+      "fingerprint": "25ee-74b96b37c1a65799"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 19,
+      "name": "test_a_pr_is_marked_through_the_proxy_and_an_issue_closed_and_reopened: ready <n> marks the PR ready; test_a_pr_is_marked_through_the_proxy_and_an_issue_closed_and_reopened: draft <n> undoes both",
+      "fingerprint": "b5d7-c7a564e6d102dc12"
+    },
+    {
+      "file": "tests/issues/test_cloud.py",
+      "lines": 8,
+      "name": "test_start_ready_and_draft_say_that_the_status_was_not_set: in a cloud session the issue is not moved",
+      "fingerprint": "a150-8762a2ec52b939d8"
+    },
+    {
       "file": "tests/issues/test_github.py",
       "lines": 12,
-      "name": "test_github_marks_a_pr_ready_and_draft: ready <n> marks the PR ready",
+      "name": "test_github_marks_a_pr_ready_and_draft: ready <n> marks the PR ready; test_github_marks_a_pr_ready_and_draft: draft <n> undoes both",
       "fingerprint": "b685-5037bab083977f3a"
     },
     {
@@ -101,5 +137,7 @@
       "fingerprint": "d964-f60b2c2100aeff31"
     }
   ],
-  "references": {}
+  "references": {
+    "issues:D034": "70fca4841049fca9"
+  }
 }

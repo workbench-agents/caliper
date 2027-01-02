@@ -231,6 +231,16 @@ def test_start_removes_every_branch_that_closed_prs_left(world: World) -> None:
     assert world.branches() == (["7-c", "main"], ["7-c", "main"])
 
 
+def test_start_removes_a_closed_prs_branch_that_has_no_worktree_any_more(world: World) -> None:
+    world.open_pr(started(world)).state = "CLOSED"
+    git(world.main, "worktree", "remove", str(world.worktree("7-work")))
+
+    result = world.run("start", "7", "other")
+
+    assert result["removed"] == [{"branch": "7-work", "local": "deleted", "remote": "deleted"}]
+    assert world.branches() == (["7-other", "main"], ["7-other", "main"])
+
+
 def test_start_refuses_existing_path(world: World) -> None:
     world.worktree("7-work").mkdir(parents=True)
 

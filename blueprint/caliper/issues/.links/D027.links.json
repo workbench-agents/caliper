@@ -18,7 +18,7 @@
       "file": "src/caliper/issues/worktrees.py",
       "lines": 6,
       "name": "an ignored .venv does not make it dirty: issue finish removes it with the worktree",
-      "fingerprint": "17c1-08c6b0c967b7f866"
+      "fingerprint": "6009-89d3ef416813b9f8"
     },
     {
       "file": "src/caliper/issues/worktrees.py",

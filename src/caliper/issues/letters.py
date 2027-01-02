@@ -378,6 +378,7 @@ def read(gh: GitHub, comment: int) -> tuple[Post, Letter]:
             hint="caliper letter list <issue> names an issue's letters",
             field="letter",
         )
+    issue_of(post.url)  # refuses a comment on a pull request, before anything is written to it
     return post, letter
 
 

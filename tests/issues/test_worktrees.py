@@ -140,6 +140,16 @@ def test_start_refuses_dirty_worktree_of_closed_pr_before_deleting(
     assert world.branches() == (["7-work", "main"], ["7-work", "main"])
 
 
+def test_an_untracked_file_keeps_a_worktree_where_git_is_set_to_hide_it(world: World) -> None:
+    world.open_pr(started(world)).state = "CLOSED"
+    git(world.main, "config", "status.showUntrackedFiles", "no")
+    scratch = world.worktree("7-work") / "scratch"
+    scratch.write_text("unsaved")
+
+    assert world.run("start", "7", "work")["error"] == "dirty_worktree"
+    assert scratch.read_text() == "unsaved"
+
+
 def test_start_ignores_branches_of_other_issues(world: World) -> None:
     started(world)
 
