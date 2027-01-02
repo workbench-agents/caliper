@@ -1,5 +1,5 @@
 {
-  "state": "verified",
+  "state": "implemented",
   "wording": "91247b6fd34df1b8",
   "anchors": [
     {
@@ -76,9 +76,9 @@
     },
     {
       "file": "src/caliper/issues/letters.py",
-      "lines": 19,
+      "lines": 18,
       "name": "read, by URL: Only a comment by someone with write access is a letter",
-      "fingerprint": "6551-f6bac704ee7bc7bd"
+      "fingerprint": "6551-676b8b60069f99c4"
     },
     {
       "file": "src/caliper/issues/letters.py",

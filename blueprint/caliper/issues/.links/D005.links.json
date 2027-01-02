@@ -210,6 +210,12 @@
     },
     {
       "file": "tests/issues/test_issue.py",
+      "lines": 8,
+      "name": "test_start_removes_a_closed_prs_branch_that_has_no_worktree_any_more: it first removes what closed or merged PRs of the issue left",
+      "fingerprint": "c876-c7dbe5c3e3b80717"
+    },
+    {
+      "file": "tests/issues/test_issue.py",
       "lines": 16,
       "name": "test_start_removes_closed_pr_branch_and_reuses_its_slug: it first removes what closed or merged PRs of the issue left",
       "fingerprint": "82ff-905935c45f87d1e7"
@@ -247,11 +253,5 @@
   ],
   "references": {
     "issues:D034": "70fca4841049fca9"
-  },
-  "unproven": [
-    {
-      "claim": "the same for a branch left here that has no worktree any more",
-      "note": "By reading: indent worktrees.py:169-171 under `if wt is not None` and a local branch without a worktree stays; start with the same slug would then check out the old branch. No test removes such a branch: in P13 and P17 it has a worktree, in P14 7-b is only on origin. None in tests/issues or tests/releases either. Closest: tests/issues/test_issue.py:225-231 with two_closed_branches, tests/support.py:324-328."
-    }
-  ]
+  }
 }

@@ -78,7 +78,7 @@
       "file": "src/caliper/issues/worktrees.py",
       "lines": 6,
       "name": "check_removable: nothing is deleted unless every worktree to remove is clean",
-      "fingerprint": "17c1-08c6b0c967b7f866"
+      "fingerprint": "6009-89d3ef416813b9f8"
     },
     {
       "file": "src/caliper/issues/worktrees.py",
@@ -177,6 +177,12 @@
       "lines": 8,
       "name": "test_start_refuses_while_a_branch_of_the_issue_has_an_open_pr_that_does_not_close_it: nothing is deleted unless every branch matches the head its merged or closed PR recorded",
       "fingerprint": "8146-ce3387c85c55f031"
+    },
+    {
+      "file": "tests/issues/test_worktrees.py",
+      "lines": 8,
+      "name": "test_an_untracked_file_keeps_a_worktree_where_git_is_set_to_hide_it: nothing is deleted unless every worktree to remove is clean",
+      "fingerprint": "6dce-2fc663cb2e9cd0d2"
     },
     {
       "file": "tests/issues/test_worktrees.py",
